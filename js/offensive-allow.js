@@ -37,4 +37,39 @@ export const OFFENSIVE_OK = new Set([
   60228,   // devil's club: names a plant (batch 432)
   60293,   // devil's coach horse: names a beetle (batch 432)
   40581,   // meths: methylated spirits; read as the plural of meth (batch 432)
+  // dead and death: dead means stopped, exact or worn out, or a living thing named for death (Simon, 2026-11-28, v530: "flag the death sense only")
+  46731,   // dead end
+  44865,   // dead heat
+  47475,   // dead calm
+  47609,   // dead ahead
+  39523,   // dead weight
+  68658,   // dead battery
+  23284,   // dead batteries
+  35153,   // dead zone (phone signal)
+  50193,   // dead zone (game stick)
+  35281,   // dead air
+  35176,   // dead letter
+  25735,   // dead latch
+  30148,   // dead leaves
+  25440,   // dead of night
+  26708,   // dead metaphor
+  33839,   // dead drop
+  61156,   // dead letter box
+  6756,   // dead reckoning
+  34037,   // dead presidents
+  34091,   // dead cat bounce
+  50877,   // play dead
+  42883,   // dead ball
+  42921,   // dead ball line
+  44262,   // sudden death
+  61739,   // group of death
+  43580,   // death spiral
+  8525,   // death adder: names a snake
+  30322,   // death cap: names a fungus
+  9005,   // death watch beetle: names a beetle
+  8968,   // dead man's fingers: names a seaweed
+  16022,   // dead to the world: fast asleep (Simon, v530: allow)
+  49666,   // Death Star: names a fictional object, like the exempt names (Simon, v530: allow)
+  39713,   // corpse flower: names a plant (Simon, v530)
+  63331,   // corpse (resting position): a yoga pose (Simon, v530)
 ]);
