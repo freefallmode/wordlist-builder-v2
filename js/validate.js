@@ -166,6 +166,19 @@ export function validate(P) {
     }
     // wordplay-thin (info): a wordplay or compound theme with fewer than WORDPLAY_MIN linked words almost never plays (the game, 2026-11-28: 30 such themes never came up in 30,000 levels)
     if ((t.tkind === 'wordplay' || t.tkind === 'compound') && st.roots && st.roots < WORDPLAY_MIN) add('info', 'wordplay-thin', `"${t.name}" is a ${t.tkind} theme with ${st.roots} words; with fewer than ${WORDPLAY_MIN} the game almost never has 4 it can use. Add words, or merge it into a broader theme.`, { themeId: t.id });
+    // head-word-mix (warn; I40, the game, 2026-11-28): in a theme where members are "<modifier> <head word>" shown short ("tomato soup" shown
+    // "tomato"), a member stored without the head word ("French onion") shows next to them in full after level 50 ("tomato soup" beside
+    // "French onion"). Reported when "<member> <head word>" is itself an entry: store the member as that full term shown short, or merge.
+    if (!t.tkind || t.tkind === 'category' || t.tkind === 'place' || t.tkind === 'property') {
+      const roots = direct.filter(e => !e.aliasOf && e.typ[t.id] !== undefined), heads = new Set();
+      for (const e of roots) { const s = e.show?.[t.id]; if (!s) continue; const tl = e.text.toLowerCase(), sl = s.toLowerCase(); if (tl.startsWith(sl + ' ')) heads.add(tl.slice(sl.length + 1)); }
+      if (heads.size) for (const e of roots) {
+        if (e.show?.[t.id] || e.use?.[t.id]) continue;
+        const tl = e.text.toLowerCase();
+        for (const hw of heads) { if (tl.endsWith(hw)) continue; const full = (ix.byText.get(tl + ' ' + hw) || []).find(x => x.id !== e.id);
+          if (full) { add('warn', 'head-word-mix', `"${e.text}" in "${t.name}" is stored without the head word "${hw}", which other members keep (shown short); "${full.text}" is an entry: store the member as "${full.text}" shown "${e.text}" (merge the two if they are one thing), or leave it if it is a different thing.`, { themeId: t.id, entryId: e.id }); break; } }
+      }
+    }
     if (st.roots === 0) add('info', 'empty', `"${t.name}" has no words yet.`, { themeId: t.id });
     else { const n = ef.offensive ? st.roots : cleanRoots(P, t.id);   // offensive words do not count toward a theme's minimum (the export leaves them out by default; DESIGN-entries.md 3.8), unless the theme is offensive itself
       if (n < minWords) add('warn', 'thin', `"${t.name}" has ${n} distinct word${n === 1 ? '' : 's'}${n < st.roots ? ` that are not offensive (${st.roots} in all)` : ''}; a theme needs at least ${minWords}.`, { themeId: t.id }); }

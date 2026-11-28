@@ -1484,6 +1484,24 @@ test('I5: the export takes minWords from the library setting unless the options 
   assert.equal(buildExport(P, {}).report.droppedThin.length, 0);
 });
 
+test('head-word-mix: a member stored without the head word other members keep, when the full term is an entry (I40)', () => {
+  const P = newProject();
+  P.themes.push({ id: 'soups', name: 'soups', parent: null, group: false, enabled: true, region: [], pop: 1, ident: 1 });
+  reindex(P);
+  addEntry(P, 'tomato soup', { fam: 1, typ: { soups: 1 }, show: { soups: 'tomato' } });
+  addEntry(P, 'lentil soup', { fam: 1, typ: { soups: 1 }, show: { soups: 'lentil' } });
+  addEntry(P, 'French onion', { fam: 1, typ: { soups: 1 } });
+  addEntry(P, 'clam chowder', { fam: 2, typ: { soups: 1 } });
+  reindex(P);
+  assert.equal(validate(P).filter(i => i.kind === 'head-word-mix').length, 0, 'no full-term entry: judgement, not reported');
+  addEntry(P, 'French onion soup', { fam: 1 });
+  reindex(P);
+  const v = validate(P).filter(i => i.kind === 'head-word-mix');
+  assert.equal(v.length, 1);
+  assert.match(v[0].msg, /"French onion" in "soups".*"French onion soup"/);
+  assert.equal(v[0].sev, 'warn');
+});
+
 test('level-past-end: a must level past 2000 is an error, 2000 is fine', () => {
   const P = newProject();
   P.themes.push({ id: 'a', name: 'a', parent: null, group: false, enabled: true, region: [], pop: 1, ident: 1, mustLevels: [[2000], [2001], []] });

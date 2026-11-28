@@ -1,0 +1,258 @@
+Library batch v532: I40, members cut short become full terms shown short (Simon)
+1. part 1
+  linked: sesame seed 17383 in edible_seeds (typicality 1, shown "sesame"): the seed is 'sesame seed' (sunflower seed, poppy seed shown short); bare sesame stays in allergies, seeds_and_pips (I40: one style per theme)
+  out of edible_seeds: sesame 17382: wrong sense: sesame seed 17383 takes the link (stays in allergies, seeds_and_pips)
+  linked: chia seed 17388 in edible_seeds (typicality 1, shown "chia"): 'chia seeds'; bare chia (plant) stays in andean_crops, words_from_nahuatl, seeds_and_pips (I40: one style per theme)
+  out of edible_seeds: chia 17389: wrong sense: chia seed 17388 takes the link (stays in andean_crops, words_from_nahuatl, seeds_and_pips)
+  linked: hemp seed 17390 in edible_seeds (typicality 2, shown "hemp"): hemp [plant] is not a seed; hemp seed is already shown 'hemp' in seeds_and_pips (I40: one style per theme)
+  out of edible_seeds: hemp 30677 [plant]: wrong sense: hemp seed 17390 takes the link (stays in fiber_plants, natural_materials)
+  deleted alias: fava bean 17536 (regional of fava 17558): the root fava takes this text
+  text: fava 17558 -> "fava bean": 'fava beans'; theme head is 'bean' (kidney bean, lima bean shown short); green_vegetables has runner bean in full, so full text is fine there. NOTE: alias 17536 'fava bean' [US regional] then equals the root text and must go; 67295 'fava beans' becomes a form alias (I40: one style per theme)
+  fava bean 17558 in beans_and_pulses: shown null -> "fava": shown as before ("fava")
+  text: great northern 63356 -> "great northern bean": people say 'great northern beans'; only theme beans_and_pulses (I40: one style per theme)
+  great northern bean 63356 in beans_and_pulses: shown null -> "great northern": shown as before ("great northern")
+  text: walla walla 67273 -> "Walla Walla onion": like 'Vidalia onion' shown 'Vidalia' (type proper there); also fixes the case of the place name (show is capitalised, not the old lowercase text) (I40: one style per theme)
+  Walla Walla onion 67273 in onion_varieties: shown null -> "Walla Walla": shown as before ("walla walla")
+  text: red kuri 17505 -> "red kuri squash": usual name 'red kuri squash'; only in squashes (I40: one style per theme)
+  red kuri squash 17505 in squashes: shown null -> "red kuri": shown as before ("red kuri")
+  text: sweet dumpling 17511 -> "sweet dumpling squash": 'sweet dumpling' alone is a dumpling; only in squashes (I40: one style per theme)
+  sweet dumpling squash 17511 in squashes: shown null -> "sweet dumpling": shown as before ("sweet dumpling")
+  text: crown prince 17522 -> "crown prince squash": gloss 'squash' says it: the squash is 'crown prince squash'; royal sense is a separate entry 33386; gloss can go (I40: one style per theme)
+  crown prince squash 17522 in squashes: shown null -> "crown prince": shown as before ("crown prince")
+  text: king oyster 17625 -> "king oyster mushroom": like oyster mushroom shown 'oyster'; in fungi the full text is fine (oyster mushroom is full there) (I40: one style per theme)
+  king oyster mushroom 17625 in mushrooms: shown null -> "king oyster": shown as before ("king oyster")
+  text: wood ear 17627 -> "wood ear mushroom": usual name 'wood ear mushroom'; only in mushrooms (I40: one style per theme)
+  wood ear mushroom 17627 in mushrooms: shown null -> "wood ear": shown as before ("wood ear")
+  text: fairy ring 17638 -> "fairy ring mushroom": 'fairy ring' alone is the ring of grass, the mushroom is 'fairy ring mushroom' (I40: one style per theme)
+  fairy ring mushroom 17638 in mushrooms: shown null -> "fairy ring": shown as before ("fairy ring")
+  text: paddy straw 17647 -> "paddy straw mushroom": 'paddy straw' alone is straw. NOTE: paddy straw mushroom = straw mushroom (17637, also in mushrooms): likely a duplicate, Simon may want it merged instead (I40: one style per theme)
+  paddy straw mushroom 17647 in mushrooms: shown null -> "paddy straw": shown as before ("paddy straw")
+  text: lion's mane 30327 -> "lion's mane mushroom": bare 'lion's mane' also means the jellyfish; fungi theme shows full terms (oyster mushroom), so full text there (I40: one style per theme)
+  lion's mane mushroom 30327 in mushrooms: shown null -> "lion's mane": shown as before ("lion's mane")
+  rye 62547 [loaf] merged into rye bread 18060 and deleted (a stub of the full term); links move: breads:2: 62547 rye [loaf] is a stub only in breads; rye bread is the same thing; rye [grain] 667 and [whiskey] 19740 stay; no alias needed (I40: one style per theme)
+  text: hot water crust 69544 -> "hot water crust pastry": like shortcrust pastry, suet pastry shown short (I40: one style per theme)
+  hot water crust pastry 69544 in pastry_doughs: shown null -> "hot water crust": shown as before ("hot water crust")
+  text: lemon drizzle 18111 -> "lemon drizzle cake": 23 cakes keep 'cake'; only in cakes (I40: one style per theme)
+  lemon drizzle cake 18111 in cakes: shown null -> "lemon drizzle": shown as before ("lemon drizzle")
+  banoffee 62879 merged into banoffee pie 18194 and deleted (a stub of the full term); links move: pies_and_tarts:3: 62879 is a stub only in pies_and_tarts; banoffee pie (british_food, sweet_treats) is the same pie; link it in pies_and_tarts (rating 3), region UK on both (I40: one style per theme)
+  text: lemon meringue 62880 -> "lemon meringue pie": 'lemon meringue pie'; only in pies_and_tarts (I40: one style per theme)
+  lemon meringue pie 62880 in pies_and_tarts: shown null -> "lemon meringue": shown as before ("lemon meringue")
+  text: whole wheat 62548 -> "whole wheat flour": 29 flours keep 'flour' (I40: one style per theme)
+  whole wheat flour 62548 in flours: shown null -> "whole wheat": shown as before ("whole wheat")
+  text: tipo 00 62884 -> "tipo 00 flour": 'tipo 00 flour' / '00 flour'; only in flours (I40: one style per theme)
+  tipo 00 flour 62884 in flours: shown null -> "tipo 00": shown as before ("tipo 00")
+  deleted alias: plain flour 18216 (regional of plain 64809): the root plain takes this text
+  text: plain 64809 -> "plain flour": bare 'plain' [standard] means nothing alone. NOTE: alias 18216 'plain flour' [UK regional] then equals the root text and must go; the root should take region UK (plain flour is the UK word, all-purpose the US) (I40: one style per theme)
+  plain flour 64809 in flours: shown null -> "plain": shown as before ("plain")
+  text: biang biang 62892 -> "biang biang noodles": like dan dan noodles, Singapore noodles shown short (I40: one style per theme)
+  biang biang noodles 62892 in noodle_dishes: shown null -> "biang biang": shown as before ("biang biang")
+  new entry: sweet chili sauce 70234 noun, common, familiarity 2: the sauce is 'sweet chili sauce'; bare 'sweet chili' stays as the crisp flavor in chip_flavors (I40: one style per theme)
+  linked: sweet chili sauce 70234 in sauces_and_condiments (typicality 3, shown "sweet chili"): the sauce is 'sweet chili sauce'; bare 'sweet chili' stays as the crisp flavor in chip_flavors (I40: one style per theme)
+  out of sauces_and_condiments: sweet chili 53256: wrong sense: sweet chili sauce 70234 takes the link (stays in chip_flavors, asian_sauces)
+  linked: sweet chili sauce 70234 in asian_sauces (typicality 3, shown "sweet chili"): the sauce is 'sweet chili sauce'; bare 'sweet chili' stays as the crisp flavor in chip_flavors (I40: one style per theme)
+  out of asian_sauces: sweet chili 53256: wrong sense: sweet chili sauce 70234 takes the link (stays in chip_flavors)
+  text: sweet and sour 53218 -> "sweet and sour sauce": 'sweet and sour sauce'; only in asian_sauces (I40: one style per theme)
+  sweet and sour sauce 53218 in asian_sauces: shown null -> "sweet and sour": shown as before ("sweet and sour")
+  new entry: poppy seed dressing 70235 noun, common, familiarity 3: the seed entry is linked in salad_dressings in the wrong sense; the dressing is 'poppy seed dressing' (I40: one style per theme)
+  linked: poppy seed dressing 70235 in salad_dressings (typicality 3, shown "poppy seed"): the seed entry is linked in salad_dressings in the wrong sense; the dressing is 'poppy seed dressing' (I40: one style per theme)
+  out of salad_dressings: poppy seed 17387: wrong sense: poppy seed dressing 70235 takes the link (stays in tiny_things, edible_seeds, seeds_and_pips, dark_foods_and_drinks)
+  text: honey mustard 53229 -> "honey mustard dressing": 11 dressings keep 'dressing'; bare honey mustard is also the condiment (I40: one style per theme)
+  honey mustard dressing 53229 in salad_dressings: shown null -> "honey mustard": shown as before ("honey mustard")
+  text: green goddess 53230 -> "green goddess dressing": 'green goddess dressing' (I40: one style per theme)
+  green goddess dressing 53230 in salad_dressings: shown null -> "green goddess": shown as before ("green goddess")
+  text: blue cheese 53231 -> "blue cheese dressing": 53231 is the dressing sense (gloss 'dressing', can go); cheese 17929 stays separate (I40: one style per theme)
+  blue cheese dressing 53231 in salad_dressings: shown null -> "blue cheese": shown as before ("blue cheese")
+  text: sesame ginger 53238 -> "sesame ginger dressing": modifier only (I40: one style per theme)
+  sesame ginger dressing 53238 in salad_dressings: shown null -> "sesame ginger": shown as before ("sesame ginger")
+  text: creamy garlic 53244 -> "creamy garlic dressing": modifier only (I40: one style per theme)
+  creamy garlic dressing 53244 in salad_dressings: shown null -> "creamy garlic": shown as before ("creamy garlic")
+  text: bacon ranch 53246 -> "bacon ranch dressing": like ranch dressing shown 'ranch' (I40: one style per theme)
+  bacon ranch dressing 53246 in salad_dressings: shown null -> "bacon ranch": shown as before ("bacon ranch")
+  text: carrot ginger 59619 -> "carrot ginger dressing": modifier only (I40: one style per theme)
+  carrot ginger dressing 59619 in salad_dressings: shown null -> "carrot ginger": shown as before ("carrot ginger")
+  text: cream of mushroom 18933 -> "cream of mushroom soup": brief example; in creamy_foods the full text is fine (no 'soup' in theme name, members full) (I40: one style per theme)
+  cream of mushroom soup 18933 in soups: shown null -> "cream of mushroom": shown as before ("cream of mushroom")
+  text: chicken noodle 62965 -> "chicken noodle soup": brief example; only in soups (I40: one style per theme)
+  chicken noodle soup 62965 in soups: shown null -> "chicken noodle": shown as before ("chicken noodle")
+  text: green papaya 62969 -> "green papaya salad": bare 'green papaya' is the fruit; 25 salads keep 'salad' (I40: one style per theme)
+  green papaya salad 62969 in salads: shown null -> "green papaya": shown as before ("green papaya")
+  text: three bean 62973 -> "three bean salad": 'three bean salad' (I40: one style per theme)
+  three bean salad 62973 in salads: shown null -> "three bean": shown as before ("three bean")
+  new entry: cheese and onion pie 70236 noun, common, familiarity 3: bare 'cheese and onion' stays as the crisp flavor in chip_flavors; the pie is 'cheese and onion pie' (region UK, as the bare entry) (I40: one style per theme)
+  linked: cheese and onion pie 70236 in savory_pies (typicality 3, shown "cheese and onion"): bare 'cheese and onion' stays as the crisp flavor in chip_flavors; the pie is 'cheese and onion pie' (region UK, as the bare entry) (I40: one style per theme)
+  out of savory_pies: cheese and onion 53254: wrong sense: cheese and onion pie 70236 takes the link (stays in chip_flavors)
+  text: chicken and leek 62976 -> "chicken and leek pie": like steak pie shown 'steak'; only in savory_pies (I40: one style per theme)
+  chicken and leek pie 62976 in savory_pies: shown null -> "chicken and leek": shown as before ("chicken and leek")
+  text: steak and kidney 62978 -> "steak and kidney pie": 'steak and kidney pie'; only in savory_pies (I40: one style per theme)
+  steak and kidney pie 62978 in savory_pies: shown null -> "steak and kidney": shown as before ("steak and kidney")
+  text: sand tiger 63049 -> "sand tiger shark": 22 sharks keep 'shark' (tiger shark shown 'tiger'); only in sharks (I40: one style per theme)
+  sand tiger shark 63049 in sharks: shown null -> "sand tiger": shown as before ("sand tiger")
+  text: foo young 62544 -> "egg foo young": the dish is 'egg foo young' (head first, as eggs Benedict shown 'Benedict'); only in egg_dishes (I40: one style per theme)
+  egg foo young 62544 in egg_dishes: shown null -> "foo young": shown as before ("foo young")
+  fennec 63028 becomes a synonym alias of fennec fox 7967 (familiarity 3); links move: wild_dogs_and_foxes:2: brief example; fennec fox gets the wild_dogs_and_foxes link (rating 2) shown 'fennec' (I40: one style per theme)
+  Angora 63581 [fluffy breed] merged into Angora rabbit 1484 and deleted (a stub of the full term); links move: rabbits_and_hares:3: 63581 [fluffy breed] is a stub only in rabbits_and_hares; same as Angora rabbit; as Dutch rabbit and lop rabbit shown short there; 'Angora' is also the fabric 24865 and the city 36158, so no alias (I40: one style per theme)
+  rex 63584 merged into rex rabbit 8071 and deleted (a stub of the full term); links move: rabbits_and_hares:4: 63584 is a stub only in rabbits_and_hares; same as rex rabbit (small_pets) (I40: one style per theme)
+  ichneumon 63291 [parasitic insect] merged into ichneumon wasp 9071 and deleted (a stub of the full term); links move: bees_and_wasps:5: 63291 [parasitic insect] is a stub only in bees_and_wasps; the same insect as ichneumon wasp (garden_helpers); 'ichneumon' also means the Egyptian mongoose, so no alias. fam: keep entry is 5, the stub 4; Simon may prefer 4 (I40: one style per theme)
+  Cuban 63367 [pressed pork and ham] merged into Cuban sandwich 69511 and deleted (a stub of the full term); links move: sandwiches:3: 63367 [pressed pork and ham] is a stub only in sandwiches; same as Cuban sandwich (caribbean_food); like Reuben sandwich shown 'Reuben' (I40: one style per theme)
+2. part 2
+  text: ball and socket 14260 -> "ball and socket joint": joints has pivot joint, hinge joint, saddle joint shown short; the usual name is ball-and-socket joint; only linked in joints (I40: one style per theme)
+  ball and socket joint 14260 in joints: shown null -> "ball and socket": shown as before ("ball and socket")
+  text: ocean view 48368 -> "ocean view room": hotel room types has single room, double room, king room shown short; only linked in room_types (I40: one style per theme)
+  ocean view room 48368 in room_types: shown null -> "ocean view": shown as before ("ocean view")
+  (not changed: concentrated solar 32251: "concentrated solar power" would be over 20 letters, the entry limit; it stays as it is)
+  text: ocean thermal 49761 -> "ocean thermal energy": a modifier on its own (stored pos adjective; should become noun); the term is ocean thermal energy, next to wave energy and geothermal energy shown short; energy_sources would leak 'energy' so shown short there too (I40: one style per theme)
+  ocean thermal energy 49761 in renewable_energy: shown null -> "ocean thermal": shown as before ("ocean thermal")
+  ocean thermal energy 49761 in energy_sources: shown null -> "ocean thermal": shown as before ("ocean thermal")
+  linked: pampas grass 1809 in grasses_and_reeds (typicality 2, shown "pampas"): in grasses the member is the plant pampas grass (Bermuda grass, couch grass shown short); bare pampas is the grassland and stays in flat_landscapes, biomes, gaucho_words, words_from_south_american_languages (I40: one style per theme)
+  out of grasses_and_reeds: pampas 29507: wrong sense: pampas grass 1809 takes the link (stays in words_from_south_american_languages, flat_landscapes, gaucho_words, biomes)
+  sesame 17382 becomes a synonym alias of sesame seed 17383 (familiarity 1); links move: seeds_and_pips:3: bare sesame means the seed in all its themes (edible_seeds, allergies, seeds_and_pips); sunflower seed, poppy seed, hemp seed are full there; allergies currently holds both sesame and sesame seed (a duplicate; after the merge one entry, kept full as before) (I40: one style per theme)
+  chia 17389 becomes a synonym alias of chia seed 17388 (familiarity 2); links move: seeds_and_pips:3: bare chia is the seed everywhere; andean_crops and words_from_nahuatl currently hold both chia and chia seed (duplicates); shown 'chia' in every theme where it was shown bare (I40: one style per theme)
+  chia seed 17388 in andean_crops: shown null -> "chia": shown as before ("chia")
+  chia seed 17388 in words_from_nahuatl: shown null -> "chia": shown as before ("chia")
+  marram 30637 becomes a synonym alias of marram grass 31091 (familiarity 4); links move: grasses_and_reeds:4: same plant; bare marram is only in grasses_and_reeds, where other grasses are stored as X grass shown short (I40: one style per theme)
+  timothy 30642 [grass] becomes a synonym alias of timothy grass 32098 (familiarity 4); links move: grasses_and_reeds:4: same plant (gloss grass); bare entry only in grasses_and_reeds. The person name timothy (29757) is a separate entry and is untouched; fam of the two differs (4 vs 5), 4 given (I40: one style per theme)
+  Kew 63149 becomes a synonym alias of Kew Gardens 30796 (familiarity 3); links move: famous_gardens:1: bare Kew is only in famous_gardens and means Kew Gardens; Butchart Gardens and Luxembourg Gardens are full there, shown short (I40: one style per theme)
+  Chauvet 63202 becomes a synonym alias of Chauvet Cave 21799 (familiarity 5); links move: famous_caves:3: same cave; bare entry only in famous_caves, where Mammoth Cave and Lascaux caves are full, shown short (I40: one style per theme)
+  Dolmabahce 62570 becomes a spelling alias of Dolmabahçe Palace 57376 (familiarity 4); links move: famous_palaces:4: same palace; bare entry only in famous_palaces, where Topkapı Palace, Potala Palace are full, shown short. An alias 'Dolmabahce Palace' (67804) already exists; the gone text differs from the kept one by the cedilla, so kind spelling. Show is 'Dolmabahçe' (the part of the kept text), not the old 'Dolmabahce' (I40: one style per theme)
+  Dolmabahçe Palace 57376 in famous_palaces: shown "Dolmabahce" -> "Dolmabahçe": shown as before ("Dolmabahce")
+  contour 2431 [map line] becomes a synonym alias of contour line 2430 (familiarity 3); links move: lines_on_a_map:2: bare contour (gloss map line) is the contour line; maps_and_globes holds both (a duplicate; after the merge one entry, full as before). The makeup contour (16217) is a separate entry and is untouched. lines_on_a_map would leak 'line' (I40: one style per theme)
+3. part 3
+  (not changed: alternate nostril 17051: "alternate nostril breathing" would be over 20 letters, the entry limit; it stays as it is)
+  text: lazy daisy 55527 -> "lazy daisy stitch": 'lazy daisy stitch'; theme stores chain/satin/stem stitch full, shown short (I40: one style per theme)
+  lazy daisy stitch 55527 in embroidery_stitches: shown null -> "lazy daisy": shown as before ("lazy daisy")
+  text: long and short 55529 -> "long and short stitch": 'long and short' alone is not a name; the stitch is 'long and short stitch' (I40: one style per theme)
+  long and short stitch 55529 in embroidery_stitches: shown null -> "long and short": shown as before ("long and short")
+  text: padded satin 55544 -> "padded satin stitch": 'padded satin stitch'; satin stitch is already stored full in the theme (I40: one style per theme)
+  padded satin stitch 55544 in embroidery_stitches: shown null -> "padded satin": shown as before ("padded satin")
+  text: pedal steel 10549 -> "pedal steel guitar": full name 'pedal steel guitar'; string_instruments stores bass/electric/acoustic guitar full, so full text is right there (I40: one style per theme)
+  pedal steel guitar 10549 in guitar_types: shown null -> "pedal steel": shown as before ("pedal steel")
+  text: lap steel 51343 -> "lap steel guitar": full name 'lap steel guitar', next to slide guitar, resonator guitar shown short (I40: one style per theme)
+  lap steel guitar 51343 in guitar_types: shown null -> "lap steel": shown as before ("lap steel")
+  (not changed: lymphatic drainage 16454: "lymphatic drainage massage" would be over 20 letters, the entry limit; it stays as it is)
+  text: figure four 16001 -> "figure four stretch": 'figure four stretch'; theme shows hamstring/quad/hurdle stretch short (I40: one style per theme)
+  figure four stretch 16001 in stretches: shown null -> "figure four": shown as before ("figure four")
+  text: junior high 34898 -> "junior high school": 'high school' is stored full shown 'high'; 'junior high school' consistent (I40: one style per theme)
+  junior high school 34898 in school_types: shown null -> "junior high": shown as before ("junior high")
+  (not changed: secondary modern 61289: "secondary modern school" would be over 20 letters, the entry limit; it stays as it is)
+  linked: property tax 24219 in tax_words (typicality 2, shown "property"): in tax words 'property' means property tax; bare property stays in real_estate_words and investments (I40: one style per theme)
+  out of tax_words: property 24201: wrong sense: property tax 24219 takes the link (stays in real_estate_words, investments)
+  deleted alias mobile 66202 of cell 65783: cell phone 7325 has it already
+  cell 65783 [wireless handset] becomes a synonym alias of cell phone 7325 (familiarity 1); links move: phone_words:1: cell 'wireless handset' is the cell phone; only linked in phone_words. Note: cell 65783 has alias mobile (regional); cell phone already has mobile (synonym), so drop that duplicate alias (I40: one style per theme)
+  CB 62776 becomes a synonym alias of CB radio 35276 (familiarity 3); links move: radio_words:3: CB in radio words is CB radio; theme shows ham/transistor/two-way radio short. Alias is an acronym (type acronym) (I40: one style per theme)
+  clutch 4992 [handbag] becomes a synonym alias of clutch bag 66532 (familiarity 3); links move: accessories:3 bags:3: clutch 'handbag' and clutch bag are one thing; bags shows tote/messenger bag short. Other clutch senses (eggs, grip, car, machine, esports) are separate entries and stay (I40: one style per theme)
+  jigsaw 45932 [puzzle] becomes a synonym alias of jigsaw puzzle 5922 (familiarity 1); links move: puzzles:1 logic_puzzles:5: jigsaw 'puzzle' is the jigsaw puzzle; the saw (4805) stays separate (I40: one style per theme)
+  alias soft toy 5972 (regional) moves to plush toy 5971
+  alias cuddly toy 5973 (synonym) moves to plush toy 5971
+  plush 64800 becomes a synonym alias of plush toy 5971 (familiarity 3); links move: toys:1: plush (noun) is the plush toy, already shown 'plush' in toys_and_play. Note: plush 64800 holds aliases soft toy (regional) and cuddly toy (synonym): move them to plush toy (I40: one style per theme)
+  votive 25586 becomes a synonym alias of votive candle 69499 (familiarity 4); links move: candle_words:3: votive (noun) is a votive candle; theme shows pillar/jar/birthday candle short (I40: one style per theme)
+4. part 4
+  text: blind contour 12226 -> "blind contour drawing": the technique is 'blind contour drawing'; the theme has contour drawing[contour], gesture drawing[gesture]; only theme (I40: one style per theme)
+  blind contour drawing 12226 in drawing_techniques: shown null -> "blind contour": shown as before ("blind contour")
+  text: main sequence 58024 -> "main sequence star": the star type is a 'main sequence star' (the main sequence is the band on the H-R diagram); theme has neutron star[neutron], binary star[binary]; only theme (I40: one style per theme)
+  main sequence star 58024 in star_types: shown null -> "main sequence": shown as before ("main sequence")
+  (not changed: internal combustion 49691: "internal combustion engine" would be over 20 letters, the entry limit; it stays as it is)
+  (skipped: ocean thermal 49761: now "ocean thermal energy")
+  text: duck egg 50203 -> "duck egg blue": the colour is 'duck egg blue'; shades_of_blue has sky blue[sky], royal blue[royal] etc.; blue_green_shades has robin's egg blue[robin's egg]; the egg sense is a separate entry 20263, untouched (I40: one style per theme)
+  duck egg blue 50203 in shades_of_blue: shown null -> "duck egg": shown as before ("duck egg")
+  duck egg blue 50203 in blue_green_shades: shown null -> "duck egg": shown as before ("duck egg")
+  linked: maypole dance 11799 in dance (typicality 5, shown "maypole"): in dance it means the maypole dance (next to morris dance[morris], barn dance[barn], square dance[square]); the bare entry is the festival pole and stays in medieval_pastimes, signs_of_spring, midsummer; maypole dance is already shown 'maypole' in folk_dances and european_folk_dances (I40: one style per theme)
+  out of dance: maypole 6247 [festival pole]: wrong sense: maypole dance 11799 takes the link (stays in medieval_pastimes, signs_of_spring, midsummer)
+  new entry: stained glass window 70237 noun, common, familiarity 3: as a window style the name is 'stained glass window' (theme: rose window[rose], bay window[bay], sash window[sash]); the bare entry is the material and stays in its 7 other themes (I40: one style per theme)
+  linked: stained glass window 70237 in window_styles (typicality 2, shown "stained glass"): as a window style the name is 'stained glass window' (theme: rose window[rose], bay window[bay], sash window[sash]); the bare entry is the material and stays in its 7 other themes (I40: one style per theme)
+  out of window_styles: stained glass 5881: wrong sense: stained glass window 70237 takes the link (stays in hobbies_and_crafts, architecture, church_parts, windows_and_doors, crafts, things_made_of_glass, fragile_things)
+5. follow-ups
+  Walla Walla onion 67273: type "common" -> "proper": a variety named after a place, shown with its capitals
+  alias contour lines 48668 of contour line 2430 in lines_on_a_map: nameOkIn (its text has a word of the theme name, like the root's): I40 follow-up
+  alias jigsaw puzzles 5888 of jigsaw puzzle 5922 in puzzles: nameOkIn (its text has a word of the theme name, like the root's): I40 follow-up
+  alias jigsaw puzzles 5888 of jigsaw puzzle 5922 in logic_puzzles: nameOkIn (its text has a word of the theme name, like the root's): I40 follow-up
+  alias soft toy 5972 of plush toy 5971 in soft_things: nameOkIn (its text has a word of the theme name, like the root's): I40 follow-up
+  alias soft toy 5972 of plush toy 5971 in toys_and_play: nameOkIn (its text has a word of the theme name, like the root's): I40 follow-up
+  alias cuddly toy 5973 of plush toy 5971 in toys_and_play: nameOkIn (its text has a word of the theme name, like the root's): I40 follow-up
+  alias mobile phone 66203 of cell phone 7325 in phone_words: nameOkIn (its text has a word of the theme name, like the root's): I40 follow-up
+  alias sesame seeds 67292 of sesame seed 17383 in edible_seeds: nameOkIn (its text has a word of the theme name, like the root's): I40 follow-up
+  alias sesame seeds 67292 of sesame seed 17383 in seeds_and_pips: nameOkIn (its text has a word of the theme name, like the root's): I40 follow-up
+  alias chia seeds 16736 of chia seed 17388 in edible_seeds: nameOkIn (its text has a word of the theme name, like the root's): I40 follow-up
+  alias chia seeds 16736 of chia seed 17388 in seeds_and_pips: nameOkIn (its text has a word of the theme name, like the root's): I40 follow-up
+  alias hemp seeds 16743 of hemp seed 17390 in edible_seeds: nameOkIn (its text has a word of the theme name, like the root's): I40 follow-up
+  alias Dolmabahce Palace 67804 of Dolmabahçe Palace 57376 in famous_palaces: nameOkIn (its text has a word of the theme name, like the root's): I40 follow-up
+  fava beans 67295 (alias of fava bean 17558): kind synonym -> form: the plural of fava bean, now the root text
+Difficulty spread and gap of the themes touched (usable words; band 1-2 easy, 3 middle, 4-5 hard; gap = 4th-easiest band - theme difficulty), before -> after:
+  accessories: "accessories" pop 2 ident 3: 61 words, easy/middle/hard 15/23/23, theme difficulty 2.5, 4th-easiest band 1, gap -1.5 -> "accessories" pop 2 ident 3: 61 words, easy/middle/hard 15/23/23, theme difficulty 2.5, 4th-easiest band 1, gap -1.5
+  allergies: "allergies" pop 2 ident 3: 44 words, easy/middle/hard 13/16/15, theme difficulty 2.5, 4th-easiest band 1, gap -1.5 -> "allergies" pop 2 ident 3: 43 words, easy/middle/hard 13/16/14, theme difficulty 2.5, 4th-easiest band 1, gap -1.5
+  andean_crops: "Andean crops" pop 5 ident 5: 32 words, easy/middle/hard 2/2/28, theme difficulty 5, 4th-easiest band 3, gap -2.0 -> "Andean crops" pop 5 ident 5: 31 words, easy/middle/hard 2/2/27, theme difficulty 5, 4th-easiest band 3, gap -2.0
+  asian_sauces: "Asian sauces" pop 3 ident 3: 28 words, easy/middle/hard 2/8/18, theme difficulty 3, 4th-easiest band 3, gap 0.0 -> "Asian sauces" pop 3 ident 3: 28 words, easy/middle/hard 2/8/18, theme difficulty 3, 4th-easiest band 3, gap 0.0
+  bags: "bags" pop 2 ident 2: 30 words, easy/middle/hard 9/8/13, theme difficulty 1.5, 4th-easiest band 2, gap 0.5 -> "bags" pop 2 ident 2: 30 words, easy/middle/hard 9/8/13, theme difficulty 1.5, 4th-easiest band 2, gap 0.5
+  beans_and_pulses: "beans and pulses" pop 2 ident 2: 36 words, easy/middle/hard 9/10/17, theme difficulty 1.5, 4th-easiest band 2, gap 0.5 -> "beans and pulses" pop 2 ident 2: 36 words, easy/middle/hard 9/10/17, theme difficulty 1.5, 4th-easiest band 2, gap 0.5
+  bees_and_wasps: "bees and wasps" pop 3 ident 2: 48 words, easy/middle/hard 8/6/34, theme difficulty 2, 4th-easiest band 2, gap 0.0 -> "bees and wasps" pop 3 ident 2: 48 words, easy/middle/hard 8/6/34, theme difficulty 2, 4th-easiest band 2, gap 0.0
+  blue_green_shades: "blue-green shades" pop 3 ident 3: 32 words, easy/middle/hard 6/14/12, theme difficulty 3, 4th-easiest band 2, gap -1.0 -> "blue-green shades" pop 3 ident 3: 32 words, easy/middle/hard 6/14/12, theme difficulty 3, 4th-easiest band 2, gap -1.0
+  breads: "breads" pop 2 ident 2: 34 words, easy/middle/hard 9/8/17, theme difficulty 1.5, 4th-easiest band 2, gap 0.5 -> "breads" pop 2 ident 2: 34 words, easy/middle/hard 9/8/17, theme difficulty 1.5, 4th-easiest band 2, gap 0.5
+  cakes: "cakes" pop 1 ident 2: 35 words, easy/middle/hard 11/10/14, theme difficulty 1, 4th-easiest band 1, gap 0.0 -> "cakes" pop 1 ident 2: 35 words, easy/middle/hard 11/10/14, theme difficulty 1, 4th-easiest band 1, gap 0.0
+  candle_words: "candle words" pop 3 ident 3: 37 words, easy/middle/hard 8/9/20, theme difficulty 3, 4th-easiest band 2, gap -1.0 -> "candle words" pop 3 ident 3: 37 words, easy/middle/hard 8/10/19, theme difficulty 3, 4th-easiest band 2, gap -1.0
+  dance: "dance" pop 1 ident 1: 60 words, easy/middle/hard 23/21/16, theme difficulty 1, 4th-easiest band 1, gap 0.0 -> "dance" pop 1 ident 1: 60 words, easy/middle/hard 23/21/16, theme difficulty 1, 4th-easiest band 1, gap 0.0
+  drawing_techniques: "drawing techniques" pop 3 ident 3: 40 words, easy/middle/hard 6/10/24, theme difficulty 3, 4th-easiest band 2, gap -1.0 -> "drawing techniques" pop 3 ident 3: 40 words, easy/middle/hard 6/10/24, theme difficulty 3, 4th-easiest band 2, gap -1.0
+  edible_seeds: "edible seeds" pop 3 ident 3: 35 words, easy/middle/hard 4/12/19, theme difficulty 3, 4th-easiest band 2, gap -1.0 -> "edible seeds" pop 3 ident 3: 35 words, easy/middle/hard 4/12/19, theme difficulty 3, 4th-easiest band 2, gap -1.0
+  egg_dishes: "egg dishes" pop 2 ident 2: 32 words, easy/middle/hard 9/7/16, theme difficulty 1.5, 4th-easiest band 1, gap -0.5 -> "egg dishes" pop 2 ident 2: 32 words, easy/middle/hard 9/7/16, theme difficulty 1.5, 4th-easiest band 1, gap -0.5
+  embroidery_stitches: "embroidery stitches" pop 4 ident 4: 32 words, easy/middle/hard 1/2/29, theme difficulty 4.5, 4th-easiest band 4, gap -0.5 -> "embroidery stitches" pop 4 ident 4: 32 words, easy/middle/hard 1/2/29, theme difficulty 4.5, 4th-easiest band 4, gap -0.5
+  energy_sources: "energy sources" pop 2 ident 2: 51 words, easy/middle/hard 11/14/26, theme difficulty 1.5, 4th-easiest band 1, gap -0.5 -> "energy sources" pop 2 ident 2: 51 words, easy/middle/hard 11/14/26, theme difficulty 1.5, 4th-easiest band 1, gap -0.5
+  famous_caves: "famous caves" pop 5 ident 4: 35 words, easy/middle/hard 0/4/31, theme difficulty 5, 4th-easiest band 3, gap -2.0 -> "famous caves" pop 5 ident 4: 35 words, easy/middle/hard 0/4/31, theme difficulty 5, 4th-easiest band 3, gap -2.0
+  famous_gardens: "famous gardens" pop 3 ident 3: 30 words, easy/middle/hard 1/2/27, theme difficulty 3, 4th-easiest band 4, gap 1.0 -> "famous gardens" pop 3 ident 3: 30 words, easy/middle/hard 1/2/27, theme difficulty 3, 4th-easiest band 4, gap 1.0
+  famous_palaces: "famous palaces" pop 4 ident 3: 38 words, easy/middle/hard 4/5/29, theme difficulty 3.5, 4th-easiest band 2, gap -1.5 -> "famous palaces" pop 4 ident 3: 38 words, easy/middle/hard 4/5/29, theme difficulty 3.5, 4th-easiest band 2, gap -1.5
+  flours: "flours" pop 3 ident 3: 43 words, easy/middle/hard 8/9/26, theme difficulty 3, 4th-easiest band 2, gap -1.0 -> "flours" pop 3 ident 3: 43 words, easy/middle/hard 8/9/26, theme difficulty 3, 4th-easiest band 2, gap -1.0
+  grasses_and_reeds: "grasses and reeds" pop 5 ident 4: 40 words, easy/middle/hard 2/12/26, theme difficulty 5, 4th-easiest band 3, gap -2.0 -> "grasses and reeds" pop 5 ident 4: 40 words, easy/middle/hard 2/12/26, theme difficulty 5, 4th-easiest band 3, gap -2.0
+  guitar_types: "guitar types" pop 3 ident 3: 33 words, easy/middle/hard 6/7/20, theme difficulty 3, 4th-easiest band 2, gap -1.0 -> "guitar types" pop 3 ident 3: 33 words, easy/middle/hard 6/7/20, theme difficulty 3, 4th-easiest band 2, gap -1.0
+  joints: "joints" pop 2 ident 2: 26 words, easy/middle/hard 8/6/12, theme difficulty 1.5, 4th-easiest band 1, gap -0.5 -> "joints" pop 2 ident 2: 26 words, easy/middle/hard 8/6/12, theme difficulty 1.5, 4th-easiest band 1, gap -0.5
+  lines_on_a_map: "lines on a map" pop 3 ident 3: 29 words, easy/middle/hard 5/9/15, theme difficulty 3, 4th-easiest band 2, gap -1.0 -> "lines on a map" pop 3 ident 3: 29 words, easy/middle/hard 5/9/15, theme difficulty 3, 4th-easiest band 2, gap -1.0
+  logic_puzzles: "logic puzzles" pop 4 ident 3: 35 words, easy/middle/hard 3/7/25, theme difficulty 3.5, 4th-easiest band 3, gap -0.5 -> "logic puzzles" pop 4 ident 3: 35 words, easy/middle/hard 3/7/25, theme difficulty 3.5, 4th-easiest band 3, gap -0.5
+  maps_and_globes: "maps and globes" pop 2 ident 2: 73 words, easy/middle/hard 21/29/23, theme difficulty 1.5, 4th-easiest band 1, gap -0.5 -> "maps and globes" pop 2 ident 2: 72 words, easy/middle/hard 21/28/23, theme difficulty 1.5, 4th-easiest band 1, gap -0.5
+  mushrooms: "mushrooms" pop 2 ident 2: 36 words, easy/middle/hard 4/7/25, theme difficulty 1.5, 4th-easiest band 2, gap 0.5 -> "mushrooms" pop 2 ident 2: 36 words, easy/middle/hard 4/7/25, theme difficulty 1.5, 4th-easiest band 2, gap 0.5
+  noodle_dishes: "noodle dishes" pop 3 ident 3: 40 words, easy/middle/hard 5/6/29, theme difficulty 3, 4th-easiest band 2, gap -1.0 -> "noodle dishes" pop 3 ident 3: 40 words, easy/middle/hard 5/6/29, theme difficulty 3, 4th-easiest band 2, gap -1.0
+  onion_varieties: "onion varieties" pop 4 ident 4: 17 words, easy/middle/hard 4/2/11, theme difficulty 4.5, 4th-easiest band 2, gap -2.5 -> "onion varieties" pop 4 ident 4: 17 words, easy/middle/hard 4/2/11, theme difficulty 4.5, 4th-easiest band 2, gap -2.5
+  pastry_doughs: "pastry doughs" pop 4 ident 2: 11 words, easy/middle/hard 1/5/5, theme difficulty 2.5, 4th-easiest band 3, gap 0.5 -> "pastry doughs" pop 4 ident 2: 11 words, easy/middle/hard 1/5/5, theme difficulty 2.5, 4th-easiest band 3, gap 0.5
+  phone_words: "phone words" pop 2 ident 2: 51 words, easy/middle/hard 15/17/19, theme difficulty 1.5, 4th-easiest band 1, gap -0.5 -> "phone words" pop 2 ident 2: 51 words, easy/middle/hard 15/17/19, theme difficulty 1.5, 4th-easiest band 1, gap -0.5
+  pies_and_tarts: "pies and tarts" pop 2 ident 2: 36 words, easy/middle/hard 9/8/19, theme difficulty 1.5, 4th-easiest band 2, gap 0.5 -> "pies and tarts" pop 2 ident 2: 36 words, easy/middle/hard 9/7/20, theme difficulty 1.5, 4th-easiest band 2, gap 0.5
+  puzzles: "puzzles" pop 2 ident 2: 42 words, easy/middle/hard 9/10/23, theme difficulty 1.5, 4th-easiest band 1, gap -0.5 -> "puzzles" pop 2 ident 2: 42 words, easy/middle/hard 9/10/23, theme difficulty 1.5, 4th-easiest band 1, gap -0.5
+  rabbits_and_hares: "rabbits and hares" pop 2 ident 2: 27 words, easy/middle/hard 3/10/14, theme difficulty 1.5, 4th-easiest band 3, gap 1.5 -> "rabbits and hares" pop 2 ident 2: 27 words, easy/middle/hard 3/9/15, theme difficulty 1.5, 4th-easiest band 3, gap 1.5
+  radio_words: "radio words" pop 3 ident 3: 57 words, easy/middle/hard 12/26/19, theme difficulty 3, 4th-easiest band 2, gap -1.0 -> "radio words" pop 3 ident 3: 57 words, easy/middle/hard 12/26/19, theme difficulty 3, 4th-easiest band 2, gap -1.0
+  renewable_energy: "renewable energy" pop 2 ident 2: 27 words, easy/middle/hard 9/8/10, theme difficulty 1.5, 4th-easiest band 1, gap -0.5 -> "renewable energy" pop 2 ident 2: 27 words, easy/middle/hard 9/8/10, theme difficulty 1.5, 4th-easiest band 1, gap -0.5
+  room_types: "hotel room types" pop 2 ident 3: 29 words, easy/middle/hard 9/9/11, theme difficulty 2.5, 4th-easiest band 2, gap -0.5 -> "hotel room types" pop 2 ident 3: 29 words, easy/middle/hard 9/9/11, theme difficulty 2.5, 4th-easiest band 2, gap -0.5
+  salad_dressings: "salad dressings" pop 2 ident 2: 33 words, easy/middle/hard 7/12/14, theme difficulty 1.5, 4th-easiest band 2, gap 0.5 -> "salad dressings" pop 2 ident 2: 33 words, easy/middle/hard 7/12/14, theme difficulty 1.5, 4th-easiest band 2, gap 0.5
+  salads: "salads" pop 2 ident 3: 40 words, easy/middle/hard 12/15/13, theme difficulty 2.5, 4th-easiest band 1, gap -1.5 -> "salads" pop 2 ident 3: 40 words, easy/middle/hard 12/15/13, theme difficulty 2.5, 4th-easiest band 1, gap -1.5
+  sandwiches: "sandwiches" pop 2 ident 2: 41 words, easy/middle/hard 9/15/17, theme difficulty 1.5, 4th-easiest band 2, gap 0.5 -> "sandwiches" pop 2 ident 2: 41 words, easy/middle/hard 9/15/17, theme difficulty 1.5, 4th-easiest band 2, gap 0.5
+  sauces_and_condiments: "sauces and condiments" pop 1 ident 2: 41 words, easy/middle/hard 13/15/13, theme difficulty 1, 4th-easiest band 1, gap 0.0 -> "sauces and condiments" pop 1 ident 2: 41 words, easy/middle/hard 13/15/13, theme difficulty 1, 4th-easiest band 1, gap 0.0
+  savory_pies: "savory pies" pop 3 ident 3: 35 words, easy/middle/hard 7/6/22, theme difficulty 3, 4th-easiest band 2, gap -1.0 -> "savory pies" pop 3 ident 3: 35 words, easy/middle/hard 7/6/22, theme difficulty 3, 4th-easiest band 2, gap -1.0
+  school_types: "school types" pop 2 ident 3: 48 words, easy/middle/hard 11/15/22, theme difficulty 2.5, 4th-easiest band 1, gap -1.5 -> "school types" pop 2 ident 3: 48 words, easy/middle/hard 11/15/22, theme difficulty 2.5, 4th-easiest band 1, gap -1.5
+  seeds_and_pips: "seeds and pips" pop 4 ident 4: 27 words, easy/middle/hard 9/11/7, theme difficulty 4.5, 4th-easiest band 2, gap -2.5 -> "seeds and pips" pop 4 ident 4: 27 words, easy/middle/hard 9/11/7, theme difficulty 4.5, 4th-easiest band 2, gap -2.5
+  shades_of_blue: "shades of blue" pop 2 ident 2: 31 words, easy/middle/hard 9/11/11, theme difficulty 1.5, 4th-easiest band 2, gap 0.5 -> "shades of blue" pop 2 ident 2: 31 words, easy/middle/hard 9/11/11, theme difficulty 1.5, 4th-easiest band 2, gap 0.5
+  sharks: "sharks" pop 1 ident 1: 31 words, easy/middle/hard 5/7/19, theme difficulty 1, 4th-easiest band 2, gap 1.0 -> "sharks" pop 1 ident 1: 31 words, easy/middle/hard 5/7/19, theme difficulty 1, 4th-easiest band 2, gap 1.0
+  soups: "soups" pop 1 ident 1: 41 words, easy/middle/hard 11/14/16, theme difficulty 1, 4th-easiest band 1, gap 0.0 -> "soups" pop 1 ident 1: 41 words, easy/middle/hard 11/14/16, theme difficulty 1, 4th-easiest band 1, gap 0.0
+  squashes: "squashes" pop 3 ident 3: 40 words, easy/middle/hard 3/5/32, theme difficulty 3, 4th-easiest band 3, gap 0.0 -> "squashes" pop 3 ident 3: 40 words, easy/middle/hard 3/5/32, theme difficulty 3, 4th-easiest band 3, gap 0.0
+  star_types: "star types" pop 3 ident 3: 24 words, easy/middle/hard 2/8/14, theme difficulty 3, 4th-easiest band 3, gap 0.0 -> "star types" pop 3 ident 3: 24 words, easy/middle/hard 2/8/14, theme difficulty 3, 4th-easiest band 3, gap 0.0
+  stretches: "stretches" pop 3 ident 3: 37 words, easy/middle/hard 5/17/15, theme difficulty 3, 4th-easiest band 2, gap -1.0 -> "stretches" pop 3 ident 3: 37 words, easy/middle/hard 5/17/15, theme difficulty 3, 4th-easiest band 2, gap -1.0
+  tax_words: "tax words" pop 3 ident 3: 39 words, easy/middle/hard 8/11/20, theme difficulty 3, 4th-easiest band 2, gap -1.0 -> "tax words" pop 3 ident 3: 39 words, easy/middle/hard 8/11/20, theme difficulty 3, 4th-easiest band 2, gap -1.0
+  toys: "toys" pop 1 ident 1: 51 words, easy/middle/hard 14/22/15, theme difficulty 1, 4th-easiest band 1, gap 0.0 -> "toys" pop 1 ident 1: 51 words, easy/middle/hard 15/21/15, theme difficulty 1, 4th-easiest band 1, gap 0.0
+  wild_dogs_and_foxes: "wild dogs and foxes" pop 2 ident 2: 32 words, easy/middle/hard 7/4/21, theme difficulty 1.5, 4th-easiest band 2, gap 0.5 -> "wild dogs and foxes" pop 2 ident 2: 32 words, easy/middle/hard 7/4/21, theme difficulty 1.5, 4th-easiest band 2, gap 0.5
+  window_styles: "window styles" pop 3 ident 3: 32 words, easy/middle/hard 4/11/17, theme difficulty 3, 4th-easiest band 2, gap -1.0 -> "window styles" pop 3 ident 3: 32 words, easy/middle/hard 4/11/17, theme difficulty 3, 4th-easiest band 2, gap -1.0
+  words_from_nahuatl: "words from Nahuatl" pop 4 ident 4: 36 words, easy/middle/hard 6/11/19, theme difficulty 4.5, 4th-easiest band 1, gap -3.5 -> "words from Nahuatl" pop 4 ident 4: 35 words, easy/middle/hard 6/10/19, theme difficulty 4.5, 4th-easiest band 1, gap -3.5
+First synonym aliases harder than root familiarity + 1: 9 -> 9: Big Ben 2314 f1 / Elizabeth Tower 2315 f4, garbage truck 3113 f1 / dustcart 3115 f4, notebook 4504 f1 / jotter 4506 f4, handbag 4957 f1 / pocketbook 4959 f4, peanut 17350 f1 / monkey nut 17369 f3, cell membrane 68617 f2 / plasma membrane 40904 f4, bad breath 68964 f1 / halitosis 62959 f3, egg white 64688 f1 / albumen 63421 f4, learner's permit 68680 f2 / provisional license 68691 f4
+Entries left in no theme (kept in the library, not exported) 0: none
+Entries added 4: sweet chili sauce 70234, poppy seed dressing 70235, cheese and onion pie 70236, stained glass window 70237
+Entries deleted 8: fava bean 17536, rye 62547, banoffee 62879, plain flour 18216, Angora 63581, rex 63584, ichneumon 63291, Cuban 63367
+library changes 234; entries changed 109; status set to rev 68; themes deleted 0; entries merged 21
+Checks: changed kinds: info:alias-kind-suspect 22 -> 23, info:overlap 4832 -> 4836, info:rating-vs-zipf 1729 -> 1728, warn:head-word-mix 69 -> 41
+Checks after (errors and warnings): head-word-mix 41, rating-vs-zipf 167, region-root-equiv 17
+Export contract (Word Safari export): contract-dup-root 176 -> 175, contract-root-region 1445 -> 1444; after: contract-dup-root 175, contract-root-region 1444
+Committed family export equals the in-memory export of the library before the changes: yes
+Theme rows 3344 -> 3344; gone none; new none; theme indexes shift: none
+Theme rows whose fields changed (parent compared by id): 13: edible_seeds (index 15 -> 15: counts [2,2,12,10,12] -> [2,3,12,10,12]); andean_crops (index 27 -> 27: counts [1,1,3,15,13] -> [1,1,3,14,13]); pies_and_tarts (index 62 -> 62: counts [3,6,8,9,10] -> [3,6,7,10,10]); flours (index 64 -> 64: counts [1,8,11,16,12] -> [1,7,11,16,12]); rabbits_and_hares (index 269 -> 269: counts [2,1,10,4,10] -> [2,1,9,5,10]); grasses_and_reeds (index 560 -> 560: counts [0,2,12,17,9] -> [0,2,12,17,10]); maps_and_globes (index 891 -> 891: counts [6,15,30,10,15] -> [6,15,29,10,15]); allergies (index 1228 -> 1228: counts [5,8,18,10,5] -> [5,8,18,9,5]); christian_ritual_objects (index 1477 -> 1477: counts [0,3,9,5,0] -> [0,3,9,6,0]); candle_words (index 1749 -> 1749: counts [2,7,9,13,7] -> [2,7,10,13,7]); toys_and_play (index 2006 -> 2006: counts [9,20,26,12,3] -> [9,20,27,12,3]); words_from_nahuatl (index 3051 -> 3051: counts [4,4,13,12,8] -> [4,4,12,12,8]); soft_things (index 3156 -> 3156: counts [5,12,12,16,3] -> [5,12,13,16,3])
+Entry rows 62561 -> 62555; first row whose entry changed: 4887 (satchel 4993, was clutch 4992); rows that moved: 57664; added sweet chili sauce 70234 (row 62551), poppy seed dressing 70235 (row 62552), cheese and onion pie 70236 (row 62553), stained glass window 70237 (row 62554); removed 4992 (row 4887), 17536 (row 16582), 18216 (row 17176), 62547 (row 57498), 62879 (row 57747), 63291 (row 58071), 63367 (row 58132), 63581 (row 58161), 63584 (row 58162), 66202 (row 58613)
+root -> alias rows 14: contour 2431, sesame 17382, chia 17389, votive 25586, marram 30637, timothy 30642, jigsaw 45932, Dolmabahce 62570, CB 62776, fennec 63028, Kew 63149, Chauvet 63202, plush 64800, cell 65783; alias -> root rows 0: none
+Rows whose flags changed: 15
+Links 102812 -> 102808; rows whose link count changed: 47
+Link-index shifts: from row 1463 (Angora goat 1485) on, link positions move
+Rows whose text changed: pedal steel guitar 10549 (was "pedal steel"), blind contour drawing 12226 (was "blind contour"), ball and socket joint 14260 (was "ball and socket"), figure four stretch 16001 (was "figure four"), red kuri squash 17505 (was "red kuri"), sweet dumpling squash 17511 (was "sweet dumpling"), crown prince squash 17522 (was "crown prince"), fava bean 17558 (was "fava"), king oyster mushroom 17625 (was "king oyster"), wood ear mushroom 17627 (was "wood ear"), fairy ring mushroom 17638 (was "fairy ring"), paddy straw mushroom 17647 (was "paddy straw"), lemon drizzle cake 18111 (was "lemon drizzle"), cream of mushroom soup 18933 (was "cream of mushroom"), lion's mane mushroom 30327 (was "lion's mane"), junior high school 34898 (was "junior high"), ocean view room 48368 (was "ocean view"), ocean thermal energy 49761 (was "ocean thermal"), duck egg blue 50203 (was "duck egg"), lap steel guitar 51343 (was "lap steel"), sweet and sour sauce 53218 (was "sweet and sour"), honey mustard dressing 53229 (was "honey mustard"), green goddess dressing 53230 (was "green goddess"), blue cheese dressing 53231 (was "blue cheese"), sesame ginger dressing 53238 (was "sesame ginger"), creamy garlic dressing 53244 (was "creamy garlic"), bacon ranch dressing 53246 (was "bacon ranch"), lazy daisy stitch 55527 (was "lazy daisy"), long and short stitch 55529 (was "long and short"), padded satin stitch 55544 (was "padded satin"), main sequence star 58024 (was "main sequence"), carrot ginger dressing 59619 (was "carrot ginger"), egg foo young 62544 (was "foo young"), whole wheat flour 62548 (was "whole wheat"), lemon meringue pie 62880 (was "lemon meringue"), tipo 00 flour 62884 (was "tipo 00"), biang biang noodles 62892 (was "biang biang"), chicken noodle soup 62965 (was "chicken noodle"), green papaya salad 62969 (was "green papaya"), three bean salad 62973 (was "three bean"), chicken and leek pie 62976 (was "chicken and leek"), steak and kidney pie 62978 (was "steak and kidney"), sand tiger shark 63049 (was "sand tiger"), great northern bean 63356 (was "great northern"), plain flour 64809 (was "plain"), Walla Walla onion 67273 (was "walla walla"), hot water crust pastry 69544 (was "hot water crust")
+New characters in the export (list them in the notice: the game font needs them): none
+Root links by theme + shown text + row: gone 46, new 42, rating changed 0
+  gone (other than the deleted themes): maps_and_globes: "contour" (2431), lines_on_a_map: "contour" (2431), accessories: "clutch" (4992), bags: "clutch" (4992), window_styles: "stained glass" (5881), dance: "maypole" (6247), string_instruments: "pedal steel" (10549), edible_seeds: "sesame" (17382), allergies: "sesame" (17382), seeds_and_pips: "sesame" (17382), salad_dressings: "poppy seed" (17387), andean_crops: "chia seed" (17388), words_from_nahuatl: "chia seed" (17388), andean_crops: "chia" (17389), words_from_nahuatl: "chia" (17389), edible_seeds: "chia" (17389), seeds_and_pips: "chia" (17389), green_vegetables: "fava" (17558), fungi: "king oyster" (17625), creamy_foods: "cream of mushroom" (18933), tax_words: "property" (24201), candle_words: "votive" (25586), grasses_and_reeds: "pampas" (29507), fungi: "lion's mane" (30327), grasses_and_reeds: "marram" (30637), grasses_and_reeds: "timothy" (30642), edible_seeds: "hemp" (30677), puzzles: "jigsaw" (45932), logic_puzzles: "jigsaw" (45932), savory_pies: "cheese and onion" (53254), sauces_and_condiments: "sweet chili" (53256), asian_sauces: "sweet chili" (53256), breads: "rye" (62547), famous_palaces: "Dolmabahce" (62570), radio_words: "CB" (62776), pies_and_tarts: "banoffee" (62879), wild_dogs_and_foxes: "fennec" (63028), famous_gardens: "Kew" (63149), famous_caves: "Chauvet" (63202), bees_and_wasps: "ichneumon" (63291), sandwiches: "Cuban" (63367), rabbits_and_hares: "Angora" (63581), rabbits_and_hares: "rex" (63584), toys: "plush" (64800), phone_words: "cell" (65783), onion_varieties: "walla walla" (67273)
+  new: rabbits_and_hares: "Angora" (1484), grasses_and_reeds: "pampas" (1809), lines_on_a_map: "contour" (2430), puzzles: "jigsaw" (5922), logic_puzzles: "jigsaw" (5922), toys: "plush" (5971), phone_words: "cell" (7325), wild_dogs_and_foxes: "fennec" (7967), rabbits_and_hares: "rex" (8071), bees_and_wasps: "ichneumon" (9071), string_instruments: "pedal steel guitar" (10549), dance: "maypole" (11799), edible_seeds: "sesame" (17383), seeds_and_pips: "sesame" (17383), andean_crops: "chia" (17388), words_from_nahuatl: "chia" (17388), edible_seeds: "chia" (17388), seeds_and_pips: "chia" (17388), edible_seeds: "hemp" (17390), green_vegetables: "fava bean" (17558), fungi: "king oyster mushroom" (17625), breads: "rye" (18060), pies_and_tarts: "banoffee" (18194), creamy_foods: "cream of mushroom soup" (18933), famous_caves: "Chauvet" (21799), tax_words: "property" (24219), fungi: "lion's mane mushroom" (30327), famous_gardens: "Kew" (30796), grasses_and_reeds: "marram" (31091), grasses_and_reeds: "timothy" (32098), radio_words: "CB" (35276), famous_palaces: "Dolmabahçe" (57376), accessories: "clutch" (66532), bags: "clutch" (66532), onion_varieties: "Walla Walla" (67273), candle_words: "votive" (69499), sandwiches: "Cuban" (69511), sauces_and_condiments: "sweet chili" (70234), asian_sauces: "sweet chili" (70234), salad_dressings: "poppy seed" (70235), savory_pies: "cheese and onion" (70236), window_styles: "stained glass" (70237)
+  rating: none
+new issues: warn head-word-mix: "pumpkin" in "Andean crops" is stored without the head word "seed", which other members keep (shown short); "pumpkin seed" is an entry: store the member as "pumpkin seed" shown "pumpkin" (merge the two if they are one thing), or leave it if it is a different thing. | warn head-word-mix: "stained glass" in "windows and doors" is stored without the head word "window", which other members keep (shown short); "stained glass window" is an entry: store the member as "stained glass window" shown "stained glass" (merge the two if they are one thing), or leave it if it is a different thing.
