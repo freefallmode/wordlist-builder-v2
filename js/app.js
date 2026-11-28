@@ -178,9 +178,21 @@ const searchRank = (name, q) => { const n = name.toLowerCase(), i = n.indexOf(q)
   for (let j = i; j >= 0; j = n.indexOf(q, j + 1)) if (!/[a-z0-9]/.test(n[j - 1] || ' ') && !/[a-z0-9]/.test(n[j + q.length] || ' ')) return 2; return 3; };
 const ranked = (items, nameOf, q, cap) => { const hits = []; for (const it of items) { const r = searchRank(nameOf(it), q); if (r >= 0) hits.push([r, nameOf(it).length, nameOf(it).toLowerCase(), it]); }
   hits.sort((a, b) => a[0] - b[0] || a[1] - b[1] || (a[2] < b[2] ? -1 : a[2] > b[2] ? 1 : 0)); return { total: hits.length, list: hits.slice(0, cap).map(x => x[3]) }; };
+// Show in tree: from a search hit, the left panel shows the tree opened down to that theme (scrolled to it, marked), with a bar back to the
+// results; the search text stays in the box and the results come back at the same scroll. A tap on a hit still loads it on the right.
+let branch = null;   // { id, scroll, total } while the tree is shown from a search hit
+const inTree = (id, title) => h('button.intree', { title: title || 'Show in tree', onclick: ev => { ev.stopPropagation(); showInTree(id); } }, '⤷');
+function showInTree(id) {
+  const box = $('#tree'), total = box.querySelectorAll('.hit').length;
+  branch = { id, scroll: box.scrollTop, total }; openPath(id); renderTree();
+  const row = box.querySelector(`.node[data-id="${CSS.escape(id)}"]`);
+  if (row) row.scrollIntoView({ block: 'center' });
+}
+function backToResults() { const s = branch?.scroll || 0; branch = null; renderTree(); $('#tree').scrollTop = s; }
 function renderTree() {
   const P = A.P, box = $('#tree'), q = A.search.trim().toLowerCase();
-  if (q) {
+  if (!q) branch = null;
+  if (q && !branch) {
     const only = filterVisible();   // the filter above the tree narrows the search too: only matching themes, and words in them
     const tr = ranked(only ? P.themes.filter(t => only.hit.has(t.id)) : P.themes, t => t.name, q, 60), themes = tr.list;
     const wr = q.length < 2 ? { total: 0, list: [] } : ranked(only ? P.entries.filter(e => linkIds(P, e).some(id => only.hit.has(id))) : P.entries, e => e.text, q, 60), words = wr.list;
@@ -190,20 +202,22 @@ function renderTree() {
     box.replaceChildren(...[
       only && h('div.sechead', `Only the ${plural(only.hit.size, 'theme')} matching the filter`),
       sect('themes', `Themes (${tr.total > themes.length ? themes.length + ' of ' + tr.total : themes.length})`,
-        themes.map(t => h('div.hit', { onclick: () => select_(t.id) }, h('b', t.name), h('span.path', pathOf(P, t.id).slice(0, -1).join(' › '))))),
+        themes.map(t => h('div.hit', { onclick: () => select_(t.id) }, h('b', t.name), h('span.path', pathOf(P, t.id).slice(0, -1).join(' › ')), inTree(t.id)))),
       sect('words', `Words (${wr.total > words.length ? words.length + ' of ' + wr.total : words.length})`,
         words.map(e => h('div.hit', { onclick: () => editEntry(e) }, h('b', e.text), e.gloss && h('span.path', e.gloss),
-          h('span.path', Object.keys(e.typ).slice(0, 3).map(id => P.ix.theme.get(id)?.name).filter(Boolean).join(', '))))),
+          h('span.path', ...Object.keys(e.typ).filter(id => P.ix.theme.has(id)).slice(0, 3).flatMap((id, i) => [i ? ', ' : '',
+            h('a.tlink', { href: '#', title: 'Show this theme in the tree', onclick: ev => { ev.preventDefault(); ev.stopPropagation(); showInTree(id); } }, P.ix.theme.get(id).name)]))))),
     ].flat().filter(Boolean));
     return;
   }
   const c = counts(), min = P.settings.minWords || 4, frag = document.createDocumentFragment(), vis = filterVisible();
+  if (branch) frag.append(h('div.backbar', { onclick: backToResults, title: 'Back to the search results' }, `← Back to results${branch.total ? ` (${branch.total})` : ''}`));
   if (vis) frag.append(h('div.sechead', `${plural(vis.hits, 'theme')} match`));
   const walk = (key, depth) => {
     for (const t of (P.ix.kids.get(key) || []).filter(k => !vis || vis.has(k.id))) {
       const kids = (P.ix.kids.get(t.id) || []).filter(k => !vis || vis.has(k.id)), open = vis ? true : A.open.has(t.id), off = !eff(P, t.id).enabled;
       const n = t.group ? null : c.own.get(t.id);
-      frag.append(h('div.node', { class: [t.group ? 'group' : '', A.sel === t.id ? 'sel' : '', off ? 'off' : '', !t.group && n === 0 ? 'empty' : '', !t.group && n > 0 && n < min ? 'thin' : ''].join(' '),
+      frag.append(h('div.node', { class: [t.group ? 'group' : '', A.sel === t.id ? 'sel' : '', branch?.id === t.id ? 'spot' : '', off ? 'off' : '', !t.group && n === 0 ? 'empty' : '', !t.group && n > 0 && n < min ? 'thin' : ''].join(' '),
         style: `padding-left:${6 + depth * 14}px`, 'data-id': t.id, onclick: () => select_(t.id) },
         h('span.tog', { onclick: ev => { ev.stopPropagation(); open ? A.open.delete(t.id) : A.open.add(t.id); renderTree(); } }, kids.length ? (open ? '▾' : '▸') : ''),
         h('span.nm', t.name), badges(t), rowButtons(t),
@@ -549,7 +563,7 @@ async function boot() {
   $('#save').onclick = () => { if (held) unreadable(); };
   loadFreq().then(() => A.render()).catch(e => toast('Frequency list did not load: ' + (e instanceof TypeError ? 'could not fetch it (serve the folder over http)' : e.message) + '.', true));
   loadBreaks().catch(e => console.warn('Break table did not load; exports will have no break points.', e));   // the Export dialog retries and says so
-  $('#search').addEventListener('input', debounce(ev => { A.search = ev.target.value; renderTree(); }, 120));
+  $('#search').addEventListener('input', debounce(ev => { A.search = ev.target.value; branch = null; renderTree(); }, 120));   // a new search leaves the tree view
   $('#btn-checks').onclick = showValidation;
   $('#btn-export').onclick = showExport;
   $('#btn-settings').onclick = showSettings;

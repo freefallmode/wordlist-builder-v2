@@ -54,6 +54,13 @@ aside { border-right: 1px solid var(--line); display: flex; flex-direction: colu
 .sechead { padding: 8px 10px 2px; font-size: 12px; color: var(--dim); text-transform: uppercase; letter-spacing: .04em; }
 .hit { padding: 3px 10px; cursor: pointer; display: flex; flex-direction: column; } .hit:hover { background: var(--hover); }
 .hit .path { color: var(--dim); font-size: 12px; }
+.hit { position: relative; padding-right: 34px; }
+.intree { position: absolute; right: 6px; top: 3px; padding: 0 6px; font-size: 13px; line-height: 20px; background: none; border: 1px solid transparent; border-radius: 4px; color: var(--dim); cursor: pointer; }
+.intree:hover, .hit:hover .intree { border-color: var(--line); color: inherit; background: var(--bg, transparent); }
+.hit .tlink { color: inherit; text-decoration: underline dotted; } .hit .tlink:hover { text-decoration: underline; }
+.backbar { position: sticky; top: -4px; z-index: 1; padding: 6px 10px; margin-bottom: 4px; background: var(--sel); border-bottom: 1px solid var(--line); cursor: pointer; font-weight: 600; font-size: 13px; }
+.backbar:hover { filter: brightness(.97); }
+.node.spot { box-shadow: inset 3px 0 0 var(--ok); background: var(--hover); }
 
 main { overflow: auto; padding: 12px 18px 60px; min-width: 0; }
 .crumbs { font-size: 12px; color: var(--dim); } .crumbs a { color: var(--dim); text-decoration: none; }
