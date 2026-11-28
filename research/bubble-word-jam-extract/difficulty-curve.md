@@ -76,3 +76,31 @@ Spearman rank correlation with level number over all 1,800 levels: 1 means a mea
 The themes and words make the game harder, but only slowly and in the background. What you feel from level to level is the board: every fifth level has 60% more themes than the first two levels of its block. The game also picks harder words for those big boards.
 
 Over the long run, a level-1500 board looks much like a level-600 board in size. Its words are rarer, though, and its themes narrower.
+
+## Mix of themes within a level
+
+Each theme on a board is rated by the average of our familiarity ratings for its words: easy below 1.75, moderate 1.75 to 2.5, hard above 2.5. A theme is left out when fewer than 3 of its words have a rating. Rebuild with `node theme_mix.mjs ../../data/export/wordlist-game-family.json levels.json`.
+
+| Levels | Easy | Moderate | Hard | Hard themes per level | Levels with no hard theme | Levels with an easy theme |
+|---|---|---|---|---|---|---|
+| 1-50 | 80% | 18% | 2% | 0.2 | 88% | 100% |
+| 51-500 | 58% | 30% | 12% | 1.5 | 35% | 100% |
+| 501-1800, positions 1-2 (10 themes) | 58% | 30% | 12% | 1.0 | 37% | 100% |
+| 501-1800, position 3 (12) | 48% | 37% | 15% | 1.6 | 23% | 99% |
+| 501-1800, position 4 (14) | 41% | 35% | 24% | 2.7 | 8% | 98% |
+| 501-1800, position 5 (16) | 40% | 34% | 26% | 3.3 | 8% | 97% |
+| 1501-1800, positions 4-5 | 32% | 33% | 35% | 4.2 | 2% | 98% |
+
+**A hard level is a mixed board with more hard themes, not a board of only hard themes.**
+- Easy themes stay on almost every board.
+- A peak level late in the game is about a third easy, a third moderate and a third hard.
+- The gap between a board's easiest and hardest theme widens from about 1 rating point early on to 2.7 at the late peaks.
+
+For example, level 1800 has 13 rated themes:
+- easy: london, wolves, days of week, tower, beetles
+- moderate: forest, rock subgenres, notable queens
+- hard: famous castles, bonsai styles, french pastries, japanese yokai, moons of saturn
+
+Only a couple of levels have nothing but hard themes, around levels 825-830 (palaeography, volcanology, tephra, dendrochronology, papyrology).
+
+The ratings under-count hard themes. The unrated themes are mostly ones whose words are not in our library, so they are probably the more obscure ones. Level 1005 has only 9 of its 16 themes rated.
