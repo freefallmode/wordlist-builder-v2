@@ -1,0 +1,11 @@
+GAME NOTICE (draft: send to `_WS_` only on Simon's word)
+Library v531 (Simon, 2026-11-28: "Fix"): three follow-ups to v529. Net effect against v530:
+- Theme rows 3343 -> 3344: a new group city_districts (under landmarks by place, after city sights) holds london_districts, new_york_neighborhoods and tokyo_districts, which move out of city_sights; theme indexes shift from 881 to the last, 3343.
+- treaties: firstLevel [31,31,31] (a politics topic).
+- Eight pairs of roots of one sense merge; the kept root takes all the links:
+  - C-section keeps cesarean as a synonym alias (and caesarean);
+  - lost-wax casting keeps lost wax casting, dry suit keeps drysuit, freefall keeps free fall (spelling aliases);
+  - eye mask takes sleep mask's links (masks shows "eye"), space helmet takes astronaut helmet's; sleep mask and astronaut helmet are deleted;
+  - compressor [audio] takes compressor [recording]'s links (deleted, same text);
+  - Great Wall takes Great Wall of China's links (deleted: as an alias it would give away ancient China).
+- Entry rows 62565 -> 62561: rows 2316, 11234, 16059, 58051 go; rows from 2284 on move. Links 102815 -> 102812. New characters: none.

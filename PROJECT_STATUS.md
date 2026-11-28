@@ -1,6 +1,6 @@
 # Project status: handover to the next manager session
 
-Written 2026-11-19, library v530 (v529, 2026-11-28: 99 new themes from the Bubble Word Jam ideas, group A of tools/gen/review-bwj-themes.md, and 8 hard late-level themes; v530: dead, death and corpse offensive, tools/gen/plan-dead-death.md; neither notice sent yet). Read this, then `ISSUES.md`. The library tidy-up in progress: `TIDY-UP.md`. Do not re-audit: `ISSUES.md` is the audit.
+Written 2026-11-19, library v531 (v531: city districts group, treaties at 31, eight merges; v529, 2026-11-28: 99 new themes from the Bubble Word Jam ideas, group A of tools/gen/review-bwj-themes.md, and 8 hard late-level themes; v530: dead, death and corpse offensive, tools/gen/plan-dead-death.md; none of the v529-v531 notices sent yet). Read this, then `ISSUES.md`. The library tidy-up in progress: `TIDY-UP.md`. Do not re-audit: `ISSUES.md` is the audit.
 
 ## 1. Overview
 
