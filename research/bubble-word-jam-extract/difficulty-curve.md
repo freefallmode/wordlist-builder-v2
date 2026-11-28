@@ -104,3 +104,17 @@ For example, level 1800 has 13 rated themes:
 Only a couple of levels have nothing but hard themes, around levels 825-830 (palaeography, volcanology, tephra, dendrochronology, papyrology).
 
 The ratings under-count hard themes. The unrated themes are mostly ones whose words are not in our library, so they are probably the more obscure ones. Level 1005 has only 9 of its 16 themes rated.
+
+## Order within a level
+
+From level 51 on, each level's theme list was split into thirds, and each theme rated as above. The 1st to 4th word of each theme were rated the same way. Rebuild with `node theme_order.mjs ../../data/export/wordlist-game-family.json levels.json`.
+
+| Theme's place in the level's list | First third | Middle third | Last third |
+|---|---|---|---|
+| Mean familiarity | 1.81 | 1.83 | 1.93 |
+
+| Word's place in its theme | 1st | 2nd | 3rd | 4th |
+|---|---|---|---|---|
+| Mean familiarity | 1.78 | 1.85 | 1.89 | 1.95 |
+
+The lists lean slightly towards easier items first, but only slightly: a tenth to a sixth of a rating point. This is weak evidence. The list order in the data may not be the order the bubbles appear on screen, so it doesn't show what the player sees first.
