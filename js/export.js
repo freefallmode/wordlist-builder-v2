@@ -36,9 +36,9 @@ export const PRESETS = {
   'family': { adult: 'exclude', offensive: 'exclude' },
   'family, no trademarks': { adult: 'exclude', offensive: 'exclude', tm: 'exclude' },
   // The game's file (data/export/wordlist-game-family.json, written by tools/export-game.mjs): the family filters, no Zipf (Simon, 2026-11-27: the game does not need it from generator g29).
-  'Word Safari': { adult: 'exclude', offensive: 'exclude', zipf: false },
+  'Word Safari': { adult: 'exclude', offensive: 'exclude', zipf: false, unrated: false },   // unrated off (Simon, 2026-11-29): every word is rated, so it changes nothing today
   // The three size cuts on top (Simon, 2026-11-29): for the game to check level by level before 'Word Safari' takes them on, one at a time.
-  'Word Safari slim': { adult: 'exclude', offensive: 'exclude', zipf: false, slimBreaks: true, slimAliases: true, slimColumns: true },
+  'Word Safari slim': { adult: 'exclude', offensive: 'exclude', zipf: false, unrated: false, slimBreaks: true, slimAliases: true, slimColumns: true },
 };
 
 const pass = (mode, flagged) => mode === 'include' || (mode === 'exclude' ? !flagged : flagged);

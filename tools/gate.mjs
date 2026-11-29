@@ -181,11 +181,11 @@ try {
 
   // c. strict export, then e. the committed export equals a fresh one
   const fresh = path.join(OUTS, 'family.json');
-  const stepCE = node('tools/export-game.mjs', 'family', fresh, '--strict').then(async r => {
+  const stepCE = node('tools/export-game.mjs', 'Word Safari', fresh, '--strict').then(async r => {
     result('c', 'strict export', r.code === 0 ? 'PASS' : 'FAIL', r.ms, r.code === 0 ? r.out.trim().split(/\r?\n/)[0].replace(fresh, 'tmp') : tail(r.out));
     let ms = 0;
     const H = 'export contract (GAME-CONTRACT.md: 0 errors, warnings within the "contract" baseline)';
-    if (r.code !== 0) { const r2 = await node('tools/export-game.mjs', 'family', fresh); ms = r2.ms; if (r2.code !== 0) { result('h', H, 'FAIL', 0, 'no export to check (see c)'); return result('e', 'committed export is current', 'FAIL', ms, 'the export failed:\n' + tail(r2.out)); } }
+    if (r.code !== 0) { const r2 = await node('tools/export-game.mjs', 'Word Safari', fresh); ms = r2.ms; if (r2.code !== 0) { result('h', H, 'FAIL', 0, 'no export to check (see c)'); return result('e', 'committed export is current', 'FAIL', ms, 'the export failed:\n' + tail(r2.out)); } }
     // h. the export contract on the fresh export (tools/export-contract.mjs)
     const rh = await node('tools/export-contract.mjs', fresh, '--baseline', BASELINE);
     result('h', H, rh.code === 0 ? 'PASS' : 'FAIL', rh.ms, rh.out.trim().split(/\r?\n/).slice(1, rh.code === 0 ? 4 : 40).map(l => l.slice(0, 220)).join('\n      ').replace(fresh, 'tmp'));
