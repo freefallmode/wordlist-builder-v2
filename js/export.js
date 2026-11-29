@@ -19,13 +19,26 @@ export const DEFAULT_EXPORT = {
   zipf: false, gloss: false, notes: false,
   recMin: 1, recMax: 5, unrated: true, minWords: 4,
   maxEntryWords: 0,                                 // longest entry (in words) to include; 0 = no limit
+  // Size cuts for the game (Simon, 2026-11-29, measured by the game on v528: every level byte-identical). All off by default; see SLIM below.
+  slimBreaks: false, slimAliases: false, slimColumns: false,
 };
+// What each size cut does (the game's measurements, _WS_ 2026-11-29; GAME-CONTRACT.md "Size cuts"):
+// slimBreaks:  break points only where the game can read them: a text of letters only (no space, hyphen, digit or apostrophe); none on theme names.
+// slimAliases: alias rows the game never shows and that cannot trip its theme-name test are left out (translations, spelling aliases with no
+//              region, regional and spelling aliases of regions other than UK and US); their texts go to `known`, which the leak and clash lookups read.
+// slimColumns: entry flag bits trademark, form, abbreviation and translation and theme bit trademark are 0; regions other than UK and US become
+//              one code, "other"; alias rows carry 0 for pos, type, familiarity and clash, and no firstLevel when it equals their root's.
+const isLettersOnly = s => /^\p{L}+$/u.test(s);
+export const slimDropsAlias = e => !!e.aliasOf && (e.aliasKind === 'translation'
+  || ((e.aliasKind === 'spelling' || e.aliasKind === 'regional') && !(e.region || []).some(r => r === 'UK' || r === 'US')));
 export const PRESETS = {
   'full': { offensive: 'include' },
   'family': { adult: 'exclude', offensive: 'exclude' },
   'family, no trademarks': { adult: 'exclude', offensive: 'exclude', tm: 'exclude' },
   // The game's file (data/export/wordlist-game-family.json, written by tools/export-game.mjs): the family filters, no Zipf (Simon, 2026-11-27: the game does not need it from generator g29).
   'Word Safari': { adult: 'exclude', offensive: 'exclude', zipf: false },
+  // The three size cuts on top (Simon, 2026-11-29): for the game to check level by level before 'Word Safari' takes them on, one at a time.
+  'Word Safari slim': { adult: 'exclude', offensive: 'exclude', zipf: false, slimBreaks: true, slimAliases: true, slimColumns: true },
 };
 
 const pass = (mode, flagged) => mode === 'include' || (mode === 'exclude' ? !flagged : flagged);
@@ -142,10 +155,15 @@ export function buildExport(P, opt0 = {}) {
   report.themesIn = P.themes.filter(t => !t.group && eff(P, t.id).enabled).length;
   report.themesOut = themes.filter(t => used.has(t.id)).length;
 
-  const regions = [...new Set([...themes.flatMap(t => t.region), ...[...keep.keys()].flatMap(id => ix.entry.get(id).region)])].sort((a, b) => (a === 'UK' ? 0 : a === 'US' ? 1 : 2) - (b === 'UK' ? 0 : b === 'US' ? 1 : 2) || (a < b ? -1 : a > b ? 1 : 0));   // UK and US first
+  const rc = c => o.slimColumns && c !== 'UK' && c !== 'US' ? 'other' : c;   // slimColumns: the game only asks UK, US or any other region
+  const regions = [...new Set([...themes.flatMap(t => t.region), ...[...keep.keys()].flatMap(id => ix.entry.get(id).region)].map(rc))].sort((a, b) => (a === 'UK' ? 0 : a === 'US' ? 1 : 2) - (b === 'UK' ? 0 : b === 'US' ? 1 : 2) || (a < b ? -1 : a > b ? 1 : 0));   // UK and US first
   const REGION_BITS = 30;                            // regions[i] is bit i of the low mask, or bit i-30 of the high mask (JS shifts wrap at 32, so one mask cannot hold more than 31)
-  const rMask = list => { let lo = 0, hi = 0; for (const c of list) { const i = regions.indexOf(c); if (i < REGION_BITS) lo |= 1 << i; else hi |= 1 << (i - REGION_BITS); } return [lo, hi]; };
+  const rMask = list => { let lo = 0, hi = 0; for (const c of list) { const i = regions.indexOf(rc(c)); if (i < REGION_BITS) lo |= 1 << i; else hi |= 1 << (i - REGION_BITS); } return [lo, hi]; };
 
+  // 3b. slimAliases: alias rows the game never shows leave the entry list; their texts stay readable in `known`. An alias that stands in for a
+  // root left out (promoted below) is a root row and stays.
+  const known = [];
+  if (o.slimAliases) for (const id of [...keep.keys()]) { const e = ix.entry.get(id); if (slimDropsAlias(e) && keep.has(e.aliasOf)) { keep.delete(id); known.push(e.text); } }
   // 4. Entries. Aliases point at their root; if the root was filtered out, the first alias that survives becomes the root.
   const ids = [...keep.keys()];
   const pos = new Map(ids.map((id, i) => [id, i]));
@@ -178,7 +196,7 @@ export function buildExport(P, opt0 = {}) {
   };
   const shown = [], shownAt = new Map();           // texts a theme shows instead of the entry's own: [text, pos]; a link points at one (index+1, 0 = the entry's own text)
   const clash = clashGroups(P, themes, id => keep.has(id) || promoted.has(id));   // a root left out but stood in for by a promoted alias stays in its groups, so the alias keeps the root's clash id. Words that stand for one another in a theme (its groups) or are kin (one word family across themes) share a clash id: the level builder never puts two of them in one level
-  const bp = t => P.lang === 'en' ? breakPoints(t) : [];   // the break table is English-only: other languages get empty lists
+  const bp = t => P.lang === 'en' && (!o.slimBreaks || isLettersOnly(t)) ? breakPoints(t) : [];   // the break table is English-only: other languages get empty lists; slimBreaks: letters-only texts only
   cols.breaks = [];                                 // character indexes in text[i] where a hyphen may go, [] for none
   if (o.zipf && P.lang === "en") cols.zipf = [];
   if (o.gloss) cols.gloss = [];
@@ -196,15 +214,17 @@ export function buildExport(P, opt0 = {}) {
     if (e.aliasOf && e.aliasKind === 'abbreviation') flags |= ENTRY_BITS.abbreviation;
     if (e.aliasOf && e.aliasKind === 'translation') flags |= ENTRY_BITS.translation;
     if (e.aliasOf && e.aliasKind === 'synonym') flags |= ENTRY_BITS.synonym;
+    const slimAlias = o.slimColumns && rootIndex(id) !== 0;   // slimColumns: an alias row's pos, type, familiarity and clash are never read
+    if (o.slimColumns) flags &= ~(ENTRY_BITS.trademark | ENTRY_BITS.form | ENTRY_BITS.abbreviation | ENTRY_BITS.translation);
     cols.text.push(e.text);
     cols.breaks.push(bp(e.text));
-    cols.pos.push(POS.indexOf(e.pos));
-    cols.type.push(TYPES.indexOf(e.type));
+    cols.pos.push(slimAlias ? 0 : POS.indexOf(e.pos));
+    cols.type.push(slimAlias ? 0 : TYPES.indexOf(e.type));
     cols.flags.push(flags);
-    cols.familiarity.push(e.fam);
+    cols.familiarity.push(slimAlias ? 0 : e.fam);
     { const [lo, hi] = rMask(e.region); cols.regions.push(lo); cols.regionsHi.push(hi); }
     cols.root.push(rootIndex(id));
-    cols.clash.push(clash.id(ix.entry.get(e.aliasOf || e.id).id));
+    cols.clash.push(slimAlias ? 0 : clash.id(ix.entry.get(e.aliasOf || e.id).id));
     // An alias row carries no links (the game never reads them): `keep` still holds them so the filters and drops above decide which alias rows exist, but they are not written.
     const written = rootIndex(id) ? [] : links;   // a promoted alias (its root left out) is a root row and keeps its links
     cols.linkCount.push(written.length);
@@ -221,7 +241,8 @@ export function buildExport(P, opt0 = {}) {
     if (cols.zipf) { const z = zipf(e.text); cols.zipf.push(z == null ? 0 : Math.round(z * 10)); }
     if (o.gloss) cols.gloss.push(e.gloss);
     if (o.notes) cols.note.push(e.note);
-    cols.firstLevel.push(hasFirstLevel({ firstLevel: fl }) ? fl.map(v => v ?? null) : null);   // new 2026-11-27, the last entry column: [easy, medium, hard] or null; aliases carry their root's
+    const flSame = slimAlias && (() => { const rfl = entryFirstLevel(P, ix.entry.get(e.aliasOf)); return JSON.stringify(rfl) === JSON.stringify(fl); })();   // slimColumns: an alias's firstLevel equal to its root's is left out
+    cols.firstLevel.push(!flSame && hasFirstLevel({ firstLevel: fl }) ? fl.map(v => v ?? null) : null);   // new 2026-11-27, the last entry column: [easy, medium, hard] or null; aliases carry their root's
   }
   report.entriesOut = ids.length;
   report.notes.push(`${shown.length} texts are shown in place of an entry's own text in some themes; ${clash.clashId.size} groups of words stand for one another.`);
@@ -229,13 +250,13 @@ export function buildExport(P, opt0 = {}) {
   const themeRows = themes.map(t => {
     const f = eff(P, t.id);
     // Theme bit 2 (sensitive) is no longer written (library v519): the game reads firstLevel since generator g28.
-    const bits = (f.adult ? THEME_BITS.adult : 0) | (f.tm ? THEME_BITS.trademark : 0) | (f.lang ? THEME_BITS.lang : 0) | (f.foreign ? THEME_BITS.foreign : 0) | (f.offensive ? THEME_BITS.offensive : 0)
+    const bits = (f.adult ? THEME_BITS.adult : 0) | (f.tm && !o.slimColumns ? THEME_BITS.trademark : 0) | (f.lang ? THEME_BITS.lang : 0) | (f.foreign ? THEME_BITS.foreign : 0) | (f.offensive ? THEME_BITS.offensive : 0)
       | (t.complete ? THEME_BITS.complete : 0)
       | (themeLocked(P, t) ? THEME_BITS.locked : 0)
       | (t.group || !used.has(t.id) ? THEME_BITS.group : 0);      // an ancestor kept only for the tree is written as a group
     const pr = used.has(t.id) ? themeProfile(P, t.id) : null;   // worked out from every usable word of the theme (not only the ones that pass the filters)
     const [rlo, rhi] = rMask(f.region);
-    const row = [t.id, t.name, t.parent ? tIndex.get(t.parent) : -1, bits, rlo, t.pop || 0, pr ? pr.counts.slice(1) : [0, 0, 0, 0, 0], pr ? [pr.lo, pr.hi] : [0, 0], rhi, Math.max(0, THEME_KINDS.indexOf(t.tkind || 'category')), t.rule || '', t.ident || 0, themeDifficulty(t), bp(t.name)];
+    const row = [t.id, t.name, t.parent ? tIndex.get(t.parent) : -1, bits, rlo, t.pop || 0, pr ? pr.counts.slice(1) : [0, 0, 0, 0, 0], pr ? [pr.lo, pr.hi] : [0, 0], rhi, Math.max(0, THEME_KINDS.indexOf(t.tkind || 'category')), t.rule || '', t.ident || 0, themeDifficulty(t), o.slimBreaks ? [] : bp(t.name)];   // slimBreaks: the game never breaks a theme name
     // Level fields (2026-11-27; the game does not read them yet): firstLevel [easy, medium, hard] (null = anywhere) and mustLevels [[easy], [medium], [hard]], each null when the theme has none; null on group rows.
     const play = !t.group && used.has(t.id);
     row.push(play && hasFirstLevel(t) ? t.firstLevel.map(v => v ?? null) : null, play && hasMustLevels(t) ? t.mustLevels.map(l => [...l]) : null);
@@ -258,6 +279,8 @@ export function buildExport(P, opt0 = {}) {
     shown, nameWordLinks, nameThemeLinks, shownUK,
     linkFields: ['theme', 'difficulty', 'typicality', 'shown'],
   };
+  // known (slimAliases): texts of alias rows left out because the game never shows them; the game still reads them as known strings (theme-name and clash lookups).
+  if (o.slimAliases) { file.known = [...new Set(known)].sort(); report.notes.push(`${known.length} alias rows the game never shows left out (slimAliases); their texts are in known.`); }
   return { file, report };
 }
 

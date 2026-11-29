@@ -128,7 +128,8 @@ export function checkContract(X) {
     const text = ent.text[i];
     if (typeof text !== 'string' || !text.trim()) err('contract-text', 'the text is empty (a blank balloon)', `entry ${i}`);
     if (!isInt(ent.pos[i], 0, 4)) err('contract-pos', `pos ${JSON.stringify(ent.pos[i])}; 0-4`, eName(i));
-    if (!isInt(ent.familiarity[i], 1, 5)) err('contract-familiarity', `familiarity ${JSON.stringify(ent.familiarity[i])}; 1-5 on every root and alias`, eName(i));
+    // slimColumns (Simon, 2026-11-29): an alias row's familiarity is never read by the game and is written as 0
+    if (!isInt(ent.familiarity[i], X.options?.slimColumns && ent.root[i] !== 0 ? 0 : 1, 5)) err('contract-familiarity', `familiarity ${JSON.stringify(ent.familiarity[i])}; 1-5 on every root${X.options?.slimColumns ? ' (0 on an alias: slimColumns)' : ' and alias'}`, eName(i));
     const ro = ent.root[i];
     if (ro === 0) isRoot[i] = 1;
     else if (!isInt(ro, 1, n) || ro - 1 === i) err('contract-root', `root ${JSON.stringify(ro)} is not 0 or another entry's 1-based row (the alias is silently dropped)`, eName(i));

@@ -70,6 +70,18 @@ The export-contract check (`tools/export-contract.mjs`; gate step h on every fre
 - **Shown words:** a word shows only if it is a root, not adult or offensive, with at least 1 link to a playable theme; a sensitive one only from the sensitive start level (g25).
 - **Split words:** 5-12 letters, with one spelling for both dialects. A real split needs both halves of 3 or more letters, both halves existing lower-case roots, type 0 (no zipf test since g29, library v520), and a link difficulty below 2.5.
 
+## Size cuts (export options, Simon 2026-11-29; off in "Word Safari", on in "Word Safari slim")
+
+The game measured on v528 that each cut leaves every level byte-identical (5 laps x 3 modes x 2,000 levels). Each goes into the "Word Safari" preset one at a time, after the game re-runs that check on the new file.
+
+| Option | What the export writes | Why the game does not miss it |
+|---|---|---|
+| `slimBreaks` | `breaks` only on texts of letters only (entries and shown texts); `[]` on theme names | the game looks up breaks for split words (5-12 letters, a-z) and balloon lines (one word of 10+ letters) only |
+| `slimAliases` | no rows for translation aliases, or spelling and regional aliases without a UK or US tag; their texts go into a top-level `known` list | never shown; their texts are still read by the theme-name (leak) and clash lookups, so `known` keeps them |
+| `slimColumns` | entry flag bits trademark, form, abbreviation, translation and theme bit trademark are 0; regions other than UK and US become one code, `other`; alias rows have pos, type, familiarity and clash 0 and no firstLevel | never read: the game asks only UK, US or another region, and reads an alias's firstLevel from its root |
+
+On v536 (JSON, gzip): breaks -14.8 KB, aliases -5.3 KB (1,355 rows), columns -4.1 KB; all three 825 -> 800 KB. The game's packed files shrink more (its wordbreaks file about -58 KB). The contract allows familiarity 0 on alias rows when `options.slimColumns` is set.
+
 ## Gaps the game logged (its I25-I27 and E17; Simon decides the fixes)
 
 - No British theme name exists in the export.

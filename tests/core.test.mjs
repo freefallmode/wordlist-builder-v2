@@ -12,7 +12,8 @@ import { sig } from '../js/dom.js';
 import { serializeProject, parseProject } from '../js/store.js';
 import { validate, nameLeak, themeNameChars } from '../js/validate.js';
 import { offensiveMatch, offensivePiece } from '../js/offensive.js';
-import { buildExport, capLines, reportLists } from '../js/export.js';
+import { buildExport, capLines, reportLists, ENTRY_BITS } from '../js/export.js';
+import { checkContract } from '../tools/export-contract.mjs';
 import { parseFreq, setFreq, zipf, loadFreq, freqLoaded } from '../js/freq.js';
 import { setBreaks, loadBreaks, breaksLoaded } from '../js/breaks.js';
 import { isFamily, familyPairs, clashGroups } from '../js/family.js';
@@ -110,6 +111,27 @@ test('moving a theme keeps outline order', () => {
   assert.equal(P.ix.theme.get('citrus').parent, 'colors');
   assert.deepEqual(descendants(P, 'colors').map(t => t.id), ['shades_of_blue', 'wild', 'citrus']);
   assert.throws(() => moveTheme(P, 'colors', 'shades_of_blue'));
+});
+
+test('export size cuts (slimBreaks, slimAliases, slimColumns): unshown aliases go to known, other regions become one code, alias columns 0', () => {
+  const P = newProject();
+  P.themes.push({ id: 'fruits', name: 'fruits', parent: null, group: false, enabled: true, region: [], pop: 1, ident: 1 });
+  reindex(P);
+  const melon = addEntry(P, 'cantaloupe', { fam: 2, typ: { fruits: 1 }, tm: true });
+  addEntry(P, 'rockmelon', { fam: 3, aliasOf: melon.id, aliasKind: 'regional', region: ['AU'] });
+  addEntry(P, 'muskmelon', { fam: 3, aliasOf: melon.id, aliasKind: 'synonym' });
+  const kiwi = addEntry(P, 'feijoa', { fam: 3, typ: { fruits: 3 }, region: ['NZ'] });
+  for (const w of ['apple', 'pear', 'plum']) addEntry(P, w, { fam: 1, typ: { fruits: 1 } });
+  reindex(P);
+  const plain = buildExport(P).file, slim = buildExport(P, { slimBreaks: true, slimAliases: true, slimColumns: true }).file;
+  assert.ok(plain.entries.text.includes('rockmelon'));
+  assert.ok(!slim.entries.text.includes('rockmelon') && slim.known.includes('rockmelon'), 'the AU alias leaves the rows, its text stays known');
+  assert.ok(slim.entries.text.includes('muskmelon'), 'a synonym stays');
+  assert.deepEqual(slim.regions, ['other']);
+  const i = slim.entries.text.indexOf('feijoa'); assert.equal(slim.entries.regions[i], 1);
+  const a = slim.entries.text.indexOf('muskmelon'); assert.deepEqual([slim.entries.familiarity[a], slim.entries.clash[a], slim.entries.pos[a]], [0, 0, 0]);
+  assert.equal(slim.entries.flags[slim.entries.text.indexOf('cantaloupe')] & ENTRY_BITS.trademark, 0, 'trademark bit not written');
+  assert.deepEqual(checkContract(slim).filter(x => x.sev === 'error' && x.kind !== 'contract-top'), [], 'alias familiarity 0 is allowed under slimColumns (contract-top: this tiny library has no UK or US words)');
 });
 
 test('export filters by flag, drops thin themes, promotes aliases', () => {
