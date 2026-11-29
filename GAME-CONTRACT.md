@@ -70,9 +70,9 @@ The export-contract check (`tools/export-contract.mjs`; gate step h on every fre
 - **Shown words:** a word shows only if it is a root, not adult or offensive, with at least 1 link to a playable theme; a sensitive one only from the sensitive start level (g25).
 - **Split words:** 5-12 letters, with one spelling for both dialects. A real split needs both halves of 3 or more letters, both halves existing lower-case roots, type 0 (no zipf test since g29, library v520), and a link difficulty below 2.5.
 
-## Size cuts (export options, Simon 2026-11-29; off in "Word Safari", on in "Word Safari slim")
+## Size cuts (export options, Simon 2026-11-29; on in "Word Safari slim", the game's preset since 2026-11-29)
 
-The game measured on v528 that each cut leaves every level byte-identical (5 laps x 3 modes x 2,000 levels). Each goes into the "Word Safari" preset one at a time, after the game re-runs that check on the new file.
+The game measured on v528 that each cut leaves every level byte-identical (5 laps x 3 modes x 2,000 levels). Simon made "Word Safari slim" the game's preset (js/export.js GAME_PRESET; 2026-11-29: "the gate etc should use the game slim export profile"): the committed game file, the gate and the checks use it. The game re-runs its byte-identical check before it pins a library written this way.
 
 | Option | What the export writes | Why the game does not miss it |
 |---|---|---|

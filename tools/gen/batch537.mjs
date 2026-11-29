@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import { parseProject, serializeProject, stampSave } from '../../js/store.js';
 import { reindex, unlinkEntry, linkIds, themeDifficulty, difficultyBand, deleteTheme, deleteEntry, addEntry, setKin, moveKin, placeTheme, themeProfile, themeLocked, eff } from '../../js/model.js';
 import { validate, nameLeak, isNameWord } from '../../js/validate.js';
-import { buildExport, PRESETS } from '../../js/export.js';
+import { buildExport, PRESETS, GAME_PRESET } from '../../js/export.js';
 import { parseFreq, setFreq } from '../../js/freq.js';
 import { parseBreaks, setBreaks } from '../../js/breaks.js';
 import { checkContract } from '../export-contract.mjs';
@@ -22,10 +22,10 @@ setFreq(parseFreq(fs.readFileSync(new URL('../../data/freq-en.txt', import.meta.
 const ix = new Proxy({}, { get: (_, k) => P.ix[k] }), E = id => { const e = ix.entry.get(id); if (!e) throw Error('no entry ' + id); return e; }, lab = e => `${e.text} ${e.id}`;
 const T = tid => { const t = ix.theme.get(tid); if (!t) throw Error('no theme ' + tid); return t; };
 const count = () => { const c = {}, m = new Set(); for (const i of validate(P)) { c[i.sev + ':' + i.kind] = (c[i.sev + ':' + i.kind] || 0) + 1; if (i.sev !== 'info') m.add(i.kind === 'rating-vs-zipf' ? `${i.sev} ${i.kind}: entry ${i.entryId}` : `${i.sev} ${i.kind}: ${i.msg}`); } return [c, m]; };
-const contract = () => { const iss = checkContract(buildExport(P, PRESETS['Word Safari']).file), c = {}; for (const i of iss) c[i.kind] = (c[i.kind] || 0) + 1; return { c }; };
+const contract = () => { const iss = checkContract(buildExport(P, PRESETS[GAME_PRESET]).file), c = {}; for (const i of iss) c[i.kind] = (c[i.kind] || 0) + 1; return { c }; };
 function exp() {   // the family export with the entry id of each row (ids ride in the gloss column, put back afterwards)
   const g = new Map(P.entries.map(e => [e.id, e.gloss])); for (const e of P.entries) e.gloss = String(e.id);
-  try { const { file } = buildExport(P, { ...PRESETS['Word Safari'], gloss: true }), X = file.entries; return { ids: X.gloss.map(Number), text: X.text, clash: X.clash, links: X.links, linkCount: X.linkCount, root: X.root, flags: X.flags, fam: X.familiarity, themes: file.themes.map(t => t[0]), themeRows: file.themes, themeFields: file.themeFields, shown: file.shown }; }
+  try { const { file } = buildExport(P, { ...PRESETS[GAME_PRESET], gloss: true }), X = file.entries; return { ids: X.gloss.map(Number), text: X.text, clash: X.clash, links: X.links, linkCount: X.linkCount, root: X.root, flags: X.flags, fam: X.familiarity, themes: file.themes.map(t => t[0]), themeRows: file.themes, themeFields: file.themeFields, shown: file.shown }; }
   finally { for (const e of P.entries) e.gloss = g.get(e.id); }
 }
 const inGroup = () => true;   // library-wide
@@ -438,7 +438,7 @@ const summary = [`Library batch v537: the split points move into the library (Si
   `Entries deleted ${deleted.length}: ${deleted.join(', ') || 'none'}`,
   `library changes ${n}; entries changed ${touched}; status set to rev ${revSet}; themes deleted ${counts.deletedThemes}; entries merged ${counts.merged}`,
   `Checks: changed kinds: ${diff.join(', ') || 'none'}`, `Checks after (errors and warnings): ${warnLine(after) || 'none'}`,
-  `Export contract (Word Safari export): ${ck.filter(k => k0.c[k] !== k1.c[k]).map(k => `${k} ${k0.c[k] || 0} -> ${k1.c[k] || 0}`).join(', ') || 'no change'}; after: ${ck.map(k => `${k} ${k1.c[k] || 0}`).join(', ')}`,
+  `Export contract (game export, ${GAME_PRESET}): ${ck.filter(k => k0.c[k] !== k1.c[k]).map(k => `${k} ${k0.c[k] || 0} -> ${k1.c[k] || 0}`).join(', ') || 'no change'}; after: ${ck.map(k => `${k} ${k1.c[k] || 0}`).join(', ')}`,
   ...cmp];
 const TAIL = fs.existsSync(new URL('./batch537-review-tail.txt', import.meta.url)) ? fs.readFileSync(new URL('./batch537-review-tail.txt', import.meta.url), 'utf8') : '';
 const NOTICE = fs.existsSync(new URL('./batch537-notice.txt', import.meta.url)) ? fs.readFileSync(new URL('./batch537-notice.txt', import.meta.url), 'utf8') : '';

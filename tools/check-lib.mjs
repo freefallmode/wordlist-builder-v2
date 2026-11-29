@@ -43,7 +43,7 @@ const pick = list => kind ? list.filter(i => i.kind === kind) : list;
 let exp = null;
 if (doExport) {
   const tmp = path.join(os.tmpdir(), `wlb-check-${process.pid}.json`);
-  const r = spawnSync(process.execPath, [path.join(HERE, 'tools/export-game.mjs'), 'family', tmp, '--strict', '--lib', file], { encoding: 'utf8', maxBuffer: 256 << 20 });
+  const r = spawnSync(process.execPath, [path.join(HERE, 'tools/export-game.mjs'), 'game', tmp, '--strict', '--lib', file], { encoding: 'utf8', maxBuffer: 256 << 20 });
   let con = null;
   if (fs.existsSync(tmp)) { const sm = contractSummary(checkContract(JSON.parse(fs.readFileSync(tmp, 'utf8'))), readContractBaseline(path.join(HERE, BASELINE))); con = { ok: !sm.errors.length && !sm.over.length, lines: contractReport(sm) }; }
   try { fs.rmSync(tmp, { force: true }); } catch {}

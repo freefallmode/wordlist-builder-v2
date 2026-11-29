@@ -37,9 +37,13 @@ export const PRESETS = {
   'family, no trademarks': { adult: 'exclude', offensive: 'exclude', tm: 'exclude' },
   // The game's file (data/export/wordlist-game-family.json, written by tools/export-game.mjs): the family filters, no Zipf (Simon, 2026-11-27: the game does not need it from generator g29).
   'Word Safari': { adult: 'exclude', offensive: 'exclude', zipf: false, unrated: false },   // unrated off (Simon, 2026-11-29): every word is rated, so it changes nothing today
-  // The three size cuts on top (Simon, 2026-11-29): for the game to check level by level before 'Word Safari' takes them on, one at a time.
+  // The three size cuts on top (Simon, 2026-11-29). Since 2026-11-29 this is the game's preset (GAME_PRESET): the game file, the gate and the checks use it.
   'Word Safari slim': { adult: 'exclude', offensive: 'exclude', zipf: false, unrated: false, slimBreaks: true, slimAliases: true, slimColumns: true },
 };
+
+// The preset the game's file is written with (Simon, 2026-11-29: "the gate etc should use the game slim export profile"). tools/export-game.mjs writes
+// data/export/wordlist-game-family.json with it; the gate, npm run check -- --export and the batch scripts' export comparisons use it ("game" names it).
+export const GAME_PRESET = 'Word Safari slim';
 
 const pass = (mode, flagged) => mode === 'include' || (mode === 'exclude' ? !flagged : flagged);
 const regionPass = (r, regions) => {
