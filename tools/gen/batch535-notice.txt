@@ -1,0 +1,5 @@
+GAME NOTICE (draft: send to `_WS_` only on Simon's word)
+Library v535 (Simon, 2026-11-29: "Add about half of them, just the most common ones"): ale types grows from 4 to 12. Net effect against v534:
+- ale_types gains IPA, stout, porter and bitter (existing beer rows) and four new entries shown short like pale ale: mild ale ("mild", UK), golden ale ("golden"), blonde ale ("blonde"), red ale ("red"); the four new ones also join beers.
+- ale_types ratings: pop 5 -> 4, ident 4 -> 3 (theme difficulty 5.0 -> 3.5). It keeps firstLevel 31.
+- Entry rows 62582 -> 62586 (4 appended, no row moves). Links 102804 -> 102816; link positions move from row 18459. Theme rows unchanged. New characters: none.
