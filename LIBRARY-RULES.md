@@ -132,7 +132,17 @@ Never hand-edit `data/*.json`. `data/breaks-en.txt` is written only by `tools/br
 The game must be able to leave out every word some players have objected to. Two tests, applied separately:
 
 - **Delete** an entry whose meaning is crude, vulgar or a slur (`ass` [buttocks], `bollocks`, `spotted dick`). Never generate one. Mild insults (idiot, ninny) are kept, flagged.
-- **Flag `offensive`** on any entry kept whose written word some players object to, in any of its meanings: the harmless meaning of a crude word (`ass` [donkey], `tit` [bird], `bitch` [female dog], `hooker` [rugby]); a spelling that is a slur (`negro` [Spanish for black]); medical and sexual words (penis, anus, condom, nude, gay, homosexual); serious topics (heroin, suicide, slave, swastika; dead and death where the death meaning stays: death penalty, living dead, death metal, but not dead end, sudden death, death cap; corpse, but not corpse flower: Simon, 2026-11-28, v530; a word whose split points would leave a dead, death or corpse piece is not split: deadline, deadbolt); religious and occult words (hell, devil, Satan, witch, wizard, cult); mild insults (idiot, moron, ninny). Derived words take it (witchcraft, shitty, bullshit).
+- **Flag `offensive`** on any entry kept whose written word some players object to, in any of its meanings:
+  - the harmless meaning of a crude word: `ass` [donkey], `tit` [bird], `bitch` [female dog], `hooker` [rugby];
+  - a slur, alone or inside an ordinary word or name: `negro` [Spanish for black], `sambo`, `choc ice`, `hun`, `shekels` [money slang], `sheeny`, `pygmy` [tiny person], `gypsy cab`, `paddy wagon`, `hillbilly music`, `Squaw Valley`;
+  - medical and sexual words and slang: penis, anus, condom, nude, gay, homosexual, threesome, fan service, sweet cheeks;
+  - drugs, in the drug meaning only: heroin, cocaine, LSD, fentanyl, and `pot`, `ice`, `snow`, `horse`, `weed`, `speed` [drug] (the other meanings stay unflagged);
+  - death: dead, death and corpse where the death meaning stays (death penalty, death row, living dead, death metal, over my dead body), but not dead end, sudden death, death cap or corpse flower (Simon, 2026-11-28, v530); a word whose split points would leave a dead, death or corpse piece is not split (deadline, deadbolt);
+  - other serious topics: suicide, slave, abuse, swastika;
+  - dictators, regimes and atrocities: Hitler, Stalin, Lenin, Mao Zedong, Mussolini, Fidel Castro, Holocaust, Gestapo, gulag, Stalinism, Leninism, Maoism (Simon, 2026-11-27, v511). Other political, violent or criminal words that are not objectionable as words take `adult` instead (war, weapons, Molotov cocktail, bribe, jihad): see Entries, "Flag, do not remove";
+  - religious and occult words: hell, devil, Satan, witch, wizard, warlock, sorcery, cult;
+  - mild insults: idiot, moron, ninny, plonker, nincompoop, scumbag;
+  - words derived from any of these: witchcraft, shitty, bullshit.
 - **A word with a harmless meaning** is flagged only if many players would think of the offensive meaning first, or would snigger at it: ass, tit, booby, bitch, knob, beaver yes; cow, spade, slope, ginger, pansy, fairy, tart, god, vegetable, special no.
 - **Phrases** are flagged when the word keeps its offending meaning (`wicked witch`, `witch hat`, `idiot box`), not when the phrase names something harmless (`witch hazel`, `devil ray`, `thorny devil`): those go on the allow list `js/offensive-allow.js` (entry ids, Simon's approval).
 - **Names and hyphenated phrases** are never flagged unless the whole name is the word (`Negro` [river], `Hell` [Michigan town], `Wizards` [NBA team]); `Moby Dick`, `Salem witch trials`, `cock-a-doodle-doo` are not. A name is decided by type, not by a capital letter.

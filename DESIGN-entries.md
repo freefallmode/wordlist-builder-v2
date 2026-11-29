@@ -153,6 +153,7 @@ The game must be able to leave out every word some players have objected to. The
   - a spelling that is also a slur: `negro` [Spanish for black];
   - medical and sexual words: penis, vagina, anus, rectum, condom, nude, gay, homosexual, bisexual;
   - serious topics: heroin, suicide, slave, swastika;
+  - added later: drugs in their drug meaning (v432); dictators, regimes and atrocities such as Hitler, Stalin, Holocaust and gulag (v511, "Flag, do not remove"); dead, death and corpse in the death meaning (v530). The full list of kinds is in LIBRARY-RULES.md section 5, Offensive words;
   - religious and occult words: hell, devil, Satan, witch, wizard, cult;
   - mild insults: idiot, moron, ninny.
 - **A word with a harmless meaning** (Simon, 2026-11-22): flag it only if many players would think of the offensive meaning first, or would snigger at the word. Flagged: ass, tit, booby, bitch, knob, jizz, faggots, negro, sambo, choc ice, hun, beaver. Not flagged: cow, spade, slope, ginger, pansy, fairy, tart, god, vegetable, special, gash, slag, bonk, shag [bird]. Ofcom's "mild" level on its own never flags a word that has a harmless meaning.
