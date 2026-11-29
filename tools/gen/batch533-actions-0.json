@@ -1,0 +1,5 @@
+{ "actions": [
+  { "op": "retext", "id": 62966, "text": "French onion", "to": "French onion soup", "show": { "soups": "French onion" }, "why": "the game's own example: missed in v532 (typed proper, so the v532 scan skipped it)" },
+  { "op": "merge", "keepId": 17637, "keepText": "straw mushroom", "goneId": 17647, "goneText": "paddy straw mushroom", "kind": "synonym", "fam": 5, "why": "one mushroom: paddy straw mushroom is another name for the straw mushroom (both in mushrooms)" },
+  { "op": "merge", "keepId": 32231, "keepText": "hydroelectric power", "goneId": 49752, "goneText": "hydroelectric", "kind": "delete", "fam": 2, "why": "one thing twice in renewable energy: the adjective is the cut-short form of hydroelectric power" }
+], "kept": 0, "notes": [] }
