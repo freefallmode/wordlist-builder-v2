@@ -488,7 +488,11 @@ export async function showExport() {
       h('div.two', {}, inc('Include adult content', 'adult'), inc('Include offensive words (off by default)', 'offensive'), inc('Include words and themes held to level 31 (first level 31+ in every mode)', 'sensitive'), inc('Include trademark / copyright', 'tm'), inc('Include language-specific themes', 'lang')),
       region,
       h('div.two', {}, tick('Include synonyms (couch / sofa)', 'synonyms'), tick('Include spelling variants (color / colour)', 'spellings'), tick('Include unrated words', 'unrated'), tick('Zipf frequency column', 'zipf'), tick('Meanings', 'gloss'), tick('Notes', 'notes')),
-      h('div.two', {}, num('recMin', 'Easiest difficulty to include', 1, 5), num('recMax', 'Hardest difficulty to include', 1, 5), num('minWords', 'Minimum words per theme', 1, 20), num('maxEntryWords', 'Longest entry in words (0 = no limit)', 0, 10)));
+      h('div.two', {}, num('recMin', 'Easiest difficulty to include', 1, 5), num('recMax', 'Hardest difficulty to include', 1, 5), num('minWords', 'Minimum words per theme', 1, 20), num('maxEntryWords', 'Longest entry in words (0 = no limit)', 0, 10)),
+      // The game's size cuts (GAME-CONTRACT.md "Size cuts"): on in the "Word Safari slim" preset, off elsewhere.
+      h('div.hint', 'Size cuts for Word Safari (the game never reads what these leave out; see GAME-CONTRACT.md "Size cuts"):'),
+      h('div.two', {}, tick('Split points only on single words (none on phrases or theme names)', 'slimBreaks'), tick('Leave out aliases the game never shows (their texts go to "known")', 'slimAliases'),
+        tick('Leave out columns the game never reads (one "other" region code)', 'slimColumns')));
   };
   let form = build();
   let last = null;
