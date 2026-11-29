@@ -136,7 +136,7 @@ reindex(P);
 stampSave(P);
 writeFileSync(LIB, serializeProject(P));
 console.log(`${stats.made} words and ${stats.aliases} aliases added, ${stats.linked} existing words linked, ${stats.kept} links kept -> ${LIB.pathname.split("/").slice(-2).join("/")} (library v${P.lib.version})`);
-{ const have = existsSync(new URL('../data/breaks-en.txt', import.meta.url)) ? parseBreaks(readFileSync(new URL('../data/breaks-en.txt', import.meta.url), 'utf8')) : new Map(), need = new Set();
+{ const have = new Map(Object.entries(P.breaks || {})), need = new Set();
   for (const t of [...P.entries.filter(e => e.enabled).map(e => e.text), ...P.themes.map(t => t.name)]) for (const m of String(t).matchAll(/\p{L}[\p{L}']*\p{L}/gu)) { const w = m[0].toLowerCase(); if (w.replace(/'/g, '').length >= MIN_BREAK_LETTERS && !have.has(w)) need.add(w); }
   if (need.size) console.log(`${need.size} long words (8+ letters) have no line-break points yet: regenerate the export, then node tools/brk-tokens.mjs, agents under tools/gen/brk/BRIEF-brk.md, node tools/brk-merge.mjs todo`); }
 const issues = validate(P).filter(i => i.sev !== 'info' || ['rating-vs-zipf'].includes(i.kind)).filter(i => !['thin', 'empty'].includes(i.kind));

@@ -15,7 +15,7 @@ Words used here: a **root** is an entry with no `aliasOf`; an **alias** points a
 5. `node tools/export-game.mjs`, then `npm run gate` (tests, checks within baseline, nothing new by identity, strict export and case lint, export contract, `rev` on every added or changed entry, rule 8 plain aliases, style-case and propword-exceptions at 0, export current, version bumped). A raised baseline or a new allow-list key prints "needs Simon's approval": only with his OK.
 6. Write the notice `tools/gen/batchNNN-changes.txt`: what changed, with reasons per word, and the export index shifts. Sending it to the game, and any pin, only on Simon's word.
 
-Never hand-edit `data/*.json`. `data/breaks-en.txt` is written only by `tools/brk-merge.mjs`.
+Never hand-edit `data/*.json`. Split points are in the library (`breaks`, since v537): a batch sets them (`setBreak`, `addBreakLines`), or a person in the word or theme dialog.
 
 **Creating:** `addEntry(P, text, {...})` appends, so new entries take the next id and new export rows go at the end (no shift). A new theme gets the slug of its name as id (`uniqueThemeId`) and goes into its place in the depth-first order (`placeTheme`, or push then `sortDepthFirst`); later theme indexes shift by one: report it.
 
@@ -45,7 +45,7 @@ Never hand-edit `data/*.json`. `data/breaks-en.txt` is written only by `tools/br
 12. **Display:** `show` for a short text the theme shows (full term shown short in a kinds theme, compound member), `use` for a form alias the theme shows, `nameOkIn` where the full term contains a word of the theme name.
 13. **Kin and clash:** for each new root, look for the same word family in other themes (`family-kin` (info) suggests pairs) and set kin; keep clash groups at 8 or fewer. Every pair `family-kin` finds for a root the batch adds or retexts must be judged: kin set, or the pair on `js/family-allow.js` with its reason (not one family; or one family but the clash group is full, section 5). The gate refuses a batch that leaves one open (diff rule, Simon 2026-11-29).
 14. **Theme ratings last:** pop and ident (section 4), then compare theme difficulty with the 4th-easiest usable word (section 6).
-15. **Batch** (section 2). New words of 8 or more letters need line-break points: `node tools/brk-tokens.mjs`, agents under `tools/gen/brk/BRIEF-brk.md`, `node tools/brk-merge.mjs todo`. A word kept whole on purpose gets a line with no hyphen (`deadline=deadline`). The gate refuses a batch whose added or retexted roots have a word of 8+ letters with no line (diff rule, Simon 2026-11-29). Every other field is enforced as before: familiarity, typicality, popularity and identifiability (`unrated`, `bad-rating`, `theme-unrated`, errors), status `rev` and rule 8 (diff rules).
+15. **Batch** (section 2). New words of 8 or more letters need line-break points: `node tools/brk-tokens.mjs`, agents under `tools/gen/brk/BRIEF-brk.md`, `node tools/brk-merge.mjs todo`, then the batch applies `tools/gen/brk/merged.txt` with `addBreakLines` (or sets one with `setBreak`). A word kept whole on purpose gets its own text as the form (`deadline` -> `deadline`). The gate refuses a batch whose added or retexted roots have a word of 8+ letters without split points in the library (diff rule, Simon 2026-11-29). Every other field is enforced as before: familiarity, typicality, popularity and identifiability (`unrated`, `bad-rating`, `theme-unrated`, errors), status `rev` and rule 8 (diff rules).
 
 ## 4. Fields
 
@@ -146,7 +146,7 @@ The game must be able to leave out every word some players have objected to. Two
 - **A word with a harmless meaning** is flagged only if many players would think of the offensive meaning first, or would snigger at it: ass, tit, booby, bitch, knob, beaver yes; cow, spade, slope, ginger, pansy, fairy, tart, god, vegetable, special no.
 - **Phrases** are flagged when the word keeps its offending meaning (`wicked witch`, `witch hat`, `idiot box`), not when the phrase names something harmless (`witch hazel`, `devil ray`, `thorny devil`): those go on the allow list `js/offensive-allow.js` (entry ids, Simon's approval).
 - **Names and hyphenated phrases** are never flagged unless the whole name is the word (`Negro` [river], `Hell` [Michigan town], `Wizards` [NBA team]); `Moby Dick`, `Salem witch trials`, `cock-a-doodle-doo` are not. A name is decided by type, not by a capital letter.
-- **Letters inside a word** never count (cocktail, Dickens, switch). But a line break may not leave an offensive piece (`cock|tail`): fix the line in `data/breaks-en.txt`.
+- **Letters inside a word** never count (cocktail, Dickens, switch). But a line break may not leave an offensive piece (`cock|tail`): fix the word's split points (`tools/gen/brk-offensive.mjs` lists them; a batch applies them with `addBreakLines`).
 - **Spellings and forms** take their root's flag; the rule covers words in every language and theme names.
 - **The list** is `js/offensive-words.js` (built by `tools/gen/offensive-list-make.mjs` from LDNOOBW, Ofcom 2016 and 2026 and Wiktionary's swear words): a listed word matches as a whole word or its plural. Add a word only with Simon's approval. No list catches all slang: judge new slang, insult and anime words yourself.
 - Checks: [`offensive-word`, `offensive-theme` (warn), `offensive-unlisted` (info), `contract-offensive-break` (warn)]

@@ -187,7 +187,7 @@ export function checkContract(X) {
     if (k < MIN_WORDS) add('warn', 'contract-thin', `${k} usable word${k === 1 ? '' : 's'} (shown roots: not adult or offensive); a theme needs at least ${MIN_WORDS}`, tName(t));
   }
   // Line breaks (DESIGN-entries.md 3.8): no break may leave an offensive piece on either side (cock|tail, Hitch|cock). Entry texts, shown texts and theme names
-  // that are not offensive themselves; fix one by editing its line in data/breaks-en.txt.
+  // that are not offensive themselves; fix one by changing the word's split points in the library (breaks).
   const pieces = (text, brk, at) => { for (const b of Array.isArray(brk) ? brk : []) { const l = text.slice(0, b).match(/[\p{L}']+$/u)?.[0], r = text.slice(b).match(/^[\p{L}']+/u)?.[0], w = (l && offensivePiece(l)) || (r && offensivePiece(r)); if (w) { add('warn', 'contract-offensive-break', `the break ${text.slice(0, b)}-${text.slice(b)} leaves the offensive piece "${w}"`, at); return; } } };
   for (let i = 0; i < n; i++) if (!(ent.flags[i] & 8)) pieces(String(ent.text[i]), ent.breaks[i], eName(i));
   shown.forEach((x, j) => { if (Array.isArray(x)) pieces(String(x[0]), x[2], `shown text ${j + 1} "${x[0]}"`); });

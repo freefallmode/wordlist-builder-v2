@@ -12,6 +12,7 @@
 // `fam` (familiarity) is 1 to 5 (1 every child knows it ... 5 few people), 0 = not rated. A theme's `pop` is how good a pick the theme is (1 most popular ... 5 least), 0 = not rated.
 // A theme's `ident` is how easily the theme can be worked out from its members (1 obvious ... 5 obscure), 0 = not rated. A word's difficulty is the harder of `fam` and its link rating, and a theme's difficulty is worked out from `ident` and `pop`: both are computed at export and never stored. themeProfile() counts the words of a theme at each difficulty.
 import { childrenOf } from './outline.js';
+import { setBreaks } from './breaks.js';
 
 export const POS = ['noun', 'verb', 'adjective', 'adverb', 'other'];
 export const flagKey = e => (e.adult ? 'a' : 'z') + (hasFirstLevel(e) ? 's' : 'z') + (e.tm ? 't' : 'z') + (e.offensive ? 'o' : 'z') + (e.region.length ? 'r' : 'z');   // flagged words sort first: adult, sensitive, trademark, offensive, region
@@ -31,7 +32,7 @@ export const STATUS_HELP = { new: 'added by hand, unchecked', gen: 'generated, n
 export const nowStamp = () => { const d = new Date(), p = n => String(n).padStart(2, '0'); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`; };
 
 export function newProject() {
-  return { schema: 1, lang: 'en', lib: { version: 1, modified: nowStamp() }, nextId: 1, themes: [], entries: [], settings: { minWords: 4, maxWords: 4, maxLen: 20 } };
+  return { schema: 1, lang: 'en', lib: { version: 1, modified: nowStamp() }, nextId: 1, themes: [], entries: [], breaks: {}, settings: { minWords: 4, maxWords: 4, maxLen: 20 } };   // breaks: word -> hyphenated form (js/breaks.js; since v537)
 }
 
 export function entryDefaults() {
@@ -52,6 +53,7 @@ export function addEntry(P, text, over = {}) {
 export function reindex(P) {
   const ix = { theme: null, kids: null, entry: new Map(), aliases: new Map(), byTheme: new Map(), byText: new Map(), eff: null, at: new Map(), n: P.entries.length };
   P.ix = ix; reindexThemes(P);
+  setBreaks(P.lang === 'en' ? (P.breaks || null) : null);   // the break table in use is this library's (English only)
   const rs = P.entries.map((e, o) => { const r = { e, o, k: '', a: 0, t: null }; if (ix.at.has(e.id)) ix.dup = true; ix.entry.set(e.id, e); ix.at.set(e.id, r); fileText(ix, e, r, true); return r; });
   for (const r of rs) fileThemes(P, r.e, r, true);
   if (ix.dup) ix.at = null;   // two entries share an id (validate reports it): no record can be trusted, so every update rebuilds everything

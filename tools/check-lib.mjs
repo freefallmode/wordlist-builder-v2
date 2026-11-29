@@ -13,7 +13,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
-import { HERE, LIB, BASELINE, loadAndCheck, readBaseline, readAccept, summarize, newIssues, where, diffRules, diffRuleLines, readBreaks } from './checks-core.mjs';
+import { HERE, LIB, BASELINE, loadAndCheck, readBaseline, readAccept, summarize, newIssues, where, diffRules, diffRuleLines } from './checks-core.mjs';
 import { checkContract, contractSummary, contractReport, readContractBaseline } from './export-contract.mjs';
 import { plainText } from '../js/model.js';
 
@@ -37,7 +37,7 @@ for (const f of [file, diff].filter(Boolean)) if (!fs.existsSync(f)) usage('No s
 const [cur, other] = await Promise.all([loadAndCheck(file), diff ? loadAndCheck(diff) : null]);
 const baseline = readBaseline(), sum = summarize(cur.issues, baseline);
 const fresh = other ? newIssues(cur.issues, other.issues, false, readAccept()) : null;   // errors and warnings new in the file
-const dlines = other ? diffRuleLines(diffRules(other.P, cur.P, plainText, { issues: cur.issues, breaks: readBreaks() })) : [];
+const dlines = other ? diffRuleLines(diffRules(other.P, cur.P, plainText, { issues: cur.issues })) : [];
 const pick = list => kind ? list.filter(i => i.kind === kind) : list;
 
 let exp = null;

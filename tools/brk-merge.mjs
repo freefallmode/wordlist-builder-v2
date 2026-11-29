@@ -1,12 +1,12 @@
-// Checks the generated out-N.txt files against in-N.txt / todo-N.txt and merges the valid lines into data/breaks-en.txt.
+// Checks the generated out-N.txt files against in-N.txt / todo-N.txt and writes the valid lines to tools/gen/brk/merged.txt (word=hy-phen),
+// which a library batch applies with addBreakLines (the split points live in the library since v537: P.breaks).
 // node tools/brk-merge.mjs [prefix: in|todo]  (todo-N.txt from tools/brk-tokens.mjs is answered in todo-out-N.txt)   Prints the problems; invalid lines are written to tools/gen/brk/bad.txt for a rerun.
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 const R = p => fileURLToPath(new URL('../' + p, import.meta.url));   // paths from the repository root, whatever the current directory
 const dir = R('tools/gen/brk/'), prefix = process.argv[2] || 'in';
-const file = R('data/breaks-en.txt');
-const have = new Map(fs.existsSync(file) ? fs.readFileSync(file, 'utf8').split(/\r?\n/).filter(Boolean).map(l => [l.slice(0, l.indexOf('=')), l.slice(l.indexOf('=') + 1)]) : []);
-const stale = [...have].filter(([w, h]) => h.replace(/-/g, '') !== w || h.split('-').some(p => !p)); if (stale.length) console.log('existing table lines that do not spell their word (fix by hand): ' + stale.map(([w, h]) => w + '=' + h).join(', '));   // the table is checked as well as the new lines
+const P = JSON.parse(fs.readFileSync(R('data/wordlist-en.project.json'), 'utf8')), have = new Map(Object.entries(P.breaks || {})), fresh = new Map();
+const stale = [...have].filter(([w, h]) => h.replace(/-/g, '') !== w || h.split('-').some(p => !p)); if (stale.length) console.log('existing table lines that do not spell their word (fix in a batch): ' + stale.map(([w, h]) => w + '=' + h).join(', '));   // the table is checked as well as the new lines
 let ok = 0, none = 0, missing = 0, single = 0; const bad = [];
 for (const f of fs.readdirSync(dir).filter(f => new RegExp('^' + prefix + '-\\d+\\.txt$').test(f))) {
   const outF = dir + (prefix === 'in' ? f.replace('in', 'out') : 'todo-out-' + f.replace(/^todo-/, ''));
@@ -26,9 +26,9 @@ for (const f of fs.readdirSync(dir).filter(f => new RegExp('^' + prefix + '-\\d+
       } else i++;
     }
     h = parts.join('-');
-    have.set(w, h); ok++; if (parts.length === 1) none++;
+    fresh.set(w, h); ok++; if (parts.length === 1) none++;
   }
 }
-fs.writeFileSync(file, [...have].sort((a, b) => a[0] < b[0] ? -1 : 1).map(([w, h]) => w + '=' + h).join('\n') + '\n');
+fs.writeFileSync(dir + 'merged.txt', [...fresh].sort((a, b) => a[0] < b[0] ? -1 : 1).map(([w, h]) => w + '=' + h).join('\n') + '\n');
 fs.writeFileSync(dir + 'bad.txt', bad.join('\n') + (bad.length ? '\n' : ''));
-console.log(`merged ${ok} (${none} left unbroken); ${bad.length} rejected (${missing} missing, ${single} repaired single-letter pieces) -> ${dir}bad.txt; table now ${have.size}`);
+console.log(`merged ${ok} (${none} left unbroken); ${bad.length} rejected (${missing} missing, ${single} repaired single-letter pieces) -> ${dir}bad.txt; ${fresh.size} lines in ${dir}merged.txt for a batch (addBreakLines); the library has ${have.size}`);

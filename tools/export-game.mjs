@@ -10,7 +10,6 @@ import { reindex } from '../js/model.js';
 import { buildExport, PRESETS, exportName, lintLine, reportLists } from '../js/export.js';
 import { parseFreq, setFreq } from '../js/freq.js';
 import { caseLint } from '../js/caselint.js';
-import { parseBreaks, setBreaks } from '../js/breaks.js';
 let args = process.argv.slice(2), libArg = null;
 { const i = args.indexOf('--lib'); if (i >= 0) { libArg = args[i + 1]; if (!libArg || libArg.startsWith('--')) { console.error('--lib needs a file'); process.exit(2); } args = args.filter((_, j) => j !== i && j !== i + 1); } }
 const flags = args.filter(a => a.startsWith('--')), pos = args.filter(a => !a.startsWith('--'));
@@ -20,9 +19,7 @@ const preset = pos[0] || 'Word Safari', out = pos[1] || fileURLToPath(new URL('.
 if (!PRESETS[preset]) { console.error('No preset ' + preset + '. Presets: ' + Object.keys(PRESETS).join(', ')); process.exit(2); }
 const P = parseProject(fs.readFileSync(libArg ? path.resolve(libArg) : new URL('../data/wordlist-en.project.json', import.meta.url), 'utf8')); reindex(P);
 setFreq(parseFreq(fs.readFileSync(new URL('../data/freq-en.txt', import.meta.url), 'utf8')));
-const brk = new URL('../data/breaks-en.txt', import.meta.url);
-if (fs.existsSync(brk)) setBreaks(parseBreaks(fs.readFileSync(brk, 'utf8')));
-else console.warn(`Warning: ${fileURLToPath(brk)} not found; the export has no break points.`);
+if (!Object.keys(P.breaks || {}).length) console.warn('Warning: the library has no split points (breaks); the export has none.');   // the split points are in the library since v537
 const { file, report } = buildExport(P, PRESETS[preset]);   // the preset as it is: Word Safari has no Zipf since library v520 (the game's generator g29 does not read it)
 const c = caseLint(P), text = JSON.stringify(file);   // every kind counts
 const show = () => { console.log(`${out}: ${(Buffer.byteLength(text) / 1e6).toFixed(1)} MB, library v${P.lib.version}, ${report.themesOut} themes, ${report.entriesOut} entries`); for (const n of report.notes) console.log(' ', n); for (const l of reportLists(report, PRESETS[preset].minWords ?? P.settings.minWords ?? 4, 20)) { console.log('  ' + l.title + ' (' + l.why + ')'); for (const x of l.lines) console.log('    ' + x); } console.log('  ' + lintLine(c.length)); };

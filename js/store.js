@@ -63,7 +63,9 @@ const packTheme = t => JSON.stringify(normThemeLevels({ ...t }));
 
 export function serializeProject(P) {
   const head = { schema: P.schema, lang: P.lang, lib: P.lib, nextId: P.nextId, settings: P.settings };
-  return '{"project":' + JSON.stringify(head) + ',\n"themes":[\n' + P.themes.map(packTheme).join(',\n') + '\n],\n"entries":[\n' + P.entries.map(packEntry).join(',\n') + '\n]}\n';
+  // breaks (since v537): one word per line, sorted, so a diff shows exactly the words added or changed
+  const bk = Object.keys(P.breaks || {}).sort();
+  return '{"project":' + JSON.stringify(head) + ',\n"themes":[\n' + P.themes.map(packTheme).join(',\n') + '\n],\n"entries":[\n' + P.entries.map(packEntry).join(',\n') + '\n],\n"breaks":{' + (bk.length ? '\n' + bk.map(w => JSON.stringify(w) + ':' + JSON.stringify(P.breaks[w])).join(',\n') + '\n' : '') + '}}\n';
 }
 
 export function parseProject(text) {
@@ -73,6 +75,7 @@ export function parseProject(text) {
   P.settings = Object.assign(newProject().settings, j.project.settings);
   P.themes = j.themes.map(t => normThemeLevels({ ...t }));   // a theme's legacy sensitive: true becomes firstLevel [31, 31, 31] (unless it has a firstLevel) and the field goes; empty level fields go (model.js)
   P.entries = j.entries.map(e => normEntryLevels(Object.assign(entryDefaults(), e)));   // a root's legacy sensitive: true becomes firstLevel [31, 31, 31] (unless it has one); sensitive goes from every entry, aliases included (model.js)
+  P.breaks = j.breaks && typeof j.breaks === 'object' ? j.breaks : {};   // split points (since v537); a file from before has none: the export then writes no break points
   for (const e of P.entries) if ('vulgar' in e) { e.offensive ||= !!e.vulgar; delete e.vulgar; }   // the flag was called vulgar until 2026-11-22 (DESIGN-entries.md 3.8): an older file still loads, and saving writes the new name
   let n = Math.max(P.nextId || 1, 1);
   for (const e of P.entries) if (e.id + 1 > n) n = e.id + 1;   // a loop, not Math.max(...entries): spreading overflows the stack above ~120,000 entries

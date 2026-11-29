@@ -15,7 +15,7 @@ import { offensiveMatch, offensivePiece } from '../js/offensive.js';
 import { buildExport, capLines, reportLists, ENTRY_BITS } from '../js/export.js';
 import { checkContract } from '../tools/export-contract.mjs';
 import { parseFreq, setFreq, zipf, loadFreq, freqLoaded } from '../js/freq.js';
-import { setBreaks, loadBreaks, breaksLoaded } from '../js/breaks.js';
+import { setBreaks, breaksLoaded, validBreak } from '../js/breaks.js';
 import { isFamily, familyPairs, clashGroups } from '../js/family.js';
 import { setKin } from '../js/model.js';
 import { FAMILY_OK } from '../js/family-allow.js';
@@ -371,46 +371,39 @@ test('loadFreq fails on an HTTP error or an empty list and leaves the list unloa
   } finally { globalThis.fetch = realFetch; setFreq(null); }
 });
 
-test('loadBreaks fails on an HTTP error or an empty table; a loaded table puts break points in the export', async () => {
-  const realFetch = globalThis.fetch, reply = (status, body) => async () => new Response(body, { status });
+test('split points live in the library (P.breaks, v537): saved and loaded with it, put in the export, the word itself keeps it whole', () => {
   const P = newProject(); P.themes = parseOutline('fruits\n').themes;
-  for (const w of ['apple', 'pear', 'plum', 'fig', 'grapefruit']) addEntry(P, w, { fam: 1, typ: { fruits: 1 } });
+  for (const w of ['apple', 'pear', 'plum', 'fig', 'grapefruit', 'pineapple']) addEntry(P, w, { fam: 1, typ: { fruits: 1 } });
   reindex(P);
-  const brk = f => f.entries.breaks[f.entries.text.indexOf('grapefruit')];
-  try {
-    setBreaks(new Map());
-    globalThis.fetch = reply(404, 'not found');
-    await assert.rejects(loadBreaks('x'));
-    globalThis.fetch = reply(200, '');
-    await assert.rejects(loadBreaks('x'));
-    assert.equal(breaksLoaded(), false);
-    assert.deepEqual(brk(buildExport(P).file), []);
-    globalThis.fetch = reply(200, 'grapefruit=grape-fruit\n');
-    await loadBreaks('x');
-    assert.equal(breaksLoaded(), true);
-    const { file } = buildExport(P);
-    assert.deepEqual(brk(file), [5]);
-    assert.equal(file.entries.breaks.length, file.entries.text.length);
-    assert.deepEqual(file.themeFields.slice(-3), ['breaks', 'firstLevel', 'mustLevels']);
-  } finally { globalThis.fetch = realFetch; setBreaks(new Map()); }
+  const brk = (f, w) => f.entries.breaks[f.entries.text.indexOf(w)];
+  assert.equal(breaksLoaded(), false);
+  assert.deepEqual(brk(buildExport(P).file, 'grapefruit'), []);
+  P.breaks = { grapefruit: 'grape-fruit', pineapple: 'pineapple' };
+  const Q = parseProject(serializeProject(P)); reindex(Q);
+  assert.deepEqual(Q.breaks, { grapefruit: 'grape-fruit', pineapple: 'pineapple' }, 'round trip through the file');
+  assert.equal(breaksLoaded(), true);
+  const { file } = buildExport(Q);
+  assert.deepEqual(brk(file, 'grapefruit'), [5]);
+  assert.deepEqual(brk(file, 'pineapple'), [], 'kept whole');
+  assert.equal(file.entries.breaks.length, file.entries.text.length);
+  assert.deepEqual(file.themeFields.slice(-3), ['breaks', 'firstLevel', 'mustLevels']);
+  assert.ok(validBreak('grapefruit', 'grape-fruit') && !validBreak('grapefruit', 'grape-fru-it-s') && !validBreak('grapefruit', '-grapefruit'));
+  setBreaks(null);
 });
 
-test('the break table is applied to English libraries only', async () => {
-  const realFetch = globalThis.fetch;
+test('the break table is applied to English libraries only', () => {
   const P = newProject(); P.themes = parseOutline('fruits\n').themes;
   for (const w of ['apple', 'pear', 'plum', 'fig', 'grapefruit']) addEntry(P, w, { fam: 1, typ: { fruits: 1 } });
+  P.breaks = { grapefruit: 'grape-fruit' };
   reindex(P);
   const brk = f => f.entries.breaks[f.entries.text.indexOf('grapefruit')];
-  try {
-    globalThis.fetch = async () => new Response('grapefruit=grape-fruit\n', { status: 200 });
-    await loadBreaks('x');
-    assert.deepEqual(brk(buildExport(P).file), [5]);
-    P.lang = 'fr';
-    const { file } = buildExport(P);
-    assert.deepEqual(brk(file), []);
-    assert.equal(file.entries.breaks.length, file.entries.text.length);
-    assert.deepEqual(file.themeFields.slice(-3), ['breaks', 'firstLevel', 'mustLevels']);
-  } finally { globalThis.fetch = realFetch; setBreaks(new Map()); }
+  assert.deepEqual(brk(buildExport(P).file), [5]);
+  P.lang = 'fr'; reindex(P);
+  const { file } = buildExport(P);
+  assert.deepEqual(brk(file), []);
+  assert.equal(file.entries.breaks.length, file.entries.text.length);
+  assert.deepEqual(file.themeFields.slice(-3), ['breaks', 'firstLevel', 'mustLevels']);
+  setBreaks(null);
 });
 
 test('parseProject works out nextId for 200,000 entries without overflowing the stack', () => {

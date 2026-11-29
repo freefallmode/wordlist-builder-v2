@@ -171,3 +171,11 @@ table.aw tr.alias td.word { padding-left: 8px; }   /* flat list: no indent, alia
 .formmenu.lookup { max-height: 15em; overflow-y: auto; }
 .formmenu.lookup div { padding: .3rem .8rem; }
 .formmenu.lookup .cur { background: rgba(80, 140, 255, .2); font-weight: 400; }
+
+/* Split points (word and theme dialogs, editable since v537) */
+.splits { display: flex; flex-direction: column; gap: 4px; }
+.splitshow { font-family: ui-monospace, monospace; }
+.splitrow { display: flex; align-items: center; gap: 8px; }
+.splitword { min-width: 9em; color: var(--dim); }
+.splitbox { flex: 1; min-width: 0; font-family: ui-monospace, monospace; }
+.splitbox.bad { outline: 2px solid var(--bad); }

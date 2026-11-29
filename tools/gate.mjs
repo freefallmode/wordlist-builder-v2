@@ -46,7 +46,7 @@ const args = process.argv.slice(2);
 // ---------- internal: the Checks counts of a checked-out tree, as JSON (run as a child so it runs beside the other steps) ----------
 if (args[0] === '--checks-json') {
   const R = args[1], baseLib = args[2], imp = f => import(pathToFileURL(path.join(R, f)).href);
-  const { loadAndCheck, newIssues, where, diffRules, diffRuleLines, issueKey, readAccept, readBreaks } = await imp('tools/checks-core.mjs');
+  const { loadAndCheck, newIssues, where, diffRules, diffRuleLines, issueKey, readAccept } = await imp('tools/checks-core.mjs');
   const { plainText } = await imp('js/model.js');
   const cur = await loadAndCheck(path.join(R, LIB), R);
   const counts = {}, msgs = {};
@@ -57,7 +57,7 @@ if (args[0] === '--checks-json') {
   let fresh = null, diff = null, baseErr = null;
   if (baseLib) {
     let base = null; try { base = await loadAndCheck(baseLib, R); } catch (e) { baseErr = e.message; }
-    if (base) { fresh = newIssues(cur.issues, base.issues, false, readAccept(R)).map(i => ({ key: issueKey(i), line: `${i.sev} ${i.kind}: ${i.msg}${where(i) ? ' (' + where(i) + ')' : ''}` })); diff = diffRuleLines(diffRules(base.P, cur.P, plainText, { issues: cur.issues, breaks: readBreaks?.(R) })); }
+    if (base) { fresh = newIssues(cur.issues, base.issues, false, readAccept(R)).map(i => ({ key: issueKey(i), line: `${i.sev} ${i.kind}: ${i.msg}${where(i) ? ' (' + where(i) + ')' : ''}` })); diff = diffRuleLines(diffRules(base.P, cur.P, plainText, { issues: cur.issues })); }
   }
   process.stdout.write(JSON.stringify({ version: cur.version, counts, msgs, fresh, diff, baseErr }));
   process.exit(0);

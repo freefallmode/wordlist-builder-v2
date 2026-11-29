@@ -5,7 +5,7 @@ import { newTheme, slug } from './outline.js';
 import { POS, TYPES, TYPE_HELP, REGIONS, mergeRegions, FAMILIARITY_HELP, TYPICALITY_HELP, IDENT_HELP, ALIAS_KINDS, STATUS, STATUS_HELP, addEntry, entryDefaults, reindex, reindexThemes, indexEntry,
   FLAG_HELP, MODES, SENSITIVE_START, hasFirstLevel, hasMustLevels, pathOf, setKin, moveKin, deleteEntry, deleteTheme, unlinkEntry, linkTarget, moveTheme, isAncestor, uniqueThemeId, sameText, themeStats, dialectOf } from './model.js';
 import { zipf, freqLoaded, loadFreq } from './freq.js';
-import { loadBreaks, breakPoints, breaksLoaded } from './breaks.js';
+import { breakPoints, breaksLoaded, breakOf, validBreak, longWords, setBreaks } from './breaks.js';
 import { validate, SEV_ORDER, themeNameChars } from './validate.js';
 import { caseLint } from './caselint.js';
 import { buildExport, DEFAULT_EXPORT, PRESETS, fixRegion, sizeOf, exportName, lintLine, reportLists, THEME_KINDS } from './export.js';
@@ -55,16 +55,38 @@ function firstLevelBoxes(fl) {
 
 // ---------- theme ----------
 
-// Split points (read-only): where the game may split a word into two halves or wrap it in a balloon; from data/breaks-en.txt, which the export reads.
-// Follows the text input as it is typed. Words and theme names both get them.
+// Split points (editable since v537, Simon 2026-11-29): where the game may split a word into two halves or wrap it in a balloon. They belong to the
+// word, not the entry: the library's table P.breaks maps each long word (8+ letters, lowercase) to its hyphenated form (dis-cov-er; the word itself
+// keeps it whole). One box per long word of the text, following the text as it is typed; a change applies to every entry and theme name with that word.
+// Returns { node, apply }: apply() checks the boxes and writes the changes into P.breaks (throws on a form that does not spell its word).
 function splitsField(P, input, hint) {
-  const view = h('span.splits');
+  const view = h('div.splits'), edits = new Map();
+  const uses = w => { const re = new RegExp(`(^|[^\\p{L}'])${w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}([^\\p{L}']|$)`, 'iu'); let n = 0; for (const e of P.entries) if (re.test(e.text)) n++; for (const t of P.themes) if (re.test(t.name)) n++; return n; };
   const draw = () => {
-    const t = input.value.trim(), bp = P.lang === 'en' && breaksLoaded() ? breakPoints(t) : null;
-    view.textContent = bp === null ? (P.lang === 'en' ? 'The break table did not load.' : 'English only.') : bp.length ? t.split('').map((c, i) => (bp.includes(i) ? '·' : '') + c).join('') : 'None';
+    const t = input.value.trim();
+    if (P.lang !== 'en') { view.replaceChildren(h('span.hint', 'English only.')); return; }
+    const ws = longWords(t);
+    const bp = breakPoints(t);
+    view.replaceChildren(h('div.splitshow', {}, bp.length ? t.split('').map((c, i) => (bp.includes(i) ? '·' : '') + c).join('') : (ws.length ? 'None yet' : 'No word of 8 or more letters')),
+      ...ws.map(w => { const cur = edits.has(w) ? edits.get(w) : (breakOf(w) ?? ''), n = uses(w);
+        const box = h('input.splitbox', { value: cur, placeholder: 'e.g. ' + (w.length > 6 ? w.slice(0, 3) + '-' + w.slice(3) : w) + ' (or the word itself: no split)', 'aria-label': 'Split points of ' + w,
+          oninput: ev => { edits.set(w, ev.target.value.trim().toLowerCase()); box.classList.toggle('bad', !!ev.target.value.trim() && !validBreak(w, ev.target.value.trim().toLowerCase())); } });
+        return h('label.splitrow', {}, h('span.splitword', w), box, h('span.hint', n > 1 ? `used in ${n} entries and theme names` : ''));
+      }));
   };
   input.addEventListener('input', draw); draw();
-  return field('Split points', view, `${hint} (read-only, from data/breaks-en.txt; only words of 8 or more letters are listed there).`);
+  const apply = () => {
+    let changed = 0;
+    for (const w of longWords(input.value.trim())) {
+      if (!edits.has(w)) continue;
+      const v = edits.get(w);
+      if (!v) { if (breakOf(w) !== undefined) throw Error(`Split points of "${w}": write the word itself to keep it whole, or its hyphenated form.`); continue; }
+      if (!validBreak(w, v)) throw Error(`Split points of "${w}": "${v}" does not spell the word (put hyphens between its letters, nothing else).`);
+      if (P.breaks?.[w] !== v) { P.breaks ||= {}; P.breaks[w] = v; setBreaks(P.breaks); changed++; }
+    }
+    return changed;
+  };
+  return { node: field('Split points', view, `${hint}. Hyphens where the word may split (dis-cov-er); the word itself keeps it whole. A change applies to every entry and theme name with that word.`), apply };
 }
 
 export async function editTheme(t, isNew = false) {
@@ -90,9 +112,10 @@ export async function editTheme(t, isNew = false) {
   // Level fields (model.js): First level per game mode (blank = anywhere), with "same for all" copying the easy box; Must appear in levels, comma-separated per mode.
   const flBoxes = firstLevelBoxes(w.firstLevel), ml0 = hasMustLevels(w) ? w.mustLevels : [[], [], []];
   const mlBox = MODES.map((m, i) => h('input.levels', { value: ml0[i].join(', '), placeholder: 'e.g. 5, 12', 'aria-label': 'Must appear in levels, ' + m, style: 'width:9em' }));
+  let splits = null;
   const body = h('div.form', {},
     field('Name', f.name),
-    splitsField(P, f.name, 'Where the game may break the long words of this name across lines'),
+    (splits = splitsField(P, f.name, 'Where the game may break the long words of this name across lines')).node,
     field('Parent theme', parentPick.node, 'Leave empty for a top-level group.'),
     h('div.flags', [...Object.values(boxes), famBox]),
     regionBox(regionBoxes, 'Region-specific', 'Tick the countries the theme is mainly known in (US states, British politics).', w.region.filter(c => !REGIONS.includes(c))),
@@ -116,6 +139,7 @@ export async function editTheme(t, isNew = false) {
       if (!name) throw Error('A theme needs a name.');
       if (themeNameChars(name)) throw Error(`A theme name cannot have ${themeNameChars(name)} (the outline format uses it).`);
       if (P.themes.some(x => x !== t && x.name.toLowerCase() === name.toLowerCase())) throw Error('Another theme already has this name.');
+      splits.apply();   // split points of the name's long words (P.breaks): checked first, so a bad form stops the save
       const pname = parentPick.input.value.trim(), parent = pname ? parentPick.get() : null;
       if (pname && !parent) throw Error('Parent theme not found.');
       if (parent && (parent === t.id || (!isNew && isAncestor(P, t.id, parent)))) throw Error('A theme cannot be inside itself.');
@@ -276,12 +300,13 @@ export async function editEntry(e, { isNew = false, themeId = null } = {}) {
   const revealer = h('div.row', {}, h('button.link', { type: 'button', onclick: () => { revealer.replaceWith(aliasSection); picker.hidden = false; } }, 'Make this an alias of another entry…'));
   const aliasBlock = w.aliasOf ? aliasSection : aliases.length ? aliasesList : revealer;
   const zv = freqLoaded() && w.text ? zipf(w.text) : undefined;
+  const splits = splitsField(P, f.text, 'Where the game may split this word into two halves or wrap it in a balloon');
 
   const body = h('div.form', {},
     h('div.two', {}, field('Text (as written, with capitals)', f.text), field('Meaning/context', f.gloss)),
     h('div.two', {}, field('Part of speech', f.pos), field('Type', f.type)),
     h('div.two', {}, field('Familiarity (the word itself)', f.fam, zv === undefined ? '' : zv === null ? 'Not in the frequency list.' : `Zipf frequency ${zv.toFixed(1)} (4+ common, 3 uncommon, 2 rare).`), field('Status', f.status)),
-    splitsField(P, f.text, 'Where the game may split this word into two halves or wrap it in a balloon'),
+    splits.node,
     h('div.flags', Object.values(boxes)),
     regionBox(regionBoxes, 'Region-specific', 'Tick the countries the word is mainly known in (lorry, pavement).', w.region.filter(c => !REGIONS.includes(c))),
     h('div.hint.flaghelp', {}, ['adult', 'offensive', 'tm'].map(k => h('div', {}, FLAG_HELP[k]))),
@@ -310,6 +335,7 @@ export async function editEntry(e, { isNew = false, themeId = null } = {}) {
     if (aliasOf && aliasOf === e.id) throw Error('An entry cannot be an alias of itself.');
     if (aliasOf && Object.keys(w.typ).length) throw Error('An alias holds no links of its own: unlink it from its themes (✕) and link the root instead.');
     if (aliasOf && e.id && P.entries.some(a => a.aliasOf === e.id)) throw Error('This entry has aliases of its own; move them first.');
+    splits.apply();   // split points of the text's long words (P.breaks): checked before the entry changes, so a bad form stops the save
     Object.assign(w, { text, gloss, pos: f.pos.value, type: f.type.value, fam: +f.fam.value, status: f.status.value, note: f.note.value.trim(), aliasOf,
       aliasKind: aliasOf ? (f.kind.value || 'synonym') : '' });
     for (const k of Object.keys(flags)) w[k] = boxes[k].querySelector('input').checked;
@@ -498,7 +524,7 @@ export async function showExport() {
   let last = null;
   const run = async (unsaved = false) => {
     reindex(P);
-    let brkErr = null; if (P.lang === 'en') try { await loadBreaks(); } catch (e) { brkErr = e instanceof TypeError ? 'could not fetch it; serve the folder over http' : e.message; }   // the table is English-only: other languages are not fetched for and get no break points
+    const brkErr = P.lang === 'en' && !breaksLoaded() ? 'the library has no split points' : null;   // the split points are in the library (P.breaks, since v537); English only
     let frqErr = null; if (o.zipf && P.lang === 'en' && !freqLoaded()) try { await loadFreq(); } catch (e) { frqErr = e instanceof TypeError ? 'could not fetch it; serve the folder over http' : e.message; }   // the Zipf column is zeros without the list
     last = buildExport(P, o);
     if (unsaved) last.file.lib.unsaved = true;   // the library has edits no project file holds: this export's version is not a saved version (GAME-CONTRACT.md, DESIGN.md 8.6)
@@ -507,7 +533,7 @@ export async function showExport() {
     const r = last.report;
     info.replaceChildren(...[h('p', {}, `${plural(r.entriesOut, 'entry')} of ${r.entriesIn.toLocaleString()} · ${plural(r.themesOut, 'theme')} of ${r.themesIn.toLocaleString()}`),
       h('p', {}, `Size ${fmtBytes(s.raw)}${s.gz ? ' · gzipped ' + fmtBytes(s.gz) : ''}`),
-      brkErr && h('p.hint', `Break table did not load (${brkErr}): this file has no break points, so the game will not hyphenate long words.`),
+      brkErr && h('p.hint', `No split points (${brkErr}): this file has no break points, so the game will not hyphenate long words.`),
       frqErr && h('p.hint', `Frequency list did not load (${frqErr}): the Zipf column of this file is all zeros.`),
       r.droppedThin.length > 0 && h('p.hint', `${r.droppedThin.length} themes left out for having fewer than ${o.minWords} words after filtering.`),
       ...reportLists(r, o.minWords).map(l => h('details', {}, h('summary', {}, l.title), h('p.hint', {}, l.why), h('ul.hint', {}, l.lines.map(x => h('li', {}, x))))),
