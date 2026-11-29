@@ -1,0 +1,68 @@
+Library batch v534: four fixes: pantyhose, Everest Marathon, cruise lines, film festivals (Simon)
+1. part 1
+  out of dance: pantyhose 24422: hosiery, not a dance word (Simon, v534: fix) (I40: one style per theme) (stays in underwear, dance_studio_words, socks_and_hosiery, things_that_come_in_pairs, pairs_you_wear, things_with_legs, things_that_run)
+  new entry: Everest Marathon 70267 noun, proper, familiarity 4: the mountain stood in for the race: the Everest Marathon is its own entry (Simon, v534: fix) (I40: one style per theme)
+  linked: Everest Marathon 70267 in famous_marathons (typicality 5, shown "Everest"): the mountain stood in for the race: the Everest Marathon is its own entry (Simon, v534: fix) (I40: one style per theme)
+  out of famous_marathons: Mount Everest 6757: wrong sense: Everest Marathon 70267 takes the link (stays in exploration, famous_mountains, huge_things, mountains, mountaineering_words, himalayan_peaks, seven_summits, things_you_climb)
+  text: Oceania 59362 -> "Oceania Cruises": the line's name includes Cruises, like Princess Cruises (Simon, v534: fix) (I40: one style per theme)
+  Oceania Cruises 59362 in cruise_lines: shown null -> "Oceania": shown as before ("Oceania")
+  text: Saga 59370 -> "Saga Cruises": the line's name includes Cruises (Simon, v534: fix) (I40: one style per theme)
+  Saga Cruises 59370 in cruise_lines: shown null -> "Saga": shown as before ("Saga")
+  text: Windstar 59367 -> "Windstar Cruises": the line's name includes Cruises (Simon, v534: fix) (I40: one style per theme)
+  Windstar Cruises 59367 in cruise_lines: shown null -> "Windstar": shown as before ("Windstar")
+  text: Marella 59374 -> "Marella Cruises": the line's name includes Cruises (Simon, v534: fix) (I40: one style per theme)
+  Marella Cruises 59374 in cruise_lines: shown null -> "Marella": shown as before ("Marella")
+  text: AIDA 59372 -> "AIDA Cruises": the line's name includes Cruises (Simon, v534: fix) (I40: one style per theme)
+  AIDA Cruises 59372 in cruise_lines: shown null -> "AIDA": shown as before ("AIDA")
+  text: Celestyal 59378 -> "Celestyal Cruises": the line's name includes Cruises (Simon, v534: fix) (I40: one style per theme)
+  Celestyal Cruises 59378 in cruise_lines: shown null -> "Celestyal": shown as before ("Celestyal")
+  text: Hapag-Lloyd 59373 -> "Hapag-Lloyd Cruises": the line's name includes Cruises (Simon, v534: fix) (I40: one style per theme)
+  Hapag-Lloyd Cruises 59373 in cruise_lines: shown null -> "Hapag-Lloyd": shown as before ("Hapag-Lloyd")
+  text: Silversea 59360 -> "Silversea Cruises": the line's name includes Cruises (Simon, v534: fix) (I40: one style per theme)
+  Silversea Cruises 59360 in cruise_lines: shown null -> "Silversea": shown as before ("Silversea")
+  text: Seabourn 59361 -> "Seabourn Cruise Line": the line's name includes Cruise Line (Simon, v534: fix) (I40: one style per theme)
+  Seabourn Cruise Line 59361 in cruise_lines: shown null -> "Seabourn": shown as before ("Seabourn")
+  text: Fred. Olsen 59371 -> "Fred. Olsen Cruise Lines": the line's name includes Cruise Lines (Simon, v534: fix) (I40: one style per theme)
+  Fred. Olsen Cruise Lines 59371 in cruise_lines: shown null -> "Fred. Olsen": shown as before ("Fred. Olsen")
+  Rotterdam 35830: gloss "" -> "city": the film festival entry now shares its text
+  Palm Springs 68647: gloss "" -> "city": the film festival entry now shares its text
+  text: Venice Film Fest 12787 -> "Venice": "Film Fest" is not the real name; bare like Cannes, Sundance and Tribeca, the theme's style (Simon, v534: fix) (I40: one style per theme)
+  Venice 12787: gloss "" -> "film festival": "Film Fest" is not the real name; bare like Cannes, Sundance and Tribeca, the theme's style (Simon, v534: fix) (I40: one style per theme)
+  Venice 12787 in film_festivals: shown "Venice" -> null: shown as before ("Venice Film Fest")
+  text: Palm Springs Fest 12794 -> "Palm Springs": bare like the other festivals (Simon, v534: fix) (I40: one style per theme)
+  Palm Springs 12794: gloss "" -> "film festival": bare like the other festivals (Simon, v534: fix) (I40: one style per theme)
+  text: Rotterdam Fest 12795 -> "Rotterdam": bare like the other festivals (Simon, v534: fix) (I40: one style per theme)
+  Rotterdam 12795: gloss "" -> "film festival": bare like the other festivals (Simon, v534: fix) (I40: one style per theme)
+  text: Edinburgh Film Fest 12796 -> "Edinburgh": bare like the other festivals; Edinburgh Film Festival is over 20 letters (Simon, v534: fix) (I40: one style per theme)
+  Edinburgh 12796: gloss "" -> "film festival": bare like the other festivals; Edinburgh Film Festival is over 20 letters (Simon, v534: fix) (I40: one style per theme)
+  Edinburgh 12796 in film_festivals: shown "Edinburgh" -> null: shown as before ("Edinburgh Film Fest")
+  text: Sheffield Doc Fest 12797 -> "Sheffield DocFest": its real name (Simon, v534: fix) (I40: one style per theme)
+5. follow-ups
+Difficulty spread and gap of the themes touched (usable words; band 1-2 easy, 3 middle, 4-5 hard; gap = 4th-easiest band - theme difficulty), before -> after:
+  cruise_lines: "cruise lines" pop 3 ident 3: 32 words, easy/middle/hard 3/9/20, theme difficulty 3, 4th-easiest band 3, gap 0.0 -> "cruise lines" pop 3 ident 3: 32 words, easy/middle/hard 3/9/20, theme difficulty 3, 4th-easiest band 3, gap 0.0
+  dance: "dance" pop 1 ident 1: 60 words, easy/middle/hard 23/21/16, theme difficulty 1, 4th-easiest band 1, gap 0.0 -> "dance" pop 1 ident 1: 59 words, easy/middle/hard 23/20/16, theme difficulty 1, 4th-easiest band 1, gap 0.0
+  famous_marathons: "famous marathons" pop 3 ident 3: 26 words, easy/middle/hard 4/5/17, theme difficulty 3, 4th-easiest band 2, gap -1.0 -> "famous marathons" pop 3 ident 3: 26 words, easy/middle/hard 4/5/17, theme difficulty 3, 4th-easiest band 2, gap -1.0
+  film_festivals: "film festivals" pop 5 ident 2: 30 words, easy/middle/hard 2/4/24, theme difficulty 3, 4th-easiest band 3, gap 0.0 -> "film festivals" pop 5 ident 2: 30 words, easy/middle/hard 2/4/24, theme difficulty 3, 4th-easiest band 3, gap 0.0
+First synonym aliases harder than root familiarity + 1: 9 -> 9: Big Ben 2314 f1 / Elizabeth Tower 2315 f4, garbage truck 3113 f1 / dustcart 3115 f4, notebook 4504 f1 / jotter 4506 f4, handbag 4957 f1 / pocketbook 4959 f4, peanut 17350 f1 / monkey nut 17369 f3, cell membrane 68617 f2 / plasma membrane 40904 f4, bad breath 68964 f1 / halitosis 62959 f3, egg white 64688 f1 / albumen 63421 f4, learner's permit 68680 f2 / provisional license 68691 f4
+Entries left in no theme (kept in the library, not exported) 0: none
+Entries added 1: Everest Marathon 70267
+Entries deleted 0: none
+library changes 52; entries changed 20; status set to rev 15; themes deleted 0; entries merged 0
+Checks: changed kinds: none
+Checks after (errors and warnings): head-word-mix 43, rating-vs-zipf 167, region-root-equiv 17
+Export contract (Word Safari export): no change; after: contract-dup-root 169, contract-root-region 1444
+Committed family export equals the in-memory export of the library before the changes: yes
+Theme rows 3344 -> 3344; gone none; new none; theme indexes shift: none
+Theme rows whose fields changed (parent compared by id): 1: dance (index 2130 -> 2130: counts [7,16,22,13,6] -> [7,16,21,13,6])
+Entry rows 62581 -> 62582; first row whose entry changed: 62581 (Everest Marathon 70267, was undefined); rows that moved: 0; added Everest Marathon 70267 (row 62581); removed none
+root -> alias rows 0: none; alias -> root rows 0: none
+Rows whose flags changed: 0
+Links 102805 -> 102804; rows whose link count changed: 2
+Link-index shifts: from row 6549 (Lost City of Z 6758) on, link positions move
+Rows whose text changed: Venice 12787 (was "Venice Film Fest"), Palm Springs 12794 (was "Palm Springs Fest"), Rotterdam 12795 (was "Rotterdam Fest"), Edinburgh 12796 (was "Edinburgh Film Fest"), Sheffield DocFest 12797 (was "Sheffield Doc Fest"), Silversea Cruises 59360 (was "Silversea"), Seabourn Cruise Line 59361 (was "Seabourn"), Oceania Cruises 59362 (was "Oceania"), Windstar Cruises 59367 (was "Windstar"), Saga Cruises 59370 (was "Saga"), Fred. Olsen Cruise Lines 59371 (was "Fred. Olsen"), AIDA Cruises 59372 (was "AIDA"), Hapag-Lloyd Cruises 59373 (was "Hapag-Lloyd"), Marella Cruises 59374 (was "Marella"), Celestyal Cruises 59378 (was "Celestyal")
+New characters in the export (list them in the notice: the game font needs them): none
+Root links by theme + shown text + row: gone 5, new 4, rating changed 0
+  gone (other than the deleted themes): famous_marathons: "Everest" (6757), film_festivals: "Palm Springs Fest" (12794), film_festivals: "Rotterdam Fest" (12795), film_festivals: "Sheffield Doc Fest" (12797), dance: "pantyhose" (24422)
+  new: film_festivals: "Palm Springs" (12794), film_festivals: "Rotterdam" (12795), film_festivals: "Sheffield DocFest" (12797), famous_marathons: "Everest" (70267)
+  rating: none
+new issues: none

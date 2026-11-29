@@ -1,0 +1,7 @@
+GAME NOTICE (draft: send to `_WS_` only on Simon's word)
+Library v534 (Simon, 2026-11-29: "fix"): four oddities seen in v533. Net effect against v533:
+- dance: pantyhose leaves the theme (it stays in its hosiery and other themes).
+- famous_marathons: a new entry "Everest Marathon" (shown "Everest") takes the place of Mount Everest, which stays in its mountain themes. Entry rows 62581 -> 62582 (appended at row 62581); no row moves.
+- cruise_lines: lines whose name includes Cruises or Cruise Line(s) become that full name, shown as before: Oceania, Saga, Windstar, Marella, AIDA, Celestyal, Hapag-Lloyd, Silversea Cruises; Seabourn Cruise Line; Fred. Olsen Cruise Lines. Names without it stay (Cunard, Royal Caribbean, Holland America, Viking).
+- film_festivals: the "... Fest" entries become bare like Cannes and Sundance: Venice, Palm Springs, Rotterdam, Edinburgh (glossed film festival); Sheffield DocFest gets its real name.
+- Links 102805 -> 102804; link positions move from row 6549. Theme rows unchanged. New characters: none.
