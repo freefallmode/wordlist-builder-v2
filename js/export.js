@@ -2,7 +2,7 @@
 //
 // Filters are applied per link (entry in theme), because a flag can come from the entry or from the theme it sits in.
 // For adult, trademark and offensive a link is flagged when the entry OR the theme has the flag (theme flags are the theme's own, not inherited, since v516).
-// The `sensitive` option (the flag became firstLevel on 2026-11-27): a link is flagged when its word (its root) or its theme has firstLevel 31 or later in every mode.
+// No filter on first levels (Simon, 2026-11-29: the old sensitive filter, later 'held back to level 31', was removed): the game holds words and themes back by their firstLevel itself.
 // Offensive words and themes are left out unless the options include them (DESIGN-entries.md 3.8: the toggle is off by default).
 // Each filter is 'include' (ignore the flag) or 'exclude' (drop flagged links); 'only' still works in the code but the screen no longer offers it.
 // Entries longer than `maxEntryWords` words are dropped (0 = no limit). Entries left with no link are dropped; themes left with fewer than `minWords` distinct words are dropped; the report says how many.
@@ -13,7 +13,7 @@ import { breakPoints } from './breaks.js';
 import { clashGroups } from './family.js';
 
 export const DEFAULT_EXPORT = {
-  adult: 'include', sensitive: 'include', tm: 'include', offensive: 'exclude', lang: 'include',
+  adult: 'include', tm: 'include', offensive: 'exclude', lang: 'include',
   region: { mode: 'all', codes: [...REGIONS], v: 2 }, // 'all' | 'exclude'; codes = the regions the setting applies to (none ticked = nothing is left out)
   synonyms: true, spellings: true,                  // include aliases of each kind
   zipf: false, gloss: false, notes: false,
@@ -83,7 +83,7 @@ export function buildExport(P, opt0 = {}) {
     for (const tid of linkIds(P, e)) {
       if (!okTheme.get(tid)) continue;
       const f = eff(P, tid);
-      if (!pass(o.adult, e.adult || f.adult) || !pass(o.sensitive, lateLevels(entryFirstLevel(P, e)) || lateLevels(ix.theme.get(tid).firstLevel)) || !pass(o.tm, e.tm || f.tm) || !pass(o.offensive, e.offensive || f.offensive)) continue;
+      if (!pass(o.adult, e.adult || f.adult) || !pass(o.tm, e.tm || f.tm) || !pass(o.offensive, e.offensive || f.offensive)) continue;
       // A theme may show the entry under a shorter text (show) or as one of its forms (use); that text and its part of speech travel with the link.
       const sh = shownFor(P, e, tid);
       const r = Math.max(difficultyBand(P, e, tid), sh && sh.fam || 0);

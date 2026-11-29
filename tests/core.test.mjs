@@ -1442,12 +1442,9 @@ test('levels: the export writes firstLevel and mustLevels after the fixed theme 
   assert.equal(col('trees', 'mustLevels'), null);
   assert.deepEqual([col('things', 'firstLevel'), col('things', 'mustLevels')], [null, null]);   // a group row
   assert.ok(!(row('fruits')[3] & 2)); assert.ok(!(row('trees')[3] & 2));   // bit 2 is no longer written (v519): the game reads firstLevel
-  // The sensitive filter: a link whose word or theme has firstLevel 31+ in every mode. fruits has [31, 31, 40]: all its links go; trees ([null, 31, 31]) stays.
+  // No first-level filter since 2026-11-29 (Simon: "we don't need it"): an old preset's sensitive: 'exclude' leaves held-back words in; the game holds them back itself.
   const ex = buildExport(P, { sensitive: 'exclude', minWords: 1 }).file;
-  assert.ok(!ex.entries.text.includes('kiwi') && !ex.entries.text.includes('apple') && ex.entries.text.includes('oak'));
-  fr.firstLevel = [30, 31, 31];
-  const ex2 = buildExport(P, { sensitive: 'exclude' }).file;
-  assert.ok(!ex2.entries.text.includes('kiwi') && ex2.entries.text.includes('apple'));   // the word's own firstLevel
+  assert.ok(ex.entries.text.includes('kiwi') && ex.entries.text.includes('apple') && ex.entries.text.includes('oak'));
   // The note column, when asked for, comes after them.
   assert.deepEqual(buildExport(P, { notes: true }).file.themeFields.slice(-3), ['firstLevel', 'mustLevels', 'note']);
 });

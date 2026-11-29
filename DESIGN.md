@@ -166,7 +166,7 @@ The export is the only thing the Word Safari game reads from this project (the f
 
 | key | default | meaning |
 |---|---|---|
-| `adult`, `sensitive`, `tm` | `include` | `include` or `exclude` (`only` still works in code, the screen does not offer it). Judged per link: adult and tm are flagged when the entry or the theme has the flag; sensitive (the flag became firstLevel on 2026-11-27) when the word's root or the theme has firstLevel 31 or later in all three modes. |
+| `adult`, `tm` | `include` | `include` or `exclude` (`only` still works in code, the screen does not offer it). Judged per link: flagged when the entry or the theme has the flag. There is no filter on first levels (the old `sensitive` option, later "held back to level 31", was removed on 2026-11-29: the game holds words and themes back by their firstLevel itself; an old preset's `sensitive` is ignored). |
 | `offensive` | `exclude` | entry or theme (its own flag); off by default (DESIGN-entries.md 3.8). An options object with the old key `vulgar` still works. |
 | `lang` | `include` | the theme's language-specific flag only. |
 | `region` | `{mode:'all', codes:[9 codes], v:2}` | `mode` `all` keeps everything; `exclude` drops themes whose regions, and entries whose **root's** regions, meet `codes` (an alias follows its root; its own tag is ignored here but still written). Presets without `v: 2` used `[]` for every region and are converted on read. |
