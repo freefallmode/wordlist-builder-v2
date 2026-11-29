@@ -1210,7 +1210,7 @@ test('diff rules: an added or changed entry needs status rev; an accented root t
   for (const e of base.entries) e.status = 'rev'; old.status = 'gen';
   reindex(base);
   const next = parseProject(serializeProject(base)); reindex(next);
-  assert.deepEqual(diffRules(base, next, plainText), { notRev: [], lostPlain: [] });
+  assert.deepEqual(diffRules(base, next, plainText), { notRev: [], lostPlain: [], kinOpen: [], noBreak: [] });
   next.entries.find(e => e.text === 'apple').fam = 2;                                  // changed, still rev: fine
   next.entries.find(e => e.text === 'pear').fam = 3; next.entries.find(e => e.text === 'pear').status = 'gen';
   addEntry(next, 'mango', { fam: 1, typ: { fruits: 2 }, status: 'gen' });
@@ -1221,6 +1221,21 @@ test('diff rules: an added or changed entry needs status rev; an accented root t
   assert.deepEqual(d.notRev.map(x => [x.text, x.how]), [['pear', 'changed'], ['mango', 'added']]);
   assert.deepEqual(d.lostPlain.map(x => x.text), ['jalapeño', 'piñata']);
   assert.equal(diffRuleLines(d).length, 4);
+});
+
+test('diff rules: a new root needs its family-kin pairs judged and a break line for each word of 8+ letters (Simon, 2026-11-29)', async () => {
+  const { diffRules } = await import('../tools/checks-core.mjs');
+  const { plainText } = await import('../js/model.js');
+  const base = contractProject(); for (const e of base.entries) e.status = 'rev'; reindex(base);
+  const next = parseProject(serializeProject(base)); reindex(next);
+  const ne = addEntry(next, 'peachiness', { fam: 3, typ: { citrus: 3 }, status: 'rev' }); reindex(next);
+  const old = next.entries.find(e => e.text === 'apple');
+  const issues = [{ sev: 'info', kind: 'family-kin', msg: 'x', entryId: old.id, otherId: ne.id }, { sev: 'info', kind: 'family-kin', msg: 'y', entryId: old.id, otherId: old.id + 100000 }];
+  let d = diffRules(base, next, plainText, { issues, breaks: new Set() });
+  assert.deepEqual(d.kinOpen.map(x => x.id), [ne.id], 'only the pair with the new root');
+  assert.deepEqual(d.noBreak.map(x => x.word), ['peachiness']);
+  d = diffRules(base, next, plainText, { issues: [], breaks: new Set(['peachiness']) });
+  assert.deepEqual([d.kinOpen.length, d.noBreak.length], [0, 0]);
 });
 
 test('gate identity, accept list and approvals: a swap within the count is new; raised counts and added keys are reported', async () => {

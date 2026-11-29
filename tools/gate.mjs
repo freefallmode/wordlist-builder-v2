@@ -24,7 +24,8 @@
 //   h. The export contract (tools/export-contract.mjs, GAME-CONTRACT.md) on the fresh export of step c: 0 errors; each warning kind at most its
 //      count in the "contract" section of tools/checks-baseline.json. Contract info (contract-root-region) is reported, not gated.
 //   i. On the diff against the base library: every entry added or changed has status "rev", and no accented root the change touched is left
-//      without its plain spelling alias (rule 8) (checks-core.mjs diffRules).
+//      without its plain spelling alias (rule 8); every root the change adds or retexts has its family-kin pairs judged (kin set or allow-listed)
+//      and a break line for each word of 8+ letters (Simon, 2026-11-29) (checks-core.mjs diffRules).
 //   j. Approvals, WARN only: a count raised in tools/checks-baseline.json, an "accept" key added, or a key added to an allow list
 //      (js/family-allow.js, js/caselint-allow.js, LOWER_OK in js/caselint-words.js, js/sense-allow.js, js/theme-twin-allow.js, js/offensive-allow.js, OFFENSIVE_WORDS in js/offensive-words.js) against the base
 //      is printed as "!! needs Simon's approval".
@@ -45,7 +46,7 @@ const args = process.argv.slice(2);
 // ---------- internal: the Checks counts of a checked-out tree, as JSON (run as a child so it runs beside the other steps) ----------
 if (args[0] === '--checks-json') {
   const R = args[1], baseLib = args[2], imp = f => import(pathToFileURL(path.join(R, f)).href);
-  const { loadAndCheck, newIssues, where, diffRules, diffRuleLines, issueKey, readAccept } = await imp('tools/checks-core.mjs');
+  const { loadAndCheck, newIssues, where, diffRules, diffRuleLines, issueKey, readAccept, readBreaks } = await imp('tools/checks-core.mjs');
   const { plainText } = await imp('js/model.js');
   const cur = await loadAndCheck(path.join(R, LIB), R);
   const counts = {}, msgs = {};
@@ -56,7 +57,7 @@ if (args[0] === '--checks-json') {
   let fresh = null, diff = null, baseErr = null;
   if (baseLib) {
     let base = null; try { base = await loadAndCheck(baseLib, R); } catch (e) { baseErr = e.message; }
-    if (base) { fresh = newIssues(cur.issues, base.issues, false, readAccept(R)).map(i => ({ key: issueKey(i), line: `${i.sev} ${i.kind}: ${i.msg}${where(i) ? ' (' + where(i) + ')' : ''}` })); diff = diffRuleLines(diffRules(base.P, cur.P, plainText)); }
+    if (base) { fresh = newIssues(cur.issues, base.issues, false, readAccept(R)).map(i => ({ key: issueKey(i), line: `${i.sev} ${i.kind}: ${i.msg}${where(i) ? ' (' + where(i) + ')' : ''}` })); diff = diffRuleLines(diffRules(base.P, cur.P, plainText, { issues: cur.issues, breaks: readBreaks?.(R) })); }
   }
   process.stdout.write(JSON.stringify({ version: cur.version, counts, msgs, fresh, diff, baseErr }));
   process.exit(0);
@@ -153,13 +154,13 @@ try {
   let baseLibFile = null;
   if (baseBlobB) { baseLibFile = path.join(OUTS, 'base-lib.json'); fs.writeFileSync(baseLibFile, git(['cat-file', 'blob', baseBlobB], { encoding: 'buffer' })); }
   const stepB = node(fileURLToPath(import.meta.url), '--checks-json', T, ...(baseLibFile ? [baseLibFile] : [])).then(r => {
-    const I = 'i', iName = 'changed entries have status rev; accented roots keep their plain alias (rule 8)';
+    const I = 'i', iName = 'changed entries have status rev; accented roots keep their plain alias (rule 8); new roots have kin judged and break lines';
     if (r.code !== 0) { result(I, iName, 'FAIL', r.ms, 'the Checks did not run (see b)'); return result('b', 'Checks', 'FAIL', r.ms, 'the Checks did not run:\n' + tail(r.out)); }
     const { counts, msgs, fresh, diff, baseErr } = JSON.parse(r.out), bad = [], below = [];
     // i. rules of record on the diff (tools/checks-core.mjs diffRules)
     if (!baseLibFile) result(I, iName, 'SKIP', r.ms, 'no library in the base');
     else if (!diff) result(I, iName, 'FAIL', r.ms, 'the base library could not be loaded: ' + baseErr);
-    else result(I, iName, diff.length ? 'FAIL' : 'PASS', r.ms, diff.length ? diff.length + ' problem' + (diff.length === 1 ? '' : 's') + ':\n      - ' + diff.slice(0, 15).join('\n      - ') + (diff.length > 15 ? '\n      .. and ' + (diff.length - 15) + ' more' : '') + '\n      The batch sets status "rev" on every entry it adds or changes, and keeps the plain spelling alias of an accented root.' : 'none');
+    else result(I, iName, diff.length ? 'FAIL' : 'PASS', r.ms, diff.length ? diff.length + ' problem' + (diff.length === 1 ? '' : 's') + ':\n      - ' + diff.slice(0, 15).join('\n      - ') + (diff.length > 15 ? '\n      .. and ' + (diff.length - 15) + ' more' : '') + '\n      The batch sets status "rev" on every entry it adds or changes, keeps the plain spelling alias of an accented root, sets kin (or allow-lists the pair) for each new root\'s word family, and adds break lines for its long words.' : 'none');
     let bl; try { bl = JSON.parse(fs.readFileSync(path.join(T, BASELINE), 'utf8')).warn; } catch (e) { return result('b', 'Checks', 'FAIL', r.ms, `${BASELINE} missing or unreadable: ${e.message}`); }
     const errs = Object.entries(counts).filter(([k]) => k.startsWith('error:'));
     for (const [k, n] of errs) bad.push(`error ${k.slice(6)}: ${n}\n${(msgs[k] || []).map(m => '        ' + m).join('\n')}`);

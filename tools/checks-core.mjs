@@ -53,10 +53,24 @@ export const where = i => [i.themeId != null ? 'theme ' + i.themeId : '', i.entr
 // rev:   every entry added or changed against the base has status "rev" (CLAUDE.md "Changing the library" 3; ISSUES I11).
 // plain: rule 8 (LIBRARY-RULES.md): a root with diacritics keeps its plain spelling as an alias. Checked on the roots the change touched (new,
 //        text changed, or that had the plain alias in the base), so the known older gaps (tools/gen/plaincheck.mjs) do not block.
-// Returns { notRev: [{ id, text, status, how }], lostPlain: [{ id, text, plain }] }.
+// kin:   (Simon, 2026-11-29) a root the change adds or retexts that the family-kin check pairs with another root is judged: kin set, or the pair
+//        on js/family-allow.js (LIBRARY-RULES section 3, step 13). Needs next's issues (opt.issues).
+// break: (Simon, 2026-11-29) every word of 8 or more letters in a root the change adds or retexts has a line in data/breaks-en.txt
+//        (LIBRARY-RULES section 3, step 15); a word kept whole has a line with no hyphen (deadline=deadline). Needs the table (opt.breaks).
+// Returns { notRev: [{ id, text, status, how }], lostPlain: [{ id, text, plain }], kinOpen: [{ id, text, other }], noBreak: [{ id, text, word }] }.
 const canon = v => Array.isArray(v) ? '[' + v.map(canon).join(',') + ']' : v && typeof v === 'object' ? '{' + Object.keys(v).sort().map(k => JSON.stringify(k) + ':' + canon(v[k])).join(',') + '}' : JSON.stringify(v);
-export function diffRules(base, next, plainText) {
-  const old = new Map(base.entries.map(e => [e.id, e])), notRev = [], lostPlain = [];
+const WORD = /\p{L}[\p{L}']*\p{L}|\p{L}/gu;   // as js/breaks.js
+export const readBreaks = (root = HERE) => { const f = path.join(root, 'data/breaks-en.txt'); return fs.existsSync(f) ? new Set(fs.readFileSync(f, 'utf8').split(/\r?\n/).map(l => l.slice(0, l.indexOf('='))).filter(Boolean)) : null; };
+export function diffRules(base, next, plainText, opt = {}) {
+  const old = new Map(base.entries.map(e => [e.id, e])), notRev = [], lostPlain = [], kinOpen = [], noBreak = [];
+  const fresh = new Set(next.entries.filter(e => !e.aliasOf && Object.keys(e.typ || {}).length && (!old.get(e.id) || old.get(e.id).text !== e.text || old.get(e.id).aliasOf)).map(e => e.id));
+  const byId = new Map(next.entries.map(e => [e.id, e]));
+  for (const i of opt.issues || []) if (i.kind === 'family-kin' && (fresh.has(i.entryId) || fresh.has(i.otherId))) {
+    const [a, b] = fresh.has(i.entryId) ? [i.entryId, i.otherId] : [i.otherId, i.entryId];
+    kinOpen.push({ id: a, text: byId.get(a)?.text, other: `${byId.get(b)?.text} ${b}` });
+  }
+  if (opt.breaks) for (const id of fresh) { const e = byId.get(id);
+    for (const m of e.text.matchAll(WORD)) { const w = m[0].toLowerCase(); if (w.replace(/'/g, '').length >= 8 && !opt.breaks.has(w)) noBreak.push({ id, text: e.text, word: w }); } }
   const aliasTexts = P => { const m = new Map(); for (const e of P.entries) if (e.aliasOf) { if (!m.has(e.aliasOf)) m.set(e.aliasOf, new Set()); m.get(e.aliasOf).add(e.text.toLowerCase()); } return m; };
   const hasPlain = (m, e) => m.get(e.id)?.has(plainText(e.text).toLowerCase());
   const am = aliasTexts(next), ao = aliasTexts(base);
@@ -66,11 +80,13 @@ export function diffRules(base, next, plainText) {
     if (e.aliasOf || plainText(e.text) === e.text || hasPlain(am, e)) continue;
     if (!o || o.text !== e.text || o.aliasOf || hasPlain(ao, o)) lostPlain.push({ id: e.id, text: e.text, plain: plainText(e.text) });
   }
-  return { notRev, lostPlain };
+  return { notRev, lostPlain, kinOpen, noBreak };
 }
 export const diffRuleLines = d => [
   ...d.notRev.map(x => `entry ${x.id} "${x.text}" was ${x.how} but has status "${x.status}": every entry a batch adds or changes gets "rev"`),
-  ...d.lostPlain.map(x => `root ${x.id} "${x.text}" has diacritics but no plain spelling alias "${x.plain}" (rule 8)`)];
+  ...d.lostPlain.map(x => `root ${x.id} "${x.text}" has diacritics but no plain spelling alias "${x.plain}" (rule 8)`),
+  ...(d.kinOpen || []).map(x => `new root ${x.id} "${x.text}" and ${x.other} look like one word family (family-kin): set kin, or add the pair to js/family-allow.js (LIBRARY-RULES 3, step 13)`),
+  ...(d.noBreak || []).map(x => `new root ${x.id} "${x.text}": the word "${x.word}" (8+ letters) has no line in data/breaks-en.txt (LIBRARY-RULES 3, step 15; word=word keeps it whole)`)];
 
 // ----- approvals: a baseline count raised or an allow-list key added needs Simon's approval (gate step j) -----
 // Baselines: every section of tools/checks-baseline.json that maps kinds to counts (warn, contract). Allow lists: the Sets below.

@@ -43,9 +43,9 @@ Never hand-edit `data/*.json`. `data/breaks-en.txt` is written only by `tools/br
 10. **Typicality per link** for this theme (section 4).
 11. **Overlap and families:** no two words for one thing, no word and a more specific form of it, no mixture or bare category word, no two forms of one word, at most one of two related words (section 5). Same-answer words that are both worth having go in one synonym group.
 12. **Display:** `show` for a short text the theme shows (full term shown short in a kinds theme, compound member), `use` for a form alias the theme shows, `nameOkIn` where the full term contains a word of the theme name.
-13. **Kin and clash:** for each new root, look for the same word family in other themes (`family-kin` (info) suggests pairs) and set kin; keep clash groups at 8 or fewer.
+13. **Kin and clash:** for each new root, look for the same word family in other themes (`family-kin` (info) suggests pairs) and set kin; keep clash groups at 8 or fewer. Every pair `family-kin` finds for a root the batch adds or retexts must be judged: kin set, or the pair on `js/family-allow.js` with its reason (not one family; or one family but the clash group is full, section 5). The gate refuses a batch that leaves one open (diff rule, Simon 2026-11-29).
 14. **Theme ratings last:** pop and ident (section 4), then compare theme difficulty with the 4th-easiest usable word (section 6).
-15. **Batch** (section 2). New words of 8 or more letters need line-break points: `node tools/brk-tokens.mjs`, agents under `tools/gen/brk/BRIEF-brk.md`, `node tools/brk-merge.mjs todo`.
+15. **Batch** (section 2). New words of 8 or more letters need line-break points: `node tools/brk-tokens.mjs`, agents under `tools/gen/brk/BRIEF-brk.md`, `node tools/brk-merge.mjs todo`. A word kept whole on purpose gets a line with no hyphen (`deadline=deadline`). The gate refuses a batch whose added or retexted roots have a word of 8+ letters with no line (diff rule, Simon 2026-11-29). Every other field is enforced as before: familiarity, typicality, popularity and identifiability (`unrated`, `bad-rating`, `theme-unrated`, errors), status `rev` and rule 8 (diff rules).
 
 ## 4. Fields
 

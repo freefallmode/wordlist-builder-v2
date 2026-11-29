@@ -380,7 +380,7 @@ function familyChecks(P, add) {
     if (a.e.type !== b.e.type || /^\p{Lu}/u.test(a.text) !== /^\p{Lu}/u.test(b.text)) continue;   // a name and a common word (Skinner / skin) are rarely one family
     if (cg.id(a.id) && cg.id(a.id) === cg.id(b.id)) continue;
     if (![...a.ts].some(t => !b.ts.has(t)) && ![...b.ts].some(t => !a.ts.has(t))) continue;   // the same themes: family-pair's work
-    add('info', 'family-kin', `"${a.text}" and "${b.text}" look like one word family in different themes: if they are, make them kin (Related words) so the game keeps them apart in a level.`, { entryId: a.id });
+    add('info', 'family-kin', `"${a.text}" and "${b.text}" look like one word family in different themes: if they are, make them kin (Related words) so the game keeps them apart in a level.`, { entryId: a.id, otherId: b.id });
   }
 }
 
