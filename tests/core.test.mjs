@@ -119,7 +119,8 @@ test('export size cuts (slimBreaks, slimAliases, slimColumns): unshown aliases g
   reindex(P);
   const melon = addEntry(P, 'cantaloupe', { fam: 2, typ: { fruits: 1 }, tm: true });
   addEntry(P, 'rockmelon', { fam: 3, aliasOf: melon.id, aliasKind: 'regional', region: ['AU'] });
-  addEntry(P, 'muskmelon', { fam: 3, aliasOf: melon.id, aliasKind: 'synonym' });
+  addEntry(P, 'muskmelon', { fam: 3, aliasOf: melon.id, aliasKind: 'synonym', firstLevel: null });
+  addEntry(P, 'canta', { fam: 4, aliasOf: melon.id, aliasKind: 'abbreviation' });
   const kiwi = addEntry(P, 'feijoa', { fam: 3, typ: { fruits: 3 }, region: ['NZ'] });
   for (const w of ['apple', 'pear', 'plum']) addEntry(P, w, { fam: 1, typ: { fruits: 1 } });
   reindex(P);
@@ -129,7 +130,8 @@ test('export size cuts (slimBreaks, slimAliases, slimColumns): unshown aliases g
   assert.ok(slim.entries.text.includes('muskmelon'), 'a synonym stays');
   assert.deepEqual(slim.regions, ['other']);
   const i = slim.entries.text.indexOf('feijoa'); assert.equal(slim.entries.regions[i], 1);
-  const a = slim.entries.text.indexOf('muskmelon'); assert.deepEqual([slim.entries.familiarity[a], slim.entries.clash[a], slim.entries.pos[a]], [0, 0, 0]);
+  const a = slim.entries.text.indexOf('muskmelon'); assert.deepEqual([slim.entries.familiarity[a], slim.entries.clash[a], slim.entries.pos[a]], [3, 0, 0], 'a showable alias keeps its familiarity (it sets the band of the word)');
+  const ab = slim.entries.text.indexOf('canta'); assert.equal(slim.entries.familiarity[ab], 0, 'an abbreviation is never shown: 0');
   assert.equal(slim.entries.flags[slim.entries.text.indexOf('cantaloupe')] & ENTRY_BITS.trademark, 0, 'trademark bit not written');
   assert.deepEqual(checkContract(slim).filter(x => x.sev === 'error' && x.kind !== 'contract-top'), [], 'alias familiarity 0 is allowed under slimColumns (contract-top: this tiny library has no UK or US words)');
 });

@@ -27,7 +27,7 @@ export const DEFAULT_EXPORT = {
 // slimAliases: alias rows the game never shows and that cannot trip its theme-name test are left out (translations, spelling aliases with no
 //              region, regional and spelling aliases of regions other than UK and US); their texts go to `known`, which the leak and clash lookups read.
 // slimColumns: entry flag bits trademark, form, abbreviation and translation and theme bit trademark are 0; regions other than UK and US become
-//              one code, "other"; alias rows carry 0 for pos, type, familiarity and clash, and no firstLevel when it equals their root's.
+//              one code, "other"; alias rows carry 0 for pos, type and clash, and 0 familiarity unless the game can show them (spelling, regional or synonym, not adult or offensive); first levels stay.
 const isLettersOnly = s => /^\p{L}+$/u.test(s);
 export const slimDropsAlias = e => !!e.aliasOf && (e.aliasKind === 'translation'
   || ((e.aliasKind === 'spelling' || e.aliasKind === 'regional') && !(e.region || []).some(r => r === 'UK' || r === 'US')));
@@ -225,7 +225,10 @@ export function buildExport(P, opt0 = {}) {
     cols.pos.push(slimAlias ? 0 : POS.indexOf(e.pos));
     cols.type.push(slimAlias ? 0 : TYPES.indexOf(e.type));
     cols.flags.push(flags);
-    cols.familiarity.push(slimAlias ? 0 : e.fam);
+    // slimColumns keeps the familiarity of an alias the game can show (spelling, regional or synonym, not adult or offensive): the game takes it as the
+    // familiarity of the word's shown variant, which sets the word's band (the game, 2026-11-29: zeroing it changed every level from level 1)
+    const showable = (flags & (ENTRY_BITS.spelling | ENTRY_BITS.regional | ENTRY_BITS.synonym)) && !e.adult && !e.offensive;
+    cols.familiarity.push(slimAlias && !showable ? 0 : e.fam);
     { const [lo, hi] = rMask(e.region); cols.regions.push(lo); cols.regionsHi.push(hi); }
     cols.root.push(rootIndex(id));
     cols.clash.push(slimAlias ? 0 : clash.id(ix.entry.get(e.aliasOf || e.id).id));
@@ -245,8 +248,8 @@ export function buildExport(P, opt0 = {}) {
     if (cols.zipf) { const z = zipf(e.text); cols.zipf.push(z == null ? 0 : Math.round(z * 10)); }
     if (o.gloss) cols.gloss.push(e.gloss);
     if (o.notes) cols.note.push(e.note);
-    const flSame = slimAlias && (() => { const rfl = entryFirstLevel(P, ix.entry.get(e.aliasOf)); return JSON.stringify(rfl) === JSON.stringify(fl); })();   // slimColumns: an alias's firstLevel equal to its root's is left out
-    cols.firstLevel.push(!flSame && hasFirstLevel({ firstLevel: fl }) ? fl.map(v => v ?? null) : null);   // new 2026-11-27, the last entry column: [easy, medium, hard] or null; aliases carry their root's
+    // An alias keeps its firstLevel under slimColumns too: the game compares an alias's first level with its root's (the game, 2026-11-29)
+    cols.firstLevel.push(hasFirstLevel({ firstLevel: fl }) ? fl.map(v => v ?? null) : null);   // new 2026-11-27, the last entry column: [easy, medium, hard] or null; aliases carry their root's
   }
   report.entriesOut = ids.length;
   report.notes.push(`${shown.length} texts are shown in place of an entry's own text in some themes; ${clash.clashId.size} groups of words stand for one another.`);

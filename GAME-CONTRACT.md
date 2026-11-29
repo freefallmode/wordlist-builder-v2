@@ -78,7 +78,7 @@ The game measured on v528 that each cut leaves every level byte-identical (5 lap
 |---|---|---|
 | `slimBreaks` | `breaks` only on texts of letters only (entries and shown texts); `[]` on theme names | the game looks up breaks for split words (5-12 letters, a-z) and balloon lines (one word of 10+ letters) only |
 | `slimAliases` | no rows for translation aliases, or spelling and regional aliases without a UK or US tag; their texts go into a top-level `known` list | never shown; their texts are still read by the theme-name (leak) and clash lookups, so `known` keeps them |
-| `slimColumns` | entry flag bits trademark, form, abbreviation, translation and theme bit trademark are 0; regions other than UK and US become one code, `other`; alias rows have pos, type, familiarity and clash 0 and no firstLevel | never read: the game asks only UK, US or another region, and reads an alias's firstLevel from its root |
+| `slimColumns` | entry flag bits trademark, form, abbreviation, translation and theme bit trademark are 0; regions other than UK and US become one code, `other`; alias rows have pos, type and clash 0, and familiarity 0 unless the game can show them (spelling, regional or synonym, not adult or offensive); first levels stay | never read: the game asks only UK, US or another region. Kept (the game, 2026-11-29): a showable alias's familiarity sets the word's band, and the game compares an alias's first level with its root's |
 
 On v536 (JSON, gzip): breaks -14.8 KB, aliases -5.3 KB (1,355 rows), columns -4.1 KB; all three 825 -> 800 KB. The game's packed files shrink more (its wordbreaks file about -58 KB). The contract allows familiarity 0 on alias rows when `options.slimColumns` is set.
 
