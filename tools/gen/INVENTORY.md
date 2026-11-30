@@ -38,8 +38,8 @@ Current: BRIEF-depth3, BRIEF-rest, BRIEF-topup, BRIEF-rec, BRIEF-ident, BRIEF-re
 ## Open reviews and records
 
 - review-aliases.md: the alias and synonym-group judgement calls (v545-v547); the rest still wait for Simon.
-- review-shown.md: the shown-text and name-word allowance judgement calls (v549); waiting for Simon.
-- review-bwj-themes.md: new theme ideas from Bubble Word Jam; group A was made at v529, groups B (possible) and C are still there for Simon to pick from.
+- review-shown.md: the shown-text and name-word allowance judgement calls (v549); closed, applied in v550-v551.
+- review-bwj-themes.md: new theme ideas from Bubble Word Jam; closed: group A and the 8 hard pools of group B were made at v529; the rest of B and C were not picked (ideas only).
 - words-evidence-2026-11-20.txt: dictionary evidence for settled case calls; LIBRARY-RULES section 7 points at it from a settled point.
 
 ## State and lists

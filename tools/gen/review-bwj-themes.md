@@ -1,5 +1,7 @@
 # New theme ideas from Bubble Word Jam's theme list (2026-11-28)
 
+**Closed (v529).** Group A was built in v529 (Simon: "Draft all of A"), and so were the 8 hard pools of group B (Simon: "let's add them"): falconry words, glassblowing words, gem words, lab techniques, guitar effects, guitar techniques, aerobatic moves, enzymes. The rest of group B and all of group C were not picked; they stay here as ideas only.
+
 Source: the bwj metrics session's list of Bubble Word Jam's 10,858 themes (from `research/bubble-word-jam-extract/levels.json`). Used for ideas only: no list or name is copied, and each idea is named in our style.
 
 ## How the list was cut

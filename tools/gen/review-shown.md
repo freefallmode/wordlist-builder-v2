@@ -1,5 +1,7 @@
 # Shown texts and name-word allowances: judgement calls (library v549)
 
+**Closed (v551).** Every section is decided: A, E and F applied in v551, I in v550; B, C, D, G and H kept as they are (the recommendation Simon applied: B is grouped, C follows the traffic-word shows v549 kept, D is the name-word list the game reads, G and H are deliberate display words). Nothing here is open.
+
 Simon asked on 2026-11-30 for a whole-library check of shown texts and name-word allowances ("do it"), then "Yes, all three" to the fixes, this list and new checks.
 v549 applied the mechanical part: 261 name-word allowances nothing reads, 3 shows equal to the entry text, the dialect words that were a theme's own
 name word (temperature in temperature words, post in post office, sweets in sweet foods), trolley twice for UK players in things with wheels, and the UK
