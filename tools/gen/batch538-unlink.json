@@ -1,0 +1,842 @@
+[
+    {
+        "theme":  "blank_works",
+        "id":  66526,
+        "text":  "clockwork",
+        "problem":  "fails the compound test: ends in \u0027work\u0027, not \u0027works\u0027"
+    },
+    {
+        "theme":  "air_force_words",
+        "id":  34621,
+        "text":  "Blue Angels",
+        "problem":  "factually wrong: the Blue Angels are the US Navy\u0027s display team (the USAF\u0027s is the Thunderbirds)"
+    },
+    {
+        "theme":  "alloys",
+        "id":  58383,
+        "text":  "Sheffield plate",
+        "problem":  "factually wrong: silver fused onto copper (a plating), not an alloy"
+    },
+    {
+        "theme":  "andean_crops",
+        "id":  17388,
+        "text":  "chia seed",
+        "problem":  "factually wrong: chia was first grown in Mexico/Central America, not South America"
+    },
+    {
+        "theme":  "angels_and_spirits",
+        "id":  34275,
+        "text":  "halo",
+        "problem":  "wrong kind: a ring of light an angel wears, not a spirit"
+    },
+    {
+        "theme":  "colors_named_after_animals",
+        "id":  9523,
+        "text":  "bay",
+        "problem":  "not a member: bay is a horse coat color (from Latin badius), not named after an animal"
+    },
+    {
+        "theme":  "colors_named_after_animals",
+        "id":  9530,
+        "text":  "dun",
+        "problem":  "not a member: dun is a horse coat color, not named after an animal"
+    },
+    {
+        "theme":  "colors_named_after_animals",
+        "id":  38820,
+        "text":  "roan",
+        "problem":  "not a member: roan is a horse coat color, not named after an animal"
+    },
+    {
+        "theme":  "arcade_classics",
+        "id":  5813,
+        "text":  "Lemmings",
+        "problem":  "not a member: a home computer (Amiga) game, not an arcade classic"
+    },
+    {
+        "theme":  "black_and_white_animals",
+        "id":  9864,
+        "text":  "clown loach",
+        "problem":  "fails the property: orange with black bands, not black and white"
+    },
+    {
+        "theme":  "black_and_white_animals",
+        "id":  1056,
+        "text":  "coati",
+        "problem":  "fails the property: coatis are brown or reddish with a ringed tail, not black and white"
+    },
+    {
+        "theme":  "board_and_paddle_sports",
+        "id":  43505,
+        "text":  "pedal boat",
+        "problem":  "not a member: a pedalled boat, not a board or paddle sport"
+    },
+    {
+        "theme":  "book_formats",
+        "id":  4610,
+        "text":  "flyer",
+        "problem":  "not a member: a single printed sheet, not a book format"
+    },
+    {
+        "theme":  "outer_parts",
+        "id":  13545,
+        "text":  "hardback",
+        "problem":  "wrong kind: a book format, not a part of a book (also in parts_of_a_book; already in book_formats)"
+    },
+    {
+        "theme":  "outer_parts",
+        "id":  13416,
+        "text":  "paperback",
+        "problem":  "wrong kind: a book format, not a part of a book (also in parts_of_a_book; already in book_formats)"
+    },
+    {
+        "theme":  "brewery_containers",
+        "id":  25490,
+        "text":  "drum",
+        "problem":  "not a member: an oil or chemical drum, not a brewery vessel"
+    },
+    {
+        "theme":  "british_food",
+        "id":  19164,
+        "text":  "colcannon",
+        "problem":  "factually wrong: an Irish dish, not British"
+    },
+    {
+        "theme":  "brooms_and_brushes",
+        "id":  23836,
+        "text":  "dustpan",
+        "problem":  "not a member: not a broom or brush (dustpan brush 55296 is)"
+    },
+    {
+        "theme":  "brooms_and_brushes",
+        "id":  23842,
+        "text":  "squeegee",
+        "problem":  "not a member: a rubber blade, not a broom or brush"
+    },
+    {
+        "theme":  "cake_decorations",
+        "id":  18258,
+        "text":  "piping bag",
+        "problem":  "wrong kind: a tool for decorating, not a decoration"
+    },
+    {
+        "theme":  "camera_parts",
+        "id":  12063,
+        "text":  "tripod",
+        "problem":  "not a member: a separate stand, not part of a camera"
+    },
+    {
+        "theme":  "camping_gear",
+        "id":  3024,
+        "text":  "campfire",
+        "problem":  "wrong kind: a fire, not gear you pack (t1)"
+    },
+    {
+        "theme":  "canadian_slang",
+        "id":  27561,
+        "text":  "toboggan",
+        "problem":  "factually wrong: \u0027toboggan\u0027 for a knit hat is US (Southern/Appalachian) usage; Canadians say toque"
+    },
+    {
+        "theme":  "exterior_parts",
+        "id":  2594,
+        "text":  "rearview mirror",
+        "problem":  "not a member: the rearview mirror is inside the car (exterior is wing/side mirror)"
+    },
+    {
+        "theme":  "celtic_gods",
+        "id":  22256,
+        "text":  "Green Man",
+        "problem":  "not a Celtic god: a carved motif in medieval churches, of uncertain meaning"
+    },
+    {
+        "theme":  "chip_flavors",
+        "id":  1291,
+        "text":  "sea grass",
+        "problem":  "not a member: no crisp flavour; seaweed (1290) is the real one and is listed"
+    },
+    {
+        "theme":  "chip_makers",
+        "id":  49300,
+        "text":  "ASML",
+        "problem":  "factually wrong: ASML makes the lithography machines that make chips, not chips"
+    },
+    {
+        "theme":  "chocolates",
+        "id":  18409,
+        "text":  "chocolatier",
+        "problem":  "wrong kind: a person who makes chocolates"
+    },
+    {
+        "theme":  "chocolates",
+        "id":  18406,
+        "text":  "conche",
+        "problem":  "wrong kind: a mixing machine/process in chocolate making"
+    },
+    {
+        "theme":  "cleaning_appliances",
+        "id":  23554,
+        "text":  "ironing board",
+        "problem":  "not a member: a board, not an appliance"
+    },
+    {
+        "theme":  "countries_ending_in_ia",
+        "id":  35739,
+        "text":  "Eritrea",
+        "problem":  "fails ends:ia: ends in -ea"
+    },
+    {
+        "theme":  "countries_ending_in_ia",
+        "id":  35713,
+        "text":  "Libya",
+        "problem":  "fails ends:ia: ends in -ya"
+    },
+    {
+        "theme":  "crustaceans",
+        "id":  8865,
+        "text":  "horseshoe crab",
+        "problem":  "factually wrong: a chelicerate (closer to spiders), not a crustacean"
+    },
+    {
+        "theme":  "cured_meats",
+        "id":  19099,
+        "text":  "pork rinds",
+        "problem":  "not a member: fried pork skin, not a cured meat"
+    },
+    {
+        "theme":  "deals_between_countries",
+        "id":  61064,
+        "text":  "communiqué",
+        "problem":  "not a member: an official statement, not a deal"
+    },
+    {
+        "theme":  "delivery_vehicles",
+        "id":  49114,
+        "text":  "bike courier",
+        "problem":  "not a member: a person; the vehicle is cargo bike 47892, already in"
+    },
+    {
+        "theme":  "dolls_and_figures",
+        "id":  5974,
+        "text":  "dollhouse",
+        "problem":  "wrong kind: a house for dolls, not a doll or figure"
+    },
+    {
+        "theme":  "edible_seeds",
+        "id":  766,
+        "text":  "tahini",
+        "problem":  "wrong kind: a sesame paste, not a seed"
+    },
+    {
+        "theme":  "eggs",
+        "id":  62428,
+        "text":  "egg carton",
+        "problem":  "wrong kind: packaging, not an egg"
+    },
+    {
+        "theme":  "electric_vehicles",
+        "id":  49223,
+        "text":  "charging station",
+        "problem":  "wrong kind: a place to charge, not a vehicle"
+    },
+    {
+        "theme":  "electrical_problems",
+        "id":  62276,
+        "text":  "black start",
+        "problem":  "not a member: a black start is the procedure for restarting a grid after a blackout, not a problem"
+    },
+    {
+        "theme":  "forces_of_europe",
+        "id":  3091,
+        "text":  "police car",
+        "problem":  "not a member: a vehicle, not a police force (bobby, constable, gendarme, peeler are officers and Scotland Yard is a HQ, also not forces)"
+    },
+    {
+        "theme":  "famous_beaches",
+        "id":  36109,
+        "text":  "Cabo San Lucas",
+        "problem":  "not a beach: a resort city at the tip of Baja California"
+    },
+    {
+        "theme":  "famous_buildings",
+        "id":  37053,
+        "text":  "Bundestag",
+        "problem":  "wrong kind of thing: the German parliament, not a building; its building, the Reichstag (37044), is already a member"
+    },
+    {
+        "theme":  "farmyard_shelters",
+        "id":  1508,
+        "text":  "paddock",
+        "problem":  "not a member: a paddock is a fenced field, not a shelter"
+    },
+    {
+        "theme":  "fast_food",
+        "id":  19077,
+        "text":  "supersize",
+        "problem":  "wrong kind: a size upgrade (verb), not a food"
+    },
+    {
+        "theme":  "film_festivals",
+        "id":  12762,
+        "text":  "Golden Bear",
+        "problem":  "wrong kind: an award (Berlinale), not a festival"
+    },
+    {
+        "theme":  "film_festivals",
+        "id":  12763,
+        "text":  "Golden Lion",
+        "problem":  "wrong kind: an award (Venice), not a festival"
+    },
+    {
+        "theme":  "film_festivals",
+        "id":  12761,
+        "text":  "Palme d\u0027Or",
+        "problem":  "wrong kind: an award (Cannes), not a festival; already in entertainment_awards"
+    },
+    {
+        "theme":  "foot_parts",
+        "id":  67270,
+        "text":  "bunion",
+        "problem":  "wrong kind: a deformity, not a part of the foot"
+    },
+    {
+        "theme":  "forces",
+        "id":  40590,
+        "text":  "inertia",
+        "problem":  "not a force: it is a property of mass (a common misconception)"
+    },
+    {
+        "theme":  "french_pastries",
+        "id":  62422,
+        "text":  "Danish pastry",
+        "problem":  "factually wrong: Danish (of Viennese origin), not French"
+    },
+    {
+        "theme":  "german_food",
+        "id":  19162,
+        "text":  "rösti",
+        "problem":  "factually wrong: Swiss, not German"
+    },
+    {
+        "theme":  "gestures",
+        "id":  16846,
+        "text":  "thumb war",
+        "problem":  "not a member: a game played with thumbs, not a gesture"
+    },
+    {
+        "theme":  "historical_hats",
+        "id":  24694,
+        "text":  "fascinator",
+        "problem":  "not a member: a modern hat (20th-21st c.), not a historical one"
+    },
+    {
+        "theme":  "holi",
+        "id":  5114,
+        "text":  "Diwali",
+        "problem":  "not a member: a different festival, not part of Holi"
+    },
+    {
+        "theme":  "horse_breeds",
+        "id":  9627,
+        "text":  "feral horse",
+        "problem":  "not a breed: a feral domestic horse of any breed"
+    },
+    {
+        "theme":  "horse_breeds",
+        "id":  9624,
+        "text":  "wild horse",
+        "problem":  "not a breed: a general term for an untamed horse"
+    },
+    {
+        "theme":  "i_to_a_past_tenses",
+        "id":  26587,
+        "text":  "ran",
+        "problem":  "fails the theme\u0027s test: run -\u003e ran is u-to-a, not i-to-a"
+    },
+    {
+        "theme":  "injuries",
+        "id":  3476,
+        "text":  "stitches",
+        "problem":  "wrong kind: a treatment for a wound, not an injury"
+    },
+    {
+        "theme":  "injuries",
+        "id":  15359,
+        "text":  "suture",
+        "problem":  "wrong kind: a treatment (stitch), not an injury"
+    },
+    {
+        "theme":  "joints",
+        "id":  3218,
+        "text":  "kneecap",
+        "problem":  "wrong kind: a bone (patella), not a joint"
+    },
+    {
+        "theme":  "kinds_of_precipitation",
+        "id":  1966,
+        "text":  "rainfall",
+        "problem":  "complete set: not in the note\u0027s list (rain, drizzle, sleet, hail, snow); duplicates rain"
+    },
+    {
+        "theme":  "kinds_of_precipitation",
+        "id":  1968,
+        "text":  "snowfall",
+        "problem":  "complete set: not in the note\u0027s list; duplicates snow"
+    },
+    {
+        "theme":  "lights_and_lamps",
+        "id":  23497,
+        "text":  "lampshade",
+        "problem":  "wrong kind: a part of a lamp, not a light"
+    },
+    {
+        "theme":  "lizards",
+        "id":  1177,
+        "text":  "tuatara",
+        "problem":  "factually wrong: a rhynchocephalian, not a lizard"
+    },
+    {
+        "theme":  "logic_puzzles",
+        "id":  35040,
+        "text":  "crossword",
+        "problem":  "not a member: a word/knowledge puzzle, not a logic puzzle"
+    },
+    {
+        "theme":  "logic_puzzles",
+        "id":  5922,
+        "text":  "jigsaw puzzle",
+        "problem":  "not a member: a picture-assembly puzzle, not a logic puzzle"
+    },
+    {
+        "theme":  "long_necked_animals",
+        "id":  9633,
+        "text":  "dik-dik",
+        "problem":  "fails the property: a tiny antelope with a short neck"
+    },
+    {
+        "theme":  "luggage",
+        "id":  46910,
+        "text":  "luggage rack",
+        "problem":  "not a member: a rack on a bus or train, not a bag or case"
+    },
+    {
+        "theme":  "mechanical_forces",
+        "id":  7439,
+        "text":  "yield strength",
+        "problem":  "wrong kind: a material property, not a force (already in material_properties)"
+    },
+    {
+        "theme":  "islamic_golden_age_scholars",
+        "id":  62118,
+        "text":  "Maimonides",
+        "problem":  "factually wrong: a Jewish scholar, not a Muslim one (he lived under Muslim rule)"
+    },
+    {
+        "theme":  "mexican_souvenirs",
+        "id":  48836,
+        "text":  "worry doll",
+        "problem":  "factually wrong: worry dolls are Guatemalan"
+    },
+    {
+        "theme":  "microscope_parts",
+        "id":  41003,
+        "text":  "specimen",
+        "problem":  "not a part of a microscope: it is the thing you look at"
+    },
+    {
+        "theme":  "military_ranks",
+        "id":  4387,
+        "text":  "rookie",
+        "problem":  "not a member: slang for a new recruit, not a rank"
+    },
+    {
+        "theme":  "money_slang",
+        "id":  58203,
+        "text":  "paper money",
+        "problem":  "not a member: the standard term, not slang"
+    },
+    {
+        "theme":  "mosque_parts",
+        "id":  14030,
+        "text":  "muezzin",
+        "problem":  "not a member: the person who gives the call to prayer, not a part of a mosque"
+    },
+    {
+        "theme":  "motorcycle_types",
+        "id":  3142,
+        "text":  "ATV",
+        "problem":  "not a member: a four-wheeled quad, not a motorcycle"
+    },
+    {
+        "theme":  "mount_rushmore_presidents",
+        "id":  54998,
+        "text":  "Teddy Roosevelt",
+        "problem":  "complete set: duplicate of 42199 Theodore Roosevelt (separate entry, not an alias), so the set has 5 members for 4 faces"
+    },
+    {
+        "theme":  "music_festivals",
+        "id":  11301,
+        "text":  "Edinburgh Fringe",
+        "problem":  "not a member: a theatre/comedy arts festival, not a music festival"
+    },
+    {
+        "theme":  "names_that_are_virtues",
+        "id":  29921,
+        "text":  "Trinity",
+        "problem":  "not a member: the Trinity is a Christian doctrine, not a virtue"
+    },
+    {
+        "theme":  "national_flowers",
+        "id":  2548,
+        "text":  "fleur-de-lis",
+        "problem":  "wrong kind of thing: a heraldic symbol (stylised lily), not a flower"
+    },
+    {
+        "theme":  "national_spirits",
+        "id":  902,
+        "text":  "sake",
+        "problem":  "factually wrong: a brewed rice wine, not a spirit (shochu and awamori are Japan\u0027s spirits and are listed)"
+    },
+    {
+        "theme":  "notes_and_rests",
+        "id":  6085,
+        "text":  "clef",
+        "problem":  "not a member: a staff sign, not a note or rest"
+    },
+    {
+        "theme":  "notes_and_rests",
+        "id":  11179,
+        "text":  "semitone",
+        "problem":  "not a member: an interval, not a note or rest"
+    },
+    {
+        "theme":  "oceans_and_seas",
+        "id":  63230,
+        "text":  "Bering Strait",
+        "problem":  "not a member: a strait, not an ocean or sea (it is also in straits_and_canals)"
+    },
+    {
+        "theme":  "outdoor_games",
+        "id":  46516,
+        "text":  "caber",
+        "problem":  "wrong kind: the pole, not a game (caber toss 46514 is already in the theme)"
+    },
+    {
+        "theme":  "palindromes",
+        "id":  6076,
+        "text":  "solo",
+        "problem":  "fails the test: reversed it reads \u0027olos\u0027"
+    },
+    {
+        "theme":  "paralympic_sports",
+        "id":  44132,
+        "text":  "para karate",
+        "problem":  "factually wrong: not a Paralympic sport"
+    },
+    {
+        "theme":  "paralympic_sports",
+        "id":  44128,
+        "text":  "wheelchair dance",
+        "problem":  "factually wrong: not a Paralympic sport"
+    },
+    {
+        "theme":  "paralympic_sports",
+        "id":  44136,
+        "text":  "wheelchair softball",
+        "problem":  "factually wrong: not a Paralympic sport"
+    },
+    {
+        "theme":  "periods_named_after_rulers",
+        "id":  7103,
+        "text":  "Tang dynasty",
+        "problem":  "fails the test: Tang is a dynasty, not a ruler\u0027s name"
+    },
+    {
+        "theme":  "phobias",
+        "id":  16434,
+        "text":  "phobia",
+        "problem":  "wrong kind: the category word itself, not a phobia (t1)"
+    },
+    {
+        "theme":  "piano_parts",
+        "id":  11048,
+        "text":  "music stand",
+        "problem":  "not a member: a separate stand, not part of a piano (music desk 51612 is the piano part)"
+    },
+    {
+        "theme":  "places_that_are_also_words",
+        "id":  2147,
+        "text":  "Greece",
+        "problem":  "fails the test: \u0027greece\u0027 is not a word (only a homophone of grease)"
+    },
+    {
+        "theme":  "places_that_are_also_words",
+        "id":  35667,
+        "text":  "Hungary",
+        "problem":  "fails the test: \u0027hungary\u0027 is not a word (only sounds like hungry)"
+    },
+    {
+        "theme":  "racket_and_target_sports",
+        "id":  5283,
+        "text":  "air rifle",
+        "problem":  "wrong kind: a gun, not a sport"
+    },
+    {
+        "theme":  "racket_and_target_sports",
+        "id":  5270,
+        "text":  "crossbow",
+        "problem":  "wrong kind: a weapon, not a sport"
+    },
+    {
+        "theme":  "racket_sports",
+        "id":  42982,
+        "text":  "pall-mall",
+        "problem":  "not a member: played with a mallet (ancestor of croquet), not a racket"
+    },
+    {
+        "theme":  "renaissance_painters",
+        "id":  11941,
+        "text":  "Caravaggio",
+        "problem":  "factually wrong: a Baroque painter (born 1571), not Renaissance"
+    },
+    {
+        "theme":  "renaissance_painters",
+        "id":  22943,
+        "text":  "Donatello",
+        "problem":  "factually wrong: a sculptor, not a painter (fine in famous_sculptors)"
+    },
+    {
+        "theme":  "retro_household_items",
+        "id":  3795,
+        "text":  "GHDs",
+        "problem":  "not a member: a modern straightener brand, not retro"
+    },
+    {
+        "theme":  "retro_household_items",
+        "id":  3793,
+        "text":  "hair straightener",
+        "problem":  "not a member: a current everyday appliance, not retro"
+    },
+    {
+        "theme":  "reversible_words",
+        "id":  17410,
+        "text":  "peel",
+        "problem":  "fails the test: reversed it reads \u0027leep\u0027, which is not a word"
+    },
+    {
+        "theme":  "rhymes_with_blue",
+        "id":  11365,
+        "text":  "do",
+        "problem":  "fails the rhyme: the solfege note is pronounced \u0027doh\u0027"
+    },
+    {
+        "theme":  "rhymes_with_cake",
+        "id":  902,
+        "text":  "sake",
+        "problem":  "fails the rhyme: the Japanese drink is pronounced \u0027sah-keh\u0027 (gloss is the drink, not \u0027for the sake of\u0027)"
+    },
+    {
+        "theme":  "rhymes_with_cat",
+        "id":  29005,
+        "text":  "stats",
+        "problem":  "fails the rhyme: plural, rhymes with \u0027cats\u0027 not \u0027cat\u0027"
+    },
+    {
+        "theme":  "rice_varieties",
+        "id":  18693,
+        "text":  "Uncle Ben\u0027s",
+        "problem":  "not a member: a brand (now Ben\u0027s Original), not a rice variety"
+    },
+    {
+        "theme":  "rock_band_lineup",
+        "id":  11346,
+        "text":  "groupie",
+        "problem":  "not a member: a fan, not part of a band\u0027s lineup"
+    },
+    {
+        "theme":  "rvs_and_campers",
+        "id":  48627,
+        "text":  "jackknife",
+        "problem":  "not a member: a trailer accident, not an RV or part of one"
+    },
+    {
+        "theme":  "savory_pies",
+        "id":  19127,
+        "text":  "tamale",
+        "problem":  "not a member: steamed corn dough in a husk, not a pie"
+    },
+    {
+        "theme":  "school_staff",
+        "id":  4548,
+        "text":  "hall monitor",
+        "problem":  "not a member: a student given a duty, not staff"
+    },
+    {
+        "theme":  "school_staff",
+        "id":  4551,
+        "text":  "prefect",
+        "problem":  "not a member: a senior pupil, not staff"
+    },
+    {
+        "theme":  "skateboard_parts",
+        "id":  48131,
+        "text":  "wheel bite",
+        "problem":  "wrong kind: a problem (wheel rubbing the deck), not a part"
+    },
+    {
+        "theme":  "social_classes",
+        "id":  35328,
+        "text":  "social ladder",
+        "problem":  "wrong kind: the hierarchy itself, not a class"
+    },
+    {
+        "theme":  "soft_furnishings",
+        "id":  23517,
+        "text":  "curtain rod",
+        "problem":  "not a member: hardware, not a soft furnishing"
+    },
+    {
+        "theme":  "south_american_singers",
+        "id":  11671,
+        "text":  "Daddy Yankee",
+        "problem":  "factually wrong: Puerto Rican, not South American"
+    },
+    {
+        "theme":  "south_american_singers",
+        "id":  11670,
+        "text":  "Rauw Alejandro",
+        "problem":  "factually wrong: Puerto Rican, not South American"
+    },
+    {
+        "theme":  "south_asian_games",
+        "id":  5729,
+        "text":  "Parchís",
+        "problem":  "not a member: the Spanish version of pachisi, not a South Asian game"
+    },
+    {
+        "theme":  "sports_day_events",
+        "id":  46205,
+        "text":  "baton",
+        "problem":  "wrong kind: equipment, not an event"
+    },
+    {
+        "theme":  "sports_day_events",
+        "id":  44009,
+        "text":  "finish line",
+        "problem":  "wrong kind: a thing at sports day, not an event"
+    },
+    {
+        "theme":  "sports_day_events",
+        "id":  46208,
+        "text":  "house points",
+        "problem":  "wrong kind: scoring, not an event"
+    },
+    {
+        "theme":  "sports_day_events",
+        "id":  46207,
+        "text":  "rosette",
+        "problem":  "wrong kind: an award, not an event"
+    },
+    {
+        "theme":  "sports_day_events",
+        "id":  46206,
+        "text":  "starter pistol",
+        "problem":  "wrong kind: equipment, not an event"
+    },
+    {
+        "theme":  "stage_genres",
+        "id":  6082,
+        "text":  "interlude",
+        "problem":  "not a member: a break or short piece, not a stage genre"
+    },
+    {
+        "theme":  "starfish_and_sea_urchins",
+        "id":  8992,
+        "text":  "sea apple",
+        "problem":  "factually wrong: the sea apple (Pseudocolochirus) is a sea cucumber, not a starfish or urchin"
+    },
+    {
+        "theme":  "suffragists",
+        "id":  54725,
+        "text":  "Votes for Women",
+        "problem":  "wrong kind: a slogan in a people theme"
+    },
+    {
+        "theme":  "survival_skills",
+        "id":  60719,
+        "text":  "fatwood",
+        "problem":  "wrong kind: a fire-starting material, not a skill"
+    },
+    {
+        "theme":  "survival_skills",
+        "id":  3078,
+        "text":  "ferro rod",
+        "problem":  "wrong kind: a fire-starting tool, not a skill"
+    },
+    {
+        "theme":  "time_units",
+        "id":  25369,
+        "text":  "bicentennial",
+        "problem":  "wrong kind: a 200th anniversary, not a unit of time"
+    },
+    {
+        "theme":  "university_degrees",
+        "id":  34962,
+        "text":  "postdoc",
+        "problem":  "not a member: a research post after a PhD, not a degree"
+    },
+    {
+        "theme":  "water_sports",
+        "id":  2780,
+        "text":  "yacht",
+        "problem":  "wrong kind: a boat, not a sport"
+    },
+    {
+        "theme":  "ways_of_looking",
+        "id":  14658,
+        "text":  "blink",
+        "problem":  "not a member: closing the eyes, not a way of looking (fine in things_you_do_with_your_eyes)"
+    },
+    {
+        "theme":  "white_wines",
+        "id":  19668,
+        "text":  "zinfandel",
+        "problem":  "factually wrong: a red grape; white zinfandel is a rosé"
+    },
+    {
+        "theme":  "wild_pigs",
+        "id":  50561,
+        "text":  "sounder",
+        "problem":  "wrong kind: the word for a group of boars, not a pig"
+    },
+    {
+        "theme":  "wines_named_for_places",
+        "id":  19682,
+        "text":  "amarone",
+        "problem":  "fails the test: from amaro \u0027bitter\u0027, not a place"
+    },
+    {
+        "theme":  "wines_named_for_places",
+        "id":  19673,
+        "text":  "lambrusco",
+        "problem":  "fails the test: named after the grape, not a place"
+    },
+    {
+        "theme":  "words_ending_in_cracy",
+        "id":  33429,
+        "text":  "oligarchy",
+        "problem":  "fails the test: ends in -archy, not -cracy"
+    },
+    {
+        "theme":  "words_from_afrikaans",
+        "id":  29480,
+        "text":  "rusk",
+        "problem":  "factually wrong: English rusk is from Spanish/Portuguese rosca (1590s), not Afrikaans"
+    },
+    {
+        "theme":  "words_from_dutch",
+        "id":  1694,
+        "text":  "tulip",
+        "problem":  "factually wrong: English tulip comes via French/New Latin tulipa from Turkish (Persian), not Dutch"
+    }
+]
