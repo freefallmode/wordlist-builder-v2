@@ -10,6 +10,7 @@ export const CASE_OK = new Set([
   '20295|canned_foods', // Spam in canned foods
   '1532|horse_breeds', // mustang in horse breeds
   '9863|black_and_white_animals', // Holstein in black and white animals
+  '5722|asian_board_games', // Go, the board game, keeps its capital in Asian board games (left with few capitals once Parchís went; Go [language] is the twin the check sees) (v548, Simon 2026-11-30: "Yes, commit")
   '36859|famous_lakes', // Lake Biwa in famous lakes
   '50478|public_transportation', // Greyhound in public transportation
   '50478|bus_types', // Greyhound in bus types
