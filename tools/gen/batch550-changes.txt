@@ -1,0 +1,44 @@
+Library batch v550: display-check fixes (Simon)
+1. a shown dialect word or first synonym is the theme's own name word: the link goes (the game drops root links whose text is the name word)
+  out of desserts_and_sweets: candy 607: UK players see "sweets", the theme's own word (display checks (Simon v550: "Yes, fix in data")) (stays in halloween, hidden_names, words_from_arabic, words_from_persian, movie_theater, holi, in_a_pocket, in_a_glove_box)
+  out of bins_and_recycling: trash can 23251 [household]: UK players see "bin", the theme's own word (display checks (Simon v550: "Yes, fix in data")) (stays in things_with_lids, park, outside_the_house, under_the_sink, containers, things_that_smell_bad, british_english_words, backyard)
+  out of film_and_tv: movie 6363: UK players see "film", the theme's own word (display checks (Simon v550: "Yes, fix in data")) (stays in rainy_day_fun)
+  out of temperature_words: fever 3392: its first synonym "temperature" can be shown, the theme's own word (display checks (Simon v550: "Yes, fix in data")) (stays in illnesses, common_illnesses, symptoms, things_you_catch)
+  out of aboriginal_dreaming: Dreamtime 22724: its first synonym "Dreaming" can be shown, the theme's own word (display checks (Simon v550: "Yes, fix in data")) (stays in aboriginal_culture, pacific_art_words, afterlife_words)
+  sweets 608: nameOkIn ["desserts_and_sweets","sweet_foods"] -> ["sweet_foods"]: the link it allowed is gone (display checks (Simon v550: "Yes, fix in data"))
+  temperature 3393: nameOkIn ["temperature_words"] -> []: the link it allowed is gone (display checks (Simon v550: "Yes, fix in data"))
+  film 6364: nameOkIn ["film_and_tv"] -> []: the link it allowed is gone (display checks (Simon v550: "Yes, fix in data"))
+  rubbish bin 39709: nameOkIn ["bins_and_recycling"] -> []: the link it allowed is gone (display checks (Simon v550: "Yes, fix in data"))
+2. a show equal to the entry text (show-noop)
+  beluga 1309 in whales_and_dolphins: shown "beluga" -> null: the show changed nothing; it only hid head-word-mix (beluga whale is an entry), now counted in its baseline (display checks (Simon v550: "Yes, fix in data"))
+  skipped 0: none
+Difficulty spread and gap of the themes touched (usable words; band 1-2 easy, 3 middle, 4-5 hard; gap = 4th-easiest band - theme difficulty), before -> after:
+  aboriginal_dreaming: "Aboriginal Dreaming" pop 4 ident 3: 29 words, easy/middle/hard 1/8/20, theme difficulty 3.5, 4th-easiest band 3, gap -0.5 -> "Aboriginal Dreaming" pop 4 ident 3: 28 words, easy/middle/hard 1/7/20, theme difficulty 3.5, 4th-easiest band 3, gap -0.5
+  bins_and_recycling: "bins and recycling" pop 2 ident 2: 30 words, easy/middle/hard 8/14/8, theme difficulty 1.5, 4th-easiest band 2, gap 0.5 -> "bins and recycling" pop 2 ident 2: 29 words, easy/middle/hard 7/14/8, theme difficulty 1.5, 4th-easiest band 2, gap 0.5
+  desserts_and_sweets: "desserts and sweets" pop 1 ident 2: 47 words, easy/middle/hard 16/22/9, theme difficulty 1, 4th-easiest band 1, gap 0.0 -> "desserts and sweets" pop 1 ident 2: 46 words, easy/middle/hard 15/22/9, theme difficulty 1, 4th-easiest band 1, gap 0.0
+  film_and_tv: "film and TV" pop 2 ident 3: 61 words, easy/middle/hard 29/21/11, theme difficulty 2.5, 4th-easiest band 1, gap -1.5 -> "film and TV" pop 2 ident 3: 60 words, easy/middle/hard 28/21/11, theme difficulty 2.5, 4th-easiest band 1, gap -1.5
+  temperature_words: "temperature words" pop 2 ident 3: 38 words, easy/middle/hard 17/15/6, theme difficulty 2.5, 4th-easiest band 1, gap -1.5 -> "temperature words" pop 2 ident 3: 37 words, easy/middle/hard 16/15/6, theme difficulty 2.5, 4th-easiest band 1, gap -1.5
+  whales_and_dolphins: "whales and dolphins" pop 2 ident 2: 42 words, easy/middle/hard 6/9/27, theme difficulty 1.5, 4th-easiest band 2, gap 0.5 -> "whales and dolphins" pop 2 ident 2: 42 words, easy/middle/hard 6/9/27, theme difficulty 1.5, 4th-easiest band 2, gap 0.5
+First synonym aliases harder than root familiarity + 1: 30 -> 30: valley 1900 f1 / dale 1901 f3, Big Ben 2314 f1 / Elizabeth Tower 2315 f4, Union Jack 2531 f1 / Union Flag 2532 f3, license plate 2581 f1 / tag 2584 f4, railroad crossing 2879 f2 / grade crossing 2878 f4, garbage truck 3113 f1 / dustcart 3115 f4, notebook 4504 f1 / jotter 4506 f4, dress 4869 f1 / frock 4870 f3, handbag 4957 f1 / pocketbook 4959 f4, peanut 17350 f1 / monkey nut 17369 f3, powdered sugar 18198 f2 / confectioners' sugar 18200 f4, jasmine rice 62895 f1 / Thai jasmine 18688 f3, sub 63368 f1 / hoagie 19023 f4, joust 20904 f2 / tilting 20914 f4, toilet paper 23138 f1 / loo roll 23144 f3, sunrise 25416 f1 / sunup 25424 f3, bricklayer 32956 f2 / bricky 32969 f4, PhD 34934 f2 / DPhil 34952 f5, speed bump 38427 f1 / sleeping policeman 38429 f4, cell membrane 68617 f2 / plasma membrane 40904 f4, fire engine 62692 f1 / fire tender 49032 f3, horn 46600 f1 / hooter 49208 f3, alley 38309 f1 / ginnel 60595 f5, bad breath 68964 f1 / halitosis 62959 f3, egg white 64688 f1 / albumen 63421 f4, whole wheat flour 62548 f2 / wholemeal 64810 f4, vault 33919 f2 / strongroom 66239 f4, checkerboard 38905 f2 / draughtboard 66326 f4, sandpaper 4802 f1 / glass paper 66609 f3, backdrop 12279 f2 / backcloth 66709 f4
+Entries left in no theme (kept in the library, not exported) 0: none
+Entries added 0: none
+Entries deleted 0: none
+library changes 12; entries changed 10; status set to rev 2; themes deleted 0; entries merged 0
+Checks: changed kinds: info:clash-large 82 -> 81, info:overlap 4880 -> 4876, warn:head-word-mix 41 -> 42
+Checks after (errors and warnings): head-word-mix 42, rating-vs-zipf 167, region-root-equiv 17
+Export contract (game export, Word Safari slim): no change; after: contract-dup-root 170, contract-root-region 1444
+Committed family export equals the in-memory export of the library before the changes: yes
+Theme rows 3346 -> 3346; gone none; new none; theme indexes shift: none
+Theme rows whose fields changed (parent compared by id): 5: desserts_and_sweets (index 66 -> 66: counts [8,9,23,6,3] -> [7,9,23,6,3]); bins_and_recycling (index 1612 -> 1612: counts [3,7,15,7,3] -> [2,6,15,7,3]); film_and_tv (index 2196 -> 2196: counts [5,25,21,9,6] -> [4,25,21,8,6]); aboriginal_dreaming (index 2478 -> 2478: counts [0,1,8,9,13] -> [0,1,7,8,13]); temperature_words (index 2610 -> 2610: counts [10,7,15,4,2] -> [10,6,15,4,2])
+Entry rows 61136 -> 61136; first row whose entry changed: none; rows that moved: 0; added none; removed none
+root -> alias rows 0: none; alias -> root rows 0: none
+Rows whose flags changed: 0
+Links 102515 -> 102510; rows whose link count changed: 5
+Link-index shifts: from row 592 (sweets 608) on, link positions move
+Rows whose text changed: none
+New characters in the export (list them in the notice: the game font needs them): none
+Root links by theme + shown text + row: gone 5, new 0, rating changed 0
+  gone (other than the deleted themes): desserts_and_sweets: "candy" (607), temperature_words: "fever" (3392), film_and_tv: "movie" (6363), aboriginal_dreaming: "Dreamtime" (22724), bins_and_recycling: "trash can" (23251)
+  new: none
+  rating: none
+new issues: warn head-word-mix: "beluga" in "whales and dolphins" is stored without the head word "whale", which other members keep (shown short); "beluga whale" is an entry: store the member as "beluga whale" shown "beluga" (merge the two if they are one thing), or leave it if it is a different thing.
