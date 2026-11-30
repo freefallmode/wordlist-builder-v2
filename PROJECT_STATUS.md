@@ -4,7 +4,7 @@ Written 2026-11-19, library v552 (v552: 469 roots in no theme deleted, valance s
 
 ## 1. Overview
 
-Wordlist Builder v2: a browser tool that builds a library of themes and words for the Word Safari sorting game (Unity, separate repo, separate manager session `_WS_` (ref adcfe0 since its upgrade on 2026-11-17; `_WS_old` 58bb35 and `_WS_Manager_old` are old, never message them);). Vanilla JavaScript ES modules, no build step, no dependencies. Node runs only the dev server, tests and tools.
+Wordlist Builder v2: a browser tool that builds a library of themes and words for the Word Safari sorting game (Unity, separate repo; since 2026-11-30 the game ships as Word Bubbles (176_WORDBUBBLES) from the Offline Games repo, jungle-frog/nplayers-176-wordbubbles branch `dev`, data in `Resources/176_WORDBUBBLES/`, and pins go there, not to word-safari's Assets/WordSafari; separate manager session `_WS_` (ref adcfe0 since its upgrade on 2026-11-17; `_WS_old` 58bb35 and `_WS_Manager_old` are old, never message them);). Vanilla JavaScript ES modules, no build step, no dependencies. Node runs only the dev server, tests and tools.
 
 - `js/`: the app. `model.js` data and indexes, `validate.js` Checks, `caselint*.js` capital rules and allow-list, `export.js`, `store.js`, `dialogs.js`/`app.js` UI.
 - `data/wordlist-en.project.json`: the library (8 MB, one record per line, ~62k entries, ~3.2k themes). `data/export/wordlist-game-family.json`: the export the game reads, written by `tools/export-game.mjs`.
