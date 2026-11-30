@@ -1,0 +1,61 @@
+Library batch v539: membership review group B, fixes without new entries (Simon)
+1. a better entry takes the link, or the word moves theme
+  linked: fairy godmother 13358 in magical_beings (typicality 2): the magical being is the fairy godmother; godmother is the family word (membership review group B (Simon v539))
+  out of magical_beings: godmother 32407: wrong sense: fairy godmother 13358 takes the link (stays in family_members)
+  linked: nail file 3766 in nail_care (typicality 1, shown "file"): the nail file, not the metalworking file (membership review group B (Simon v539))
+  out of nail_care: file 4807 [tool]: wrong sense: nail file 3766 takes the link (stays in tools, hand_tools, in_a_toolbox)
+  group in nail_care: emery board 16240 = nail file 3766: nail file 3766 takes the place of file 4807
+  linked: barbecue 68999 [grill] in outside_the_house (typicality 2): the grill outside the house, not the grilled meat (membership review group B (Simon v539))
+  out of outside_the_house: barbecue 19767 [grilled meat]: wrong sense: barbecue 68999 [grill] takes the link (stays in cooking_methods, words_from_spanish, words_from_native_american_languages, kinds_of_party, things_that_smell_good, chip_flavors, foods_and_flavors, smells_from_the_kitchen, signs_of_summer)
+  linked: cookout 68755 in kinds_of_party (typicality 2): the party is a cookout (barbecue here was the grilled meat) (membership review group B (Simon v539))
+  out of kinds_of_party: barbecue 19767 [grilled meat]: wrong sense: cookout 68755 takes the link (stays in cooking_methods, words_from_spanish, words_from_native_american_languages, things_that_smell_good, chip_flavors, foods_and_flavors, smells_from_the_kitchen, signs_of_summer)
+  linked: lolly cake 53646 in oceanian_food (typicality 3): a New Zealand treat (membership review group B (Simon v539))
+  out of australian_food: lolly cake 53646: a New Zealand treat, not Australian: in Oceanian food (membership review group B (Simon v539)) (stays in oceanian_food)
+  out of neckwear: Windsor knot 47558 [tie]: a knot, not something worn (membership review group B (Simon v539)) (stays in knots)
+  out of skateboard_tricks: indy 43648 [snowboard grab]: the snowboard grab sense; indy grab is already in the theme (membership review group B (Simon v539)) (stays in snowboard_tricks)
+2. narrow glosses widen (the only entry of the word, used in both senses)
+  papyrus 1799: gloss "plant" -> "plant, writing material": ancient writing uses the writing material (membership review group B (Simon v539))
+  porridge 48569: gloss "camping" -> "oat dish": the gloss camping showed in medieval food (membership review group B (Simon v539))
+  mime 13803: gloss "performer" -> "silent acting": the performer and the art form (stage genres) (membership review group B (Simon v539))
+  drafting 46705: gloss "cycling slipstream" -> "slipstream": cycling and motor racing (membership review group B (Simon v539))
+  awning 48509: gloss "tent" -> "canopy": a tent awning and an RV awning (membership review group B (Simon v539))
+  axle 7388: gloss "car part" -> "wheel shaft": a car axle and a skateboard axle (membership review group B (Simon v539))
+3. wrong senses leave the theme (no fitting entry wanted)
+  out of shoes: taps 64261 [dance kind]: tap dancing, not shoes; tap shoes is the name (membership review group B (Simon v539)) (now in no theme: not exported)
+  out of algebra_words: range 41671 [statistics]: the statistics range, not a function range (membership review group B (Simon v539)) (stays in statistics_words, summary_measures, math_terms)
+  out of dance_studio_words: changing room 11895 [shop]: the shop fitting room sense (membership review group B (Simon v539)) (stays in shopping_words, blank_room)
+Difficulty spread and gap of the themes touched (usable words; band 1-2 easy, 3 middle, 4-5 hard; gap = 4th-easiest band - theme difficulty), before -> after:
+  algebra_words: "algebra words" pop 3 ident 3: 39 words, easy/middle/hard 7/13/19, theme difficulty 3, 4th-easiest band 2, gap -1.0 -> "algebra words" pop 3 ident 3: 38 words, easy/middle/hard 7/13/18, theme difficulty 3, 4th-easiest band 2, gap -1.0
+  australian_food: "Australian food" pop 3 ident 2: 26 words, easy/middle/hard 3/4/19, theme difficulty 2, 4th-easiest band 3, gap 1.0 -> "Australian food" pop 3 ident 2: 25 words, easy/middle/hard 3/4/18, theme difficulty 2, 4th-easiest band 3, gap 1.0
+  dance_studio_words: "dance studio words" pop 3 ident 3: 33 words, easy/middle/hard 10/12/11, theme difficulty 3, 4th-easiest band 2, gap -1.0 -> "dance studio words" pop 3 ident 3: 32 words, easy/middle/hard 10/12/10, theme difficulty 3, 4th-easiest band 2, gap -1.0
+  kinds_of_party: "kinds of party" pop 2 ident 2: 31 words, easy/middle/hard 10/12/9, theme difficulty 1.5, 4th-easiest band 2, gap 0.5 -> "kinds of party" pop 2 ident 2: 31 words, easy/middle/hard 10/12/9, theme difficulty 1.5, 4th-easiest band 2, gap 0.5
+  magical_beings: "magical beings" pop 1 ident 3: 11 words, easy/middle/hard 2/5/4, theme difficulty 2, 4th-easiest band 3, gap 1.0 -> "magical beings" pop 1 ident 3: 11 words, easy/middle/hard 2/5/4, theme difficulty 2, 4th-easiest band 3, gap 1.0
+  nail_care: "nail care" pop 2 ident 2: 39 words, easy/middle/hard 13/5/21, theme difficulty 1.5, 4th-easiest band 1, gap -0.5 -> "nail care" pop 2 ident 2: 39 words, easy/middle/hard 13/5/21, theme difficulty 1.5, 4th-easiest band 1, gap -0.5
+  neckwear: "neckwear" pop 2 ident 2: 28 words, easy/middle/hard 5/6/17, theme difficulty 1.5, 4th-easiest band 2, gap 0.5 -> "neckwear" pop 2 ident 2: 27 words, easy/middle/hard 5/6/16, theme difficulty 1.5, 4th-easiest band 2, gap 0.5
+  oceanian_food: "Oceanian food" pop 4 ident 4: 43 words, easy/middle/hard 6/8/29, theme difficulty 4.5, 4th-easiest band 2, gap -2.5 -> "Oceanian food" pop 4 ident 4: 44 words, easy/middle/hard 6/8/30, theme difficulty 4.5, 4th-easiest band 2, gap -2.5
+  outside_the_house: "outside the house" pop 2 ident 3: 34 words, easy/middle/hard 15/9/10, theme difficulty 2.5, 4th-easiest band 1, gap -1.5 -> "outside the house" pop 2 ident 3: 34 words, easy/middle/hard 15/9/10, theme difficulty 2.5, 4th-easiest band 1, gap -1.5
+  shoes: "shoes" pop 1 ident 1: 33 words, easy/middle/hard 10/13/10, theme difficulty 1, 4th-easiest band 1, gap 0.0 -> "shoes" pop 1 ident 1: 32 words, easy/middle/hard 10/13/9, theme difficulty 1, 4th-easiest band 1, gap 0.0
+  skateboard_tricks: "skateboard tricks" pop 4 ident 2: 52 words, easy/middle/hard 2/12/38, theme difficulty 2.5, 4th-easiest band 3, gap 0.5 -> "skateboard tricks" pop 4 ident 2: 51 words, easy/middle/hard 2/12/37, theme difficulty 2.5, 4th-easiest band 3, gap 0.5
+First synonym aliases harder than root familiarity + 1: 9 -> 9: Big Ben 2314 f1 / Elizabeth Tower 2315 f4, garbage truck 3113 f1 / dustcart 3115 f4, notebook 4504 f1 / jotter 4506 f4, handbag 4957 f1 / pocketbook 4959 f4, peanut 17350 f1 / monkey nut 17369 f3, cell membrane 68617 f2 / plasma membrane 40904 f4, bad breath 68964 f1 / halitosis 62959 f3, egg white 64688 f1 / albumen 63421 f4, learner's permit 68680 f2 / provisional license 68691 f4
+Entries left in no theme (kept in the library, not exported) 1: taps 64261
+Entries added 0: none
+Entries deleted 0: none
+library changes 32; entries changed 19; status set to rev 10; themes deleted 0; entries merged 0
+Checks: changed kinds: info:orphan 394 -> 395, info:overlap 4841 -> 4842
+Checks after (errors and warnings): head-word-mix 41, rating-vs-zipf 167, region-root-equiv 17
+Export contract (game export, Word Safari slim): no change; after: contract-dup-root 169, contract-root-region 1443
+Committed family export equals the in-memory export of the library before the changes: yes
+Theme rows 3344 -> 3344; gone none; new none; theme indexes shift: none
+Theme rows whose fields changed (parent compared by id): 8: oceanian_food (index 166 -> 166: counts [1,5,8,23,10] -> [1,5,8,23,11]); australian_food (index 167 -> 167: counts [1,2,4,16,3] -> [1,2,4,16,2]); skateboard_tricks (index 1082 -> 1082: counts [0,2,12,25,14] -> [0,2,12,24,14]); nail_care (index 1290 -> 1290: counts [4,10,5,15,6] -> [5,9,5,15,6]); shoes (index 1658 -> 1658: counts [4,7,14,12,0] -> [4,7,14,11,0]); neckwear (index 1671 -> 1671: counts [3,2,7,10,7] -> [3,2,7,9,7]); dance_studio_words (index 2146 -> 2146: counts [3,7,12,8,3] -> [3,7,12,7,3]); algebra_words (index 2599 -> 2599: counts [2,5,13,13,6] -> [2,5,13,12,6])
+Entry rows 61189 -> 61188; first row whose entry changed: 57486 (mitt 64279, was taps 64261); rows that moved: 3702; added none; removed 64261 (row 57486)
+root -> alias rows 0: none; alias -> root rows 0: none
+Rows whose flags changed: 0
+Links 102677 -> 102672; rows whose link count changed: 11
+Link-index shifts: from row 3613 (hair dryer 3767) on, link positions move
+Rows whose text changed: none
+New characters in the export (list them in the notice: the game font needs them): none
+Root links by theme + shown text + row: gone 10, new 5, rating changed 0
+  gone (other than the deleted themes): nail_care: "file" (4807), dance_studio_words: "changing room" (11895), outside_the_house: "barbecue" (19767), kinds_of_party: "barbecue" (19767), magical_beings: "godmother" (32407), algebra_words: "range" (41671), skateboard_tricks: "indy" (43648), neckwear: "Windsor knot" (47558), australian_food: "lolly cake" (53646), shoes: "taps" (64261)
+  new: nail_care: "file" (3766), magical_beings: "fairy godmother" (13358), oceanian_food: "lolly cake" (53646), kinds_of_party: "cookout" (68755), outside_the_house: "barbecue" (68999)
+  rating: none
+new issues: none
