@@ -1,0 +1,1166 @@
+[
+ {
+  "id": 2899,
+  "text": "switchyard",
+  "root": 2900,
+  "theme": "",
+  "kind": "region",
+  "problem": "switchyard is the US word; marshalling yard (root, UK double-l) is the UK one. Tag is reversed",
+  "fix": {
+   "region": [
+    "US"
+   ]
+  }
+ },
+ {
+  "id": 3068,
+  "text": "rainfly",
+  "root": 3069,
+  "theme": "",
+  "kind": "region",
+  "problem": "rainfly is the US word; flysheet (root) is UK. Tag is reversed",
+  "fix": {
+   "region": [
+    "US"
+   ]
+  }
+ },
+ {
+  "id": 410,
+  "text": "capsicum",
+  "root": 409,
+  "theme": "",
+  "kind": "region",
+  "problem": "UK says pepper, not capsicum; capsicum is AU/NZ/IN",
+  "fix": {
+   "region": [
+    "AU",
+    "NZ",
+    "IN"
+   ]
+  }
+ },
+ {
+  "id": 7613,
+  "text": "lower case",
+  "root": 7611,
+  "theme": "",
+  "kind": "region",
+  "problem": "spaced form is not a UK spelling (upper case 7609 is untagged)",
+  "fix": {
+   "region": []
+  }
+ },
+ {
+  "id": 2635,
+  "text": "tappets",
+  "root": 62284,
+  "theme": "",
+  "kind": "region",
+  "problem": "plural form tagged UK; plural is not regional. fam 5 harder than root 4",
+  "fix": {
+   "region": [],
+   "fam": 4
+  }
+ },
+ {
+  "id": 23333,
+  "text": "cotton swabs",
+  "root": 3763,
+  "theme": "",
+  "kind": "region",
+  "problem": "plural form tagged US; plural is not regional",
+  "fix": {
+   "region": []
+  }
+ },
+ {
+  "id": 6054,
+  "text": "bodhran",
+  "root": 6053,
+  "theme": "",
+  "kind": "region",
+  "problem": "plain (accentless) spelling should be untagged (rule: plain form spelling, no region)",
+  "fix": {
+   "region": []
+  }
+ },
+ {
+  "id": 3629,
+  "text": "callisthenics",
+  "root": 3628,
+  "theme": "",
+  "kind": "region",
+  "problem": "UK spelling of calisthenics, untagged",
+  "fix": {
+   "region": [
+    "UK"
+   ]
+  }
+ },
+ {
+  "id": 2233,
+  "text": "Venezia",
+  "root": 2232,
+  "theme": "",
+  "kind": "kind",
+  "problem": "Italian name of Venice: a translation, not a regional word (cf. Roma, Firenze)",
+  "fix": {
+   "aliasKind": "translation",
+   "region": []
+  }
+ },
+ {
+  "id": 7261,
+  "text": "personal computer",
+  "root": 7260,
+  "theme": "",
+  "kind": "kind",
+  "problem": "the full name marked abbreviation; the root PC is the abbreviation",
+  "fix": {
+   "aliasKind": "synonym"
+  }
+ },
+ {
+  "id": 15090,
+  "text": "Raynaud's disease",
+  "root": 15091,
+  "theme": "",
+  "kind": "kind",
+  "problem": "the full name marked abbreviation",
+  "fix": {
+   "aliasKind": "synonym"
+  }
+ },
+ {
+  "id": 975,
+  "text": "choc",
+  "root": 605,
+  "theme": "",
+  "kind": "kind",
+  "problem": "a clipping of chocolate, not a dialect word",
+  "fix": {
+   "aliasKind": "abbreviation"
+  }
+ },
+ {
+  "id": 819,
+  "text": "spag bol",
+  "root": 818,
+  "theme": "",
+  "kind": "kind",
+  "problem": "a clipping; spaghetti Bolognese is itself the UK word",
+  "fix": {
+   "aliasKind": "abbreviation"
+  }
+ },
+ {
+  "id": 13584,
+  "text": "Morse",
+  "root": 13583,
+  "theme": "",
+  "kind": "kind",
+  "problem": "surname of a named character marked abbreviation; rule and siblings (Holmes, Poirot) use synonym",
+  "fix": {
+   "aliasKind": "synonym"
+  }
+ },
+ {
+  "id": 13597,
+  "text": "Maigret",
+  "root": 13596,
+  "theme": "",
+  "kind": "kind",
+  "problem": "surname marked abbreviation (cf. Poirot synonym)",
+  "fix": {
+   "aliasKind": "synonym"
+  }
+ },
+ {
+  "id": 13978,
+  "text": "Palladio",
+  "root": 13977,
+  "theme": "",
+  "kind": "kind",
+  "problem": "surname marked abbreviation; people rule: surname is a synonym alias (cf. Wren, Gaudí)",
+  "fix": {
+   "aliasKind": "synonym"
+  }
+ },
+ {
+  "id": 64795,
+  "text": "pickup",
+  "root": 2640,
+  "theme": "",
+  "kind": "fam",
+  "problem": "fam 5 for 'pickup' (truck) is far too hard",
+  "fix": {
+   "fam": 2
+  }
+ },
+ {
+  "id": 4498,
+  "text": "headteacher",
+  "root": 4497,
+  "theme": "",
+  "kind": "fam",
+  "problem": "fam 3 but spaced 66687 head teacher is fam 2; same word",
+  "fix": {
+   "fam": 2
+  }
+ },
+ {
+  "id": 16526,
+  "text": "cold showers",
+  "root": 39884,
+  "theme": "",
+  "kind": "fam",
+  "problem": "plural fam 3 vs root fam 1",
+  "fix": {
+   "fam": 1
+  }
+ },
+ {
+  "id": 63671,
+  "text": "shield [armored stinker]",
+  "root": 1424,
+  "theme": "",
+  "kind": "not-same",
+  "problem": "'shield' alone is not a name for the bug; odd gloss",
+  "fix": {
+   "delete": true
+  }
+ },
+ {
+  "id": 9720,
+  "text": "vicuna",
+  "root": 9719,
+  "theme": "",
+  "kind": "other",
+  "problem": "gloss 'accented' is wrong: this is the plain form; no gloss needed",
+  "fix": {
+   "gloss": ""
+  }
+ },
+ {
+  "id": 18217,
+  "text": "AP flour",
+  "root": 64809,
+  "theme": "",
+  "kind": "root",
+  "problem": "Hangs under plain flour; it abbreviates all-purpose flour (63360). It is an abbreviation, not a regional word.",
+  "fix": {
+   "aliasOf": 63360,
+   "aliasKind": "abbreviation",
+   "region": [
+    "US"
+   ]
+  }
+ },
+ {
+  "id": 18220,
+  "text": "wholemeal flour",
+  "root": 62548,
+  "theme": "",
+  "kind": "kind",
+  "problem": "The UK everyday word for whole wheat flour is marked synonym, while the bare 'wholemeal' (64810) is the regional display alias. Swap: wholemeal flour is the regional UK alias.",
+  "fix": {
+   "aliasKind": "regional"
+  }
+ },
+ {
+  "id": 64810,
+  "text": "wholemeal",
+  "root": 62548,
+  "theme": "",
+  "kind": "kind",
+  "problem": "the other half of the swap: wholemeal flour is now the UK display alias, so bare wholemeal is a synonym (one UK display alias per root)",
+  "fix": {
+   "aliasKind": "synonym"
+  }
+ },
+ {
+  "id": 17960,
+  "text": "nonfat milk",
+  "root": 64699,
+  "theme": "",
+  "kind": "kind",
+  "problem": "Root skim milk is already the US word; a second US term is a variant, not the US display alias.",
+  "fix": {
+   "aliasKind": "synonym"
+  }
+ },
+ {
+  "id": 18200,
+  "text": "confectioners' sugar",
+  "root": 18198,
+  "theme": "",
+  "kind": "kind",
+  "problem": "Root powdered sugar is already US; confectioners' sugar is a US variant, not the display alias.",
+  "fix": {
+   "aliasKind": "synonym"
+  }
+ },
+ {
+  "id": 17621,
+  "text": "baby bella",
+  "root": 17620,
+  "theme": "",
+  "kind": "kind",
+  "problem": "Root cremini is the US word; baby bella is a US variant name, not the US display alias.",
+  "fix": {
+   "aliasKind": "synonym"
+  }
+ },
+ {
+  "id": 19023,
+  "text": "hoagie",
+  "root": 63368,
+  "theme": "",
+  "kind": "kind",
+  "problem": "Root sub is the US/neutral word; hoagie is a Philadelphia-area variant, not the US display alias.",
+  "fix": {
+   "aliasKind": "synonym"
+  }
+ },
+ {
+  "id": 67972,
+  "text": "cookie sheet",
+  "root": 19815,
+  "theme": "",
+  "kind": "kind",
+  "problem": "Root baking sheet is US; cookie sheet is a US variant, not the US display alias.",
+  "fix": {
+   "aliasKind": "synonym"
+  }
+ },
+ {
+  "id": 30723,
+  "text": "weed eater",
+  "root": 30722,
+  "theme": "",
+  "kind": "kind",
+  "problem": "Root weed whacker is already the US word; weed eater is a US variant (also a brand), not the US display alias.",
+  "fix": {
+   "aliasKind": "synonym"
+  }
+ },
+ {
+  "id": 25424,
+  "text": "sunup",
+  "root": 25416,
+  "theme": "",
+  "kind": "kind",
+  "problem": "US players say sunrise; sunup is a colloquial US variant, not the US display word.",
+  "fix": {
+   "aliasKind": "synonym"
+  }
+ },
+ {
+  "id": 38448,
+  "text": "town center",
+  "root": 38450,
+  "theme": "",
+  "kind": "kind",
+  "problem": "Root downtown is the US word; 'town center' as US regional would replace downtown for US players. It is only the US spelling of the UK alias.",
+  "fix": {
+   "aliasKind": "synonym"
+  }
+ },
+ {
+  "id": 46761,
+  "text": "gas",
+  "root": 50000,
+  "theme": "",
+  "kind": "kind",
+  "problem": "Root gasoline is already US; gas is its short form, not a regional word.",
+  "fix": {
+   "aliasKind": "abbreviation"
+  }
+ },
+ {
+  "id": 18717,
+  "text": "anise",
+  "root": 18716,
+  "theme": "",
+  "kind": "kind",
+  "problem": "Anise is not a grammatical form of aniseed; it is another name for the spice.",
+  "fix": {
+   "aliasKind": "synonym"
+  }
+ },
+ {
+  "id": 34721,
+  "text": "mathematics",
+  "root": 34719,
+  "theme": "",
+  "kind": "kind",
+  "problem": "Mathematics is the full name, not an abbreviation of math.",
+  "fix": {
+   "aliasKind": "synonym"
+  }
+ },
+ {
+  "id": 18015,
+  "text": "Welsh rabbit",
+  "root": 18014,
+  "theme": "",
+  "kind": "kind",
+  "problem": "Another name for the dish (the older one), not a spelling of rarebit.",
+  "fix": {
+   "aliasKind": "synonym"
+  }
+ },
+ {
+  "id": 39912,
+  "text": "bush fire",
+  "root": 30269,
+  "theme": "",
+  "kind": "kind",
+  "problem": "Open spelling of bushfire (30274), the second AU regional alias of the same root.",
+  "fix": {
+   "aliasKind": "spelling"
+  }
+ },
+ {
+  "id": 19948,
+  "text": "trash bag [picnic]",
+  "root": 23370,
+  "theme": "",
+  "kind": "fam",
+  "problem": "Singular of a fam-1 everyday word rated fam 4.",
+  "fix": {
+   "fam": 1
+  }
+ },
+ {
+  "id": 23199,
+  "text": "yearbooks",
+  "root": 34968,
+  "theme": "",
+  "kind": "fam",
+  "problem": "Plural of fam-1 yearbook rated fam 3; the US tag on a form alias is also odd (root untagged).",
+  "fix": {
+   "fam": 1,
+   "region": []
+  }
+ },
+ {
+  "id": 23403,
+  "text": "capers",
+  "root": 18859,
+  "theme": "",
+  "kind": "fam",
+  "problem": "Capers (the usual form) rated fam 4, harder than the singular root (fam 2).",
+  "fix": {
+   "fam": 2
+  }
+ },
+ {
+  "id": 38220,
+  "text": "postbox",
+  "root": 38221,
+  "theme": "",
+  "kind": "fam",
+  "problem": "UK display word rated fam 3 while its open spelling 'post box' (40084) is fam 2; postbox is everyday UK.",
+  "fix": {
+   "fam": 2
+  }
+ },
+ {
+  "id": 20147,
+  "text": "candle",
+  "root": 16276,
+  "theme": "",
+  "kind": "fam",
+  "problem": "Singular candle rated fam 2; every child knows it.",
+  "fix": {
+   "fam": 1
+  }
+ },
+ {
+  "id": 25346,
+  "text": "millenium",
+  "root": 25345,
+  "theme": "",
+  "kind": "other",
+  "problem": "A misspelling, not a variant spelling.",
+  "fix": {
+   "delete": true
+  }
+ },
+ {
+  "id": 17890,
+  "text": "bbq sauce",
+  "root": 729,
+  "theme": "",
+  "kind": "other",
+  "problem": "Written BBQ sauce (capitals).",
+  "fix": {
+   "text": "BBQ sauce"
+  }
+ },
+ {
+  "id": 27531,
+  "text": "tuque",
+  "root": 24465,
+  "theme": "",
+  "kind": "other",
+  "problem": "Gloss 'canadian hat' needs a capital.",
+  "fix": {
+   "gloss": "Canadian hat"
+  }
+ },
+ {
+  "id": 50940,
+  "text": "Scottie",
+  "root": 38007,
+  "theme": "",
+  "kind": "root",
+  "problem": "Scottie is the Scottish terrier, hung under Scottish (nationality); Scottish terrier is 50939 (id next to it)",
+  "fix": {
+   "aliasOf": 50939
+  }
+ },
+ {
+  "id": 59476,
+  "text": "sorbetes",
+  "root": 622,
+  "theme": "",
+  "kind": "not-same",
+  "problem": "not an English plural of sorbet; sorbetes is Filipino street ice cream (or Spanish plural)",
+  "fix": {
+   "delete": true
+  }
+ },
+ {
+  "id": 52653,
+  "text": "Sor Juana Inés",
+  "root": 52652,
+  "theme": "",
+  "kind": "fam",
+  "problem": "fam 2 on a fam 5 person (left from the v541 merge); the plain spelling 67665 is fam 5",
+  "fix": {
+   "fam": 5
+  }
+ },
+ {
+  "id": 52741,
+  "text": "Farid ud-Din Attar",
+  "root": 52740,
+  "theme": "",
+  "kind": "fam",
+  "problem": "fam 2 on a fam 5 Persian poet (v541 merge)",
+  "fix": {
+   "fam": 5
+  }
+ },
+ {
+  "id": 52743,
+  "text": "Nizami Ganjavi",
+  "root": 52742,
+  "theme": "",
+  "kind": "fam",
+  "problem": "fam 2 on a fam 5 Persian poet (v541 merge)",
+  "fix": {
+   "fam": 5
+  }
+ },
+ {
+  "id": 54610,
+  "text": "Saint Louis [king]",
+  "root": 54609,
+  "theme": "",
+  "kind": "fam",
+  "problem": "fam 2 for the king sense (the city is well known, the king is not); root Louis IX is fam 4 (v541 merge)",
+  "fix": {
+   "fam": 4
+  }
+ },
+ {
+  "id": 46419,
+  "text": "Lions [AFL club]",
+  "root": 46418,
+  "theme": "",
+  "kind": "fam",
+  "problem": "fam 1 rates the animal word, not the AFL club nickname; root is fam 4",
+  "fix": {
+   "fam": 4
+  }
+ },
+ {
+  "id": 46413,
+  "text": "Crows [AFL club]",
+  "root": 46412,
+  "theme": "",
+  "kind": "fam",
+  "problem": "fam 2 for an AFL club nickname; root fam 4",
+  "fix": {
+   "fam": 4
+  }
+ },
+ {
+  "id": 46398,
+  "text": "Cats [AFL club]",
+  "root": 46396,
+  "theme": "",
+  "kind": "fam",
+  "problem": "fam 2 for an AFL club nickname; root fam 4",
+  "fix": {
+   "fam": 4
+  }
+ },
+ {
+  "id": 58858,
+  "text": "Kasparov",
+  "root": 58857,
+  "theme": "",
+  "kind": "fam",
+  "problem": "surname alias must have the full name's fam (rule: same familiarity)",
+  "fix": {
+   "fam": 2
+  }
+ },
+ {
+  "id": 58860,
+  "text": "Fischer",
+  "root": 58859,
+  "theme": "",
+  "kind": "fam",
+  "problem": "surname alias must have the full name's fam",
+  "fix": {
+   "fam": 2
+  }
+ },
+ {
+  "id": 58862,
+  "text": "Carlsen",
+  "root": 58861,
+  "theme": "",
+  "kind": "fam",
+  "problem": "surname alias must have the full name's fam",
+  "fix": {
+   "fam": 2
+  }
+ },
+ {
+  "id": 58869,
+  "text": "Capablanca",
+  "root": 58868,
+  "theme": "",
+  "kind": "kind",
+  "problem": "surname of a person is a synonym alias by the people's-names rule, not abbreviation",
+  "fix": {
+   "aliasKind": "synonym"
+  }
+ },
+ {
+  "id": 54127,
+  "text": "Cabral",
+  "root": 54126,
+  "theme": "",
+  "kind": "kind",
+  "problem": "surname of a person is a synonym alias, not abbreviation",
+  "fix": {
+   "aliasKind": "synonym"
+  }
+ },
+ {
+  "id": 59442,
+  "text": "Andersen",
+  "root": 59423,
+  "theme": "",
+  "kind": "kind",
+  "problem": "surname of a person is a synonym alias, not abbreviation (root text H. C. Andersen also breaks the full-name rule: Hans Christian Andersen)",
+  "fix": {
+   "aliasKind": "synonym"
+  }
+ },
+ {
+  "id": 51658,
+  "text": "electronic dance music",
+  "root": 51657,
+  "theme": "",
+  "kind": "kind",
+  "problem": "the full name, not an abbreviation (the root EDM is the abbreviation); cf. alternating current under AC, kind synonym",
+  "fix": {
+   "aliasKind": "synonym"
+  }
+ },
+ {
+  "id": 43227,
+  "text": "10 pin",
+  "root": 43228,
+  "theme": "",
+  "kind": "kind",
+  "problem": "same word written with a digit: a spelling, not a synonym",
+  "fix": {
+   "aliasKind": "spelling"
+  }
+ },
+ {
+  "id": 43918,
+  "text": "racewalking",
+  "root": 43917,
+  "theme": "",
+  "kind": "kind",
+  "problem": "an -ing form of race walk, not a spelling",
+  "fix": {
+   "aliasKind": "form"
+  }
+ },
+ {
+  "id": 50231,
+  "text": "flat iron steak",
+  "root": 50232,
+  "theme": "",
+  "kind": "kind",
+  "problem": "adds a word; a longer name, not a spelling",
+  "fix": {
+   "aliasKind": "synonym"
+  }
+ },
+ {
+  "id": 61449,
+  "text": "cheque book",
+  "root": 66421,
+  "theme": "",
+  "kind": "kind",
+  "problem": "cheque/check is a UK/US spelling difference, not a regional word",
+  "fix": {
+   "aliasKind": "spelling",
+   "fam": 2
+  }
+ },
+ {
+  "id": 57297,
+  "text": "Duero",
+  "root": 57296,
+  "theme": "",
+  "kind": "kind",
+  "problem": "the river's Spanish name: a translation, not a regional English word",
+  "fix": {
+   "aliasKind": "translation"
+  }
+ },
+ {
+  "id": 67132,
+  "text": "coasters",
+  "root": 23115,
+  "theme": "",
+  "kind": "region",
+  "problem": "plain plural form tagged US; coaster is used in the UK too",
+  "fix": {
+   "region": []
+  }
+ },
+ {
+  "id": 46675,
+  "text": "blinker",
+  "root": 46674,
+  "theme": "",
+  "kind": "kind",
+  "problem": "root turn signal is already the US word, so no US display alias (one display alias per dialect, none when the root is that dialect's word); keep US as a synonym",
+  "fix": {
+   "aliasKind": "synonym"
+  }
+ },
+ {
+  "id": 60595,
+  "text": "ginnel",
+  "root": 38309,
+  "theme": "",
+  "kind": "kind",
+  "problem": "Northern English dialect, fam 5; as the UK regional alias the game would show ginnel to every UK player for alley, which UK English also uses",
+  "fix": {
+   "aliasKind": "synonym"
+  }
+ },
+ {
+  "id": 49208,
+  "text": "hooter",
+  "root": 46600,
+  "theme": "",
+  "kind": "kind",
+  "problem": "dated; UK everyday word for a car horn is horn, so not the UK display word",
+  "fix": {
+   "aliasKind": "synonym"
+  }
+ },
+ {
+  "id": 49032,
+  "text": "fire tender",
+  "root": 62692,
+  "theme": "",
+  "kind": "kind",
+  "problem": "UK everyday word is fire engine (the root); fire tender is a technical variant, not the UK display word",
+  "fix": {
+   "aliasKind": "synonym"
+  }
+ },
+ {
+  "id": 46008,
+  "text": "kneading [clay]",
+  "root": 934,
+  "theme": "",
+  "kind": "other",
+  "problem": "gloss clay, but root knead is cooking (dough); fam 2 easier than root 3",
+  "fix": {
+   "gloss": "dough",
+   "fam": 3
+  }
+ },
+ {
+  "id": 46106,
+  "text": "Chinese Whispers",
+  "root": 46109,
+  "theme": "",
+  "kind": "other",
+  "problem": "capital W: Oxford prints Chinese whispers",
+  "fix": {
+   "text": "Chinese whispers"
+  }
+ },
+ {
+  "id": 63421,
+  "text": "albumen [protein]",
+  "root": 64688,
+  "theme": "",
+  "kind": "other",
+  "problem": "gloss wrong: albumen is the egg white itself (albumin is the protein)",
+  "fix": {
+   "gloss": "egg white"
+  }
+ },
+ {
+  "id": 64963,
+  "text": "saint-honouré",
+  "root": 53150,
+  "theme": "",
+  "kind": "other",
+  "problem": "Not a UK spelling: the pastry is named after Saint Honoré (French); 'honouré' does not exist",
+  "fix": {
+   "delete": true
+  }
+ },
+ {
+  "id": 64967,
+  "text": "treise",
+  "root": 55942,
+  "theme": "",
+  "kind": "other",
+  "problem": "French 'treize' has no UK spelling; 'treise' is a misspelling",
+  "fix": {
+   "delete": true
+  }
+ },
+ {
+  "id": 64954,
+  "text": "Energiser",
+  "root": 49610,
+  "theme": "",
+  "kind": "other",
+  "problem": "Brand name: Energizer is spelled with z in the UK too; no UK spelling exists. (Root 49610 is also typed common; a brand should be org/proper with tm.)",
+  "fix": {
+   "delete": true
+  }
+ },
+ {
+  "id": 68691,
+  "text": "provisional license",
+  "root": 68680,
+  "theme": "",
+  "kind": "other",
+  "problem": "Hybrid: the UK term is 'provisional licence' (already alias 68692); the US spelling of a UK-only term is not a real variant",
+  "fix": {
+   "delete": true
+  }
+ },
+ {
+  "id": 67296,
+  "text": "broad beans",
+  "root": 17558,
+  "theme": "",
+  "kind": "other",
+  "problem": "Regional alias of the singular root 'fava bean' is plural; the UK word for the root is 'broad bean' (no entry has that text)",
+  "fix": {
+   "text": "broad bean"
+  }
+ },
+ {
+  "id": 62537,
+  "text": "haricot bean",
+  "root": 417,
+  "theme": "beans_and_pulses",
+  "kind": "group",
+  "problem": "haricot bean is the dried white (navy) bean, not green beans / haricot vert",
+  "fix": {
+   "leaveGroup": true,
+   "theme": "beans_and_pulses"
+  }
+ },
+ {
+  "id": 19090,
+  "text": "potato chips",
+  "root": 19050,
+  "theme": "potato_dishes",
+  "kind": "group",
+  "problem": "potato chips (crisps) and French fries are different foods",
+  "fix": {
+   "leaveGroup": true,
+   "theme": "potato_dishes"
+  }
+ },
+ {
+  "id": 609,
+  "text": "lollipop",
+  "root": 18303,
+  "theme": "foods_on_a_stick",
+  "kind": "group",
+  "problem": "a lollipop is a hard sweet, not an ice pop; grouped with popsicle = ice pop = paddle pop",
+  "fix": {
+   "leaveGroup": true,
+   "theme": "foods_on_a_stick"
+  }
+ },
+ {
+  "id": 30979,
+  "text": "ness",
+  "root": 27391,
+  "theme": "scottish_landscape_words",
+  "kind": "group",
+  "problem": "ness is a headland, not a loch; grouped with loch = Loch Ness only by the shared letters",
+  "fix": {
+   "leaveGroup": true,
+   "theme": "scottish_landscape_words"
+  }
+ },
+ {
+  "id": 4148,
+  "text": "miner",
+  "root": 31789,
+  "theme": "mining_words",
+  "kind": "group",
+  "problem": "pit [mine] (a place) = miner (a person): different things, not one family",
+  "fix": {
+   "leaveGroup": true,
+   "theme": "mining_words"
+  }
+ },
+ {
+  "id": 32325,
+  "text": "Cross River gorilla",
+  "root": 7823,
+  "theme": "endangered_animals",
+  "kind": "group",
+  "problem": "mountain gorilla and Cross River gorilla are two different gorillas; no generic word in the group",
+  "fix": {
+   "leaveGroup": true,
+   "theme": "endangered_animals"
+  }
+ },
+ {
+  "id": 32320,
+  "text": "black rhino",
+  "root": 32320,
+  "theme": "endangered_animals",
+  "kind": "group",
+  "problem": "black rhino = Javan rhino = northern white rhino = Sumatran rhinoceros: four different species, no generic; dissolve the group (all four leave)",
+  "fix": {
+   "leaveGroup": true,
+   "theme": "endangered_animals"
+  }
+ },
+ {
+  "id": 35744,
+  "text": "Guinea-Bissau",
+  "root": 35734,
+  "theme": "west_african_countries",
+  "kind": "group",
+  "problem": "Guinea and Guinea-Bissau are different countries",
+  "fix": {
+   "leaveGroup": true,
+   "theme": "west_african_countries"
+  }
+ },
+ {
+  "id": 35773,
+  "text": "South Sudan",
+  "root": 35714,
+  "theme": "east_african_countries",
+  "kind": "group",
+  "problem": "Sudan and South Sudan are different countries",
+  "fix": {
+   "leaveGroup": true,
+   "theme": "east_african_countries"
+  }
+ },
+ {
+  "id": 35743,
+  "text": "Equatorial Guinea",
+  "root": 35734,
+  "theme": "french_speaking_countries",
+  "kind": "group",
+  "problem": "Guinea and Equatorial Guinea are different countries",
+  "fix": {
+   "leaveGroup": true,
+   "theme": "french_speaking_countries"
+  }
+ },
+ {
+  "id": 56966,
+  "text": "Nizhny Novgorod",
+  "root": 56986,
+  "theme": "russian_cities",
+  "kind": "group",
+  "problem": "Novgorod (Veliky Novgorod) and Nizhny Novgorod are different cities",
+  "fix": {
+   "leaveGroup": true,
+   "theme": "russian_cities"
+  }
+ },
+ {
+  "id": 37319,
+  "text": "Louvre Abu Dhabi",
+  "root": 2351,
+  "theme": "famous_museums",
+  "kind": "group",
+  "problem": "a different museum from the Louvre (Paris)",
+  "fix": {
+   "leaveGroup": true,
+   "theme": "famous_museums"
+  }
+ },
+ {
+  "id": 48938,
+  "text": "Disneyland Paris",
+  "root": 48930,
+  "theme": "famous_theme_parks",
+  "kind": "group",
+  "problem": "a different park from Disneyland (California)",
+  "fix": {
+   "leaveGroup": true,
+   "theme": "famous_theme_parks"
+  }
+ },
+ {
+  "id": 199,
+  "text": "Land Rover",
+  "root": 60601,
+  "theme": "british_car_brands",
+  "kind": "group",
+  "problem": "Rover and Land Rover are different car brands",
+  "fix": {
+   "leaveGroup": true,
+   "theme": "british_car_brands"
+  }
+ },
+ {
+  "id": 3119,
+  "text": "tanker truck",
+  "root": 3125,
+  "theme": "special_vehicles",
+  "kind": "group",
+  "problem": "a fuel tanker truck grouped with tank [military vehicle] = main battle tank",
+  "fix": {
+   "leaveGroup": true,
+   "theme": "special_vehicles"
+  }
+ },
+ {
+  "id": 14213,
+  "text": "little toe",
+  "root": 3232,
+  "theme": "foot_parts",
+  "kind": "group",
+  "problem": "hallux = big toe = little toe = pinky toe joins the big toe and the little toe; little toe and pinky toe should be their own group (as in hands_and_feet)",
+  "fix": {
+   "leaveGroup": true,
+   "theme": "foot_parts"
+  }
+ },
+ {
+  "id": 14218,
+  "text": "pinky toe",
+  "root": 3232,
+  "theme": "foot_parts",
+  "kind": "group",
+  "problem": "as little toe: leaves the big toe group, regroup with little toe",
+  "fix": {
+   "leaveGroup": true,
+   "theme": "foot_parts"
+  }
+ },
+ {
+  "id": 34685,
+  "text": "squad",
+  "root": 4373,
+  "theme": "army_words",
+  "kind": "group",
+  "problem": "a squad is a unit of soldiers, not a soldier; joined to soldier = trooper = GI",
+  "fix": {
+   "leaveGroup": true,
+   "theme": "army_words"
+  }
+ },
+ {
+  "id": 24104,
+  "text": "lock [door]",
+  "root": 25716,
+  "theme": "locks_and_keys",
+  "kind": "group",
+  "problem": "a door lock is not a bike lock; group is bike lock = lock [door] = D-lock",
+  "fix": {
+   "leaveGroup": true,
+   "theme": "locks_and_keys"
+  }
+ },
+ {
+  "id": 50366,
+  "text": "bagel [tennis]",
+  "root": 43021,
+  "theme": "tennis_terms",
+  "kind": "group",
+  "problem": "bagel is a 6-0 set, breadstick a 6-1 set: two different terms",
+  "fix": {
+   "leaveGroup": true,
+   "theme": "tennis_terms"
+  }
+ },
+ {
+  "id": 20188,
+  "text": "caramel apple",
+  "root": 20186,
+  "theme": "american_candy",
+  "kind": "group",
+  "problem": "candy apple (hard red sugar shell) and caramel apple are different treats",
+  "fix": {
+   "leaveGroup": true,
+   "theme": "american_candy"
+  }
+ },
+ {
+  "id": 2854,
+  "text": "steam locomotive",
+  "root": 2853,
+  "theme": "inventions",
+  "kind": "group",
+  "problem": "steam engine (Newcomen/Watt) and steam locomotive (Trevithick/Stephenson) are different inventions; same group also in european_inventions",
+  "fix": {
+   "leaveGroup": true,
+   "theme": "inventions"
+  }
+ },
+ {
+  "id": 2854,
+  "text": "steam locomotive",
+  "root": 2853,
+  "theme": "european_inventions",
+  "kind": "group",
+  "problem": "steam engine and steam locomotive are different inventions",
+  "fix": {
+   "leaveGroup": true,
+   "theme": "european_inventions"
+  }
+ }
+]
