@@ -1,0 +1,8 @@
+GAME NOTICE (draft: send to `_WS_` only on Simon's word)
+Library v549 (Simon, 2026-11-30: "Yes, all three"): shown texts and name-word allowances, after a whole-library check (thanks for the display rules; our checks are being rebuilt to them).
+- temperature is now a synonym of fever, no longer its UK display word: UK players saw "temperature" in temperature words (the theme's name word, and twice beside the root temperature).
+- candy leaves sweet foods and mail leaves post office: UK players saw "sweets" and "post", the themes' own name words.
+- things with wheels: trolley [cart] and shopping cart (UK "trolley") are one synonym group, so UK players never get "trolley" twice.
+- Shown texts dropped, so each dialect sees its own word: traffic words (hard shoulder, no entry, ring road, roadworks, stop-start, overtake; tailback and roundabout stay shown), cattle grid in road signs, fairy lights in cozy things, knobbly in texture words.
+- 261 name-word allowances (nameOkIn) dropped: our checks only, nothing in the export.
+- Theme rows 3346, no index shift. Entry rows 61135 -> 61136; first changed row 25683. Links 102517 -> 102515; link positions move from row 592. New characters: none.
