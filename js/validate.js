@@ -1,6 +1,6 @@
 // Checks over the whole project. Returns issues { sev: 'error' | 'warn' | 'info', kind, msg, themeId?, entryId? }.
 // Errors break the model (a duplicate, a broken alias); warnings are probably mistakes; info is work still to do.
-import { eff, linkIds, themeStats, sameText, themeLocked, ruleTheme, parseRule, displayKey, isAncestor, plainText, themeDifficulty, themeProfile, ALIAS_KINDS, POS, TYPES, MODES, levelProblems, hasMustLevels, hasFirstLevel } from './model.js';
+import { eff, linkIds, themeStats, sameText, themeLocked, ruleTheme, parseRule, displayKey, isAncestor, plainText, themeDifficulty, themeProfile, difficultyBand, ALIAS_KINDS, POS, TYPES, MODES, levelProblems, hasMustLevels, hasFirstLevel } from './model.js';
 import { zipf, freqLoaded, fold } from './freq.js';
 import { caseLint, initialism } from './caselint.js';
 import { familyPairs, clashGroups, CLASH_SOFT, CLASH_MAX } from './family.js';
@@ -560,11 +560,24 @@ function senseLinks(P, add) {
 // theme-gap: LIBRARY-RULES 6, "Theme difficulty against its words" (I30): the 4th-easiest usable word's band (themeProfile lo) 2 or more
 // above the theme difficulty (themeDifficulty): the game rarely finds four words easy enough for the theme, so it seldom plays.
 export const GAP_MAX = 2;
+// The band the game plays a root at: its band raised by its regions (GAME-CONTRACT regions row, g24 DynWord.RegionRaise), capped at 5:
+// UK-only or US-only with no variant for the other dialect +1; both UK and US, or with such a variant, +0; only other regions +2 (the game, 2026-11-30:
+// australian food is rated 2 but plays at band 4 through pavlova, Vegemite and Tim Tam).
+export function regionRaise(P, e) {
+  const r = e.region || []; if (!r.length) return 0;
+  const uk = r.includes('UK'), us = r.includes('US');
+  if (!uk && !us) return 2;
+  if (uk && us) return 0;
+  const other = uk ? 'US' : 'UK';
+  return (P.ix.aliases.get(e.id) || []).some(a => (a.aliasKind === 'spelling' || a.aliasKind === 'regional') && (a.region || []).includes(other)) ? 0 : 1;
+}
 function themeGaps(P, add) {
   for (const t of P.themes) {
     if (t.group || !eff(P, t.id).enabled) continue;
     const td = themeDifficulty(t); if (!td) continue;   // unrated: theme-unrated
-    const lo = themeProfile(P, t.id).lo; if (!lo) continue;   // fewer than 4 words: thin
+    const bands = (P.ix.byTheme.get(t.id) || []).filter(e => !e.aliasOf && e.typ[t.id] !== undefined && e.enabled && !e.adult && !e.offensive)
+      .map(e => Math.min(5, (difficultyBand(P, e, t.id) || 5) + regionRaise(P, e))).sort((a, b) => a - b);
+    const lo = bands.length >= 4 ? bands[3] : 0; if (!lo) continue;   // fewer than 4 words: thin
     const gap = round1(lo - td);
     if (gap >= GAP_MAX) add('warn', 'theme-gap', `"${t.name}" has the theme difficulty ${td} (ident ${t.ident}, pop ${t.pop || '-'}) but its 4th-easiest word is band ${lo} (gap ${gap}): the theme rarely plays. Fix a wrong word rating, add easier words, or raise ident (or pop).`, { themeId: t.id });
   }

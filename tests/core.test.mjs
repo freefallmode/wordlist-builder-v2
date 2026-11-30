@@ -1531,6 +1531,21 @@ test('head-word-mix: a member stored without the head word other members keep, w
   assert.equal(v[0].sev, 'warn');
 });
 
+test('theme-gap counts the band the game plays a word at: raised by its regions (the game, 2026-11-30)', async () => {
+  const { regionRaise } = await import('../js/validate.js');
+  const P = newProject();
+  P.themes.push({ id: 'oz', name: 'oz food', parent: null, group: false, enabled: true, region: [], pop: 1, ident: 1 });
+  reindex(P);
+  const mk = (w, region) => addEntry(P, w, { fam: 1, typ: { oz: 1 }, region });
+  const a = mk('pie', []), b = mk('roll', ['UK']), c = mk('pav', ['AU', 'NZ']), d = mk('tam', ['AU']), e = mk('mite', ['AU']);
+  addEntry(P, 'rolls', { fam: 1, aliasOf: b.id, aliasKind: 'regional', region: ['US'] });
+  reindex(P);
+  assert.deepEqual([a, b, c].map(x => regionRaise(P, x)), [0, 0, 2], 'a UK word with a US variant is not raised');
+  const v = validate(P).filter(i => i.kind === 'theme-gap');
+  assert.equal(v.length, 1);
+  assert.match(v[0].msg, /4th-easiest word is band 3 \(gap 2\)/, 'without the raise the 4th-easiest would be band 1');
+});
+
 test('level-past-end: a must level past 2000 is an error, 2000 is fine', () => {
   const P = newProject();
   P.themes.push({ id: 'a', name: 'a', parent: null, group: false, enabled: true, region: [], pop: 1, ident: 1, mustLevels: [[2000], [2001], []] });
