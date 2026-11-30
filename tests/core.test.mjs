@@ -10,7 +10,7 @@ import { parseOutline, formatOutline } from '../js/outline.js';
 import { newProject, addEntry, reindex, themeStats, themeRoots, themeCounts, touchedThemes, difficultyBand, eff, deleteEntry, deleteTheme, unlinkEntry, linkTarget, moveTheme, descendants, blendRatings, themeDifficulty, mergeRegions, updateIndex, indexEntry, placeTheme, entryDefaults, sortByKey, flagKey } from '../js/model.js';
 import { sig } from '../js/dom.js';
 import { serializeProject, parseProject } from '../js/store.js';
-import { validate, nameLeak, themeNameChars } from '../js/validate.js';
+import { validate, nameLeak, themeNameChars, kindsTheme, dropsThemeWord, fullShows, textTokens, linkDisplay } from '../js/validate.js';
 import { offensiveMatch, offensivePiece } from '../js/offensive.js';
 import { buildExport, capLines, reportLists, ENTRY_BITS } from '../js/export.js';
 import { checkContract } from '../tools/export-contract.mjs';
@@ -1627,4 +1627,44 @@ test('show-dialect and name-word-link (info)', () => {
   assert.deepEqual(at(P, 'name-word-link'), [['info', 'wheel', 'wheels']]);
   P.themes.find(t => t.id === 'traffic').region = ['UK']; reindex(P);
   assert.equal(at(P, 'show-dialect').length, 0);
+});
+
+// ---------- rule 4: when a short-shown link shows its full text (the game's exact tests, _WS_, 2026-11-30; ISSUES I41) ----------
+test('kindsTheme: a compound theme, or a name with type(s), kind(s) or sort(s) as a whole token', () => {
+  assert.equal(kindsTheme(T('f', 'fire___', { tkind: 'compound' })), true);
+  assert.equal(kindsTheme(T('b', 'bus types')), true);
+  assert.equal(kindsTheme(T('p', 'kinds of party')), true);
+  assert.equal(kindsTheme(T('s', 'sorts')), true);
+  assert.equal(kindsTheme(T('x', 'cheese/kind')), true);
+  assert.equal(kindsTheme(T('c', 'soups')), false);
+  assert.equal(kindsTheme(T('k', 'kindness, typing')), false, 'only whole tokens count');
+  assert.equal(kindsTheme(T('w', 'wordplay types', { tkind: 'wordplay' })), true);
+  assert.equal(kindsTheme(T('u', 'pets', { tkind: 'nonsense' })), false, 'an unknown kind exports as category');
+});
+
+test('dropsThemeWord: a token of the dropped part is a theme-name token, +s, +es or y->ies; tokens under 3 characters ignored', () => {
+  assert.deepEqual(textTokens('Fish & Chips, 3D-tv'), ['fish', 'chips']);
+  assert.equal(dropsThemeWord(T('s', 'soups'), ' soup'), true);               // plural
+  assert.equal(dropsThemeWord(T('s', 'soup'), 'soups '), true);               // either direction
+  assert.equal(dropsThemeWord(T('b', 'boxes'), 'box '), true);                // -es
+  assert.equal(dropsThemeWord(T('b', 'berries'), ' berry'), true);            // y -> ies
+  assert.equal(dropsThemeWord(T('b', 'berry'), ' berries'), true);
+  assert.equal(dropsThemeWord(T('s', 'soups'), ' stew'), false);
+  assert.equal(dropsThemeWord(T('o', 'ox carts'), ' ox'), false, 'short tokens are ignored');
+});
+
+test('fullShows: the entry starts or ends with the shown text (ignoring case), is longer, and the theme passes a test', () => {
+  const soups = T('s', 'soups'), kinds = T('k', 'kinds of cheese'), other = T('o', 'lunch');
+  assert.equal(fullShows(soups, 'tomato soup', 'tomato'), true);             // end dropped, a name word
+  assert.equal(fullShows(soups, 'Soup du jour', 'du jour'), true);          // start dropped
+  assert.equal(fullShows(soups, 'tomato soup', 'Tomato'), true);             // case ignored
+  assert.equal(fullShows(other, 'tomato soup', 'tomato'), false);            // no test passes
+  assert.equal(fullShows(kinds, 'blue cheese wedge', 'blue'), true);         // kinds theme: any dropped part
+  assert.equal(fullShows(kinds, 'cheddar', 'chedd'), true);                  // not whole words
+  assert.equal(fullShows(kinds, 'blue cheese', 'cheese b'), false);          // neither prefix nor suffix
+  assert.equal(fullShows(kinds, 'blue', 'blue'), false);                     // not longer
+  const P = newProject(); P.themes.push(soups, other); reindex(P);
+  const e = addEntry(P, 'tomato soup', { fam: 1, typ: { s: 1, o: 1 }, show: { s: 'tomato', o: 'tomato' } }); reindex(P);
+  assert.ok(linkDisplay(P, e, soups).some(d => d.full && d.text === 'tomato soup'));
+  assert.ok(!linkDisplay(P, e, other).some(d => d.full));
 });

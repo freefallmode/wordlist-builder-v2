@@ -9,6 +9,7 @@ import { SENSE_OK } from './sense-allow.js';
 import { THEME_TWIN_OK } from './theme-twin-allow.js';
 import { offensiveMatch, offensiveWord } from './offensive.js';
 import { OFFENSIVE_OK } from './offensive-allow.js';
+import { THEME_KINDS } from './export.js';   // the theme kind as the export writes it (fullShows); a cycle, read only at call time
 
 // A word of the theme's name inside an entry's text ("soup" in "tomato soup" under "soups") gives the theme away. Themes marked nameOk (wordplay, where the shared word is the point) are skipped.
 const NAME_STOP = new Set(('a an and or the of in on at to for from with by as is are that this these those your my our their its words word names name types type kinds kind famous common things thing parts part ' +
@@ -39,9 +40,11 @@ export function nameLeak(t, e, words = themeNameWords(t)) {
 //    (spelling or regional tagged UK) else the root text; US players see the root's first US SPELLING alias else the root text (a US
 //    regional alias is never shown: the root is the US default). The root's first strict synonym can be shown to both, as a reuse option.
 // 3. Abbreviations, forms (as aliases), translations, untagged aliases and other synonyms are never shown.
-// 4. Levels 1-50 a short-shown link may show the FULL entry text (rule 2 applies to it): only when the show is a prefix or suffix of the entry
-//    (whole words) and the dropped part is a theme-name word or the theme is a kinds theme (taken here as a category theme; passenger words
-//    are not told apart). These rows carry full: true; theme-name does not read them (the accepted I40 pattern), nameOk-unneeded does.
+// 4. Levels 1-50 (and later in mixed themes) a short-shown link may show the FULL entry text (rule 2 applies to it): only when the entry
+//    text is longer than the shown text and starts or ends with it (ignoring case), and the theme is a kinds theme (kindsTheme) or the
+//    dropped part has a theme-name token (dropsThemeWord): the game's exact tests (_WS_, 2026-11-30, ISSUES I41). Split and passenger
+//    words are per-level choices that only ever stop a full text, so every link that passes is taken as one that can show it.
+//    These rows carry full: true; theme-name does not read them (the accepted I40 pattern), nameOk-unneeded does.
 // Each row: { text, who: 'UK' | 'US' | 'all', via, src (the entry whose text it is, whose nameOkIn applies), full }.
 const shownAlias = a => a.enabled && !a.adult && !a.offensive;   // the family export drops adult and offensive alias rows
 export function rootAliases(P, e) {
@@ -49,14 +52,24 @@ export function rootAliases(P, e) {
   return { uk: al.find(a => (sp(a) || reg(a)) && a.region.includes('UK')), us: al.find(a => sp(a) && a.region.includes('US')),
     syn: al.find(a => a.aliasKind === 'synonym'), ukSpell: al.find(a => sp(a) && a.region.includes('UK') && !a.region.includes('US')) };
 }
-const kindsTheme = t => !t.tkind || t.tkind === 'category';
-function fullShows(t, full, short) {
+// The game's tests for rule 4 (Word Safari: DynLibrary.Tokens, DynLevelFile.KindsTheme, DropsThemeWord).
+// textTokens: runs of letters and digits, lowercased; tokens shorter than 3 characters are ignored.
+export const textTokens = s => (s.toLowerCase().match(/[\p{L}\p{N}]+/gu) || []).filter(w => w.length >= 3);
+// The theme's kind as the export writes it (js/export.js: THEME_KINDS index of tkind, unknown or none -> category).
+const exportedKind = t => THEME_KINDS[Math.max(0, THEME_KINDS.indexOf(t.tkind || 'category'))];
+const KIND_TOKENS = new Set(['type', 'types', 'kind', 'kinds', 'sort', 'sorts']);
+// kindsTheme: a compound theme, or a name with the token type(s), kind(s) or sort(s) (split on space, -, /, comma and &).
+export const kindsTheme = t => exportedKind(t) === 'compound' || t.name.toLowerCase().split(/[ \-/,&]/).some(w => KIND_TOKENS.has(w));
+// One token is the other, or the other +s, +es, or y -> ies.
+const tokenMatch = (a, b) => a === b || a + 's' === b || a + 'es' === b || (a.endsWith('y') && a.slice(0, -1) + 'ies' === b);
+// dropsThemeWord: a token of the dropped part matches a token of the theme name (either direction).
+export const dropsThemeWord = (t, dropped) => { const ns = textTokens(t.name); return textTokens(dropped).some(d => ns.some(n => tokenMatch(d, n) || tokenMatch(n, d))); };
+// fullShows: the full entry text can show for a link shown short (rule 4).
+export function fullShows(t, full, short) {
+  if (!short || full.length <= short.length) return false;
   const f = full.toLowerCase(), s = short.toLowerCase();
-  const dropped = f.startsWith(s + ' ') ? f.slice(s.length + 1) : f.endsWith(' ' + s) ? f.slice(0, -s.length - 1) : null;
-  if (dropped === null) return false;
-  if (kindsTheme(t)) return true;
-  const ws = themeNameWords(t), ds = nameToks(dropped).map(nameStem);
-  return ds.length > 0 && ds.every(w => ws.includes(w));
+  const dropped = f.startsWith(s) ? f.slice(s.length) : f.endsWith(s) ? f.slice(0, -s.length) : null;
+  return dropped !== null && (kindsTheme(t) || dropsThemeWord(t, dropped));
 }
 export function linkDisplay(P, e, t) {
   const out = [], put = (text, who, via, src = e, full = false) => out.push({ text, who, via, src, full });
