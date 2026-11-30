@@ -2648,4 +2648,13 @@ export const FAMILY_OK = new Set([
   '56624|68605',   // mammy (mother) is unrelated to mammal in English (kin pass v536, Simon 2026-11-29)
   '56804|70150',   // austringer comes from ostour (goshawk), unrelated to austral (kin pass v536, Simon 2026-11-29)
   '62498|70151',   // clarion and clarity share only a distant Latin root (kin pass v536, Simon 2026-11-29)
+  '2820|70296',   // punter (customer) / punt: not one family (v540, Simon 2026-11-30: "Approve and apply")
+  '42766|70296',   // punter (customer) / punt: not one family (v540, Simon 2026-11-30: "Approve and apply")
+  '44277|70296',   // punter (customer) / punt: not one family (v540, Simon 2026-11-30: "Approve and apply")
+  '56784|70296',   // punter (customer) / punt: not one family (v540, Simon 2026-11-30: "Approve and apply")
+  '59874|70296',   // punter (customer) / punt: not one family (v540, Simon 2026-11-30: "Approve and apply")
+  '31198|70280',   // surgery (specialty) / surge: not one family (v540, Simon 2026-11-30: "Approve and apply")
+  '49823|70280',   // surgery (specialty) / surge: not one family (v540, Simon 2026-11-30: "Approve and apply")
+  '14771|70285',   // pongal (rice dish) / pong: not one family (v540, Simon 2026-11-30: "Approve and apply")
+  '26568|70281',   // jeep (military) / jeepers: not one family (v540, Simon 2026-11-30: "Approve and apply")
 ]);

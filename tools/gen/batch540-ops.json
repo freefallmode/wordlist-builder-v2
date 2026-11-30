@@ -1,0 +1,808 @@
+{
+ "ops": [
+  {
+   "op": "new",
+   "themes": [
+    "afterlife_words"
+   ],
+   "fromId": 21832,
+   "fromText": "Hades",
+   "text": "Hades",
+   "gloss": "underworld",
+   "pos": "noun",
+   "type": "place",
+   "fam": 2,
+   "typ": {
+    "afterlife_words": 2
+   },
+   "show": {},
+   "region": [],
+   "oldGloss": "",
+   "kin": [],
+   "why": "the realm of the dead, typed place like Valhalla, Elysium, Tartarus in the same theme; old Hades [god] keeps greek_gods, underworld_gods",
+   "allow": []
+  },
+  {
+   "op": "regloss",
+   "themes": [
+    "election_words",
+    "american_campaign_terms"
+   ],
+   "id": 33317,
+   "text": "primary",
+   "oldGloss": "main",
+   "gloss": "election",
+   "why": "33317 is linked only in these two election themes, so a new entry would leave it orphaned: the entry is already the election noun with a wrong label; regloss it (status rev). Kin with 8376 primaries [bird] stays (family-kin pairs them)"
+  },
+  {
+   "op": "existing",
+   "theme": "australian_slang",
+   "fromId": 7431,
+   "fromText": "servo",
+   "toId": 46787,
+   "toText": "service station",
+   "typ": 2,
+   "show": "servo",
+   "oldGloss": "motor",
+   "alias": {
+    "text": "servo",
+    "gloss": "service station",
+    "aliasKind": "regional",
+    "region": [
+     "AU"
+    ],
+    "pos": "noun",
+    "type": "common",
+    "fam": 4
+   },
+   "why": "Australian servo = service station, a regional word with a same-sense equivalent, so a regional alias (AU) of 46787 service station, linked and shown 'servo' (as pickup truck shows its AU alias ute in this theme); 7431 servo stays the motor in engineering and gets gloss 'motor' (the alias shares its text)"
+  },
+  {
+   "op": "new",
+   "themes": [
+    "baby_milestones"
+   ],
+   "fromId": 8493,
+   "fromText": "coo",
+   "text": "cooing",
+   "gloss": "baby",
+   "pos": "noun",
+   "type": "common",
+   "fam": 2,
+   "typ": {
+    "baby_milestones": 2
+   },
+   "show": {},
+   "region": [],
+   "oldGloss": "",
+   "aliasGloss": {
+    "8499": "dove"
+   },
+   "kin": [
+    [
+     0,
+     8493
+    ]
+   ],
+   "why": "the theme's members are gerunds (babbling, giggling, waving), so the baby milestone is 'cooing'; 8499 cooing is a form alias of coo [dove] and shares the text, so it gets gloss 'dove'; kin with coo [dove] (family-kin pairs them)",
+   "allow": []
+  },
+  {
+   "op": "new",
+   "themes": [
+    "climbing_gear"
+   ],
+   "fromId": 47564,
+   "fromText": "figure eight",
+   "text": "figure eight",
+   "gloss": "descender",
+   "pos": "noun",
+   "type": "common",
+   "fam": 4,
+   "typ": {
+    "climbing_gear": 3
+   },
+   "show": {},
+   "region": [],
+   "oldGloss": "",
+   "kin": [],
+   "why": "the figure-eight belay/abseil device, as climbers call it; third 'figure eight' beside [skating] and [knot]",
+   "allow": []
+  },
+  {
+   "op": "new",
+   "themes": [
+    "cockney_rhyming_slang"
+   ],
+   "fromId": 43451,
+   "fromText": "boat race",
+   "text": "boat race",
+   "gloss": "face",
+   "pos": "noun",
+   "type": "phrase",
+   "fam": 3,
+   "typ": {
+    "cockney_rhyming_slang": 2
+   },
+   "show": {},
+   "region": [
+    "UK"
+   ],
+   "oldGloss": "",
+   "kin": [],
+   "why": "rhyming slang for face; typed phrase like apples and pears, dog and bone",
+   "allow": []
+  },
+  {
+   "op": "retext",
+   "theme": "empires",
+   "id": 62912,
+   "oldText": "Rome",
+   "oldGloss": "ancient city",
+   "text": "Roman Empire",
+   "gloss": "",
+   "type": "proper",
+   "fam": 1,
+   "typ": 1,
+   "show": "Roman",
+   "why": "62912 exists only for this link (Rome [city] 2222 is the place); retext it in place to 'Roman Empire' shown 'Roman' like British Empire / Ottoman Empire; no other 'Roman Empire' entry; Holy Roman Empire is a different empire. If a retext is not wanted: new entry with these fields and unlink 62912, which would then be in no theme"
+  },
+  {
+   "op": "unlink",
+   "theme": "famous_theme_parks",
+   "id": 48944,
+   "text": "Blackpool",
+   "why": "the park's name, Blackpool Pleasure Beach (or Pleasure Beach Blackpool), is 22 letters, over the 20-letter limit; 'Pleasure Beach' alone is unclear. Note: 48944 is in no other theme, so it leaves the export"
+  },
+  {
+   "op": "new",
+   "themes": [
+    "forms_of_medicine"
+   ],
+   "fromId": 7036,
+   "fromText": "elixir",
+   "text": "elixir",
+   "gloss": "medicine",
+   "pos": "noun",
+   "type": "common",
+   "fam": 3,
+   "typ": {
+    "forms_of_medicine": 4
+   },
+   "show": {},
+   "region": [],
+   "oldGloss": "",
+   "kin": [],
+   "why": "the pharmacy sense, a sweetened liquid medicine; elixir [potion] keeps fantasy, magic_items, alchemy, words_from_arabic",
+   "allow": []
+  },
+  {
+   "op": "new",
+   "themes": [
+    "istanbul_landmarks"
+   ],
+   "fromId": 20619,
+   "fromText": "hippodrome",
+   "text": "Hippodrome",
+   "gloss": "Constantinople",
+   "pos": "noun",
+   "type": "place",
+   "fam": 4,
+   "typ": {
+    "istanbul_landmarks": 3
+   },
+   "show": {},
+   "region": [],
+   "oldGloss": "arena",
+   "kin": [],
+   "why": "the Hippodrome of Constantinople (24 letters, too long) as Istanbul calls it, 'the Hippodrome'; capital and type place. Old hippodrome gets gloss 'arena' (text shared ignoring case). byzantine_empire also links the generic 20619 and probably means this one too: not moved, outside the brief",
+   "allow": []
+  },
+  {
+   "op": "new",
+   "themes": [
+    "london_landmarks"
+   ],
+   "fromId": 21751,
+   "fromText": "cenotaph",
+   "text": "Cenotaph",
+   "gloss": "Whitehall",
+   "pos": "noun",
+   "type": "place",
+   "fam": 4,
+   "typ": {
+    "london_landmarks": 3
+   },
+   "show": {},
+   "region": [],
+   "oldGloss": "memorial",
+   "kin": [],
+   "why": "the Cenotaph in Whitehall, without 'the' like the theme's other members (except The Shard, whose name includes it); old cenotaph gets gloss 'memorial' and keeps tombs_and_burials, anzac_day",
+   "allow": []
+  },
+  {
+   "op": "new",
+   "themes": [
+    "medical_specialties"
+   ],
+   "fromId": 3450,
+   "fromText": "surgery",
+   "text": "surgery",
+   "gloss": "specialty",
+   "pos": "noun",
+   "type": "common",
+   "fam": 1,
+   "typ": {
+    "medical_specialties": 1
+   },
+   "show": {},
+   "region": [],
+   "oldGloss": "",
+   "kin": [],
+   "why": "the branch of medicine; surgery [operation] keeps medicine",
+   "allow": [
+    [
+     0,
+     31198,
+     "surgery / surge: not one family (as 3450, v400)"
+    ],
+    [
+     0,
+     49823,
+     "surgery / surge: not one family (as 3450, v400)"
+    ]
+   ]
+  },
+  {
+   "op": "new",
+   "themes": [
+    "military_vehicles"
+   ],
+   "fromId": 48722,
+   "fromText": "jeep",
+   "text": "jeep",
+   "gloss": "military",
+   "pos": "noun",
+   "type": "common",
+   "fam": 2,
+   "typ": {
+    "military_vehicles": 2
+   },
+   "show": {},
+   "region": [],
+   "tm": true,
+   "oldGloss": "",
+   "kin": [],
+   "why": "the original WWII military jeep; lowercase common + tm like 48722 (genericised, still a trademark)",
+   "allow": [
+    [
+     0,
+     26568,
+     "jeepers / jeep: not one family (as 48722, v400)"
+    ]
+   ]
+  },
+  {
+   "op": "new",
+   "themes": [
+    "american_football_positions"
+   ],
+   "fromId": 42765,
+   "fromText": "tackle",
+   "text": "tackle",
+   "gloss": "position",
+   "pos": "noun",
+   "type": "common",
+   "fam": 2,
+   "typ": {
+    "american_football_positions": 2
+   },
+   "show": {},
+   "region": [],
+   "oldGloss": "",
+   "kin": [],
+   "why": "the lineman position; beside defensive tackle and nose tackle like linebacker beside middle linebacker; tackle [football] the act keeps american_football_terms, rugby_terms",
+   "allow": []
+  },
+  {
+   "op": "new",
+   "themes": [
+    "paris_landmarks"
+   ],
+   "fromId": 21742,
+   "fromText": "catacomb",
+   "text": "Paris Catacombs",
+   "gloss": "",
+   "pos": "noun",
+   "type": "place",
+   "fam": 3,
+   "typ": {
+    "paris_landmarks": 2
+   },
+   "show": {
+    "paris_landmarks": "Catacombs"
+   },
+   "region": [],
+   "oldGloss": "",
+   "kin": [],
+   "why": "the Paris Catacombs; shown 'Catacombs' because 'Paris' is a word of the theme name; catacomb keeps tombs_and_burials, silent_b_words, tourist_attractions",
+   "allow": []
+  },
+  {
+   "op": "new",
+   "themes": [
+    "plane_parts"
+   ],
+   "fromId": 48909,
+   "fromText": "bulkhead",
+   "text": "bulkhead",
+   "gloss": "aircraft",
+   "pos": "noun",
+   "type": "common",
+   "fam": 4,
+   "typ": {
+    "plane_parts": 4
+   },
+   "show": {},
+   "region": [],
+   "oldGloss": "",
+   "kin": [],
+   "why": "the cabin partition of an aircraft, glossed like wing / window / cabin [aircraft] in this theme; bulkhead [ship] keeps cruise_words, ends_with_head, ship_parts",
+   "allow": []
+  },
+  {
+   "op": "unlink",
+   "theme": "ports_and_harbors",
+   "id": 39822,
+   "text": "pontoon",
+   "why": "the harbor sense (a floating landing stage) is floating dock 47510, already in the theme beside landing stage 47517: a pontoon root would be a second root for that sense (at most a synonym alias of floating dock). pontoon [boat] keeps its other themes"
+  },
+  {
+   "op": "new",
+   "themes": [
+    "rice_dishes",
+    "indian_dishes",
+    "south_indian_dishes",
+    "indian_food"
+   ],
+   "fromId": 5168,
+   "fromText": "Pongal",
+   "text": "pongal",
+   "gloss": "rice dish",
+   "pos": "noun",
+   "type": "common",
+   "fam": 4,
+   "typ": {
+    "rice_dishes": 4,
+    "indian_dishes": 3,
+    "south_indian_dishes": 2,
+    "indian_food": 4
+   },
+   "show": {},
+   "region": [
+    "IN"
+   ],
+   "oldGloss": "festival",
+   "kin": [],
+   "why": "the rice and lentil dish, lowercase like the theme's other dishes, no firstLevel (food, not religion); Pongal [festival] keeps holidays_and_celebrations, festivals_of_the_world, hindu_festivals with its firstLevel 31",
+   "allow": [
+    [
+     0,
+     14771,
+     "pongal / pong (smell): not one family; letters only"
+    ]
+   ]
+  },
+  {
+   "op": "new",
+   "themes": [
+    "rodeo_words"
+   ],
+   "fromId": 10742,
+   "fromText": "rosin",
+   "text": "rosin",
+   "gloss": "rodeo",
+   "pos": "noun",
+   "type": "common",
+   "fam": 3,
+   "typ": {
+    "rodeo_words": 5
+   },
+   "show": {},
+   "region": [],
+   "oldGloss": "",
+   "kin": [],
+   "why": "rosin on a bull rider's rope and glove, split by use as the library already splits rosin [violin] / [dance]",
+   "allow": []
+  },
+  {
+   "op": "new",
+   "themes": [
+    "rowing_words"
+   ],
+   "fromId": 43442,
+   "fromText": "rigger",
+   "text": "rigger",
+   "gloss": "rowing",
+   "pos": "noun",
+   "type": "common",
+   "fam": 4,
+   "typ": {
+    "rowing_words": 3
+   },
+   "show": {},
+   "region": [],
+   "oldGloss": "",
+   "kin": [
+    [
+     0,
+     12473
+    ]
+   ],
+   "why": "the outrigger holding the oarlock on a rowing shell; rigger [ship] keeps ship_crew. Kin: rigging [ship] (as rigger [ship] has); not outrigger [canoe] (a compound, not one family)",
+   "allow": []
+  },
+  {
+   "op": "new",
+   "themes": [
+    "shakespeare_characters",
+    "characters_in_tragedies"
+   ],
+   "fromId": 13302,
+   "fromText": "Coriolanus",
+   "text": "Coriolanus",
+   "gloss": "character",
+   "pos": "noun",
+   "type": "proper",
+   "fam": 4,
+   "typ": {
+    "shakespeare_characters": 3,
+    "characters_in_tragedies": 3
+   },
+   "show": {},
+   "region": [],
+   "oldGloss": "play",
+   "kin": [],
+   "why": "the character, stored like Macbeth [character] 52765 / Macbeth [play] 13288 (type proper, gloss 'character'; the play entry gets gloss 'play' and keeps shakespeare_plays); no kin between play and character, as for Hamlet and Macbeth",
+   "allow": []
+  },
+  {
+   "op": "new",
+   "themes": [
+    "shakespeare_characters"
+   ],
+   "fromId": 52381,
+   "fromText": "Falstaff",
+   "text": "Falstaff",
+   "gloss": "character",
+   "pos": "noun",
+   "type": "proper",
+   "fam": 3,
+   "typ": {
+    "shakespeare_characters": 2
+   },
+   "show": {},
+   "region": [],
+   "oldGloss": "opera",
+   "kin": [],
+   "why": "Sir John Falstaff, better known than Verdi's opera; the opera entry 52381 gets gloss 'opera' and keeps famous_operas",
+   "allow": []
+  },
+  {
+   "op": "new",
+   "themes": [
+    "shakespeare_characters",
+    "characters_in_tragedies"
+   ],
+   "fromId": 13290,
+   "fromText": "King Lear",
+   "text": "King Lear",
+   "gloss": "character",
+   "pos": "noun",
+   "type": "proper",
+   "fam": 2,
+   "typ": {
+    "shakespeare_characters": 1,
+    "characters_in_tragedies": 1
+   },
+   "show": {},
+   "region": [],
+   "oldGloss": "play",
+   "kin": [],
+   "why": "the character, as Macbeth [character]; the play 13290 gets gloss 'play' and keeps shakespeare_plays",
+   "allow": []
+  },
+  {
+   "op": "unlink",
+   "theme": "shakespeare_characters",
+   "id": 13304,
+   "text": "Timon of Athens",
+   "why": "the character (Timon) is familiarity 5 for a general adult, and 'Timon' alone reads as The Lion King's meerkat: not worth an entry; the play 13304 keeps shakespeare_plays"
+  },
+  {
+   "op": "unlink",
+   "theme": "characters_in_tragedies",
+   "id": 13304,
+   "text": "Timon of Athens",
+   "why": "same as the line above (the input line says 'same in characters_in_tragedies')"
+  },
+  {
+   "op": "new",
+   "themes": [
+    "shakespeare_characters",
+    "characters_in_tragedies"
+   ],
+   "fromId": 13303,
+   "fromText": "Titus Andronicus",
+   "text": "Titus Andronicus",
+   "gloss": "character",
+   "pos": "noun",
+   "type": "proper",
+   "fam": 4,
+   "typ": {
+    "shakespeare_characters": 3,
+    "characters_in_tragedies": 3
+   },
+   "show": {},
+   "region": [],
+   "oldGloss": "play",
+   "kin": [],
+   "why": "the character, as Macbeth [character]; the play 13303 gets gloss 'play' and keeps shakespeare_plays",
+   "allow": []
+  },
+  {
+   "op": "regloss",
+   "themes": [
+    "sports_verbs"
+   ],
+   "id": 27736,
+   "text": "shoot",
+   "oldGloss": "fire",
+   "gloss": "at goal",
+   "pos": "verb",
+   "oldPos": "other",
+   "why": "27736 is linked only in sports_verbs, so it is already the sports entry with a wrong label: regloss it to 'at goal' and set pos verb (was other); its kin with shooting and shooter stays. A new entry would leave 27736 in no theme"
+  },
+  {
+   "op": "new",
+   "themes": [
+    "superheroes"
+   ],
+   "fromId": 1045,
+   "fromText": "wolverine",
+   "text": "Wolverine",
+   "gloss": "X-Men",
+   "pos": "noun",
+   "type": "proper",
+   "fam": 2,
+   "typ": {
+    "superheroes": 2
+   },
+   "show": {},
+   "region": [],
+   "tm": true,
+   "oldGloss": "animal",
+   "kin": [],
+   "why": "the X-Men hero, proper + tm like Cyclops [X-Men] 52819; the animal 1045 gets gloss 'animal'",
+   "allow": []
+  },
+  {
+   "op": "new",
+   "themes": [
+    "tax_words"
+   ],
+   "fromId": 33972,
+   "fromText": "refund",
+   "text": "tax refund",
+   "gloss": "",
+   "pos": "noun",
+   "type": "common",
+   "fam": 2,
+   "typ": {
+    "tax_words": 2
+   },
+   "show": {
+    "tax_words": "refund"
+   },
+   "region": [],
+   "oldGloss": "",
+   "kin": [],
+   "why": "the theme's full-term style: tax return shown 'return', income tax shown 'income'; 'tax refund' shown 'refund' (the shown word also avoids the theme-name leak). refund [shopping] keeps shopping_words, things_you_do_with_money",
+   "allow": []
+  },
+  {
+   "op": "new",
+   "themes": [
+    "theater_building_parts"
+   ],
+   "fromId": 12473,
+   "fromText": "rigging",
+   "text": "rigging",
+   "gloss": "theater",
+   "pos": "noun",
+   "type": "common",
+   "fam": 4,
+   "typ": {
+    "theater_building_parts": 4
+   },
+   "show": {},
+   "region": [],
+   "oldGloss": "",
+   "kin": [
+    [
+     0,
+     12334
+    ],
+    [
+     0,
+     43442
+    ]
+   ],
+   "why": "the fly system's ropes and bars above a stage; rigging [ship] keeps its six sailing themes. Kin with rigger [theater] and rigger [ship] (family-kin pairs them)",
+   "allow": []
+  },
+  {
+   "op": "new",
+   "themes": [
+    "vehicle_sounds"
+   ],
+   "fromId": 10190,
+   "fromText": "roar",
+   "text": "roar",
+   "gloss": "engine",
+   "pos": "noun",
+   "type": "common",
+   "fam": 1,
+   "typ": {
+    "vehicle_sounds": 2
+   },
+   "show": {},
+   "region": [],
+   "oldGloss": "",
+   "kin": [],
+   "why": "the roar of an engine; roar [animal] keeps animal_sounds",
+   "allow": []
+  },
+  {
+   "op": "new",
+   "themes": [
+    "words_for_a_person"
+   ],
+   "fromId": 35491,
+   "fromText": "punter",
+   "text": "punter",
+   "gloss": "customer",
+   "pos": "noun",
+   "type": "common",
+   "fam": 3,
+   "typ": {
+    "words_for_a_person": 4
+   },
+   "show": {},
+   "region": [
+    "UK"
+   ],
+   "oldGloss": "",
+   "kin": [],
+   "why": "British for a customer or ordinary person ('the average punter'); third punter beside [gambler] and [football]",
+   "allow": [
+    [
+     0,
+     2820,
+     "punter (customer) / punt: not one family; punter here comes from punt (bet), the punts linked are the boat, kick, currency and wine dimple (as the v400 pass for the other punters)"
+    ],
+    [
+     0,
+     42766,
+     "punter (customer) / punt: not one family; punter here comes from punt (bet), the punts linked are the boat, kick, currency and wine dimple (as the v400 pass for the other punters)"
+    ],
+    [
+     0,
+     44277,
+     "punter (customer) / punt: not one family; punter here comes from punt (bet), the punts linked are the boat, kick, currency and wine dimple (as the v400 pass for the other punters)"
+    ],
+    [
+     0,
+     56784,
+     "punter (customer) / punt: not one family; punter here comes from punt (bet), the punts linked are the boat, kick, currency and wine dimple (as the v400 pass for the other punters)"
+    ],
+    [
+     0,
+     59874,
+     "punter (customer) / punt: not one family; punter here comes from punt (bet), the punts linked are the boat, kick, currency and wine dimple (as the v400 pass for the other punters)"
+    ]
+   ]
+  },
+  {
+   "op": "new",
+   "themes": [
+    "words_for_toilet"
+   ],
+   "fromId": 27916,
+   "fromText": "throne",
+   "text": "throne",
+   "gloss": "toilet",
+   "pos": "noun",
+   "type": "common",
+   "fam": 2,
+   "typ": {
+    "words_for_toilet": 3
+   },
+   "show": {},
+   "region": [],
+   "oldGloss": "",
+   "kin": [],
+   "why": "joking slang for the toilet; throne [royal seat] keeps its four themes",
+   "allow": []
+  },
+  {
+   "op": "new",
+   "themes": [
+    "words_meaning_nonsense"
+   ],
+   "fromId": 15396,
+   "fromText": "eyewash",
+   "text": "eyewash",
+   "gloss": "nonsense",
+   "pos": "noun",
+   "type": "common",
+   "fam": 4,
+   "typ": {
+    "words_meaning_nonsense": 4
+   },
+   "show": {},
+   "region": [],
+   "oldGloss": "eye rinse",
+   "kin": [],
+   "why": "'that's all eyewash', in both Oxford and M-W; old eyewash gets gloss 'eye rinse' and keeps first_aid, science_lab, eye_blank, lab_safety_gear",
+   "allow": []
+  },
+  {
+   "op": "unlink",
+   "theme": "words_meaning_nonsense",
+   "id": 17706,
+   "text": "gammon",
+   "why": "gammon as 'nonsense' is dated British (gammon and spinach), familiarity 5: too obscure for an entry; gammon the ham keeps its themes"
+  },
+  {
+   "op": "unlink",
+   "theme": "words_meaning_nonsense",
+   "id": 19733,
+   "text": "moonshine",
+   "why": "moonshine as 'foolish talk' is little known (familiarity 5); the spirit keeps spirits and moon_blank"
+  },
+  {
+   "op": "new",
+   "themes": [
+    "words_meaning_nonsense"
+   ],
+   "fromId": 23972,
+   "fromText": "trash",
+   "text": "trash",
+   "gloss": "nonsense",
+   "pos": "noun",
+   "type": "common",
+   "fam": 2,
+   "typ": {
+    "words_meaning_nonsense": 3
+   },
+   "show": {},
+   "region": [],
+   "oldGloss": "rubbish",
+   "kin": [],
+   "why": "worthless talk ('talking trash'); old trash gets gloss 'rubbish' and keeps its five themes",
+   "allow": []
+  }
+ ],
+ "breaks": [],
+ "notes": [
+  "Three ops outside new/existing/unlink, chosen to avoid orphan entries: 'regloss' (primary 33317 and shoot 27736: each is linked only where the wrong gloss is reported, so the entry is relabelled instead of copied) and 'retext' (Rome [ancient city] 62912 exists only for empires: becomes 'Roman Empire' shown 'Roman'). Each falls back to new + unlink if Simon prefers, leaving 33317 / 62912 in no theme.",
+  "Left in no theme by these ops: Blackpool 48944 (only famous_theme_parks): delete or keep, Simon's call.",
+  "servo is an 'existing' op that also needs a new regional alias (fields under 'alias') and the gloss 'motor' on 7431.",
+  "cooing: the new root shares its text with the form alias 8499 cooing (of coo [dove]); that alias gets gloss 'dove' (aliasGloss).",
+  "byzantine_empire also links hippodrome 20619 and probably means the Hippodrome of Constantinople: not moved (outside the brief).",
+  "No new word of 8+ letters lacks a breaks line (hippodrome, cenotaph, catacombs, coriolanus, falstaff, andronicus, wolverine, bulkhead all present).",
+  "Kin found by simulating the batch in memory and running validate(): cooing-coo, rigger [rowing]-rigging [ship], rigging [theater]-rigger [theater]/[ship] set as kin; the other family-kin pairs it raises are not one family and go on js/family-allow.js (field allow, [0, otherId, reason]): punter x5, surgery x2, pongal x1, jeep x1. After that the only new issues are info overlap (empires: Roman / Holy Roman Empire, different empires: leave) and orphan Blackpool 48944.",
+  "Field allow on new ops: family-allow pairs ([0, otherId, reason]) for Simon's approval."
+ ]
+}
