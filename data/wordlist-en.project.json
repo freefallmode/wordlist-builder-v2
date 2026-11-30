@@ -1,4 +1,4 @@
-{"project":{"schema":1,"lang":"en","lib":{"version":543,"modified":"2026-11-30 15:11"},"nextId":70300,"settings":{"minWords":4,"maxWords":4,"maxLen":20}},
+{"project":{"schema":1,"lang":"en","lib":{"version":544,"modified":"2026-11-30 15:53"},"nextId":70300,"settings":{"minWords":4,"maxWords":4,"maxLen":20}},
 "themes":[
 {"id":"food_drink","name":"Food & Drink","parent":null,"group":true,"enabled":true,"complete":false,"adult":false,"tm":false,"lang":false,"region":[],"note":"","pop":0},
 {"id":"fruits","name":"fruits","parent":"food_drink","group":false,"enabled":true,"complete":false,"adult":false,"tm":false,"lang":false,"region":[],"note":"","pop":1,"groups":[[385,387,386],[98,99],[363,364],[361,362],[355,356],[78,79]],"ident":1},
@@ -289,7 +289,7 @@
 {"id":"geese_and_swans","name":"geese and swans","parent":"waterbirds","group":false,"enabled":true,"complete":false,"adult":false,"tm":false,"lang":false,"region":[],"note":"","pop":3,"groups":[[157,17736],[8217,50687],[27070,50688]],"ident":2},
 {"id":"wading_birds","name":"wading birds","parent":"waterbirds","group":false,"enabled":true,"complete":false,"adult":false,"tm":false,"lang":false,"region":[],"note":"","pop":5,"ident":2},
 {"id":"flightless_birds","name":"flightless birds","parent":"birds","group":false,"enabled":true,"complete":false,"adult":false,"tm":false,"lang":false,"region":[],"note":"","pop":2,"ident":2},
-{"id":"penguins","name":"penguins","parent":"flightless_birds","group":false,"enabled":true,"complete":false,"adult":false,"tm":false,"lang":false,"region":[],"note":"","pop":2,"ident":2},
+{"id":"penguins","name":"penguins","parent":"flightless_birds","group":false,"enabled":true,"complete":false,"adult":false,"tm":false,"lang":false,"region":[],"note":"","pop":2,"ident":3},
 {"id":"parrots","name":"parrots","parent":"birds","group":false,"enabled":true,"complete":false,"adult":false,"tm":false,"lang":false,"region":[],"note":"","pop":2,"ident":2,"groups":[[8280,63287],[27112,8287]]},
 {"id":"game_birds","name":"game birds","parent":"birds","group":false,"enabled":true,"complete":false,"adult":false,"tm":false,"lang":false,"region":[],"note":"","pop":5,"ident":2,"groups":[[8311,8330]]},
 {"id":"colorful_birds","name":"colorful birds","parent":"birds","group":false,"enabled":true,"complete":false,"adult":false,"tm":false,"lang":false,"region":[],"note":"birds known for bright plumage: peacock, toucan, macaw, kingfisher","pop":3,"ident":3,"groups":[[1075,1456],[2560,8344],[1094,8335]]},
@@ -1652,7 +1652,7 @@
 {"id":"home_safety","name":"home safety","parent":"house_and_building","group":false,"enabled":true,"complete":false,"adult":false,"tm":false,"lang":false,"region":[],"note":"","pop":2,"groups":[[24288,65830,24287],[24281,24282],[23666,23667],[24295,24296]],"ident":2},
 {"id":"clothes","name":"clothes","parent":"home_everyday","group":false,"enabled":true,"complete":false,"adult":false,"tm":false,"lang":false,"region":[],"note":"","pop":1,"groups":[[4888,4890],[4911,4912],[4938,4939],[4873,4875],[4864,4865],[4907,4893]],"ident":1},
 {"id":"tops","name":"tops","parent":"clothes","group":false,"enabled":true,"complete":false,"adult":false,"tm":false,"lang":false,"region":[],"note":"","pop":2,"groups":[[4873,4875]],"ident":2},
-{"id":"pants_and_shorts","name":"pants and shorts","parent":"clothes","group":false,"enabled":true,"complete":false,"adult":false,"tm":false,"lang":false,"region":[],"note":"","pop":1,"groups":[[4911,4912],[4938,4939],[4864,4865],[4932,64232]],"ident":2},
+{"id":"pants_and_shorts","name":"pants and shorts","parent":"clothes","group":false,"enabled":true,"complete":false,"adult":false,"tm":false,"lang":false,"region":[],"note":"","pop":2,"groups":[[4911,4912],[4938,4939],[4864,4865],[4932,64232]],"ident":2},
 {"id":"dresses_and_skirts","name":"dresses and skirts","parent":"clothes","group":false,"enabled":true,"complete":false,"adult":false,"tm":false,"lang":false,"region":[],"note":"","pop":2,"ident":2,"groups":[[4869,20828],[24351,24368]]},
 {"id":"coats_and_jackets","name":"coats and jackets","parent":"clothes","group":false,"enabled":true,"complete":false,"adult":false,"tm":false,"lang":false,"region":[],"note":"","pop":2,"groups":[[24387,4917]],"ident":2},
 {"id":"underwear","name":"underwear","parent":"clothes","group":false,"enabled":true,"complete":false,"adult":false,"tm":false,"lang":false,"region":[],"note":"","pop":1,"groups":[[24401,24404,24403],[24405,24406],[24400,24431],[16074,24428]],"ident":1},

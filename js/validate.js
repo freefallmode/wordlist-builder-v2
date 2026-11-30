@@ -575,10 +575,18 @@ function themeGaps(P, add) {
   for (const t of P.themes) {
     if (t.group || !eff(P, t.id).enabled) continue;
     const td = themeDifficulty(t); if (!td) continue;   // unrated: theme-unrated
-    const bands = (P.ix.byTheme.get(t.id) || []).filter(e => !e.aliasOf && e.typ[t.id] !== undefined && e.enabled && !e.adult && !e.offensive)
-      .map(e => Math.min(5, (difficultyBand(P, e, t.id) || 5) + regionRaise(P, e))).sort((a, b) => a - b);
+    // As the game's RatingGapPass (the game, 2026-11-30): a word's band is raised to its hardest variant (UK text, US text, first strict synonym)
+    // for every player, except in exact themes (locked, wordplay, compound), then by its regions; links that show just a word of the theme name are
+    // left out; the theme band is the difficulty rounded half up; flagged when the 4th-easiest band is 2 or more above it.
+    const words = (P.ix.byTheme.get(t.id) || []).filter(e => !e.aliasOf && e.typ[t.id] !== undefined && e.enabled && !e.adult && !e.offensive && !isNameWord(t, e.show?.[t.id] || e.text));
+    const exact = themeLocked(P, t);
+    const bands = words.map(e => { let x = difficultyBand(P, e, t.id) || 5;
+      if (!exact) { const as = (P.ix.aliases.get(e.id) || []).filter(a => a.enabled !== false);
+        const uk = as.find(a => (a.aliasKind === 'spelling' || a.aliasKind === 'regional') && (a.region || []).includes('UK')), us = as.find(a => (a.aliasKind === 'spelling' || a.aliasKind === 'regional') && (a.region || []).includes('US')), syn = as.find(a => a.aliasKind === 'synonym');
+        for (const a of [uk, us, syn]) if (a && a.fam > x) x = a.fam; }
+      return Math.max(1, Math.min(5, x + regionRaise(P, e))); }).sort((a, b) => a - b);
     const lo = bands.length >= 4 ? bands[3] : 0; if (!lo) continue;   // fewer than 4 words: thin
-    const gap = round1(lo - td);
+    const gap = lo - Math.floor(Math.min(5, td) + 0.5);
     if (gap >= GAP_MAX) add('warn', 'theme-gap', `"${t.name}" has the theme difficulty ${td} (ident ${t.ident}, pop ${t.pop || '-'}) but its 4th-easiest word is band ${lo} (gap ${gap}): the theme rarely plays. Fix a wrong word rating, add easier words, or raise ident (or pop).`, { themeId: t.id });
   }
 }
