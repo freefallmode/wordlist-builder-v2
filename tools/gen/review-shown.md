@@ -11,6 +11,8 @@ link's shown text goes to every player (shownUK to UK players where the link has
 players only a US spelling (never a US-only word); the first strict synonym can be shown to everyone when the root text is already used in the level.
 Levels 1-50 show the full text of a short-shown link, later levels the short text. Findings that rested on a US-only word being shown are left out.
 
+**Applied in v551 (Simon 2026-11-30, "Apply your recommendations"):** both policy questions answered "drop" (allowances on aliases that are a first synonym kept: the game can show those); A 1, 2, 6 short shows and 5 unlink (3, 4 kept); E short shows except 193, 202, 211 and common frog / common toad (both would show "common"); F unlinked except "one" (a complete set). B, C, D, G, H kept; I done in v550.
+
 **Policy questions first:**
 - **869 allowances on short-shown links:** they matter only where the full text is shown (levels 1-50, and in mixed themes later). 4,171 short-shown links
   with a leaking full text have no allowance. Pick one rule: drop these allowances (the new theme-name check then decides from what the game shows), or keep

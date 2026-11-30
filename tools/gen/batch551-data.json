@@ -1,0 +1,7828 @@
+{
+ "dropKeys": [
+  {
+   "id": 126,
+   "text": "semi-detached house",
+   "theme": "house_styles",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 295,
+   "text": "French horn",
+   "theme": "horn_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 531,
+   "text": "condensed milk",
+   "theme": "types_of_milk",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 536,
+   "text": "powdered milk",
+   "theme": "types_of_milk",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 538,
+   "text": "evaporated milk",
+   "theme": "types_of_milk",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 669,
+   "text": "brown rice",
+   "theme": "rice_varieties",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 686,
+   "text": "wild rice",
+   "theme": "rice_varieties",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 1191,
+   "text": "coral snake",
+   "theme": "snakes",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 1191,
+   "text": "coral snake",
+   "theme": "venomous_snakes",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 1192,
+   "text": "garter snake",
+   "theme": "snakes",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 1308,
+   "text": "sperm whale",
+   "theme": "whales_and_dolphins",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 1311,
+   "text": "hermit crab",
+   "theme": "crab_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 1318,
+   "text": "giant squid",
+   "theme": "squid_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 1328,
+   "text": "sea snake",
+   "theme": "snakes",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 1392,
+   "text": "dung beetle",
+   "theme": "beetles",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 1424,
+   "text": "stink bug",
+   "theme": "garden_bugs",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 1427,
+   "text": "click beetle",
+   "theme": "beetles",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 1483,
+   "text": "Muscovy duck",
+   "theme": "ducks",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 1519,
+   "text": "Shetland pony",
+   "theme": "pony_breeds",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 1531,
+   "text": "quarter horse",
+   "theme": "horse_breeds",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 2403,
+   "text": "treasure map",
+   "theme": "kinds_of_maps",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 2430,
+   "text": "contour line",
+   "theme": "line_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 2601,
+   "text": "sports car",
+   "theme": "car_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 2839,
+   "text": "jolly boat",
+   "theme": "small_boats",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 2866,
+   "text": "bullet train",
+   "theme": "train_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 3144,
+   "text": "monster truck",
+   "theme": "truck_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 3145,
+   "text": "food truck",
+   "theme": "truck_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 3685,
+   "text": "alarm clock",
+   "theme": "clock_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 3855,
+   "text": "ketogenic diet",
+   "theme": "diet_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 4629,
+   "text": "carrier pigeon",
+   "theme": "pigeons_and_doves",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 4946,
+   "text": "bow tie",
+   "theme": "tie_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 5012,
+   "text": "bolo tie",
+   "theme": "tie_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 5065,
+   "text": "running stitch",
+   "theme": "stitch_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 5085,
+   "text": "blanket stitch",
+   "theme": "stitch_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 5086,
+   "text": "chain stitch",
+   "theme": "stitch_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 5180,
+   "text": "retirement party",
+   "theme": "kinds_of_party",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 5184,
+   "text": "bachelorette party",
+   "theme": "kinds_of_party",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 5368,
+   "text": "ice climbing",
+   "theme": "climbing_styles",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 5602,
+   "text": "rock climbing",
+   "theme": "climbing_styles",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 5638,
+   "text": "free solo climbing",
+   "theme": "climbing_styles",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 5646,
+   "text": "trad climbing",
+   "theme": "climbing_styles",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 7148,
+   "text": "neutron star",
+   "theme": "star_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 7344,
+   "text": "dash camera",
+   "theme": "cameras",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 7424,
+   "text": "suspension bridge",
+   "theme": "bridge_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 7750,
+   "text": "Bengal tiger",
+   "theme": "tiger_subspecies",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 7751,
+   "text": "Siberian tiger",
+   "theme": "tiger_subspecies",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 7752,
+   "text": "Amur tiger",
+   "theme": "tiger_subspecies",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 7759,
+   "text": "Sumatran tiger",
+   "theme": "tiger_subspecies",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 7768,
+   "text": "Indochinese tiger",
+   "theme": "tiger_subspecies",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 7769,
+   "text": "Malayan tiger",
+   "theme": "tiger_subspecies",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 7781,
+   "text": "leopard cat",
+   "theme": "small_wild_cats",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 7785,
+   "text": "rusty-spotted cat",
+   "theme": "small_wild_cats",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 7786,
+   "text": "black-footed cat",
+   "theme": "small_wild_cats",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 7791,
+   "text": "marbled cat",
+   "theme": "small_wild_cats",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 7792,
+   "text": "flat-headed cat",
+   "theme": "small_wild_cats",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 7793,
+   "text": "bay cat",
+   "theme": "small_wild_cats",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 7831,
+   "text": "Barbary macaque",
+   "theme": "macaque_species",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 7868,
+   "text": "fin whale",
+   "theme": "whales_and_dolphins",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 7977,
+   "text": "kit fox",
+   "theme": "wild_dogs_and_foxes",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 7982,
+   "text": "crab-eating fox",
+   "theme": "wild_dogs_and_foxes",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 7987,
+   "text": "pampas fox",
+   "theme": "wild_dogs_and_foxes",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 8032,
+   "text": "brown bat",
+   "theme": "bats",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 8033,
+   "text": "little brown bat",
+   "theme": "bats",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 8034,
+   "text": "big brown bat",
+   "theme": "bats",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 8039,
+   "text": "free-tailed bat",
+   "theme": "bats",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 8041,
+   "text": "leaf-nosed bat",
+   "theme": "bats",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 8044,
+   "text": "hoary bat",
+   "theme": "bats",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 8045,
+   "text": "red bat",
+   "theme": "bats",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 8046,
+   "text": "Indiana bat",
+   "theme": "bats",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 8047,
+   "text": "tomb bat",
+   "theme": "bats",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 8048,
+   "text": "vesper bat",
+   "theme": "bats",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 8049,
+   "text": "mouse-eared bat",
+   "theme": "bats",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 8051,
+   "text": "spectral bat",
+   "theme": "bats",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 8210,
+   "text": "mute swan",
+   "theme": "geese_and_swans",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 8211,
+   "text": "black swan",
+   "theme": "geese_and_swans",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 8212,
+   "text": "trumpeter swan",
+   "theme": "geese_and_swans",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 8224,
+   "text": "mandarin duck",
+   "theme": "ducks",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 8241,
+   "text": "little penguin",
+   "theme": "penguins",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 8243,
+   "text": "African penguin",
+   "theme": "penguins",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 8261,
+   "text": "yellow-eyed penguin",
+   "theme": "penguins",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 8285,
+   "text": "night parrot",
+   "theme": "parrots",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 8286,
+   "text": "ground parrot",
+   "theme": "parrots",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 8287,
+   "text": "owl parrot",
+   "theme": "parrots",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 8288,
+   "text": "pygmy parrot",
+   "theme": "parrots",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 8289,
+   "text": "hanging parrot",
+   "theme": "parrots",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 8290,
+   "text": "fig parrot",
+   "theme": "parrots",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 8505,
+   "text": "smooth snake",
+   "theme": "snakes",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 8507,
+   "text": "corn snake",
+   "theme": "snakes",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 8507,
+   "text": "corn snake",
+   "theme": "constrictor_snakes",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 8516,
+   "text": "whip snake",
+   "theme": "snakes",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 8531,
+   "text": "blind snake",
+   "theme": "snakes",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 8532,
+   "text": "vine snake",
+   "theme": "snakes",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 8533,
+   "text": "cat snake",
+   "theme": "snakes",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 8534,
+   "text": "flying snake",
+   "theme": "snakes",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 8831,
+   "text": "vampire squid",
+   "theme": "squid_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 8861,
+   "text": "spider crab",
+   "theme": "crab_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 8862,
+   "text": "king crab",
+   "theme": "crab_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 8863,
+   "text": "blue crab",
+   "theme": "crab_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 8864,
+   "text": "fiddler crab",
+   "theme": "crab_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 8872,
+   "text": "dungeness crab",
+   "theme": "crab_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 8873,
+   "text": "coconut crab",
+   "theme": "crab_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 8874,
+   "text": "snow crab",
+   "theme": "crab_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 8875,
+   "text": "mud crab",
+   "theme": "crab_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 8970,
+   "text": "colossal squid",
+   "theme": "squid_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 8980,
+   "text": "heart urchin",
+   "theme": "starfish_and_sea_urchins",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 8994,
+   "text": "flower urchin",
+   "theme": "starfish_and_sea_urchins",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 9003,
+   "text": "diving beetle",
+   "theme": "beetles",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 9016,
+   "text": "flea beetle",
+   "theme": "beetles",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 9017,
+   "text": "water beetle",
+   "theme": "beetles",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 9019,
+   "text": "tortoise beetle",
+   "theme": "beetles",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 9072,
+   "text": "gall wasp",
+   "theme": "bees_and_wasps",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 9072,
+   "text": "gall wasp",
+   "theme": "wasp_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 9073,
+   "text": "fig wasp",
+   "theme": "bees_and_wasps",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 9073,
+   "text": "fig wasp",
+   "theme": "wasp_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 9074,
+   "text": "cuckoo wasp",
+   "theme": "bees_and_wasps",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 9074,
+   "text": "cuckoo wasp",
+   "theme": "wasp_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 9081,
+   "text": "digger wasp",
+   "theme": "bees_and_wasps",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 9081,
+   "text": "digger wasp",
+   "theme": "wasp_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 9096,
+   "text": "money spider",
+   "theme": "spiders",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 9101,
+   "text": "water spider",
+   "theme": "spiders",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 9103,
+   "text": "fishing spider",
+   "theme": "spiders",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 9157,
+   "text": "deer fly",
+   "theme": "flies",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 9202,
+   "text": "flesh fly",
+   "theme": "flies",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 9210,
+   "text": "dung fly",
+   "theme": "flies",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 9216,
+   "text": "red ant",
+   "theme": "ant_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 9217,
+   "text": "black ant",
+   "theme": "ant_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 9226,
+   "text": "flying ant",
+   "theme": "ant_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 9233,
+   "text": "sugar ant",
+   "theme": "ant_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 9283,
+   "text": "cocker spaniel",
+   "theme": "spaniel_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 9450,
+   "text": "sled dog",
+   "theme": "working_dogs",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 9461,
+   "text": "guard dog",
+   "theme": "working_dogs",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 9722,
+   "text": "pink river dolphin",
+   "theme": "pink_animals",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 9722,
+   "text": "pink river dolphin",
+   "theme": "pink_things",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 9862,
+   "text": "harlequin duck",
+   "theme": "ducks",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 9932,
+   "text": "bobtail squid",
+   "theme": "squid_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 10535,
+   "text": "bass guitar",
+   "theme": "guitar_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 10536,
+   "text": "electric guitar",
+   "theme": "guitar_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 10537,
+   "text": "acoustic guitar",
+   "theme": "guitar_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 10580,
+   "text": "baritone horn",
+   "theme": "horn_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 10581,
+   "text": "tenor horn",
+   "theme": "horn_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 10582,
+   "text": "alto horn",
+   "theme": "horn_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 10585,
+   "text": "natural horn",
+   "theme": "horn_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 10588,
+   "text": "post horn",
+   "theme": "horn_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 10592,
+   "text": "hunting horn",
+   "theme": "horn_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 10802,
+   "text": "math rock",
+   "theme": "rock_styles",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 10810,
+   "text": "glam rock",
+   "theme": "rock_styles",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 10931,
+   "text": "theme song",
+   "theme": "song_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 10955,
+   "text": "birthday song",
+   "theme": "song_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 11803,
+   "text": "sword dance",
+   "theme": "folk_dances",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 11814,
+   "text": "lion dance",
+   "theme": "folk_dances",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 11814,
+   "text": "lion dance",
+   "theme": "asian_dances",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 11815,
+   "text": "fan dance",
+   "theme": "folk_dances",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 11815,
+   "text": "fan dance",
+   "theme": "asian_dances",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 12604,
+   "text": "crime drama",
+   "theme": "drama_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 12606,
+   "text": "medical drama",
+   "theme": "drama_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 12607,
+   "text": "legal drama",
+   "theme": "drama_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 12622,
+   "text": "period drama",
+   "theme": "drama_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 12623,
+   "text": "costume drama",
+   "theme": "drama_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 12626,
+   "text": "teen drama",
+   "theme": "drama_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 12804,
+   "text": "3D glasses",
+   "theme": "glasses_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 13720,
+   "text": "top hat",
+   "theme": "hats",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 13720,
+   "text": "top hat",
+   "theme": "historical_hats",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 13789,
+   "text": "swing ride",
+   "theme": "fairground_rides",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 13800,
+   "text": "bumper boats",
+   "theme": "boat_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 13801,
+   "text": "kiddie ride",
+   "theme": "fairground_rides",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 14014,
+   "text": "rose window",
+   "theme": "window_styles",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 14089,
+   "text": "rope bridge",
+   "theme": "bridge_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 14139,
+   "text": "Ionic column",
+   "theme": "column_styles",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 14165,
+   "text": "sash window",
+   "theme": "window_styles",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 14170,
+   "text": "dormer window",
+   "theme": "window_styles",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 14177,
+   "text": "louvered window",
+   "theme": "window_styles",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 15025,
+   "text": "compound fracture",
+   "theme": "fracture_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 15026,
+   "text": "hairline fracture",
+   "theme": "fracture_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 15027,
+   "text": "greenstick fracture",
+   "theme": "fracture_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 15112,
+   "text": "stress fracture",
+   "theme": "fracture_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 15564,
+   "text": "herbal tea",
+   "theme": "teas",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 15599,
+   "text": "camel milk",
+   "theme": "types_of_milk",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 15781,
+   "text": "diaper bag",
+   "theme": "bags",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 15828,
+   "text": "sippy cup",
+   "theme": "cup_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 15880,
+   "text": "medicine ball",
+   "theme": "sports_balls",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 16151,
+   "text": "bar soap",
+   "theme": "soap_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 16152,
+   "text": "hand soap",
+   "theme": "soap_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 16154,
+   "text": "antibacterial soap",
+   "theme": "soap_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 16158,
+   "text": "liquid soap",
+   "theme": "soap_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 16161,
+   "text": "Castile soap",
+   "theme": "soap_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 16294,
+   "text": "black soap",
+   "theme": "soap_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 16347,
+   "text": "sun hat",
+   "theme": "hats",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 16442,
+   "text": "deep tissue massage",
+   "theme": "massage_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 16453,
+   "text": "trigger point massage",
+   "theme": "massage_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 16471,
+   "text": "oil massage",
+   "theme": "massage_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 16708,
+   "text": "Mediterranean diet",
+   "theme": "diet_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 16711,
+   "text": "raw food diet",
+   "theme": "diet_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 16712,
+   "text": "carnivore diet",
+   "theme": "diet_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 16718,
+   "text": "macrobiotic diet",
+   "theme": "diet_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 16725,
+   "text": "low FODMAP diet",
+   "theme": "diet_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 16741,
+   "text": "green tea",
+   "theme": "teas",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 17160,
+   "text": "blood orange",
+   "theme": "orange_varieties",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 17161,
+   "text": "navel orange",
+   "theme": "orange_varieties",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 17163,
+   "text": "key lime",
+   "theme": "lime_varieties",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 17169,
+   "text": "finger lime",
+   "theme": "lime_varieties",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 17171,
+   "text": "makrut lime",
+   "theme": "lime_varieties",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 17173,
+   "text": "Valencia orange",
+   "theme": "orange_varieties",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 17174,
+   "text": "sweet lime",
+   "theme": "lime_varieties",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 17216,
+   "text": "sour cherry",
+   "theme": "cherry_varieties",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 17217,
+   "text": "morello cherry",
+   "theme": "cherry_varieties",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 17218,
+   "text": "bing cherry",
+   "theme": "cherry_varieties",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 17219,
+   "text": "Rainier cherry",
+   "theme": "cherry_varieties",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 17226,
+   "text": "cherry plum",
+   "theme": "plum_varieties",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 17227,
+   "text": "Victoria plum",
+   "theme": "plum_varieties",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 17228,
+   "text": "Santa Rosa plum",
+   "theme": "plum_varieties",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 17231,
+   "text": "yellow plum",
+   "theme": "plum_varieties",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 17236,
+   "text": "black cherry",
+   "theme": "cherry_varieties",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 17258,
+   "text": "orange flesh melon",
+   "theme": "melons",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 17259,
+   "text": "green melon",
+   "theme": "melons",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 17399,
+   "text": "celery seed",
+   "theme": "edible_seeds",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 17401,
+   "text": "pomegranate seed",
+   "theme": "edible_seeds",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 17402,
+   "text": "watermelon seed",
+   "theme": "edible_seeds",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 17403,
+   "text": "lotus seed",
+   "theme": "edible_seeds",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 17407,
+   "text": "pea seed",
+   "theme": "edible_seeds",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 17408,
+   "text": "apple seed",
+   "theme": "edible_seeds",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 17460,
+   "text": "iceberg lettuce",
+   "theme": "lettuce_varieties",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 17463,
+   "text": "lamb's lettuce",
+   "theme": "lettuce_varieties",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 17472,
+   "text": "butterhead lettuce",
+   "theme": "lettuce_varieties",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 17482,
+   "text": "oak leaf lettuce",
+   "theme": "lettuce_varieties",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 17492,
+   "text": "summer squash",
+   "theme": "squashes",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 17493,
+   "text": "winter squash",
+   "theme": "squashes",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 17494,
+   "text": "yellow squash",
+   "theme": "squashes",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 17500,
+   "text": "scallop squash",
+   "theme": "squashes",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 17509,
+   "text": "banana squash",
+   "theme": "squashes",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 17575,
+   "text": "Welsh onion",
+   "theme": "onion_varieties",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 17576,
+   "text": "Egyptian onion",
+   "theme": "onion_varieties",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 17577,
+   "text": "walking onion",
+   "theme": "onion_varieties",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 17582,
+   "text": "torpedo onion",
+   "theme": "onion_varieties",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 17585,
+   "text": "tree onion",
+   "theme": "onion_varieties",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 17610,
+   "text": "button mushroom",
+   "theme": "mushrooms",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 17637,
+   "text": "straw mushroom",
+   "theme": "mushrooms",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 17752,
+   "text": "breakfast sausage",
+   "theme": "sausages",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 17768,
+   "text": "summer sausage",
+   "theme": "sausages",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 17769,
+   "text": "pork sausage",
+   "theme": "sausages",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 17771,
+   "text": "cocktail sausage",
+   "theme": "sausages",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 17876,
+   "text": "shish kebab",
+   "theme": "kebab_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 17961,
+   "text": "soy milk",
+   "theme": "types_of_milk",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 17967,
+   "text": "coconut milk",
+   "theme": "types_of_milk",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 18104,
+   "text": "birthday cake",
+   "theme": "cakes",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 18116,
+   "text": "wedding cake",
+   "theme": "cakes",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 18133,
+   "text": "ice cream cake",
+   "theme": "cakes",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 18197,
+   "text": "brown sugar",
+   "theme": "sugar_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 18343,
+   "text": "summer pudding",
+   "theme": "puddings",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 18347,
+   "text": "Indian pudding",
+   "theme": "puddings",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 18348,
+   "text": "hasty pudding",
+   "theme": "puddings",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 18350,
+   "text": "cabinet pudding",
+   "theme": "puddings",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 18353,
+   "text": "steamed pudding",
+   "theme": "puddings",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 18466,
+   "text": "cane sugar",
+   "theme": "sugar_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 18467,
+   "text": "raw sugar",
+   "theme": "sugar_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 18473,
+   "text": "coconut sugar",
+   "theme": "sugar_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 18477,
+   "text": "demerara sugar",
+   "theme": "sugar_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 18484,
+   "text": "palm sugar",
+   "theme": "sugar_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 18577,
+   "text": "sticky rice",
+   "theme": "rice_varieties",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 18677,
+   "text": "forbidden rice",
+   "theme": "rice_varieties",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 19124,
+   "text": "döner kebab",
+   "theme": "kebab_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 19208,
+   "text": "thin crust pizza",
+   "theme": "pizza_styles",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 19211,
+   "text": "deep dish pizza",
+   "theme": "pizza_styles",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 19212,
+   "text": "Chicago-style pizza",
+   "theme": "pizza_styles",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 19213,
+   "text": "New York-style pizza",
+   "theme": "pizza_styles",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 19217,
+   "text": "supreme pizza",
+   "theme": "pizza_styles",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 19218,
+   "text": "BBQ chicken pizza",
+   "theme": "pizza_styles",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 19219,
+   "text": "four cheese pizza",
+   "theme": "pizza_styles",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 19221,
+   "text": "Neapolitan pizza",
+   "theme": "pizza_styles",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 19222,
+   "text": "Sicilian pizza",
+   "theme": "pizza_styles",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 19226,
+   "text": "wood-fired pizza",
+   "theme": "pizza_styles",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 19232,
+   "text": "California-style pizza",
+   "theme": "pizza_styles",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 19238,
+   "text": "tavern-style pizza",
+   "theme": "pizza_styles",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 19239,
+   "text": "St. Louis-style pizza",
+   "theme": "pizza_styles",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 19304,
+   "text": "adana kebab",
+   "theme": "kebab_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 19492,
+   "text": "black tea",
+   "theme": "teas",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 19499,
+   "text": "bubble tea",
+   "theme": "teas",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 19503,
+   "text": "white tea",
+   "theme": "teas",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 19688,
+   "text": "pale ale",
+   "theme": "ale_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 19703,
+   "text": "amber ale",
+   "theme": "ale_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 19704,
+   "text": "brown ale",
+   "theme": "ale_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 19707,
+   "text": "real ale",
+   "theme": "ale_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 19822,
+   "text": "pie dish",
+   "theme": "serving_dishes",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 19861,
+   "text": "bread knife",
+   "theme": "knife_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 19920,
+   "text": "lunch bag",
+   "theme": "bags",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 20081,
+   "text": "main course",
+   "theme": "courses_of_a_meal",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 20141,
+   "text": "wine glass",
+   "theme": "drinking_glass_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 20142,
+   "text": "water glass",
+   "theme": "drinking_glass_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 20143,
+   "text": "soup spoon",
+   "theme": "spoon_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 20151,
+   "text": "dinner fork",
+   "theme": "fork_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 20152,
+   "text": "salad fork",
+   "theme": "fork_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 20153,
+   "text": "dessert spoon",
+   "theme": "spoon_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 20154,
+   "text": "butter knife",
+   "theme": "knife_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 20155,
+   "text": "steak knife",
+   "theme": "knife_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 20165,
+   "text": "fish knife",
+   "theme": "knife_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 20166,
+   "text": "cake fork",
+   "theme": "fork_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 20169,
+   "text": "oyster fork",
+   "theme": "fork_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 20263,
+   "text": "duck egg",
+   "theme": "eggs",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 20264,
+   "text": "quail egg",
+   "theme": "eggs",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 20266,
+   "text": "margherita pizza",
+   "theme": "pizza_styles",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 21269,
+   "text": "desert island",
+   "theme": "island_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 21324,
+   "text": "cocked hat",
+   "theme": "historical_hats",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 21711,
+   "text": "sedimentary rock",
+   "theme": "rocks_and_minerals",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 21711,
+   "text": "sedimentary rock",
+   "theme": "rock_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 22362,
+   "text": "dark elf",
+   "theme": "elf_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 22364,
+   "text": "wood elf",
+   "theme": "elf_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 22365,
+   "text": "high elf",
+   "theme": "elf_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 22880,
+   "text": "British Empire",
+   "theme": "empires",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 22886,
+   "text": "Spanish Empire",
+   "theme": "empires",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 22887,
+   "text": "Portuguese Empire",
+   "theme": "empires",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 22888,
+   "text": "Russian Empire",
+   "theme": "empires",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 22889,
+   "text": "French Empire",
+   "theme": "empires",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 22906,
+   "text": "Dutch Empire",
+   "theme": "empires",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 23113,
+   "text": "mantel clock",
+   "theme": "clock_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 23143,
+   "text": "toilet brush",
+   "theme": "brooms_and_brushes",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 23170,
+   "text": "car battery",
+   "theme": "battery_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 23206,
+   "text": "carving knife",
+   "theme": "knife_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 23210,
+   "text": "dinner bell",
+   "theme": "bell_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 23213,
+   "text": "serving spoon",
+   "theme": "spoon_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 23330,
+   "text": "reading glasses",
+   "theme": "glasses_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 23839,
+   "text": "scrubbing brush",
+   "theme": "brooms_and_brushes",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 23846,
+   "text": "wire brush",
+   "theme": "brooms_and_brushes",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 23853,
+   "text": "cobweb brush",
+   "theme": "brooms_and_brushes",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 23854,
+   "text": "bottle brush",
+   "theme": "brooms_and_brushes",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 24010,
+   "text": "dish brush",
+   "theme": "brooms_and_brushes",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 24108,
+   "text": "screen door",
+   "theme": "windows_and_doors",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 24117,
+   "text": "sliding door",
+   "theme": "windows_and_doors",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 24118,
+   "text": "revolving door",
+   "theme": "windows_and_doors",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 24122,
+   "text": "pet door",
+   "theme": "windows_and_doors",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 24166,
+   "text": "split-level house",
+   "theme": "house_styles",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 24174,
+   "text": "council house",
+   "theme": "house_styles",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 24352,
+   "text": "pleated skirt",
+   "theme": "dresses_and_skirts",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 24354,
+   "text": "hoop skirt",
+   "theme": "dresses_and_skirts",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 24365,
+   "text": "tiered skirt",
+   "theme": "dresses_and_skirts",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 24387,
+   "text": "sports jacket",
+   "theme": "coats_and_jackets",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 24395,
+   "text": "donkey jacket",
+   "theme": "coats_and_jackets",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 24709,
+   "text": "witch hat",
+   "theme": "hats",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 24710,
+   "text": "party hat",
+   "theme": "hats",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 24711,
+   "text": "chef hat",
+   "theme": "hats",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 24714,
+   "text": "shopping bag",
+   "theme": "bags",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 24715,
+   "text": "shoulder bag",
+   "theme": "bags",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 24719,
+   "text": "gym bag",
+   "theme": "bags",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 24720,
+   "text": "sports bag",
+   "theme": "bags",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 24721,
+   "text": "school bag",
+   "theme": "bags",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 24722,
+   "text": "laptop bag",
+   "theme": "bags",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 24732,
+   "text": "kit bag",
+   "theme": "bags",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 24793,
+   "text": "opera glasses",
+   "theme": "glasses_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 24796,
+   "text": "prescription glasses",
+   "theme": "glasses_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 24797,
+   "text": "half-moon glasses",
+   "theme": "glasses_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 24798,
+   "text": "cat-eye glasses",
+   "theme": "glasses_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 24799,
+   "text": "round glasses",
+   "theme": "glasses_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 24803,
+   "text": "blue-light glasses",
+   "theme": "glasses_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 24828,
+   "text": "clip-on tie",
+   "theme": "tie_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 24829,
+   "text": "skinny tie",
+   "theme": "tie_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 24830,
+   "text": "kipper tie",
+   "theme": "tie_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 24832,
+   "text": "school tie",
+   "theme": "tie_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 24878,
+   "text": "satin stitch",
+   "theme": "stitch_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 24880,
+   "text": "feather stitch",
+   "theme": "stitch_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 25019,
+   "text": "Advent calendar",
+   "theme": "clocks_and_calendars",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 25040,
+   "text": "Easter egg",
+   "theme": "eggs",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 25076,
+   "text": "dragon dance",
+   "theme": "asian_dances",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 25147,
+   "text": "surprise party",
+   "theme": "kinds_of_party",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 25371,
+   "text": "cuckoo clock",
+   "theme": "clock_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 25377,
+   "text": "wall clock",
+   "theme": "clock_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 25395,
+   "text": "carriage clock",
+   "theme": "clock_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 25552,
+   "text": "paper cup",
+   "theme": "cup_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 25595,
+   "text": "candle snuffer",
+   "theme": "candle_words",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 25790,
+   "text": "sugar bowl",
+   "theme": "bowl_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 25791,
+   "text": "butter dish",
+   "theme": "serving_dishes",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 26386,
+   "text": "main clause",
+   "theme": "clause_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 26387,
+   "text": "subordinate clause",
+   "theme": "clause_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 26388,
+   "text": "relative clause",
+   "theme": "clause_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 26389,
+   "text": "dependent clause",
+   "theme": "clause_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 26390,
+   "text": "independent clause",
+   "theme": "clause_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 26400,
+   "text": "noun clause",
+   "theme": "clause_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 26401,
+   "text": "adverb clause",
+   "theme": "clause_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 26402,
+   "text": "adjective clause",
+   "theme": "clause_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 28038,
+   "text": "oat milk",
+   "theme": "types_of_milk",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 29955,
+   "text": "Scots pine",
+   "theme": "pine_species",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 29960,
+   "text": "stone pine",
+   "theme": "pine_species",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 29961,
+   "text": "lodgepole pine",
+   "theme": "pine_species",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 29963,
+   "text": "ponderosa pine",
+   "theme": "pine_species",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 29979,
+   "text": "coconut palm",
+   "theme": "palm_species",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 29980,
+   "text": "date palm",
+   "theme": "palm_species",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 30020,
+   "text": "royal palm",
+   "theme": "palm_species",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 30029,
+   "text": "talipot palm",
+   "theme": "palm_species",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 30030,
+   "text": "sago palm",
+   "theme": "palm_species",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 30176,
+   "text": "boreal forest",
+   "theme": "forest_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 30182,
+   "text": "cloud forest",
+   "theme": "forest_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 30192,
+   "text": "kelp forest",
+   "theme": "forest_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 30193,
+   "text": "petrified forest",
+   "theme": "forest_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 30225,
+   "text": "Thuringian Forest",
+   "theme": "famous_forests",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 30234,
+   "text": "Forbidden Forest",
+   "theme": "famous_forests",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 30235,
+   "text": "Bavarian Forest",
+   "theme": "famous_forests",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 30262,
+   "text": "logging truck",
+   "theme": "truck_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 30774,
+   "text": "English garden",
+   "theme": "garden_styles",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 30939,
+   "text": "lava tube",
+   "theme": "lava_forms",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 31011,
+   "text": "mid-ocean island",
+   "theme": "island_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 31012,
+   "text": "hotspot island",
+   "theme": "island_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 31016,
+   "text": "barrier reef island",
+   "theme": "island_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 31073,
+   "text": "lava rock",
+   "theme": "rock_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 31122,
+   "text": "rip current",
+   "theme": "tides_and_currents",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 31273,
+   "text": "noctilucent cloud",
+   "theme": "cloud_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 31393,
+   "text": "weather map",
+   "theme": "kinds_of_maps",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 31602,
+   "text": "firefly squid",
+   "theme": "squid_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 31681,
+   "text": "smoky quartz",
+   "theme": "quartz_varieties",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 31734,
+   "text": "stainless steel",
+   "theme": "steel_grades",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 31766,
+   "text": "paving stone",
+   "theme": "building_stones",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 31780,
+   "text": "dressed stone",
+   "theme": "building_stones",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 31781,
+   "text": "quarried stone",
+   "theme": "building_stones",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 31855,
+   "text": "lava flow",
+   "theme": "lava_forms",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 31856,
+   "text": "lava lake",
+   "theme": "lava_forms",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 31945,
+   "text": "geothermal energy",
+   "theme": "energy_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 32023,
+   "text": "lava dome",
+   "theme": "lava_forms",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 32160,
+   "text": "Inca Trail",
+   "theme": "famous_hiking_trails",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 32362,
+   "text": "electric car",
+   "theme": "car_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 32601,
+   "text": "graduation party",
+   "theme": "kinds_of_party",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 33038,
+   "text": "web developer",
+   "theme": "developer_roles",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 33045,
+   "text": "game developer",
+   "theme": "developer_roles",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 33048,
+   "text": "app developer",
+   "theme": "developer_roles",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 33051,
+   "text": "front-end developer",
+   "theme": "developer_roles",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 33052,
+   "text": "back-end developer",
+   "theme": "developer_roles",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 33053,
+   "text": "full-stack developer",
+   "theme": "developer_roles",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 33060,
+   "text": "blockchain developer",
+   "theme": "developer_roles",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 33344,
+   "text": "prime minister",
+   "theme": "minister_titles",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 33361,
+   "text": "first minister",
+   "theme": "minister_titles",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 33367,
+   "text": "chief minister",
+   "theme": "minister_titles",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 33368,
+   "text": "shadow minister",
+   "theme": "minister_titles",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 34705,
+   "text": "patrol boat",
+   "theme": "working_boats",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 34912,
+   "text": "Montessori school",
+   "theme": "school_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 34919,
+   "text": "finishing school",
+   "theme": "school_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 35290,
+   "text": "talking drum",
+   "theme": "drums",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 36263,
+   "text": "Eyre Peninsula",
+   "theme": "peninsulas",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 36551,
+   "text": "Arabian Desert",
+   "theme": "famous_deserts",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 36562,
+   "text": "Syrian Desert",
+   "theme": "famous_deserts",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 36564,
+   "text": "Libyan Desert",
+   "theme": "famous_deserts",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 36568,
+   "text": "Painted Desert",
+   "theme": "famous_deserts",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 36572,
+   "text": "Colorado Desert",
+   "theme": "famous_deserts",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 36573,
+   "text": "Antarctic Desert",
+   "theme": "famous_deserts",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 36595,
+   "text": "Staten Island",
+   "theme": "famous_islands",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 36608,
+   "text": "Vancouver Island",
+   "theme": "famous_islands",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 36620,
+   "text": "Venice Beach",
+   "theme": "famous_beaches",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 36621,
+   "text": "Miami Beach",
+   "theme": "famous_beaches",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 36623,
+   "text": "Myrtle Beach",
+   "theme": "famous_beaches",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 36624,
+   "text": "Huntington Beach",
+   "theme": "famous_beaches",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 36630,
+   "text": "Brighton Beach",
+   "theme": "famous_beaches",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 36636,
+   "text": "Shipwreck Beach",
+   "theme": "famous_beaches",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 36657,
+   "text": "Labrador Peninsula",
+   "theme": "peninsulas",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 36663,
+   "text": "Antarctic Peninsula",
+   "theme": "peninsulas",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 36676,
+   "text": "Alaska Peninsula",
+   "theme": "peninsulas",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 36731,
+   "text": "Katherine Gorge",
+   "theme": "famous_canyons_and_gorges",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 36737,
+   "text": "Mammoth Cave",
+   "theme": "famous_caves",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 36925,
+   "text": "Caledonian Canal",
+   "theme": "straits_and_canals",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 36947,
+   "text": "Hudson Bay",
+   "theme": "gulfs_and_bays",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 36962,
+   "text": "Botany Bay",
+   "theme": "gulfs_and_bays",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 36964,
+   "text": "San Francisco Bay",
+   "theme": "gulfs_and_bays",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 36965,
+   "text": "Tampa Bay",
+   "theme": "gulfs_and_bays",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 36967,
+   "text": "Galway Bay",
+   "theme": "gulfs_and_bays",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 36968,
+   "text": "Dublin Bay",
+   "theme": "gulfs_and_bays",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 36969,
+   "text": "Cardigan Bay",
+   "theme": "gulfs_and_bays",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 36974,
+   "text": "Manila Bay",
+   "theme": "gulfs_and_bays",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 36975,
+   "text": "Tokyo Bay",
+   "theme": "gulfs_and_bays",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 37063,
+   "text": "London Bridge",
+   "theme": "famous_bridges",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 37089,
+   "text": "Tokyo Tower",
+   "theme": "famous_towers",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 37092,
+   "text": "Shanghai Tower",
+   "theme": "famous_towers",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 37097,
+   "text": "Canton Tower",
+   "theme": "famous_towers",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 37105,
+   "text": "Calgary Tower",
+   "theme": "famous_towers",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 37113,
+   "text": "Macau Tower",
+   "theme": "famous_towers",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 37241,
+   "text": "Harvard Square",
+   "theme": "famous_squares",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 37255,
+   "text": "Oxford Street",
+   "theme": "famous_streets",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 37267,
+   "text": "Regent Street",
+   "theme": "famous_streets",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 37294,
+   "text": "British Museum",
+   "theme": "famous_museums",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 37301,
+   "text": "Science Museum",
+   "theme": "famous_museums",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 37325,
+   "text": "Deutsches Museum",
+   "theme": "famous_museums",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 37879,
+   "text": "dotted line",
+   "theme": "line_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 37898,
+   "text": "trail map",
+   "theme": "kinds_of_maps",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 37908,
+   "text": "wall map",
+   "theme": "kinds_of_maps",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 38287,
+   "text": "bedouin tent",
+   "theme": "tent_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 38638,
+   "text": "burnt orange",
+   "theme": "shades_of_orange",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 38642,
+   "text": "safety orange",
+   "theme": "shades_of_orange",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 38643,
+   "text": "international orange",
+   "theme": "shades_of_orange",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 38645,
+   "text": "neon orange",
+   "theme": "shades_of_orange",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 38651,
+   "text": "hot pink",
+   "theme": "shades_of_pink",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 38652,
+   "text": "baby pink",
+   "theme": "shades_of_pink",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 38655,
+   "text": "shocking pink",
+   "theme": "shades_of_pink",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 38657,
+   "text": "powder pink",
+   "theme": "shades_of_pink",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 38658,
+   "text": "millennial pink",
+   "theme": "shades_of_pink",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 38659,
+   "text": "candy pink",
+   "theme": "shades_of_pink",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 38676,
+   "text": "mouse gray",
+   "theme": "shades_of_gray",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 38707,
+   "text": "floral white",
+   "theme": "shades_of_white",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 38713,
+   "text": "arctic white",
+   "theme": "shades_of_white",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 38715,
+   "text": "coconut white",
+   "theme": "shades_of_white",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 38871,
+   "text": "scalene triangle",
+   "theme": "types_of_triangle",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 38872,
+   "text": "right triangle",
+   "theme": "types_of_triangle",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 38873,
+   "text": "isosceles triangle",
+   "theme": "types_of_triangle",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 38917,
+   "text": "dashed line",
+   "theme": "line_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 38919,
+   "text": "wavy line",
+   "theme": "line_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 38929,
+   "text": "squiggly line",
+   "theme": "line_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 38930,
+   "text": "jagged line",
+   "theme": "line_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 38932,
+   "text": "dash-dot line",
+   "theme": "line_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 38935,
+   "text": "intersecting lines",
+   "theme": "line_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 38942,
+   "text": "wiggly line",
+   "theme": "line_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 38943,
+   "text": "freehand line",
+   "theme": "line_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 39048,
+   "text": "billiard ball",
+   "theme": "sports_balls",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 39569,
+   "text": "ping pong ball",
+   "theme": "ball_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 39803,
+   "text": "rubber ball",
+   "theme": "ball_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 39804,
+   "text": "super ball",
+   "theme": "ball_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 39805,
+   "text": "tennis ball",
+   "theme": "ball_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 39807,
+   "text": "beach ball",
+   "theme": "sports_balls",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 39807,
+   "text": "beach ball",
+   "theme": "ball_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 39808,
+   "text": "bouncy ball",
+   "theme": "ball_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 39809,
+   "text": "exercise ball",
+   "theme": "sports_balls",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 39809,
+   "text": "exercise ball",
+   "theme": "ball_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 39811,
+   "text": "squash ball",
+   "theme": "ball_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 39814,
+   "text": "cricket ball",
+   "theme": "ball_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 40260,
+   "text": "pop-up tent",
+   "theme": "tent_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 40274,
+   "text": "bedside clock",
+   "theme": "clock_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 40277,
+   "text": "folding bike",
+   "theme": "bike_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 40302,
+   "text": "church bell",
+   "theme": "bell_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 40303,
+   "text": "school bell",
+   "theme": "bell_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 40305,
+   "text": "bicycle bell",
+   "theme": "bell_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 40306,
+   "text": "wedding bell",
+   "theme": "bell_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 40307,
+   "text": "boxing bell",
+   "theme": "bell_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 40308,
+   "text": "ship's bell",
+   "theme": "bell_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 40309,
+   "text": "hotel bell",
+   "theme": "bell_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 40310,
+   "text": "desk bell",
+   "theme": "bell_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 40412,
+   "text": "Dewar flask",
+   "theme": "flask_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 40415,
+   "text": "volumetric flask",
+   "theme": "flask_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 40419,
+   "text": "Erlenmeyer flask",
+   "theme": "flask_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 40601,
+   "text": "kinetic energy",
+   "theme": "energy_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 40602,
+   "text": "potential energy",
+   "theme": "energy_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 40664,
+   "text": "thermal energy",
+   "theme": "energy_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 40793,
+   "text": "up quark",
+   "theme": "quark_flavours",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 40794,
+   "text": "down quark",
+   "theme": "quark_flavours",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 40795,
+   "text": "charm quark",
+   "theme": "quark_flavours",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 40796,
+   "text": "strange quark",
+   "theme": "quark_flavours",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 40797,
+   "text": "top quark",
+   "theme": "quark_flavours",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 40798,
+   "text": "bottom quark",
+   "theme": "quark_flavours",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 41506,
+   "text": "whole number",
+   "theme": "number_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 41522,
+   "text": "transcendental number",
+   "theme": "number_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 41566,
+   "text": "right angle",
+   "theme": "angle_words",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 42663,
+   "text": "cue ball",
+   "theme": "sports_balls",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 42664,
+   "text": "stress ball",
+   "theme": "sports_balls",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 43319,
+   "text": "back dive",
+   "theme": "dive_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 43320,
+   "text": "forward dive",
+   "theme": "dive_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 43321,
+   "text": "swan dive",
+   "theme": "dive_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 43324,
+   "text": "synchronized diving",
+   "theme": "diving_terms",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 43338,
+   "text": "pencil dive",
+   "theme": "dive_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 43647,
+   "text": "indy grab",
+   "theme": "snowboard_grabs",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 43650,
+   "text": "mute grab",
+   "theme": "snowboard_grabs",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 43652,
+   "text": "melon grab",
+   "theme": "snowboard_grabs",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 43653,
+   "text": "tail grab",
+   "theme": "snowboard_grabs",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 43654,
+   "text": "nose grab",
+   "theme": "snowboard_grabs",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 43666,
+   "text": "crail grab",
+   "theme": "snowboard_grabs",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 45155,
+   "text": "fishing boat",
+   "theme": "working_boats",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 45466,
+   "text": "chess clock",
+   "theme": "clock_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 45974,
+   "text": "stage magic",
+   "theme": "magic_tricks",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 45975,
+   "text": "close-up magic",
+   "theme": "magic_tricks",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 47673,
+   "text": "luxury train",
+   "theme": "train_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 47676,
+   "text": "circus train",
+   "theme": "train_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 47680,
+   "text": "tilting train",
+   "theme": "train_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 47809,
+   "text": "Tokyo Station",
+   "theme": "famous_train_stations",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 47816,
+   "text": "Kyoto Station",
+   "theme": "famous_train_stations",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 47886,
+   "text": "electric bike",
+   "theme": "bike_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 47893,
+   "text": "balance bike",
+   "theme": "bike_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 47958,
+   "text": "police motorcycle",
+   "theme": "motorcycle_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 47962,
+   "text": "racing motorcycle",
+   "theme": "motorcycle_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 48199,
+   "text": "Spice Route",
+   "theme": "famous_routes",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 48208,
+   "text": "Incense Route",
+   "theme": "famous_routes",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 48217,
+   "text": "John Muir Trail",
+   "theme": "famous_hiking_trails",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 48358,
+   "text": "single room",
+   "theme": "room_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 48359,
+   "text": "double room",
+   "theme": "room_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 48360,
+   "text": "twin room",
+   "theme": "room_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 48375,
+   "text": "bunk room",
+   "theme": "room_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 48546,
+   "text": "mess tent",
+   "theme": "tent_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 48694,
+   "text": "Colorado Trail",
+   "theme": "famous_hiking_trails",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 48819,
+   "text": "shot glass",
+   "theme": "drinking_glass_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 48865,
+   "text": "banana boat",
+   "theme": "pleasure_boats",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 49110,
+   "text": "box truck",
+   "theme": "truck_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 49197,
+   "text": "water truck",
+   "theme": "truck_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 49464,
+   "text": "security camera",
+   "theme": "cameras",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 49491,
+   "text": "instant camera",
+   "theme": "cameras",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 49502,
+   "text": "trail camera",
+   "theme": "cameras",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 49593,
+   "text": "LCD screen",
+   "theme": "screen_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 49599,
+   "text": "alkaline battery",
+   "theme": "battery_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 49603,
+   "text": "rechargeable battery",
+   "theme": "battery_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 49604,
+   "text": "lead-acid battery",
+   "theme": "battery_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 49606,
+   "text": "nickel-cadmium battery",
+   "theme": "battery_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 49611,
+   "text": "zinc-carbon battery",
+   "theme": "battery_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 49869,
+   "text": "suspension cable",
+   "theme": "bridge_cable_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 49873,
+   "text": "stay cable",
+   "theme": "bridge_cable_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 49882,
+   "text": "main cable",
+   "theme": "bridge_cable_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 49883,
+   "text": "suspender cable",
+   "theme": "bridge_cable_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 50008,
+   "text": "safety glasses",
+   "theme": "glasses_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 50358,
+   "text": "sand wedge",
+   "theme": "wedge_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 50494,
+   "text": "Japanese macaque",
+   "theme": "macaque_species",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 50545,
+   "text": "snow sheep",
+   "theme": "wild_goats_and_sheep",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 50554,
+   "text": "bearded pig",
+   "theme": "wild_pigs",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 50572,
+   "text": "Ural owl",
+   "theme": "owls",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 50581,
+   "text": "hoot owl",
+   "theme": "owls",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 50594,
+   "text": "serpent eagle",
+   "theme": "eagles",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 50595,
+   "text": "snake eagle",
+   "theme": "eagles",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 50597,
+   "text": "American eagle",
+   "theme": "eagles",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 50669,
+   "text": "ruddy duck",
+   "theme": "ducks",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 50796,
+   "text": "Humboldt squid",
+   "theme": "squid_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 50803,
+   "text": "reef squid",
+   "theme": "squid_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 50804,
+   "text": "glass squid",
+   "theme": "squid_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 50944,
+   "text": "bull terrier",
+   "theme": "terriers",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 50952,
+   "text": "fox terrier",
+   "theme": "terriers",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 50960,
+   "text": "rat terrier",
+   "theme": "terriers",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 51072,
+   "text": "rescue dog",
+   "theme": "working_dogs",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 51081,
+   "text": "springer spaniel",
+   "theme": "spaniel_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 51092,
+   "text": "Clumber spaniel",
+   "theme": "spaniel_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 51093,
+   "text": "Sussex spaniel",
+   "theme": "spaniel_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 51094,
+   "text": "field spaniel",
+   "theme": "spaniel_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 51095,
+   "text": "Welsh springer spaniel",
+   "theme": "spaniel_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 51096,
+   "text": "Irish water spaniel",
+   "theme": "spaniel_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 51097,
+   "text": "American water spaniel",
+   "theme": "spaniel_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 51129,
+   "text": "bonnet macaque",
+   "theme": "macaque_species",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 51131,
+   "text": "lion-tailed macaque",
+   "theme": "macaque_species",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 51180,
+   "text": "pig-tailed macaque",
+   "theme": "macaque_species",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 51228,
+   "text": "crested penguin",
+   "theme": "penguins",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 51229,
+   "text": "banded penguin",
+   "theme": "penguins",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 51363,
+   "text": "dreadnought guitar",
+   "theme": "guitar_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 51394,
+   "text": "slit drum",
+   "theme": "drums",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 51665,
+   "text": "jungle music",
+   "theme": "electronic_music_styles",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 51676,
+   "text": "dub techno",
+   "theme": "techno_styles",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 51680,
+   "text": "minimal techno",
+   "theme": "techno_styles",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 51682,
+   "text": "Detroit techno",
+   "theme": "techno_styles",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 51686,
+   "text": "hardcore techno",
+   "theme": "techno_styles",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 51757,
+   "text": "Bollywood music",
+   "theme": "world_music_styles",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 51814,
+   "text": "Delta blues",
+   "theme": "blues_styles",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 51815,
+   "text": "Chicago blues",
+   "theme": "blues_styles",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 51816,
+   "text": "Piedmont blues",
+   "theme": "blues_styles",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 51826,
+   "text": "swamp blues",
+   "theme": "blues_styles",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 51827,
+   "text": "Texas blues",
+   "theme": "blues_styles",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 51830,
+   "text": "mountain music",
+   "theme": "american_roots_music",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 51832,
+   "text": "Creole music",
+   "theme": "american_roots_music",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 51834,
+   "text": "country blues",
+   "theme": "blues_styles",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 51838,
+   "text": "banjo music",
+   "theme": "american_roots_music",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 52042,
+   "text": "warrior dance",
+   "theme": "african_dances",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 52045,
+   "text": "Zulu dance",
+   "theme": "african_dances",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 52052,
+   "text": "ribbon dance",
+   "theme": "asian_dances",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 52063,
+   "text": "bamboo dance",
+   "theme": "asian_dances",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 52100,
+   "text": "hoop dance",
+   "theme": "north_american_folk_dances",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 52105,
+   "text": "buck dance",
+   "theme": "north_american_folk_dances",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 52108,
+   "text": "stomp dance",
+   "theme": "north_american_folk_dances",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 52109,
+   "text": "eagle dance",
+   "theme": "north_american_folk_dances",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 53042,
+   "text": "imperial beard",
+   "theme": "beard_styles",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 53046,
+   "text": "strawberry blonde",
+   "theme": "blonde_shades",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 53047,
+   "text": "platinum blonde",
+   "theme": "blonde_shades",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 53048,
+   "text": "dirty blonde",
+   "theme": "blonde_shades",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 53053,
+   "text": "ash blonde",
+   "theme": "blonde_shades",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 53056,
+   "text": "peroxide blonde",
+   "theme": "blonde_shades",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 53380,
+   "text": "urfa kebab",
+   "theme": "kebab_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 53386,
+   "text": "patlıcan kebab",
+   "theme": "kebab_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 53387,
+   "text": "testi kebab",
+   "theme": "kebab_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 53497,
+   "text": "malva pudding",
+   "theme": "puddings",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 54301,
+   "text": "Lima treasure",
+   "theme": "lost_treasures",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 54313,
+   "text": "Templar treasure",
+   "theme": "lost_treasures",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 55286,
+   "text": "pull saw",
+   "theme": "saws",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 55288,
+   "text": "hole saw",
+   "theme": "saws",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 55289,
+   "text": "tile saw",
+   "theme": "saws",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 55291,
+   "text": "buzz saw",
+   "theme": "saws",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 55292,
+   "text": "pit saw",
+   "theme": "saws",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 55298,
+   "text": "sweeping brush",
+   "theme": "brooms_and_brushes",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 55299,
+   "text": "lint brush",
+   "theme": "brooms_and_brushes",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 55302,
+   "text": "grill brush",
+   "theme": "brooms_and_brushes",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 55303,
+   "text": "radiator brush",
+   "theme": "brooms_and_brushes",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 55304,
+   "text": "oven brush",
+   "theme": "brooms_and_brushes",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 55306,
+   "text": "deck brush",
+   "theme": "brooms_and_brushes",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 55307,
+   "text": "banister brush",
+   "theme": "brooms_and_brushes",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 55485,
+   "text": "beaver hat",
+   "theme": "historical_hats",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 55487,
+   "text": "cavalier hat",
+   "theme": "historical_hats",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 55489,
+   "text": "wide-awake hat",
+   "theme": "historical_hats",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 55490,
+   "text": "opera hat",
+   "theme": "historical_hats",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 55607,
+   "text": "Wassail Song",
+   "theme": "song_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 55798,
+   "text": "candle clock",
+   "theme": "clock_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 55799,
+   "text": "speaking clock",
+   "theme": "clock_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 55800,
+   "text": "astronomical clock",
+   "theme": "clock_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 55803,
+   "text": "grandmother clock",
+   "theme": "clock_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 55804,
+   "text": "pendulum clock",
+   "theme": "clock_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 55805,
+   "text": "skeleton clock",
+   "theme": "clock_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 55808,
+   "text": "grapefruit spoon",
+   "theme": "spoon_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 55809,
+   "text": "cheese knife",
+   "theme": "knife_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 55811,
+   "text": "demitasse spoon",
+   "theme": "spoon_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 55812,
+   "text": "fruit knife",
+   "theme": "knife_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 55813,
+   "text": "caviar spoon",
+   "theme": "spoon_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 55818,
+   "text": "soup bowl",
+   "theme": "bowl_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 55819,
+   "text": "cereal bowl",
+   "theme": "bowl_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 55821,
+   "text": "dessert bowl",
+   "theme": "bowl_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 55822,
+   "text": "pudding bowl",
+   "theme": "bowl_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 55829,
+   "text": "pasta bowl",
+   "theme": "bowl_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 55830,
+   "text": "noodle bowl",
+   "theme": "bowl_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 55833,
+   "text": "pint glass",
+   "theme": "drinking_glass_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 55836,
+   "text": "highball glass",
+   "theme": "drinking_glass_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 55837,
+   "text": "rocks glass",
+   "theme": "drinking_glass_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 55840,
+   "text": "martini glass",
+   "theme": "drinking_glass_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 55845,
+   "text": "loving cup",
+   "theme": "cup_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 55846,
+   "text": "stirrup cup",
+   "theme": "cup_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 55847,
+   "text": "kiddush cup",
+   "theme": "cup_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 55848,
+   "text": "cocktail glass",
+   "theme": "drinking_glass_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 55854,
+   "text": "chafing dish",
+   "theme": "serving_dishes",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 55859,
+   "text": "compote dish",
+   "theme": "serving_dishes",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 55862,
+   "text": "gratin dish",
+   "theme": "serving_dishes",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 55867,
+   "text": "bonbon dish",
+   "theme": "serving_dishes",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 56409,
+   "text": "fever tree",
+   "theme": "african_trees",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 56418,
+   "text": "dragon tree",
+   "theme": "african_trees",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 57815,
+   "text": "ostrich egg",
+   "theme": "eggs",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 57976,
+   "text": "round-bottom flask",
+   "theme": "flask_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 57979,
+   "text": "distillation flask",
+   "theme": "flask_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 57980,
+   "text": "Florence flask",
+   "theme": "flask_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 57982,
+   "text": "Schlenk flask",
+   "theme": "flask_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 58090,
+   "text": "equilateral triangle",
+   "theme": "types_of_triangle",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 58376,
+   "text": "carbon steel",
+   "theme": "steel_grades",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 58377,
+   "text": "Damascus steel",
+   "theme": "steel_grades",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 58378,
+   "text": "spring steel",
+   "theme": "steel_grades",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 58379,
+   "text": "tool steel",
+   "theme": "steel_grades",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 58926,
+   "text": "zebra puzzle",
+   "theme": "logic_puzzles",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 58930,
+   "text": "sliding puzzle",
+   "theme": "logic_puzzles",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 59133,
+   "text": "jon boat",
+   "theme": "small_boats",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 59148,
+   "text": "pilot boat",
+   "theme": "working_boats",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 59160,
+   "text": "crab boat",
+   "theme": "working_boats",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 59185,
+   "text": "ski boat",
+   "theme": "pleasure_boats",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 59187,
+   "text": "swan boat",
+   "theme": "pleasure_boats",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 59189,
+   "text": "canal boat",
+   "theme": "pleasure_boats",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 59477,
+   "text": "figgy pudding",
+   "theme": "puddings",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 59507,
+   "text": "invert sugar",
+   "theme": "sugar_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 59600,
+   "text": "Bhutanese red rice",
+   "theme": "rice_varieties",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 59698,
+   "text": "yoğurtlu kebab",
+   "theme": "kebab_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 59954,
+   "text": "spider wasp",
+   "theme": "wasp_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 59955,
+   "text": "pollen wasp",
+   "theme": "wasp_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 59958,
+   "text": "mason wasp",
+   "theme": "bees_and_wasps",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 59958,
+   "text": "mason wasp",
+   "theme": "wasp_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 59967,
+   "text": "mud wasp",
+   "theme": "bees_and_wasps",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 59967,
+   "text": "mud wasp",
+   "theme": "wasp_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 59970,
+   "text": "meat ant",
+   "theme": "ant_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 59972,
+   "text": "garden ant",
+   "theme": "ant_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 59973,
+   "text": "thief ant",
+   "theme": "ant_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 59975,
+   "text": "yellow meadow ant",
+   "theme": "ant_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 60270,
+   "text": "stroll garden",
+   "theme": "garden_styles",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 60432,
+   "text": "pillow lava",
+   "theme": "lava_forms",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 60654,
+   "text": "shoelace knot",
+   "theme": "knots",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 60655,
+   "text": "love knot",
+   "theme": "knots",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 60727,
+   "text": "Otter Trail",
+   "theme": "famous_hiking_trails",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 60789,
+   "text": "Colles fracture",
+   "theme": "fracture_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 60790,
+   "text": "boxer's fracture",
+   "theme": "fracture_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 60924,
+   "text": "kernel developer",
+   "theme": "developer_roles",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 61285,
+   "text": "dame school",
+   "theme": "school_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 61286,
+   "text": "ragged school",
+   "theme": "school_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 61287,
+   "text": "hedge school",
+   "theme": "school_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 61539,
+   "text": "pitching wedge",
+   "theme": "wedge_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 61540,
+   "text": "lob wedge",
+   "theme": "wedge_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 61541,
+   "text": "gap wedge",
+   "theme": "wedge_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 61991,
+   "text": "war dance",
+   "theme": "african_dances",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 62172,
+   "text": "INI file",
+   "theme": "file_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 62238,
+   "text": "nickel-iron battery",
+   "theme": "battery_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 62239,
+   "text": "zinc-air battery",
+   "theme": "battery_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 62241,
+   "text": "silver oxide battery",
+   "theme": "battery_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 62753,
+   "text": "Balinese massage",
+   "theme": "massage_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 62754,
+   "text": "Esalen massage",
+   "theme": "massage_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 62755,
+   "text": "Swedish massage",
+   "theme": "massage_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 62756,
+   "text": "Thai massage",
+   "theme": "massage_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 62848,
+   "text": "Carnatic music",
+   "theme": "asian_music_styles",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 62864,
+   "text": "Solomonic column",
+   "theme": "column_styles",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 62895,
+   "text": "jasmine rice",
+   "theme": "rice_varieties",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 62928,
+   "text": "renewable energy",
+   "theme": "energy_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 62979,
+   "text": "meat lovers pizza",
+   "theme": "pizza_styles",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 62980,
+   "text": "pizza al taglio",
+   "theme": "pizza_styles",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 62981,
+   "text": "pizza bianca",
+   "theme": "pizza_styles",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 62983,
+   "text": "Antep kebab",
+   "theme": "kebab_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 62984,
+   "text": "cağ kebab",
+   "theme": "kebab_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 62985,
+   "text": "chapli kebab",
+   "theme": "kebab_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 62986,
+   "text": "seekh kebab",
+   "theme": "kebab_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 62987,
+   "text": "shami kebab",
+   "theme": "kebab_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 62989,
+   "text": "Tokat kebab",
+   "theme": "kebab_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 63321,
+   "text": "deluxe room",
+   "theme": "room_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 63322,
+   "text": "king room",
+   "theme": "room_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 63323,
+   "text": "quad room",
+   "theme": "room_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 63324,
+   "text": "queen room",
+   "theme": "room_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 63325,
+   "text": "standard room",
+   "theme": "room_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 63326,
+   "text": "triple room",
+   "theme": "room_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 63337,
+   "text": "cabbage soup diet",
+   "theme": "diet_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 63339,
+   "text": "comprehensive school",
+   "theme": "school_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 63358,
+   "text": "semi-skimmed milk",
+   "theme": "types_of_milk",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 63506,
+   "text": "black rice",
+   "theme": "rice_varieties",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 64669,
+   "text": "basil seed",
+   "theme": "edible_seeds",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 64687,
+   "text": "Vienna sausage",
+   "theme": "sausages",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 64752,
+   "text": "glass noodles",
+   "theme": "noodles",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 64759,
+   "text": "Thai chili",
+   "theme": "chili_peppers",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 66049,
+   "text": "atomic energy",
+   "theme": "energy_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 66176,
+   "text": "eggshell",
+   "theme": "eggs",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 66177,
+   "text": "free-range egg",
+   "theme": "eggs",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 66473,
+   "text": "straight line",
+   "theme": "line_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 66981,
+   "text": "igneous rock",
+   "theme": "rocks_and_minerals",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 66981,
+   "text": "igneous rock",
+   "theme": "rock_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 66982,
+   "text": "metamorphic rock",
+   "theme": "rocks_and_minerals",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 66982,
+   "text": "metamorphic rock",
+   "theme": "rock_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 66983,
+   "text": "abstract art",
+   "theme": "art",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 66983,
+   "text": "abstract art",
+   "theme": "art_gallery",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 66984,
+   "text": "solid line",
+   "theme": "line_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 66985,
+   "text": "diagonal line",
+   "theme": "line_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 66986,
+   "text": "vertical line",
+   "theme": "line_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 66987,
+   "text": "horizontal line",
+   "theme": "line_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 66988,
+   "text": "parallel line",
+   "theme": "line_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 66989,
+   "text": "broken line",
+   "theme": "line_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 66990,
+   "text": "double line",
+   "theme": "line_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 66991,
+   "text": "skew line",
+   "theme": "line_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 66992,
+   "text": "slanted line",
+   "theme": "line_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 66993,
+   "text": "oblique line",
+   "theme": "line_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 66994,
+   "text": "lenticular cloud",
+   "theme": "cloud_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 66995,
+   "text": "ocean swell",
+   "theme": "ocean",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 66996,
+   "text": "prime number",
+   "theme": "number_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 66997,
+   "text": "negative number",
+   "theme": "number_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 66998,
+   "text": "positive number",
+   "theme": "number_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 66999,
+   "text": "rational number",
+   "theme": "number_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 67000,
+   "text": "irrational number",
+   "theme": "number_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 67001,
+   "text": "composite number",
+   "theme": "number_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 67002,
+   "text": "cardinal number",
+   "theme": "number_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 67003,
+   "text": "ordinal number",
+   "theme": "number_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 67004,
+   "text": "cervical spine",
+   "theme": "sections_of_the_spine",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 67005,
+   "text": "thoracic spine",
+   "theme": "sections_of_the_spine",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 67006,
+   "text": "lumbar spine",
+   "theme": "sections_of_the_spine",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 67007,
+   "text": "sacral spine",
+   "theme": "sections_of_the_spine",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 67008,
+   "text": "reflex angle",
+   "theme": "angle_words",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 67009,
+   "text": "straight angle",
+   "theme": "angle_words",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 67010,
+   "text": "vertical angle",
+   "theme": "angle_words",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 67011,
+   "text": "alternate angles",
+   "theme": "angle_words",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 67012,
+   "text": "interior angle",
+   "theme": "angle_words",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 67013,
+   "text": "exterior angle",
+   "theme": "angle_words",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 67014,
+   "text": "oblique angle",
+   "theme": "angle_words",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 67015,
+   "text": "LED screen",
+   "theme": "screen_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 67016,
+   "text": "zigzag line",
+   "theme": "line_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 67019,
+   "text": "South Beach diet",
+   "theme": "diet_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 67021,
+   "text": "colonial architecture",
+   "theme": "architecture_styles",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 67022,
+   "text": "Palladian window",
+   "theme": "window_styles",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 67023,
+   "text": "solar energy",
+   "theme": "energy_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 67024,
+   "text": "beech wood",
+   "theme": "types_of_wood",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 67025,
+   "text": "rice milk",
+   "theme": "types_of_milk",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 67026,
+   "text": "almond milk",
+   "theme": "types_of_milk",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 67027,
+   "text": "cashew milk",
+   "theme": "types_of_milk",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 67028,
+   "text": "marinara pizza",
+   "theme": "pizza_styles",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 67029,
+   "text": "Hawaiian pizza",
+   "theme": "pizza_styles",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 67030,
+   "text": "pepperoni pizza",
+   "theme": "pizza_styles",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 67031,
+   "text": "hot stone massage",
+   "theme": "massage_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 67032,
+   "text": "halal diet",
+   "theme": "diet_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 67033,
+   "text": "kosher diet",
+   "theme": "diet_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 67035,
+   "text": "truss bridge",
+   "theme": "bridge_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 67036,
+   "text": "cantilever bridge",
+   "theme": "bridge_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 67037,
+   "text": "trestle bridge",
+   "theme": "bridge_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 67038,
+   "text": "hip roof",
+   "theme": "roof_styles",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 67039,
+   "text": "radiant energy",
+   "theme": "energy_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 67040,
+   "text": "wind energy",
+   "theme": "energy_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 67041,
+   "text": "tidal energy",
+   "theme": "energy_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 67042,
+   "text": "hydroelectric energy",
+   "theme": "energy_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 67043,
+   "text": "decimal number",
+   "theme": "number_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 67044,
+   "text": "Fibonacci number",
+   "theme": "number_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 67045,
+   "text": "acute triangle",
+   "theme": "types_of_triangle",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 67046,
+   "text": "obtuse triangle",
+   "theme": "types_of_triangle",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 67047,
+   "text": "plasma screen",
+   "theme": "screen_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 67049,
+   "text": "perpendicular line",
+   "theme": "line_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 67050,
+   "text": "Bursa kebab",
+   "theme": "kebab_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 67051,
+   "text": "nacreous cloud",
+   "theme": "cloud_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 67052,
+   "text": "hybrid car",
+   "theme": "car_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 67053,
+   "text": "diesel train",
+   "theme": "train_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 67054,
+   "text": "recumbent bike",
+   "theme": "bike_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 70268,
+   "text": "mild ale",
+   "theme": "ale_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 70269,
+   "text": "golden ale",
+   "theme": "ale_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 70270,
+   "text": "blonde ale",
+   "theme": "ale_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 70271,
+   "text": "red ale",
+   "theme": "ale_types",
+   "why": "nameOk-redundant-with-show"
+  },
+  {
+   "id": 125,
+   "text": "terraced house",
+   "theme": "house_styles",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 418,
+   "text": "string beans",
+   "theme": "beans_and_pulses",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 537,
+   "text": "milk powder",
+   "theme": "types_of_milk",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 629,
+   "text": "candy floss",
+   "theme": "candy",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 752,
+   "text": "tartare sauce",
+   "theme": "herbs_spices_and_sauces",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 752,
+   "text": "tartare sauce",
+   "theme": "sauces_and_condiments",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 804,
+   "text": "pancakes",
+   "theme": "pancakes_of_the_world",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 1169,
+   "text": "dart frog",
+   "theme": "frogs_and_toads",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 1220,
+   "text": "sea horse",
+   "theme": "sea_life",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 1291,
+   "text": "sea grass",
+   "theme": "sea_life",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 1423,
+   "text": "shield bug",
+   "theme": "garden_bugs",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 1642,
+   "text": "gum tree",
+   "theme": "australian_trees",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 1642,
+   "text": "gum tree",
+   "theme": "trees",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 1642,
+   "text": "gum tree",
+   "theme": "evergreen_trees",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 3090,
+   "text": "fire engine",
+   "theme": "fire_station",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 3116,
+   "text": "rubbish truck",
+   "theme": "truck_types",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 3752,
+   "text": "nail varnish",
+   "theme": "nail_care",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 3844,
+   "text": "nutrition facts",
+   "theme": "nutrition",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 4522,
+   "text": "primary school",
+   "theme": "school_types",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 4522,
+   "text": "primary school",
+   "theme": "school",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 4969,
+   "text": "hair slide",
+   "theme": "hair_salon",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 5084,
+   "text": "back stitch",
+   "theme": "embroidery_stitches",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 5301,
+   "text": "water skiing",
+   "theme": "water_sports",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 5888,
+   "text": "jigsaw puzzles",
+   "theme": "puzzles",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 5972,
+   "text": "soft toy",
+   "theme": "toys",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 5972,
+   "text": "soft toy",
+   "theme": "toys_and_play",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 5973,
+   "text": "cuddly toy",
+   "theme": "toys",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 5973,
+   "text": "cuddly toy",
+   "theme": "toys_and_play",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 6636,
+   "text": "Incas",
+   "theme": "inca_empire",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 7140,
+   "text": "light year",
+   "theme": "light_words",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 7150,
+   "text": "space suit",
+   "theme": "space",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 7150,
+   "text": "space suit",
+   "theme": "space_station",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 7870,
+   "text": "grey whale",
+   "theme": "whales_and_dolphins",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 7970,
+   "text": "painted dog",
+   "theme": "wild_dogs_and_foxes",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 7979,
+   "text": "grey fox",
+   "theme": "wild_dogs_and_foxes",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 8242,
+   "text": "fairy penguin",
+   "theme": "penguins",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 8463,
+   "text": "turtle dove",
+   "theme": "pigeons_and_doves",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 8900,
+   "text": "harbour seal",
+   "theme": "seals_and_sea_lions",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 9156,
+   "text": "sand fly",
+   "theme": "flies",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 9197,
+   "text": "house fly",
+   "theme": "flies",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 9748,
+   "text": "beluga whale",
+   "theme": "whales_and_dolphins",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 9851,
+   "text": "bumble bee",
+   "theme": "bees_and_wasps",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 9950,
+   "text": "gliding frog",
+   "theme": "frogs_and_toads",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 11222,
+   "text": "studio monitors",
+   "theme": "recording_studio_words",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 14109,
+   "text": "hipped roof",
+   "theme": "roof_styles",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 14109,
+   "text": "hipped roof",
+   "theme": "roof_parts",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 14387,
+   "text": "baby finger",
+   "theme": "fingers",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 14451,
+   "text": "white blood cell",
+   "theme": "blood_components",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 14451,
+   "text": "white blood cell",
+   "theme": "blood_words",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 14452,
+   "text": "red blood cell",
+   "theme": "blood_components",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 14452,
+   "text": "red blood cell",
+   "theme": "blood_words",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 16685,
+   "text": "whole grains",
+   "theme": "grains",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 16736,
+   "text": "chia seeds",
+   "theme": "edible_seeds",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 16736,
+   "text": "chia seeds",
+   "theme": "seeds_and_pips",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 16743,
+   "text": "hemp seeds",
+   "theme": "seeds_and_pips",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 16743,
+   "text": "hemp seeds",
+   "theme": "edible_seeds",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 17048,
+   "text": "laboured breathing",
+   "theme": "ways_of_breathing",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 17074,
+   "text": "foetal position",
+   "theme": "body_positions",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 17162,
+   "text": "Seville orange",
+   "theme": "orange_varieties",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 17540,
+   "text": "butter bean",
+   "theme": "beans_and_pulses",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 17630,
+   "text": "white mushroom",
+   "theme": "mushrooms",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 17647,
+   "text": "paddy straw mushroom",
+   "theme": "mushrooms",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 17890,
+   "text": "BBQ sauce",
+   "theme": "herbs_spices_and_sauces",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 17890,
+   "text": "BBQ sauce",
+   "theme": "sauces_and_condiments",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 17959,
+   "text": "skimmed milk",
+   "theme": "types_of_milk",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 17960,
+   "text": "nonfat milk",
+   "theme": "types_of_milk",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 17962,
+   "text": "soya milk",
+   "theme": "types_of_milk",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 17966,
+   "text": "goat's milk",
+   "theme": "types_of_milk",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 17970,
+   "text": "cow's milk",
+   "theme": "types_of_milk",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 17987,
+   "text": "devilled eggs",
+   "theme": "egg_dishes",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 18210,
+   "text": "caster sugar",
+   "theme": "sugar_types",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 18217,
+   "text": "AP flour",
+   "theme": "flours",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 18220,
+   "text": "wholemeal flour",
+   "theme": "flours",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 18222,
+   "text": "strong flour",
+   "theme": "flours",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 18224,
+   "text": "self-raising flour",
+   "theme": "flours",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 18683,
+   "text": "converted rice",
+   "theme": "rice_varieties",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 18884,
+   "text": "rapeseed oil",
+   "theme": "oils_and_vinegars",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 19098,
+   "text": "fruit snacks",
+   "theme": "snacks",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 19146,
+   "text": "jacket potato",
+   "theme": "potato_dishes",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 19937,
+   "text": "paper plates",
+   "theme": "paper_goods",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 20300,
+   "text": "kidney beans",
+   "theme": "beans_and_pulses",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 20306,
+   "text": "black beans",
+   "theme": "beans_and_pulses",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 20311,
+   "text": "water chestnuts",
+   "theme": "water_plants",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 20318,
+   "text": "Vienna sausages",
+   "theme": "sausages",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 20643,
+   "text": "Suleymaniye Mosque",
+   "theme": "famous_mosques",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 23274,
+   "text": "birthday candles",
+   "theme": "candle_words",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 23274,
+   "text": "birthday candles",
+   "theme": "birthdays",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 23312,
+   "text": "spare key",
+   "theme": "locks_and_keys",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 23321,
+   "text": "hair ties",
+   "theme": "hair_accessories",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 23419,
+   "text": "end table",
+   "theme": "tables_and_desks",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 23485,
+   "text": "fairy lights",
+   "theme": "lights_and_lamps",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 23690,
+   "text": "mitre saw",
+   "theme": "saws",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 23749,
+   "text": "measuring jug",
+   "theme": "measuring_tools",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 23749,
+   "text": "measuring jug",
+   "theme": "measuring_instruments",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 24388,
+   "text": "sports coat",
+   "theme": "coats_and_jackets",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 24576,
+   "text": "trainer socks",
+   "theme": "socks_and_hosiery",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 24716,
+   "text": "carrier bag",
+   "theme": "bags",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 24733,
+   "text": "nappy bag",
+   "theme": "bags",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 25127,
+   "text": "hen party",
+   "theme": "kinds_of_party",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 25376,
+   "text": "analogue clock",
+   "theme": "clocks_and_calendars",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 25376,
+   "text": "analogue clock",
+   "theme": "clock_types",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 25561,
+   "text": "baking paper",
+   "theme": "paper_goods",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 25707,
+   "text": "key card",
+   "theme": "locks_and_keys",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 25783,
+   "text": "duffle coat",
+   "theme": "coats_and_jackets",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 26005,
+   "text": "signal flags",
+   "theme": "flag_words",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 31425,
+   "text": "noctilucent clouds",
+   "theme": "cloud_types",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 31515,
+   "text": "paddling pool",
+   "theme": "swimming_pool",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 31520,
+   "text": "sweet peas",
+   "theme": "sweet_smelling_flowers",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 31594,
+   "text": "tree frogs",
+   "theme": "frogs_and_toads",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 31608,
+   "text": "rain clouds",
+   "theme": "cloud_types",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 31963,
+   "text": "hot springs",
+   "theme": "hot_things",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 32599,
+   "text": "street party",
+   "theme": "kinds_of_party",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 33119,
+   "text": "vet nurse",
+   "theme": "vet_clinic",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 33337,
+   "text": "by-election",
+   "theme": "election_words",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 34147,
+   "text": "dried apricots",
+   "theme": "dried_fruits",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 34604,
+   "text": "air base",
+   "theme": "air_force_words",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 35145,
+   "text": "pay phone",
+   "theme": "phone_words",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 37987,
+   "text": "chequered flag",
+   "theme": "flag_words",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 39912,
+   "text": "bush fire",
+   "theme": "fire_words",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 40146,
+   "text": "pink dolphin",
+   "theme": "pink_animals",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 40146,
+   "text": "pink dolphin",
+   "theme": "pink_things",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 40146,
+   "text": "pink dolphin",
+   "theme": "whales_and_dolphins",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 40222,
+   "text": "hiking boot",
+   "theme": "boots",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 40295,
+   "text": "skis",
+   "theme": "ski_resort",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 40295,
+   "text": "skis",
+   "theme": "ski_trip",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 40420,
+   "text": "conical flask",
+   "theme": "flask_types",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 40641,
+   "text": "strong force",
+   "theme": "forces",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 40641,
+   "text": "strong force",
+   "theme": "fundamental_forces",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 40643,
+   "text": "weak force",
+   "theme": "forces",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 40643,
+   "text": "weak force",
+   "theme": "fundamental_forces",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 40665,
+   "text": "heat energy",
+   "theme": "energy_types",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 41021,
+   "text": "Darwin's finches",
+   "theme": "finches",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 42077,
+   "text": "black holes",
+   "theme": "black_things",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 42095,
+   "text": "blood types",
+   "theme": "blood_words",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 43529,
+   "text": "apres-ski",
+   "theme": "ski_trip",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 44140,
+   "text": "ice skates",
+   "theme": "scooters_and_skates",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 44429,
+   "text": "Narendra Modi Stadium",
+   "theme": "famous_stadiums",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 45101,
+   "text": "snow line",
+   "theme": "snow_and_ice",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 45154,
+   "text": "fishing licence",
+   "theme": "fishing_words",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 45863,
+   "text": "comic books",
+   "theme": "book_formats",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 45876,
+   "text": "toy trains",
+   "theme": "train_types",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 45876,
+   "text": "toy trains",
+   "theme": "toys",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 46761,
+   "text": "gas",
+   "theme": "gas_station",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 47433,
+   "text": "bumper boat",
+   "theme": "boat_types",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 47476,
+   "text": "trade winds",
+   "theme": "named_winds",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 48668,
+   "text": "contour lines",
+   "theme": "line_types",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 48668,
+   "text": "contour lines",
+   "theme": "lines_on_a_map",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 49022,
+   "text": "fire boat",
+   "theme": "fire_station",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 49022,
+   "text": "fire boat",
+   "theme": "working_boats",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 51218,
+   "text": "little blue penguin",
+   "theme": "penguins",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 51222,
+   "text": "blue penguin",
+   "theme": "penguins",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 51340,
+   "text": "12-string guitar",
+   "theme": "guitar_types",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 51362,
+   "text": "parlour guitar",
+   "theme": "guitar_types",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 51818,
+   "text": "work songs",
+   "theme": "song_types",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 55305,
+   "text": "washing-up brush",
+   "theme": "brooms_and_brushes",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 55646,
+   "text": "glow sticks",
+   "theme": "things_that_glow",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 57408,
+   "text": "Orsay Museum",
+   "theme": "famous_museums",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 57631,
+   "text": "wading pool",
+   "theme": "swimming_pool",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 61315,
+   "text": "school disco",
+   "theme": "school_events",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 63100,
+   "text": "star tortoise",
+   "theme": "turtles_and_tortoises",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 63490,
+   "text": "Christmas pud",
+   "theme": "christmas",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 63736,
+   "text": "jackass penguin",
+   "theme": "penguins",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 64676,
+   "text": "green bean",
+   "theme": "beans_and_pulses",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 64838,
+   "text": "grey tree frog",
+   "theme": "frogs_and_toads",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 64856,
+   "text": "centre stage",
+   "theme": "parts_of_a_stage",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 64931,
+   "text": "ionisation energy",
+   "theme": "energy_types",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 64940,
+   "text": "synchronised diving",
+   "theme": "diving_terms",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 64964,
+   "text": "yoghurt dressing",
+   "theme": "salad_dressings",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 64971,
+   "text": "fibre optic cable",
+   "theme": "cables_and_connectors",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 65781,
+   "text": "grad party",
+   "theme": "kinds_of_party",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 66203,
+   "text": "mobile phone",
+   "theme": "phone_words",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 66610,
+   "text": "kitchen paper",
+   "theme": "things_made_of_paper",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 66614,
+   "text": "greaseproof paper",
+   "theme": "paper_goods",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 67276,
+   "text": "brown onion",
+   "theme": "onion_family",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 67276,
+   "text": "brown onion",
+   "theme": "onion_varieties",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 67292,
+   "text": "sesame seeds",
+   "theme": "edible_seeds",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 67292,
+   "text": "sesame seeds",
+   "theme": "seeds_and_pips",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 67295,
+   "text": "fava beans",
+   "theme": "beans_and_pulses",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 67296,
+   "text": "broad bean",
+   "theme": "beans_and_pulses",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 67297,
+   "text": "runner beans",
+   "theme": "beans_and_pulses",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 67418,
+   "text": "doner kebab",
+   "theme": "kebab_types",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 67456,
+   "text": "Lake Taupo",
+   "theme": "famous_lakes",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 67692,
+   "text": "patlican kebab",
+   "theme": "kebab_types",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 67804,
+   "text": "Dolmabahce Palace",
+   "theme": "famous_palaces",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 67840,
+   "text": "yogurtlu kebab",
+   "theme": "kebab_types",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 67871,
+   "text": "Padron pepper",
+   "theme": "chili_peppers",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 67873,
+   "text": "cag kebab",
+   "theme": "kebab_types",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 67874,
+   "text": "Gaspe Peninsula",
+   "theme": "peninsulas",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 68167,
+   "text": "Galapagos penguin",
+   "theme": "penguins",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 68167,
+   "text": "Galapagos penguin",
+   "theme": "galapagos_animals",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 68168,
+   "text": "Galapagos sea lion",
+   "theme": "seals_and_sea_lions",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 68168,
+   "text": "Galapagos sea lion",
+   "theme": "galapagos_animals",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 68169,
+   "text": "Galapagos tortoise",
+   "theme": "galapagos_animals",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 68169,
+   "text": "Galapagos tortoise",
+   "theme": "turtles_and_tortoises",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 68171,
+   "text": "Galapagos racer",
+   "theme": "galapagos_animals",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 68172,
+   "text": "Galapagos rail",
+   "theme": "galapagos_animals",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 68176,
+   "text": "animal behaviourist",
+   "theme": "animal_experts",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 68383,
+   "text": "Adelie penguin",
+   "theme": "penguins",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 68441,
+   "text": "Topkapi Palace",
+   "theme": "famous_palaces",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 68450,
+   "text": "Bialowieza Forest",
+   "theme": "famous_forests",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 68470,
+   "text": "Yucatan Peninsula",
+   "theme": "peninsulas",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 68471,
+   "text": "Lake Wanaka",
+   "theme": "famous_lakes",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 68511,
+   "text": "Gota Canal",
+   "theme": "famous_canals",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 68515,
+   "text": "Hotel de Paris",
+   "theme": "famous_hotels",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 68518,
+   "text": "Ruppell's vulture",
+   "theme": "vultures",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 68593,
+   "text": "Belem Tower",
+   "theme": "famous_towers",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 68594,
+   "text": "Schonbrunn Palace",
+   "theme": "famous_palaces",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 68595,
+   "text": "Marathon du Medoc",
+   "theme": "famous_marathons",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 68596,
+   "text": "Skocjan Caves",
+   "theme": "famous_caves",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 68598,
+   "text": "Djenne Mosque",
+   "theme": "famous_mosques",
+   "why": "nameOk-alias-not-shown"
+  },
+  {
+   "id": 68600,
+   "text": "Cesar Award",
+   "theme": "entertainment_awards",
+   "why": "nameOk-alias-not-shown"
+  }
+ ],
+ "shortShow": [
+  {
+   "id": 1293,
+   "text": "sea turtle",
+   "theme": "turtles_and_tortoises",
+   "show": "sea"
+  },
+  {
+   "id": 1337,
+   "text": "tube worm",
+   "theme": "worms",
+   "show": "tube"
+  },
+  {
+   "id": 1870,
+   "text": "kitchen garden",
+   "theme": "garden_styles",
+   "show": "kitchen"
+  },
+  {
+   "id": 2640,
+   "text": "pickup truck",
+   "theme": "truck_types",
+   "show": "pickup"
+  },
+  {
+   "id": 2655,
+   "text": "school bus",
+   "theme": "bus_types",
+   "show": "school"
+  },
+  {
+   "id": 2673,
+   "text": "night bus",
+   "theme": "bus_types",
+   "show": "night"
+  },
+  {
+   "id": 2702,
+   "text": "articulated bus",
+   "theme": "bus_types",
+   "show": "articulated"
+  },
+  {
+   "id": 2868,
+   "text": "freight train",
+   "theme": "train_types",
+   "show": "freight"
+  },
+  {
+   "id": 3089,
+   "text": "fire truck",
+   "theme": "truck_types",
+   "show": "fire"
+  },
+  {
+   "id": 3113,
+   "text": "garbage truck",
+   "theme": "truck_types",
+   "show": "garbage"
+  },
+  {
+   "id": 3119,
+   "text": "tanker truck",
+   "theme": "truck_types",
+   "show": "tanker"
+  },
+  {
+   "id": 3121,
+   "text": "ice cream truck",
+   "theme": "truck_types",
+   "show": "ice cream"
+  },
+  {
+   "id": 3150,
+   "text": "mail truck",
+   "theme": "truck_types",
+   "show": "mail"
+  },
+  {
+   "id": 7877,
+   "text": "pygmy sperm whale",
+   "theme": "whales_and_dolphins",
+   "show": "pygmy sperm"
+  },
+  {
+   "id": 7890,
+   "text": "false killer whale",
+   "theme": "whales_and_dolphins",
+   "show": "false killer"
+  },
+  {
+   "id": 7892,
+   "text": "white-beaked dolphin",
+   "theme": "whales_and_dolphins",
+   "show": "white-beaked"
+  },
+  {
+   "id": 7956,
+   "text": "honey bear",
+   "theme": "bears",
+   "show": "honey"
+  },
+  {
+   "id": 7972,
+   "text": "bush dog",
+   "theme": "wild_dogs_and_foxes",
+   "show": "bush"
+  },
+  {
+   "id": 8031,
+   "text": "long-eared bat",
+   "theme": "bats",
+   "show": "long-eared"
+  },
+  {
+   "id": 8593,
+   "text": "flatback turtle",
+   "theme": "turtles_and_tortoises",
+   "show": "flatback"
+  },
+  {
+   "id": 8648,
+   "text": "pool frog",
+   "theme": "frogs_and_toads",
+   "show": "pool"
+  },
+  {
+   "id": 8666,
+   "text": "cricket frog",
+   "theme": "frogs_and_toads",
+   "show": "cricket"
+  },
+  {
+   "id": 8668,
+   "text": "tailed frog",
+   "theme": "frogs_and_toads",
+   "show": "tailed"
+  },
+  {
+   "id": 8766,
+   "text": "frilled shark",
+   "theme": "sharks",
+   "show": "frilled"
+  },
+  {
+   "id": 8806,
+   "text": "snake eel",
+   "theme": "rays_and_eels",
+   "show": "snake"
+  },
+  {
+   "id": 8897,
+   "text": "fur seal",
+   "theme": "seals_and_sea_lions",
+   "show": "fur"
+  },
+  {
+   "id": 9015,
+   "text": "leaf beetle",
+   "theme": "beetles",
+   "show": "leaf"
+  },
+  {
+   "id": 9049,
+   "text": "silk moth",
+   "theme": "butterflies_and_moths",
+   "show": "silk"
+  },
+  {
+   "id": 9051,
+   "text": "clothes moth",
+   "theme": "butterflies_and_moths",
+   "show": "clothes"
+  },
+  {
+   "id": 9083,
+   "text": "orchid bee",
+   "theme": "bees_and_wasps",
+   "show": "orchid"
+  },
+  {
+   "id": 9085,
+   "text": "house spider",
+   "theme": "spiders",
+   "show": "house"
+  },
+  {
+   "id": 9086,
+   "text": "garden spider",
+   "theme": "spiders",
+   "show": "garden"
+  },
+  {
+   "id": 9216,
+   "text": "red ant",
+   "theme": "ants_and_termites",
+   "show": "red"
+  },
+  {
+   "id": 9217,
+   "text": "black ant",
+   "theme": "ants_and_termites",
+   "show": "black"
+  },
+  {
+   "id": 9225,
+   "text": "white ant",
+   "theme": "ants_and_termites",
+   "show": "white"
+  },
+  {
+   "id": 9226,
+   "text": "flying ant",
+   "theme": "ants_and_termites",
+   "show": "flying"
+  },
+  {
+   "id": 9233,
+   "text": "sugar ant",
+   "theme": "ants_and_termites",
+   "show": "sugar"
+  },
+  {
+   "id": 9262,
+   "text": "fan worm",
+   "theme": "worms",
+   "show": "fan"
+  },
+  {
+   "id": 12385,
+   "text": "hand-and-rod puppet",
+   "theme": "puppets",
+   "show": "hand-and-rod"
+  },
+  {
+   "id": 12387,
+   "text": "jester puppet",
+   "theme": "puppets",
+   "show": "jester"
+  },
+  {
+   "id": 16003,
+   "text": "doorway stretch",
+   "theme": "stretches",
+   "show": "doorway"
+  },
+  {
+   "id": 16009,
+   "text": "wall stretch",
+   "theme": "stretches",
+   "show": "wall"
+  },
+  {
+   "id": 17263,
+   "text": "snap melon",
+   "theme": "melons",
+   "show": "snap"
+  },
+  {
+   "id": 17548,
+   "text": "baked beans",
+   "theme": "beans_and_pulses",
+   "show": "baked"
+  },
+  {
+   "id": 17561,
+   "text": "jack bean",
+   "theme": "beans_and_pulses",
+   "show": "jack"
+  },
+  {
+   "id": 18178,
+   "text": "mince pie",
+   "theme": "pies_and_tarts",
+   "show": "mince"
+  },
+  {
+   "id": 18183,
+   "text": "mud pie",
+   "theme": "pies_and_tarts",
+   "show": "mud"
+  },
+  {
+   "id": 18193,
+   "text": "sugar pie",
+   "theme": "pies_and_tarts",
+   "show": "sugar"
+  },
+  {
+   "id": 18669,
+   "text": "dumpling soup",
+   "theme": "soups",
+   "show": "dumpling"
+  },
+  {
+   "id": 18758,
+   "text": "ghost pepper",
+   "theme": "chili_peppers",
+   "show": "ghost"
+  },
+  {
+   "id": 18905,
+   "text": "apple cider vinegar",
+   "theme": "oils_and_vinegars",
+   "show": "apple cider"
+  },
+  {
+   "id": 19173,
+   "text": "chicken pot pie",
+   "theme": "savory_pies",
+   "show": "chicken pot"
+  },
+  {
+   "id": 19174,
+   "text": "pot pie",
+   "theme": "savory_pies",
+   "show": "pot"
+  },
+  {
+   "id": 19175,
+   "text": "shepherd's pie",
+   "theme": "savory_pies",
+   "show": "shepherd's"
+  },
+  {
+   "id": 19176,
+   "text": "cottage pie",
+   "theme": "savory_pies",
+   "show": "cottage"
+  },
+  {
+   "id": 19177,
+   "text": "pork pie",
+   "theme": "pies_and_tarts",
+   "show": "pork"
+  },
+  {
+   "id": 23437,
+   "text": "telephone table",
+   "theme": "tables_and_desks",
+   "show": "telephone"
+  },
+  {
+   "id": 23450,
+   "text": "wall bed",
+   "theme": "beds",
+   "show": "wall"
+  },
+  {
+   "id": 23850,
+   "text": "whisk broom",
+   "theme": "brooms_and_brushes",
+   "show": "whisk"
+  },
+  {
+   "id": 24110,
+   "text": "patio doors",
+   "theme": "windows_and_doors",
+   "show": "patio"
+  },
+  {
+   "id": 24390,
+   "text": "car coat",
+   "theme": "coats_and_jackets",
+   "show": "car"
+  },
+  {
+   "id": 24399,
+   "text": "mess jacket",
+   "theme": "coats_and_jackets",
+   "show": "mess"
+  },
+  {
+   "id": 24589,
+   "text": "rubber boots",
+   "theme": "boots",
+   "show": "rubber"
+  },
+  {
+   "id": 24662,
+   "text": "knee-high boots",
+   "theme": "boots",
+   "show": "knee-high"
+  },
+  {
+   "id": 24667,
+   "text": "ski boots",
+   "theme": "boots",
+   "show": "ski"
+  },
+  {
+   "id": 24669,
+   "text": "go-go boots",
+   "theme": "boots",
+   "show": "go-go"
+  },
+  {
+   "id": 24670,
+   "text": "hobnail boots",
+   "theme": "boots",
+   "show": "hobnail"
+  },
+  {
+   "id": 24674,
+   "text": "jodhpur boots",
+   "theme": "boots",
+   "show": "jodhpur"
+  },
+  {
+   "id": 24675,
+   "text": "paddock boots",
+   "theme": "boots",
+   "show": "paddock"
+  },
+  {
+   "id": 24676,
+   "text": "lace-up boots",
+   "theme": "boots",
+   "show": "lace-up"
+  },
+  {
+   "id": 24730,
+   "text": "doctor's bag",
+   "theme": "bags",
+   "show": "doctor's"
+  },
+  {
+   "id": 25716,
+   "text": "bike lock",
+   "theme": "locks_and_keys",
+   "show": "bike"
+  },
+  {
+   "id": 25726,
+   "text": "house key",
+   "theme": "locks_and_keys",
+   "show": "house"
+  },
+  {
+   "id": 25727,
+   "text": "car key",
+   "theme": "locks_and_keys",
+   "show": "car"
+  },
+  {
+   "id": 25740,
+   "text": "cabinet lock",
+   "theme": "locks_and_keys",
+   "show": "cabinet"
+  },
+  {
+   "id": 25741,
+   "text": "luggage lock",
+   "theme": "locks_and_keys",
+   "show": "luggage"
+  },
+  {
+   "id": 30206,
+   "text": "community forest",
+   "theme": "forest_types",
+   "show": "community"
+  },
+  {
+   "id": 30776,
+   "text": "water garden",
+   "theme": "garden_styles",
+   "show": "water"
+  },
+  {
+   "id": 30789,
+   "text": "roof garden",
+   "theme": "garden_styles",
+   "show": "roof"
+  },
+  {
+   "id": 30792,
+   "text": "moon garden",
+   "theme": "garden_styles",
+   "show": "moon"
+  },
+  {
+   "id": 31149,
+   "text": "cross current",
+   "theme": "tides_and_currents",
+   "show": "cross"
+  },
+  {
+   "id": 37900,
+   "text": "site map",
+   "theme": "kinds_of_maps",
+   "show": "site"
+  },
+  {
+   "id": 40509,
+   "text": "sulfuric acid",
+   "theme": "acids_and_bases",
+   "show": "sulfuric"
+  },
+  {
+   "id": 46058,
+   "text": "toy train",
+   "theme": "train_types",
+   "show": "toy"
+  },
+  {
+   "id": 46891,
+   "text": "hopper bus",
+   "theme": "bus_types",
+   "show": "hopper"
+  },
+  {
+   "id": 46896,
+   "text": "rapid transit bus",
+   "theme": "bus_types",
+   "show": "rapid transit"
+  },
+  {
+   "id": 46898,
+   "text": "ferry bus",
+   "theme": "bus_types",
+   "show": "ferry"
+  },
+  {
+   "id": 46901,
+   "text": "kneeling bus",
+   "theme": "bus_types",
+   "show": "kneeling"
+  },
+  {
+   "id": 46902,
+   "text": "demand-responsive bus",
+   "theme": "bus_types",
+   "show": "demand-responsive"
+  },
+  {
+   "id": 47565,
+   "text": "hangman's knot",
+   "theme": "knots",
+   "show": "hangman's"
+  },
+  {
+   "id": 47571,
+   "text": "fisherman's knot",
+   "theme": "knots",
+   "show": "fisherman's"
+  },
+  {
+   "id": 47581,
+   "text": "surgeon's knot",
+   "theme": "knots",
+   "show": "surgeon's"
+  },
+  {
+   "id": 47671,
+   "text": "night train",
+   "theme": "train_types",
+   "show": "night"
+  },
+  {
+   "id": 47682,
+   "text": "boat train",
+   "theme": "train_types",
+   "show": "boat"
+  },
+  {
+   "id": 48369,
+   "text": "connecting rooms",
+   "theme": "room_types",
+   "show": "connecting"
+  },
+  {
+   "id": 48532,
+   "text": "wall tent",
+   "theme": "tent_types",
+   "show": "wall"
+  },
+  {
+   "id": 49125,
+   "text": "armored truck",
+   "theme": "truck_types",
+   "show": "armored"
+  },
+  {
+   "id": 49127,
+   "text": "moving truck",
+   "theme": "truck_types",
+   "show": "moving"
+  },
+  {
+   "id": 49702,
+   "text": "beam engine",
+   "theme": "engines",
+   "show": "beam"
+  },
+  {
+   "id": 49703,
+   "text": "traction engine",
+   "theme": "engines",
+   "show": "traction"
+  },
+  {
+   "id": 50488,
+   "text": "snub-nosed monkey",
+   "theme": "monkeys",
+   "show": "snub-nosed"
+  },
+  {
+   "id": 50493,
+   "text": "woolly monkey",
+   "theme": "monkeys",
+   "show": "woolly"
+  },
+  {
+   "id": 50503,
+   "text": "hog deer",
+   "theme": "deer",
+   "show": "hog"
+  },
+  {
+   "id": 50592,
+   "text": "short-toed eagle",
+   "theme": "eagles",
+   "show": "short-toed"
+  },
+  {
+   "id": 50754,
+   "text": "sea trout",
+   "theme": "salmon_and_trout",
+   "show": "sea"
+  },
+  {
+   "id": 50809,
+   "text": "northern fur seal",
+   "theme": "seals_and_sea_lions",
+   "show": "northern fur"
+  },
+  {
+   "id": 50816,
+   "text": "southern elephant seal",
+   "theme": "seals_and_sea_lions",
+   "show": "southern elephant"
+  },
+  {
+   "id": 50971,
+   "text": "toy fox terrier",
+   "theme": "terriers",
+   "show": "toy fox"
+  },
+  {
+   "id": 51367,
+   "text": "harp guitar",
+   "theme": "guitar_types",
+   "show": "harp"
+  },
+  {
+   "id": 52104,
+   "text": "round dance",
+   "theme": "north_american_folk_dances",
+   "show": "round"
+  },
+  {
+   "id": 53245,
+   "text": "coleslaw dressing",
+   "theme": "salad_dressings",
+   "show": "coleslaw"
+  },
+  {
+   "id": 55285,
+   "text": "back saw",
+   "theme": "saws",
+   "show": "back"
+  },
+  {
+   "id": 55295,
+   "text": "two-man saw",
+   "theme": "saws",
+   "show": "two-man"
+  },
+  {
+   "id": 55296,
+   "text": "dustpan brush",
+   "theme": "brooms_and_brushes",
+   "show": "dustpan"
+  },
+  {
+   "id": 55297,
+   "text": "push broom",
+   "theme": "brooms_and_brushes",
+   "show": "push"
+  },
+  {
+   "id": 55300,
+   "text": "hand brush",
+   "theme": "brooms_and_brushes",
+   "show": "hand"
+  },
+  {
+   "id": 55301,
+   "text": "yard broom",
+   "theme": "brooms_and_brushes",
+   "show": "yard"
+  },
+  {
+   "id": 55802,
+   "text": "tower clock",
+   "theme": "clock_types",
+   "show": "tower"
+  },
+  {
+   "id": 55806,
+   "text": "flower clock",
+   "theme": "clock_types",
+   "show": "flower"
+  },
+  {
+   "id": 58632,
+   "text": "home base",
+   "theme": "baseball_bases",
+   "show": "home"
+  },
+  {
+   "id": 59695,
+   "text": "kağıt kebabı",
+   "theme": "kebab_types",
+   "show": "kağıt"
+  },
+  {
+   "id": 59699,
+   "text": "tas kebabı",
+   "theme": "kebab_types",
+   "show": "tas"
+  },
+  {
+   "id": 59700,
+   "text": "orman kebabı",
+   "theme": "kebab_types",
+   "show": "orman"
+  },
+  {
+   "id": 59701,
+   "text": "kuyu kebabı",
+   "theme": "kebab_types",
+   "show": "kuyu"
+  },
+  {
+   "id": 59910,
+   "text": "melon-headed whale",
+   "theme": "whales_and_dolphins",
+   "show": "melon-headed"
+  },
+  {
+   "id": 59914,
+   "text": "rough-toothed dolphin",
+   "theme": "whales_and_dolphins",
+   "show": "rough-toothed"
+  },
+  {
+   "id": 59926,
+   "text": "ferruginous pygmy owl",
+   "theme": "owls",
+   "show": "ferruginous pygmy"
+  },
+  {
+   "id": 59954,
+   "text": "spider wasp",
+   "theme": "bees_and_wasps",
+   "show": "spider"
+  },
+  {
+   "id": 59955,
+   "text": "pollen wasp",
+   "theme": "bees_and_wasps",
+   "show": "pollen"
+  },
+  {
+   "id": 59970,
+   "text": "meat ant",
+   "theme": "ants_and_termites",
+   "show": "meat"
+  },
+  {
+   "id": 59972,
+   "text": "garden ant",
+   "theme": "ants_and_termites",
+   "show": "garden"
+  },
+  {
+   "id": 59973,
+   "text": "thief ant",
+   "theme": "ants_and_termites",
+   "show": "thief"
+  },
+  {
+   "id": 59975,
+   "text": "yellow meadow ant",
+   "theme": "ants_and_termites",
+   "show": "yellow meadow"
+  },
+  {
+   "id": 59978,
+   "text": "compass termite",
+   "theme": "ants_and_termites",
+   "show": "compass"
+  },
+  {
+   "id": 59989,
+   "text": "giant tube worm",
+   "theme": "worms",
+   "show": "giant tube"
+  },
+  {
+   "id": 60003,
+   "text": "miniature bull terrier",
+   "theme": "terriers",
+   "show": "miniature bull"
+  },
+  {
+   "id": 60271,
+   "text": "physic garden",
+   "theme": "garden_styles",
+   "show": "physic"
+  },
+  {
+   "id": 60279,
+   "text": "rain garden",
+   "theme": "garden_styles",
+   "show": "rain"
+  },
+  {
+   "id": 60904,
+   "text": "engagement party",
+   "theme": "kinds_of_party",
+   "show": "engagement"
+  },
+  {
+   "id": 61288,
+   "text": "folk high school",
+   "theme": "school_types",
+   "show": "folk high"
+  }
+ ],
+ "deadLinks": [
+  {
+   "id": 40,
+   "text": "smell",
+   "theme": "smell_words"
+  },
+  {
+   "id": 42,
+   "text": "touch",
+   "theme": "touch_words"
+  },
+  {
+   "id": 76,
+   "text": "orange",
+   "theme": "orange_things"
+  },
+  {
+   "id": 153,
+   "text": "horse",
+   "theme": "horse_family"
+  },
+  {
+   "id": 393,
+   "text": "onion",
+   "theme": "onion_family"
+  },
+  {
+   "id": 395,
+   "text": "cabbage",
+   "theme": "cabbage_family"
+  },
+  {
+   "id": 1344,
+   "text": "fly",
+   "theme": "things_that_fly"
+  },
+  {
+   "id": 1515,
+   "text": "rodeo",
+   "theme": "rodeo_words"
+  },
+  {
+   "id": 1965,
+   "text": "rain",
+   "theme": "rain_words"
+  },
+  {
+   "id": 1969,
+   "text": "wind",
+   "theme": "wind_words"
+  },
+  {
+   "id": 2003,
+   "text": "forecast",
+   "theme": "forecast_words"
+  },
+  {
+   "id": 2485,
+   "text": "prison",
+   "theme": "prison_words"
+  },
+  {
+   "id": 2963,
+   "text": "sightseeing",
+   "theme": "sightseeing_words"
+  },
+  {
+   "id": 3245,
+   "text": "blood",
+   "theme": "blood_words"
+  },
+  {
+   "id": 3448,
+   "text": "doctor",
+   "theme": "doctor_s_office"
+  },
+  {
+   "id": 3678,
+   "text": "dream",
+   "theme": "dream_words"
+  },
+  {
+   "id": 3981,
+   "text": "love",
+   "theme": "love_words"
+  },
+  {
+   "id": 4067,
+   "text": "dentist",
+   "theme": "dentist_s_office"
+  },
+  {
+   "id": 4068,
+   "text": "vet",
+   "theme": "vet_clinic"
+  },
+  {
+   "id": 4194,
+   "text": "detective",
+   "theme": "detective_words"
+  },
+  {
+   "id": 4207,
+   "text": "police",
+   "theme": "police_words"
+  },
+  {
+   "id": 4485,
+   "text": "exam",
+   "theme": "exam_words"
+  },
+  {
+   "id": 4568,
+   "text": "paper",
+   "theme": "things_made_of_paper"
+  },
+  {
+   "id": 5039,
+   "text": "silk",
+   "theme": "silk_road"
+  },
+  {
+   "id": 5040,
+   "text": "wool",
+   "theme": "wool_fabrics"
+  },
+  {
+   "id": 5124,
+   "text": "carnival",
+   "theme": "brazilian_carnival_words"
+  },
+  {
+   "id": 5257,
+   "text": "rackets",
+   "theme": "racket_sports"
+  },
+  {
+   "id": 5438,
+   "text": "capoeira",
+   "theme": "capoeira_words"
+  },
+  {
+   "id": 5658,
+   "text": "blackjack",
+   "theme": "blackjack_terms"
+  },
+  {
+   "id": 5666,
+   "text": "lottery",
+   "theme": "lottery_words"
+  },
+  {
+   "id": 5733,
+   "text": "mahjong",
+   "theme": "mahjong_words"
+  },
+  {
+   "id": 5853,
+   "text": "pottery",
+   "theme": "pottery_words"
+  },
+  {
+   "id": 6702,
+   "text": "medieval",
+   "theme": "medieval_times"
+  },
+  {
+   "id": 6980,
+   "text": "wizard",
+   "theme": "wizard_words"
+  },
+  {
+   "id": 6989,
+   "text": "fairy",
+   "theme": "fairy_tale_characters"
+  },
+  {
+   "id": 6989,
+   "text": "fairy",
+   "theme": "fairy_folk"
+  },
+  {
+   "id": 7262,
+   "text": "software",
+   "theme": "software_words"
+  },
+  {
+   "id": 7997,
+   "text": "weasel",
+   "theme": "weasel_family"
+  },
+  {
+   "id": 10627,
+   "text": "keyboard",
+   "theme": "keyboard_instruments"
+  },
+  {
+   "id": 11894,
+   "text": "studio",
+   "theme": "dance_studio_words"
+  },
+  {
+   "id": 12007,
+   "text": "pencil",
+   "theme": "in_a_pencil_case"
+  },
+  {
+   "id": 12038,
+   "text": "bronze",
+   "theme": "bronze_age"
+  },
+  {
+   "id": 13073,
+   "text": "manga",
+   "theme": "anime_and_manga_words"
+  },
+  {
+   "id": 14714,
+   "text": "acoustic",
+   "theme": "acoustics_words"
+  },
+  {
+   "id": 16276,
+   "text": "candles",
+   "theme": "candle_words"
+  },
+  {
+   "id": 16589,
+   "text": "Spa",
+   "theme": "european_spa_towns"
+  },
+  {
+   "id": 16942,
+   "text": "spy",
+   "theme": "spy_words"
+  },
+  {
+   "id": 17117,
+   "text": "mouth",
+   "theme": "mouth_actions"
+  },
+  {
+   "id": 17893,
+   "text": "butcher",
+   "theme": "butcher_shop"
+  },
+  {
+   "id": 19250,
+   "text": "pancake",
+   "theme": "pancakes_of_the_world"
+  },
+  {
+   "id": 20433,
+   "text": "Inca",
+   "theme": "inca_empire"
+  },
+  {
+   "id": 21492,
+   "text": "calm",
+   "theme": "calm_words"
+  },
+  {
+   "id": 23245,
+   "text": "roof",
+   "theme": "roof_parts"
+  },
+  {
+   "id": 26174,
+   "text": "handwriting",
+   "theme": "handwriting_words"
+  },
+  {
+   "id": 26305,
+   "text": "grammar",
+   "theme": "grammar_terms"
+  },
+  {
+   "id": 26379,
+   "text": "sentence",
+   "theme": "sentence_parts"
+  },
+  {
+   "id": 27841,
+   "text": "zigzag",
+   "theme": "zigzag_words"
+  },
+  {
+   "id": 28275,
+   "text": "travel",
+   "theme": "travel_verbs"
+  },
+  {
+   "id": 28298,
+   "text": "charity",
+   "theme": "charity_words"
+  },
+  {
+   "id": 28546,
+   "text": "money",
+   "theme": "money_words"
+  },
+  {
+   "id": 28634,
+   "text": "scared",
+   "theme": "scared_words"
+  },
+  {
+   "id": 29203,
+   "text": "scuba",
+   "theme": "scuba_words"
+  },
+  {
+   "id": 29211,
+   "text": "ANZAC",
+   "theme": "anzac_day"
+  },
+  {
+   "id": 29326,
+   "text": "casino",
+   "theme": "casino_words"
+  },
+  {
+   "id": 29328,
+   "text": "arcade",
+   "theme": "arcade_words"
+  },
+  {
+   "id": 30269,
+   "text": "wildfire",
+   "theme": "wildfire_words"
+  },
+  {
+   "id": 31157,
+   "text": "shipwreck",
+   "theme": "shipwreck_coast_words"
+  },
+  {
+   "id": 32663,
+   "text": "happy",
+   "theme": "happy_words"
+  },
+  {
+   "id": 32693,
+   "text": "sad",
+   "theme": "sad_words"
+  },
+  {
+   "id": 32723,
+   "text": "angry",
+   "theme": "angry_words"
+  },
+  {
+   "id": 32776,
+   "text": "surprised",
+   "theme": "surprised_words"
+  },
+  {
+   "id": 33285,
+   "text": "tax",
+   "theme": "tax_words"
+  },
+  {
+   "id": 33669,
+   "text": "courtroom",
+   "theme": "courtroom_words"
+  },
+  {
+   "id": 34058,
+   "text": "stock",
+   "theme": "stock_market_words"
+  },
+  {
+   "id": 34407,
+   "text": "afterlife",
+   "theme": "afterlife_words"
+  },
+  {
+   "id": 38553,
+   "text": "gaucho",
+   "theme": "gaucho_words"
+  },
+  {
+   "id": 38842,
+   "text": "circle",
+   "theme": "circle_parts"
+  },
+  {
+   "id": 39166,
+   "text": "bitters",
+   "theme": "bitter_foods"
+  },
+  {
+   "id": 40088,
+   "text": "taxi",
+   "theme": "taxis_of_the_world"
+  },
+  {
+   "id": 40727,
+   "text": "magnet",
+   "theme": "magnet_words"
+  },
+  {
+   "id": 40847,
+   "text": "heat",
+   "theme": "heat_science"
+  },
+  {
+   "id": 40865,
+   "text": "evolution",
+   "theme": "evolution_words"
+  },
+  {
+   "id": 40987,
+   "text": "classification",
+   "theme": "classification_words"
+  },
+  {
+   "id": 41037,
+   "text": "ecology",
+   "theme": "ecology_words"
+  },
+  {
+   "id": 41471,
+   "text": "one",
+   "theme": "numbers_one_to_ten"
+  },
+  {
+   "id": 41706,
+   "text": "statistic",
+   "theme": "statistics_words"
+  },
+  {
+   "id": 41814,
+   "text": "temperature",
+   "theme": "temperature_words"
+  },
+  {
+   "id": 43102,
+   "text": "cue",
+   "theme": "cue_sports_terms"
+  },
+  {
+   "id": 43170,
+   "text": "dart",
+   "theme": "darts_terms"
+  },
+  {
+   "id": 43521,
+   "text": "ski",
+   "theme": "ski_resort"
+  },
+  {
+   "id": 43521,
+   "text": "ski",
+   "theme": "ski_trip"
+  },
+  {
+   "id": 44024,
+   "text": "triathlon",
+   "theme": "triathlon_words"
+  },
+  {
+   "id": 45751,
+   "text": "esports",
+   "theme": "esports_words"
+  },
+  {
+   "id": 46940,
+   "text": "ticket",
+   "theme": "ticket_words"
+  },
+  {
+   "id": 55088,
+   "text": "Hood",
+   "theme": "robin_hood_legend"
+  },
+  {
+   "id": 60975,
+   "text": "government",
+   "theme": "government_words"
+  }
+ ],
+ "sectionA": [
+  {
+   "id": 21696,
+   "text": "dinosaur bone",
+   "theme": "dinosaur_words",
+   "show": "bones"
+  },
+  {
+   "id": 25072,
+   "text": "party popper",
+   "theme": "party_supplies",
+   "show": "poppers"
+  },
+  {
+   "id": 66861,
+   "text": "moon boot",
+   "theme": "boots",
+   "show": "moon"
+  }
+ ]
+}
