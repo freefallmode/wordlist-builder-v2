@@ -292,6 +292,14 @@ export function shownFor(P, e, tid) {
   const u = P.ix.entry.get(e.use?.[tid]);
   return u?.enabled ? u : null;
 }
+// The British form of a short text (the export's shownUK, the Checks' linkDisplay): swap the words that differ between the root and its UK
+// spelling alias (gray -> grey), keeping a capital first letter; null when nothing changes or the two differ in word count.
+export function ukText(root, uk, text) {
+  const a = root.text.split(/\s+/), b = uk.text.split(/\s+/); if (a.length !== b.length) return null;
+  const map = new Map(); a.forEach((w, i) => { if (w !== b[i]) map.set(w.toLowerCase(), b[i]); });
+  let changed = false; const out = text.split(/(\s+)/).map(w => { const r = map.get(w.toLowerCase()); if (r === undefined) return w; changed = true; return w[0] === w[0].toUpperCase() && w[0] !== w[0].toLowerCase() ? r[0].toUpperCase() + r.slice(1) : r; }).join('');
+  return changed ? out : null;
+}
 // The key two links compare on when they would read the same in one theme (the export keeps one): the shown text, trimmed and lower-cased.
 export const displayKey = (P, e, tid) => (shownFor(P, e, tid)?.text ?? e.text).trim().toLowerCase();
 export function dialectMember(P, e) {

@@ -1555,3 +1555,76 @@ test('level-past-end: a must level past 2000 is an error, 2000 is fine', () => {
   assert.match(v[0].msg, /medium level 2001/);
   assert.equal(v[0].sev, 'error');
 });
+
+// ---------- the Checks read what the game shows (linkDisplay; the game, _WS_, 2026-11-30) ----------
+function shownProject() {
+  const P = newProject();
+  P.themes.push(T('colw', 'colour words'), T('temp', 'temperature words'), T('soups', 'soups'), T('traffic', 'traffic words'), T('wheels', 'things with wheels'),
+    T('fire', 'fire___', { tkind: 'compound', rule: 'compound-start:fire' }));
+  reindex(P);
+  return P;
+}
+const al = (P, root, text, aliasKind, over = {}) => addEntry(P, text, { fam: 2, aliasOf: root.id, aliasKind, ...over });
+const at = (P, k) => validate(P).filter(i => i.kind === k).map(i => [i.sev, P.ix.entry.get(i.entryId)?.text, i.themeId]);
+
+test('theme-name reads what the game shows: shownUK, a UK alias, the first synonym; not a US regional, abbreviation or the full text', () => {
+  const P = shownProject();
+  const cc = addEntry(P, 'color chart', { fam: 2, typ: { colw: 2 }, show: { colw: 'color' } }); al(P, cc, 'colour chart', 'spelling', { region: ['UK'] });   // UK sees "colour"
+  const ch = addEntry(P, 'chowder', { fam: 2, typ: { soups: 2 } }); al(P, ch, 'clam soup', 'synonym');                                        // first synonym: shown
+  const co = addEntry(P, 'consomme', { fam: 2, typ: { soups: 2 } }); al(P, co, 'clear soup', 'regional', { region: ['US'] });             // US regional: never shown
+  al(P, co, 'soup c', 'abbreviation');                                                                                                     // never shown
+  addEntry(P, 'pea soup', { fam: 2, typ: { soups: 2 }, show: { soups: 'pea' } });                                                          // full text after a show: not read (I40)
+  const bi = addEntry(P, 'bisque', { fam: 2, typ: { soups: 2 } }); al(P, bi, 'soup bisque', 'regional', { region: ['UK'], nameOkIn: ['soups'] });   // allowed
+  reindex(P);
+  const tn = validate(P).filter(i => i.kind === 'theme-name');
+  assert.deepEqual(tn.map(i => P.ix.entry.get(i.entryId).text).sort(), ['clam soup', 'color chart']);
+  assert.match(tn.find(i => i.entryId === cc.id).msg, /UK players see "colour" \(shownUK\)/);
+});
+
+test('alias-name-word: a shown alias that is a name word of the theme, even with nameOkIn; same-display per dialect, groups exempt', () => {
+  const P = shownProject();
+  const fe = addEntry(P, 'fever', { fam: 2, typ: { temp: 2 } }); al(P, fe, 'temperature', 'regional', { region: ['UK'], nameOkIn: ['temp'] });
+  addEntry(P, 'temperature', { gloss: 'reading', fam: 2, typ: { temp: 2 }, nameOkIn: ['temp'] });
+  addEntry(P, 'trolley', { fam: 2, typ: { wheels: 2 } });
+  const sc = addEntry(P, 'shopping cart', { fam: 2, typ: { wheels: 2 } }); al(P, sc, 'trolley', 'regional', { gloss: 'cart', region: ['UK'] });
+  const pr = addEntry(P, 'pram', { fam: 2, typ: { wheels: 2 } }), bc = addEntry(P, 'baby carriage', { fam: 2, typ: { wheels: 2 } }); al(P, bc, 'pram', 'regional', { gloss: 'carriage', region: ['UK'] });
+  P.themes.find(t => t.id === 'wheels').groups = [[pr.id, bc.id]];
+  reindex(P);
+  assert.deepEqual(at(P, 'alias-name-word'), [['warn', 'temperature', 'temp']]);
+  assert.equal(at(P, 'theme-name').length, 0, 'nameOkIn still honoured by theme-name');
+  assert.deepEqual(at(P, 'same-display').map(x => x[2]).sort(), ['temp', 'wheels']);
+  assert.match(validate(P).find(i => i.kind === 'same-display' && i.themeId === 'wheels').msg, /UK players see "trolley" twice/);
+});
+
+test('show-noop and head-word-mix: a show equal to the text is no short show; show and use on one link', () => {
+  const P = shownProject();
+  addEntry(P, 'tomato soup', { fam: 1, typ: { soups: 1 }, show: { soups: 'tomato' } });
+  addEntry(P, 'lentil soup', { fam: 1, typ: { soups: 1 }, show: { soups: 'lentil' } });
+  addEntry(P, 'French onion', { fam: 1, typ: { soups: 1 }, show: { soups: 'French onion' } });
+  addEntry(P, 'French onion soup', { fam: 1 });
+  const mi = addEntry(P, 'minestrone', { fam: 1, typ: { soups: 1 }, show: { soups: 'mine' } }); const f = al(P, mi, 'minestrones', 'form'); mi.use = { soups: f.id };
+  reindex(P);
+  assert.deepEqual(at(P, 'show-noop').map(x => x[1]), ['French onion', 'minestrone']);
+  assert.deepEqual(at(P, 'head-word-mix').map(x => x[1]), ['French onion']);
+});
+
+test('nameOk-unneeded: a key no shown text needs, or an alias the game never shows; compound members keep theirs', () => {
+  const P = shownProject();
+  addEntry(P, 'pear', { fam: 1, typ: { soups: 1 }, nameOkIn: ['soups'] });                                      // unneeded
+  addEntry(P, 'oxtail soup', { fam: 1, typ: { soups: 1 }, nameOkIn: ['soups'] });                               // needed
+  const ff = addEntry(P, 'firefly', { fam: 1, typ: { fire: 1 }, show: { fire: 'fly' }, nameOkIn: ['fire'] });   // needed by rule (compound)
+  al(P, ff, 'fire-fly', 'spelling', { nameOkIn: ['fire'] });                                                     // exact theme: never shown
+  reindex(P);
+  assert.deepEqual(at(P, 'nameOk-unneeded').map(x => [x[0], x[1]]), [['info', 'pear'], ['info', 'fire-fly']]);
+});
+
+test('show-dialect and name-word-link (info)', () => {
+  const P = shownProject();
+  const tc = addEntry(P, 'traffic circle', { fam: 2, typ: { traffic: 2 }, show: { traffic: 'roundabout' } }); al(P, tc, 'roundabout', 'regional', { region: ['UK'] });
+  addEntry(P, 'wheel', { fam: 1, typ: { wheels: 1 } }); addEntry(P, 'scooter', { fam: 1, typ: { wheels: 1 } });
+  reindex(P);
+  assert.deepEqual(at(P, 'show-dialect'), [['info', 'traffic circle', 'traffic']]);
+  assert.deepEqual(at(P, 'name-word-link'), [['info', 'wheel', 'wheels']]);
+  P.themes.find(t => t.id === 'traffic').region = ['UK']; reindex(P);
+  assert.equal(at(P, 'show-dialect').length, 0);
+});

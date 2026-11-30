@@ -6,7 +6,7 @@
 // Offensive words and themes are left out unless the options include them (DESIGN-entries.md 3.8: the toggle is off by default).
 // Each filter is 'include' (ignore the flag) or 'exclude' (drop flagged links); 'only' still works in the code but the screen no longer offers it.
 // Entries longer than `maxEntryWords` words are dropped (0 = no limit). Entries left with no link are dropped; themes left with fewer than `minWords` distinct words are dropped; the report says how many.
-import { eff, difficultyBand, typicality, blendRatings, themeDifficulty, themeProfile, dialectOf, themeLocked, linkIds, shownFor, hasFirstLevel, hasMustLevels, lateLevels, entryFirstLevel, POS, TYPES, REGIONS } from './model.js';
+import { eff, difficultyBand, typicality, blendRatings, themeDifficulty, themeProfile, dialectOf, themeLocked, linkIds, shownFor, ukText, hasFirstLevel, hasMustLevels, lateLevels, entryFirstLevel, POS, TYPES, REGIONS } from './model.js';
 import { zipf } from './freq.js';
 import { isNameWord } from './validate.js';
 import { breakPoints } from './breaks.js';
@@ -192,12 +192,6 @@ export function buildExport(P, opt0 = {}) {
   const shownUK = [];                                 // [link number, index+1 into shown]: what a British player sees for that link when it differs from the link's own shown text (spelling aliases only: gray -> grey)
   const ukSpell = new Map();                          // root id -> its UK spelling alias entry
   for (const id of ids) { const x = ix.entry.get(id); if (x.aliasOf && x.aliasKind === 'spelling' && (x.region || []).includes('UK') && !(x.region || []).includes('US') && !ukSpell.has(x.aliasOf)) ukSpell.set(x.aliasOf, x); }
-  const ukText = (root, uk, text) => {               // the British form of a short text: swap the words that differ between the root and its UK spelling alias
-    const a = root.text.split(/\s+/), b = uk.text.split(/\s+/); if (a.length !== b.length) return null;
-    const map = new Map(); a.forEach((w, i) => { if (w !== b[i]) map.set(w.toLowerCase(), b[i]); });
-    let changed = false; const out = text.split(/(\s+)/).map(w => { const r = map.get(w.toLowerCase()); if (r === undefined) return w; changed = true; return w[0] === w[0].toUpperCase() && w[0] !== w[0].toLowerCase() ? r[0].toUpperCase() + r.slice(1) : r; }).join('');
-    return changed ? out : null;
-  };
   const shown = [], shownAt = new Map();           // texts a theme shows instead of the entry's own: [text, pos]; a link points at one (index+1, 0 = the entry's own text)
   const clash = clashGroups(P, themes, id => keep.has(id) || promoted.has(id));   // a root left out but stood in for by a promoted alias stays in its groups, so the alias keeps the root's clash id. Words that stand for one another in a theme (its groups) or are kin (one word family across themes) share a clash id: the level builder never puts two of them in one level
   const bp = t => P.lang === 'en' && (!o.slimBreaks || isLettersOnly(t)) ? breakPoints(t) : [];   // the break table is English-only: other languages get empty lists; slimBreaks: letters-only texts only

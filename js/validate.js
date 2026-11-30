@@ -1,6 +1,6 @@
 // Checks over the whole project. Returns issues { sev: 'error' | 'warn' | 'info', kind, msg, themeId?, entryId? }.
 // Errors break the model (a duplicate, a broken alias); warnings are probably mistakes; info is work still to do.
-import { eff, linkIds, themeStats, sameText, themeLocked, ruleTheme, parseRule, displayKey, isAncestor, plainText, themeDifficulty, themeProfile, difficultyBand, ALIAS_KINDS, POS, TYPES, MODES, levelProblems, hasMustLevels, hasFirstLevel } from './model.js';
+import { eff, linkIds, themeStats, sameText, themeLocked, shownFor, ukText, ruleTheme, parseRule, displayKey, isAncestor, plainText, themeDifficulty, themeProfile, difficultyBand, ALIAS_KINDS, POS, TYPES, MODES, levelProblems, hasMustLevels, hasFirstLevel } from './model.js';
 import { zipf, freqLoaded, fold } from './freq.js';
 import { caseLint, initialism } from './caselint.js';
 import { familyPairs, clashGroups, CLASH_SOFT, CLASH_MAX } from './family.js';
@@ -30,6 +30,54 @@ export function nameLeak(t, e, words = themeNameWords(t)) {
   if (ts.length === 1 && collected(t).has(ts[0])) return null;
   return words.find(k => ts.some(w => sameWord(w, k))) || null;
 }
+
+// ----- what the game shows for a link (the game, _WS_, 2026-11-30) -----
+// 0. Exact themes (locked: wordplay, compound, language): the link's shown text, else the entry; both dialects; never an alias.
+// 1. Otherwise, a link with a shown text (show, or the use form the export writes as one): that text to both dialects; UK players get shownUK
+//    (the root's UK spelling swapped in, ukText) where the export writes one; the root's UK/US aliases are not used on that link.
+// 2. Otherwise (no shown text, or a case-only show, which is the root text in the link's case): UK players see the root's first UK alias
+//    (spelling or regional tagged UK) else the root text; US players see the root's first US SPELLING alias else the root text (a US
+//    regional alias is never shown: the root is the US default). The root's first strict synonym can be shown to both, as a reuse option.
+// 3. Abbreviations, forms (as aliases), translations, untagged aliases and other synonyms are never shown.
+// 4. Levels 1-50 a short-shown link may show the FULL entry text (rule 2 applies to it): only when the show is a prefix or suffix of the entry
+//    (whole words) and the dropped part is a theme-name word or the theme is a kinds theme (taken here as a category theme; passenger words
+//    are not told apart). These rows carry full: true; theme-name does not read them (the accepted I40 pattern), nameOk-unneeded does.
+// Each row: { text, who: 'UK' | 'US' | 'all', via, src (the entry whose text it is, whose nameOkIn applies), full }.
+const shownAlias = a => a.enabled && !a.adult && !a.offensive;   // the family export drops adult and offensive alias rows
+export function rootAliases(P, e) {
+  const al = (P.ix.aliases.get(e.id) || []).filter(shownAlias), sp = a => a.aliasKind === 'spelling', reg = a => a.aliasKind === 'regional';
+  return { uk: al.find(a => (sp(a) || reg(a)) && a.region.includes('UK')), us: al.find(a => sp(a) && a.region.includes('US')),
+    syn: al.find(a => a.aliasKind === 'synonym'), ukSpell: al.find(a => sp(a) && a.region.includes('UK') && !a.region.includes('US')) };
+}
+const kindsTheme = t => !t.tkind || t.tkind === 'category';
+function fullShows(t, full, short) {
+  const f = full.toLowerCase(), s = short.toLowerCase();
+  const dropped = f.startsWith(s + ' ') ? f.slice(s.length + 1) : f.endsWith(' ' + s) ? f.slice(0, -s.length - 1) : null;
+  if (dropped === null) return false;
+  if (kindsTheme(t)) return true;
+  const ws = themeNameWords(t), ds = nameToks(dropped).map(nameStem);
+  return ds.length > 0 && ds.every(w => ws.includes(w));
+}
+export function linkDisplay(P, e, t) {
+  const out = [], put = (text, who, via, src = e, full = false) => out.push({ text, who, via, src, full });
+  const sh = shownFor(P, e, t.id);
+  if (themeLocked(P, t)) { put(sh ? sh.text : e.text, 'all', sh ? 'shown text' : 'text'); return out; }
+  const A = rootAliases(P, e), caseOnly = !!sh && !!e.show?.[t.id] && sh.text.toLowerCase() === e.text.toLowerCase();
+  const plain = full => {
+    const base = caseOnly ? sh.text : e.text;
+    put(A.uk ? A.uk.text : base, 'UK', A.uk ? `UK ${A.uk.aliasKind} alias` : 'text', A.uk || e, full);
+    put(A.us ? A.us.text : base, 'US', A.us ? 'US spelling alias' : 'text', A.us || e, full);
+    if (A.syn && !full) put(A.syn.text, 'all', 'synonym alias', A.syn);
+  };
+  if (!sh || caseOnly) { plain(false); return out; }
+  const ut = !e.aliasOf && A.ukSpell ? ukText(e, A.ukSpell, sh.text) : null;
+  if (ut) { put(sh.text, 'US', 'shown text'); put(ut, 'UK', 'shownUK'); } else put(sh.text, 'all', 'shown text');
+  if (fullShows(t, e.text, sh.text)) plain(true);
+  return out;
+}
+const sees = who => who === 'all' ? 'every player sees' : `${who} players see`;
+// A name word anywhere in the letters (strawberry in ___berry): a closed compound keeps its nameOkIn on purpose (LIBRARY-RULES).
+const insideName = (t, text) => { const l = nameToks(text).join(''); return themeNameWords(t).some(w => w.length > 2 && l.includes(w)); };
 
 const words = s => s.trim().split(/\s+/).length;
 const letters = s => s.replace(/[^\p{L}\p{N}]/gu, '').length;
@@ -173,7 +221,7 @@ export function validate(P) {
       const roots = direct.filter(e => !e.aliasOf && e.typ[t.id] !== undefined), heads = new Set();
       for (const e of roots) { const s = e.show?.[t.id]; if (!s) continue; const tl = e.text.toLowerCase(), sl = s.toLowerCase(); if (tl.startsWith(sl + ' ')) heads.add(tl.slice(sl.length + 1)); }
       if (heads.size) for (const e of roots) {
-        if (e.show?.[t.id] || e.use?.[t.id]) continue;
+        if ((e.show?.[t.id] && e.show[t.id] !== e.text) || e.use?.[t.id]) continue;   // a show equal to the text is no short show (show-noop)
         const tl = e.text.toLowerCase();
         for (const hw of heads) { if (tl.endsWith(hw)) continue; const full = (ix.byText.get(tl + ' ' + hw) || []).find(x => x.id !== e.id);
           if (full) { add('warn', 'head-word-mix', `"${e.text}" in "${t.name}" is stored without the head word "${hw}", which other members keep (shown short); "${full.text}" is an entry: store the member as "${full.text}" shown "${e.text}" (merge the two if they are one thing), or leave it if it is a different thing.`, { themeId: t.id, entryId: e.id }); break; } }
@@ -182,7 +230,25 @@ export function validate(P) {
     if (st.roots === 0) add('info', 'empty', `"${t.name}" has no words yet.`, { themeId: t.id });
     else { const n = ef.offensive ? st.roots : cleanRoots(P, t.id);   // offensive words do not count toward a theme's minimum (the export leaves them out by default; DESIGN-entries.md 3.8), unless the theme is offensive itself
       if (n < minWords) add('warn', 'thin', `"${t.name}" has ${n} distinct word${n === 1 ? '' : 's'}${n < st.roots ? ` that are not offensive (${st.roots} in all)` : ''}; a theme needs at least ${minWords}.`, { themeId: t.id }); }
-    if (!t.nameOk) { const ws = themeNameWords(t); const locked = themeLocked(P, t); for (const e of direct) { if (locked && e.aliasOf && e.typ[t.id] === undefined) continue; const w = nameLeak(t, e.show?.[t.id] ? { ...e, text: e.show[t.id] } : e, ws); if (w) add('warn', 'theme-name', `"${e.text}" contains "${w}" from its theme name "${t.name}", which gives the theme away.`, { themeId: t.id, entryId: e.id }); } }
+    // What each linked word shows in this theme (linkDisplay: the game's rules). theme-name reads every text a player can see except the full
+    // text a short-shown link shows in levels 1-50 (accepted, I40); an alias the game never shows is not read. nameOkIn of the entry whose text it is.
+    const shows = [];   // [entry, rows]
+    for (const e of direct) if (e.enabled && e.typ[t.id] !== undefined) shows.push([e, linkDisplay(P, e, t)]);
+    if (!t.nameOk) { const ws = themeNameWords(t);
+      for (const [e, rows] of shows) { const done = new Set();
+        for (const d of rows) { if (d.full || done.has(d.src.id)) continue; const w = nameLeak(t, { text: d.text, nameOkIn: d.src.nameOkIn }, ws); if (!w) continue; done.add(d.src.id);
+          add('warn', 'theme-name', d.src === e && d.text === e.text ? `"${e.text}" contains "${w}" from its theme name "${t.name}", which gives the theme away.`
+            : `"${e.text}": ${sees(d.who)} "${d.text}" (${d.via}) in "${t.name}", which contains "${w}" from the theme name and gives the theme away.`, { themeId: t.id, entryId: d.src.id }); } } }
+    // alias-name-word (warn): an alias the game shows here is a name word of the theme (fever's UK "temperature" in temperature words); nameOkIn does
+    // not help: the export's nameWordLinks only knows the root's text. Fix: unlink the root, or make the alias one the game does not show.
+    // name-word-link (info): a root link whose shown text is a name word of the theme (the export's nameWordLinks): the game never picks it.
+    for (const [e, rows] of shows) {
+      const sh = shownFor(P, e, t.id);
+      if (!e.aliasOf && isNameWord(t, sh ? sh.text : e.text)) add('info', 'name-word-link', `"${e.text}" shows "${sh ? sh.text : e.text}", a word of the theme name "${t.name}": the export lists the link in nameWordLinks and the game never picks it. Unlink it, or leave it.`, { themeId: t.id, entryId: e.id });
+      const seen = new Set();
+      for (const d of rows) if (!d.full && d.src !== e && !seen.has(d.src.id) && isNameWord(t, d.text)) { seen.add(d.src.id);
+        add('warn', 'alias-name-word', `${sees(d.who)} "${d.text}" (${d.via} of "${e.text}") in "${t.name}", a word of the theme name: unlink "${e.text}" from the theme, or make "${d.text}" an alias the game does not show.`, { themeId: t.id, entryId: d.src.id }); }
+    }
     for (const g of t.groups || []) {   // synonym groups: at most one member per level
       const mem = g.map(id => ix.entry.get(id));
       if (g.length < 2) add('warn', 'group-small', `A synonym group in "${t.name}" has fewer than two members.`, { themeId: t.id });
@@ -193,6 +259,21 @@ export function validate(P) {
     }
     const shownAs = new Map();   // two words that read the same in one theme cannot both be placed: compared as the export compares them (model.js displayKey: own links only, enabled, lower-cased, accents kept)
     for (const e of direct) { if (!e.enabled || e.typ[t.id] === undefined) continue; const x = displayKey(P, e, t.id); if (shownAs.has(x)) add('info', 'same-display', `"${e.text}" and "${shownAs.get(x)}" both show as "${x}" in "${t.name}"; the export keeps the more popular one.`, { themeId: t.id, entryId: e.id }); else shownAs.set(x, e.text); }
+    // same-display per dialect: two words a UK (or US) player sees as one text through an alias, shownUK or a synonym (the texts above are
+    // the export's own collisions). Not for two words in one synonym group (never both in a level), adult or offensive words (not in the game's file).
+    { const grp = new Map(); (t.groups || []).forEach((g, i) => { for (const id of g) grp.set(id, i); });
+      const BASE = new Set(['text', 'shown text']), hits = new Map();
+      for (const dia of ['UK', 'US']) { const m = new Map();
+        for (const [e, rows] of shows) { if (e.adult || e.offensive) continue;
+          for (const d of rows) { if (d.full || (d.who !== 'all' && d.who !== dia)) continue; const k = d.text.trim().toLowerCase(); if (!m.has(k)) m.set(k, []); m.get(k).push({ e, d }); } }
+        for (const [k, xs] of m) {
+          const ids = [...new Set(xs.map(x => x.e.aliasOf || x.e.id))];   // one alias family is family-twice's business
+          if (ids.length < 2 || xs.every(x => BASE.has(x.d.via)) || (grp.has(ids[0]) && ids.every(id => grp.get(id) === grp.get(ids[0])))) continue;
+          const key = k + '|' + ids.join(','); if (hits.has(key)) { hits.get(key).dia.push(dia); continue; }
+          hits.set(key, { k, xs, dia: [dia] });
+        } }
+      for (const { k, xs, dia } of hits.values()) { const seen = new Set(), list = xs.filter(x => !seen.has(x.e.id) && seen.add(x.e.id));
+        add('info', 'same-display', `${dia.join(' and ')} players see "${k}" twice in "${t.name}": ${list.map(x => `"${x.e.text}" (${x.d.via})`).join(', ')}. Group them, unlink one, or retag the alias.`, { themeId: t.id, entryId: list[1].e.id }); } }
     const fam = new Map();   // an alias family (a root and its aliases) may have only one member linked in a theme
     for (const e of direct) { if (e.typ[t.id] === undefined) continue; const r = e.aliasOf || e.id; if (!fam.has(r)) fam.set(r, []); fam.get(r).push(e); }
     for (const [r, es] of fam) if (es.length > 1) add('warn', 'family-twice', `"${es.map(e => e.text).join('" and "')}" are the same word (one alias family) and both linked in "${t.name}"; keep one.`, { themeId: t.id, entryId: es[0].id });
@@ -291,6 +372,32 @@ export function validate(P) {
     }
     if (e.enabled && !isRating(e.fam)) add('error', 'unrated', `"${label(e)}" has ${e.fam ? 'the familiarity ' + JSON.stringify(e.fam) : 'no familiarity'}; every enabled entry and alias needs 1 to 5 (for a general UK/US adult).`, loc);
     for (const tid of e.nameOkIn || []) if (!ids.includes(tid)) add('info', 'nameOk-stale', `"${label(e)}" may contain the name of ${tid} (nameOkIn) but is not in that theme: drop the key, or it silently mutes the leak check if the word is linked there later.`, loc);
+    // nameOk-unneeded (info): a nameOkIn key on a linked theme where no text of this entry that the game shows there (linkDisplay, the full text
+    // of levels 1-50 included) holds a word of the theme name, or a nameOk theme: the key mutes nothing now and would mute a later mistake.
+    for (const tid of e.nameOkIn || []) {
+      const t = ix.theme.get(tid); if (!t || !ids.includes(tid) || t.group) continue;
+      const r = e.aliasOf ? ix.entry.get(e.aliasOf) : e, owner = e.typ[tid] !== undefined ? e : r;
+      let why = '';
+      if (t.nameOk) why = 'the theme is nameOk';
+      else if (!owner) continue;
+      else {
+        const texts = linkDisplay(P, owner, t).filter(d => d.src === e).map(d => d.text);
+        if (owner === e && themeLocked(P, t)) texts.push(e.text);   // compound and wordplay members are the full term with nameOkIn by rule (LIBRARY-RULES)
+        if (!texts.length) why = `the game never shows "${e.text}" in that theme${themeLocked(P, t) ? ' (an exact theme shows only the linked word)' : ''}`;
+        else if (!texts.some(x => nameLeak(t, { text: x, nameOkIn: [] }) || (insideName(t, x) && !isNameWord(t, x)))) why = `no text it shows there (${[...new Set(texts)].map(x => `"${x}"`).join(', ')}) holds a word of the theme name`;
+      }
+      if (why) add('info', 'nameOk-unneeded', `"${label(e)}" may contain the name of "${t.name}" (nameOkIn), but ${why}: drop the key.`, { themeId: tid, entryId: e.id });
+    }
+    // show-noop (warn): a show equal to the entry text changes nothing (and hid the word from head-word-mix); show and use on one link: show wins, use is dead.
+    // show-dialect (info): a show that is the root's own UK/US regional or spelling alias, in a theme with no region: every player sees that dialect's word.
+    if (!e.aliasOf) for (const [tid, s] of Object.entries(e.show || {})) {
+      const t = ix.theme.get(tid); if (!t) continue;
+      if (s === e.text) add('warn', 'show-noop', `"${label(e)}" shows "${s}" in "${t.name}", its own text: drop the show (it changes nothing).`, { themeId: tid, entryId: e.id });
+      if (e.use?.[tid]) add('warn', 'show-noop', `"${label(e)}" has both a shown text and a use form in "${t.name}": the show wins, so drop one.`, { themeId: tid, entryId: e.id });
+      if (themeLocked(P, t) || (eff(P, tid).region || []).length) continue;
+      const da = (ix.aliases.get(e.id) || []).find(a => a.enabled && (a.aliasKind === 'regional' || a.aliasKind === 'spelling') && a.region.some(x => x === 'UK' || x === 'US') && fold(a.text) === fold(s));
+      if (da) add('info', 'show-dialect', `"${label(e)}" shows "${s}" in "${t.name}", its ${da.region.join('/')} ${da.aliasKind} alias, so every player sees that dialect's word (the theme has no region): drop the show so each dialect sees its own word, or tag the theme's region if it is about that dialect.`, { themeId: tid, entryId: e.id });
+    }
 
     if (freqLoaded() && P.lang === 'en' && e.type === 'common' && e.fam && !e.aliasOf) {
       const z = zipf(text);
