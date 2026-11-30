@@ -1,5 +1,0 @@
-GAME NOTICE (sent to `_WS_` 2026-11-29 on Simon's word)
-Library v537 (Simon, 2026-11-29: "yes better in the library"): the split points moved from data/breaks-en.txt into the library file itself (a "breaks" section: word -> hyphenated form), and can now be edited in the Wordlist Builder's word and theme dialogs.
-- The export does not change: the same break points in the same rows (checked: the v537 export equals the v536 one apart from the version). Entry rows, theme rows and links unchanged.
-- If any of your tools read data/breaks-en.txt from this repository directly, it is gone: read the export's breaks columns (as the game does), or the library's "breaks" section.
-- The export also gained three size-cut options (slimBreaks, slimAliases, slimColumns, GAME-CONTRACT.md "Size cuts"). They are OFF in the Word Safari preset, so your file is unchanged; the "Word Safari slim" preset has them on for your level-by-level check when Simon asks.

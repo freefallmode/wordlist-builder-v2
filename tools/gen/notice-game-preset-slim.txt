@@ -1,8 +1,0 @@
-GAME NOTICE (sent to `_WS_` 2026-11-29 on Simon's word)
-The game's file is now written with the "Word Safari slim" preset (Simon, 2026-11-29: "the gate etc should use the game slim export profile"). Library v537, unchanged; only the export changes.
-- data/export/wordlist-game-family.json now has the three size cuts on (GAME-CONTRACT.md "Size cuts"):
-  - slimBreaks: break points only on letters-only texts; none on theme names.
-  - slimAliases: 1,355 alias rows the game never shows are left out (translations; spelling and regional aliases with no UK or US tag); their texts are in a new top-level "known" list. Entry rows 62586 -> 61227, so rows after the first dropped alias move.
-  - slimColumns: entry flag bits trademark, form, abbreviation and translation and theme bit trademark are 0; regions other than UK and US are one code "other"; alias rows carry 0 for pos, type, familiarity and clash, and no firstLevel.
-- These are your v528 measurements turned into export options. Please re-run your byte-identical level check on this file before pinning it.
-- The gate, `npm run check -- --export` and the batch scripts now all use the game's preset (js/export.js GAME_PRESET), so the committed file and the checks cannot drift apart again.

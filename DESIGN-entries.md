@@ -113,7 +113,7 @@ What the player is asked to recognise is the **full term**, so the entry, its ra
 
 ### 3.7 Word families (adopted 2026-11-19, Simon; I22)
 
-The game advised on this rule (`_WS_`, 2026-11-19). The draft and its review are in `tools/gen/word-family-spec-draft.md`.
+The game advised on this rule (`_WS_`, 2026-11-19). The draft and its review were in `tools/gen/word-family-spec-draft.md` (archived 2026-11-30: `git show de23cae:tools/gen/word-family-spec-draft.md`).
 
 The rule exists because a player must never be able to pair two words just because they look alike. Two same-family words in one group of a level give the answer away. Split across two groups, they make an unfair ambiguity.
 
@@ -133,7 +133,7 @@ The rule exists because a player must never be able to pair two words just becau
   - `family-pair` (warn): two separate entries of one family in a theme, not in one group. It does not fire in locked or `familyOk` themes or for pairs on an allow list.
   - `family-kin` (info): one-family entries in different themes with no kin relation.
   - `clash-big` (warn): see Group size.
-  - Detection is by suffix stripping (as `tools/gen/famscan.mjs`), with a stop list and a list of pet forms.
+  - Detection is by suffix stripping (as the v397 scan `tools/gen/famscan.mjs` did; archived, `git show de23cae:tools/gen/famscan.mjs`), with a stop list and a list of pet forms.
 - **Generation prompt** (js/ai.js, after Overlap): never list two forms of the same word; of words that share a root but are different words, list only the one that fits the theme best; a player should never be able to pair two members just because they look alike; wordplay themes are the exception.
 - **State:**
   - v398 fixed the in-theme pairs found at v397: 119 grouped, three families unlinked, buck's wrong-sense link dropped, onion ring made a form alias.
@@ -230,6 +230,8 @@ All three are answered. One member per group per level holds for every theme wit
 Added 2026-11-01. A theme may show an entry under a shorter text than its own: `rock garden` is shown as `rock` in "garden styles" (`show: {garden_styles: "rock"}`). This is a theme-local fact, so it is **not** an alias: `rock` does not mean "rock garden" in any other theme. The earlier kept-by-name review recorded these as `form` aliases of the bare word; 1,147 of them were turned back into entries of their own (`tools/gen/show-migrate.mjs`). `form` now means a grammatical form only. Like `use`, `show` is written by export format 3 (see section 8).
 
 ## 10. Decisions log and implementation state
+
+Batch scripts and their changes files named in this log (and in "Capital rule and lint" below) are archived when spent: before v548 they are in commit `de23cae` (`git show de23cae:tools/gen/batch381-changes.txt`), the older passes in `bc6e646`.
 
 This section is a dated log: each entry records what was decided or done at the time, and a later entry can change an earlier one. **Rules in force** below collect the rules that still apply, with the entry that states each; where an entry is marked *superseded* it is kept only as history. Field and format reference: DESIGN.md.
 

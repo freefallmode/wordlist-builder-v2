@@ -8,7 +8,7 @@ Wordlist Builder v2: a browser tool that builds a library of themes and words fo
 
 - `js/`: the app. `model.js` data and indexes, `validate.js` Checks, `caselint*.js` capital rules and allow-list, `export.js`, `store.js`, `dialogs.js`/`app.js` UI.
 - `data/wordlist-en.project.json`: the library (8 MB, one record per line, ~62k entries, ~3.2k themes). `data/export/wordlist-game-family.json`: the export the game reads, written by `tools/export-game.mjs`.
-- `tools/gen/`: one-off pass scripts (batch375-392.mjs with batchNNN-changes.txt; archived 2026-11-17, ~146 files left), `INVENTORY.md` classifies it.
+- `tools/gen/`: the library batches (batch548-552.mjs kept as templates, with their changes, review and notice files), the pipeline scripts, current briefs and open reviews; archived 2026-11-17 and 2026-11-30 (113 files left), `INVENTORY.md` classifies it.
 - `tests/core.test.mjs`: 43 tests.
 - Docs: `DESIGN.md` (design record, export format in section 8), `DESIGN-entries.md` (capital and style rules, decisions log), `ISSUES.md`.
 
@@ -60,7 +60,7 @@ No custom agent definitions exist (`.claude/agents/` absent). All delegation use
 - **Never use port 8100** (Simon's stored library). Use 8141, launch config `wordlist-builder-v2-test`.
 - Commit with explicit paths; `git add` untracked files first. Other sessions may edit this tree.
 - Bash heredocs and node one-liners mangle backslashes and quotes: write scripts with the Write tool.
-- tools/gen was archived 2026-11-17 (restore from `bc6e646`, see INVENTORY.md). `ISSUES.md`: one line per item, fixed items move to the end of their section with the date.
+- tools/gen was archived 2026-11-17 (restore from `bc6e646`) and 2026-11-30 (batches before v548 and finished passes; restore from `de23cae`), see INVENTORY.md. A `tools/gen/...` file named in an older note here or in DESIGN-entries.md and no longer on disk is in one of those two commits. `ISSUES.md`: one line per item, fixed items move to the end of their section with the date.
 - Browser Preview once showed "case lint: 1 issue" while the CLI said 0; not reproduced, likely a stale browser copy.
 
 ## 7. Delegation rules

@@ -8,7 +8,7 @@ Words used here: a **root** is an entry with no `aliasOf`; an **alias** points a
 
 ## 2. Workflow: every change goes through a batch script
 
-1. Simon approves the change first. Search git history for his earlier decisions on the words (`git log -S'<word>' --oneline`, grep `tools/gen/batch*-changes.txt`, DESIGN-entries.md 10).
+1. Simon approves the change first. Search git history for his earlier decisions on the words (`git log -S'<word>' --oneline`, grep `tools/gen/batch*-changes.txt`; the changes files before v548 are archived, so also `git grep -i '<word>' de23cae -- 'tools/gen/batch*-changes.txt'`, and `bc6e646` for the passes before v375; DESIGN-entries.md 10).
 2. Write `tools/gen/batchNNN.mjs`, the next number (it matches the library version it produces); copy the shape of the latest one: load with `parseProject` (js/store.js) and `reindex` (js/model.js), make the changes with the model functions, compare `validate` and the export contract before and after, write a review file, refuse to write when a non-info issue is new.
 3. Dry run with `--out <draft>`, then `npm run check -- <draft> --diff data/wordlist-en.project.json` (no new issues).
 4. `--apply`: every entry the batch changes or confirms gets `status: "rev"` (counted in the changes file); the version is bumped (`stampSave`). Rerun: 0 changes.
