@@ -1,0 +1,44 @@
+Library batch v546: alias review picks (Simon)
+1. adult like their roots (review A)
+  stag do 25126: adult false -> true: its root and sister aliases are adult (alias review pick (Simon v546: "Apply your picks"))
+  hen party 25127: adult false -> true: its root and sister aliases are adult (alias review pick (Simon v546: "Apply your picks"))
+  slots 45195: adult false -> true: its root and sister aliases are adult (alias review pick (Simon v546: "Apply your picks"))
+2. two roots of one thing merge (review G 172, H 191-193)
+  alias phone box 38362 (regional) moves to phone booth 35146
+  telephone booth 38363 becomes a synonym alias of phone booth 35146 (familiarity 2); links move: street_furniture:2 blank_box:2: the same booth as two roots (alias review pick (Simon v546: "Apply your picks"))
+  telephone box 35147 (alias of phone booth 35146): kind regional -> synonym: phone box is the UK display word; one UK display alias per root (alias review pick (Simon v546: "Apply your picks"))
+  acrylic 40558 [plastic] merged into acrylic 38986 [material] and deleted (same text); links move: plastics:3: acrylic [plastic] and acrylic [material] are one sense (alias review pick (Simon v546: "Apply your picks"))
+  plexiglas 29575 becomes a spelling alias of plexiglass 39006 (familiarity 3); links move: brand_names_used_as_words:4: plexiglass and plexiglas (the brand spelling) are one thing (alias review pick (Simon v546: "Apply your picks"))
+  phone box 38362: nameOkIn [] -> ["phone_words"]: phone box in phone words, like its root phone booth (alias review pick (Simon v546: "Apply your picks"))
+3. different people leave the group (review F 146-147)
+  group in romantic_composers: Clara Schumann 51908 leaves Schumann = Clara Schumann (dissolved): Clara Schumann is not Robert Schumann (alias review pick (Simon v546: "Apply your picks"))
+  group in romantic_composers: Fanny Mendelssohn 51909 leaves Mendelssohn = Fanny Mendelssohn (dissolved): Fanny Mendelssohn is not Felix Mendelssohn (alias review pick (Simon v546: "Apply your picks"))
+Difficulty spread and gap of the themes touched (usable words; band 1-2 easy, 3 middle, 4-5 hard; gap = 4th-easiest band - theme difficulty), before -> after:
+  blank_box: "___box" pop 2 ident 3: 46 words, easy/middle/hard 17/21/8, theme difficulty 2.5, 4th-easiest band 1, gap -1.5 -> "___box" pop 2 ident 3: 46 words, easy/middle/hard 17/21/8, theme difficulty 2.5, 4th-easiest band 1, gap -1.5
+  brand_names_used_as_words: "brands used as words" pop 2 ident 2: 62 words, easy/middle/hard 27/22/13, theme difficulty 1.5, 4th-easiest band 1, gap -0.5 -> "brands used as words" pop 2 ident 2: 62 words, easy/middle/hard 27/22/13, theme difficulty 1.5, 4th-easiest band 1, gap -0.5
+  plastics: "plastics" pop 2 ident 2: 36 words, easy/middle/hard 4/13/19, theme difficulty 1.5, 4th-easiest band 2, gap 0.5 -> "plastics" pop 2 ident 2: 35 words, easy/middle/hard 4/12/19, theme difficulty 1.5, 4th-easiest band 2, gap 0.5
+  romantic_composers: "Romantic composers" pop 3 ident 3: 36 words, easy/middle/hard 4/9/23, theme difficulty 3, 4th-easiest band 2, gap -1.0 -> "Romantic composers" pop 3 ident 3: 36 words, easy/middle/hard 4/9/23, theme difficulty 3, 4th-easiest band 2, gap -1.0
+  street_furniture: "street furniture" pop 2 ident 2: 32 words, easy/middle/hard 15/7/10, theme difficulty 1.5, 4th-easiest band 1, gap -0.5 -> "street furniture" pop 2 ident 2: 32 words, easy/middle/hard 15/7/10, theme difficulty 1.5, 4th-easiest band 1, gap -0.5
+First synonym aliases harder than root familiarity + 1: 15 -> 15: Big Ben 2314 f1 / Elizabeth Tower 2315 f4, garbage truck 3113 f1 / dustcart 3115 f4, notebook 4504 f1 / jotter 4506 f4, handbag 4957 f1 / pocketbook 4959 f4, peanut 17350 f1 / monkey nut 17369 f3, powdered sugar 18198 f2 / confectioners' sugar 18200 f4, sub 63368 f1 / hoagie 19023 f4, sunrise 25416 f1 / sunup 25424 f3, cell membrane 68617 f2 / plasma membrane 40904 f4, fire engine 62692 f1 / fire tender 49032 f3, horn 46600 f1 / hooter 49208 f3, alley 38309 f1 / ginnel 60595 f5, bad breath 68964 f1 / halitosis 62959 f3, egg white 64688 f1 / albumen 63421 f4, whole wheat flour 62548 f2 / wholemeal 64810 f4
+Entries left in no theme (kept in the library, not exported) 0: none
+Entries added 0: none
+Entries deleted 1: acrylic 40558
+library changes 16; entries changed 10; status set to rev 5; themes deleted 0; entries merged 3
+Checks: changed kinds: info:overlap 4849 -> 4851
+Checks after (errors and warnings): head-word-mix 41, rating-vs-zipf 167, region-root-equiv 17
+Export contract (game export, Word Safari slim): contract-root-region 1442 -> 1440; after: contract-dup-root 170, contract-root-region 1440
+Committed family export equals the in-memory export of the library before the changes: yes
+Theme rows 3346 -> 3346; gone none; new none; theme indexes shift: none
+Theme rows whose fields changed (parent compared by id): 1: plastics (index 2522 -> 2522: counts [0,4,13,17,2] -> [0,4,12,17,2])
+Entry rows 61152 -> 61147; first row whose entry changed: 23033 (elopement 25128, was stag do 25126); rows that moved: 38114; added none; removed 25126 (row 23033), 25127 (row 23034), 29575 (row 26619), 40558 (row 36587), 45195 (row 40910)
+root -> alias rows 1: telephone booth 38363; alias -> root rows 0: none
+Rows whose flags changed: 2
+Links 102513 -> 102501; rows whose link count changed: 4
+Link-index shifts: from row 23033 (elopement 25128) on, link positions move
+Rows whose text changed: none
+New characters in the export (list them in the notice: the game font needs them): none
+Root links by theme + shown text + row: gone 16, new 4, rating changed 0
+  gone (other than the deleted themes): holidays_and_celebrations: "stag do" (25126), weddings: "stag do" (25126), things_arranged_before_the_big_day: "stag do" (25126), life_milestones: "stag do" (25126), kinds_of_party: "stag do" (25126), holidays_and_celebrations: "hen party" (25127), weddings: "hen party" (25127), things_arranged_before_the_big_day: "hen party" (25127), life_milestones: "hen party" (25127), kinds_of_party: "hen party" (25127), brand_names_used_as_words: "plexiglas" (29575), plastics: "plexiglas" (29575), street_furniture: "telephone booth" (38363), blank_box: "phone" (38363), plastics: "acrylic" (40558), british_pub_games: "slots" (45195)
+  new: street_furniture: "phone booth" (35146), blank_box: "phone" (35146), plastics: "acrylic" (38986), brand_names_used_as_words: "plexiglass" (39006)
+  rating: none
+new issues: none

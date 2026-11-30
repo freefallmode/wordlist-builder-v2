@@ -7,6 +7,8 @@ Six agents read every alias and every synonym group: 298 findings. The 102 sure 
 **How to answer:** "apply all of B except 12, 15", "apply E", or a number with your own fix. "Proposed" is the reviewer's suggestion.
 Numbers are stable for this file. Ids are entry ids in v545.
 
+**Applied in v546 (Simon 2026-11-30, "Apply your picks"):** A 1-3, 146, 147, 172, 191, 192. 193 (JPG into JPEG) left out: the two are one group answer already, and the merge would leave image file formats a word short (theme-gap). Everything else is still open.
+
 Points worth your eye first:
 - **A** (3): stag do, hen party and slots are not adult while their roots and sister aliases are. I would apply all three.
 - **29 and 30 (loo roll, toilet roll):** a swap of which UK word the game shows. v545 already did the same swap for wholemeal flour, and made bare wholemeal (23) a synonym; the reviewer suggested abbreviation at fam 3 instead.
