@@ -9,6 +9,8 @@ Numbers are stable for this file. Ids are entry ids in v545.
 
 **Applied in v546 (Simon 2026-11-30, "Apply your picks"):** A 1-3, 146, 147, 172, 191, 192. 193 (JPG into JPEG) left out: the two are one group answer already, and the merge would leave image file formats a word short (theme-gap). Everything else is still open.
 
+**Applied in v547 (Simon 2026-11-30, "apply your ✓s"):** every ✓. Changed on the way: 75 dumper, 76 tie bar, 87 tilting and 89 draining board move to the root of their own sense (site dumper, tie clip, joust, drainboard) instead of becoming roots; 78 ticket inspector takes in the root inspector [ticket]; 111 barrier island leaves (not barrier reef island); 116 New Castile leaves too; 168 archaeologist becomes the root (archeologist untagged). Not applied, the checks or rules refuse them: 20 and 63 kind (two UK display words), 39 gyros (shown as a form), 59 purty and 60 bark (a US-tagged spelling must be the root), 104 swag and 154 magic (family pairs need the group), 180 danse macabre (typed a proper name), 187 danke schoen (rule 8 plain spelling); 83 knitted jumper, 103 Midi and 171 trainers are kept (shown texts). Still open: 23, 52, 57, 173.
+
 Points worth your eye first:
 - **A** (3): stag do, hen party and slots are not adult while their roots and sister aliases are. I would apply all three.
 - **29 and 30 (loo roll, toilet roll):** a swap of which UK word the game shows. v545 already did the same swap for wholemeal flour, and made bare wholemeal (23) a synonym; the reviewer suggested abbreviation at fam 3 instead.

@@ -1,0 +1,32 @@
+Library batch v547: the rest of the alias review, as marked (Simon)
+1. alias fixes
+2. a UK or US spelling alias has its root's familiarity (LIBRARY-RULES 5)
+3. members that are not one answer leave the synonym group (with the regroups the reviewers named)
+4. root swaps: the usual or neutral word is the root (review 168, 169, 170, 174, 186)
+5. aliases that are not the same thing as their root become roots of their own (review 4, 48, 73-79, 86, 87, 89, 91)
+6. aliases that belong under another root of their own sense (review 75, 76, 87, 89)
+  skipped 16: school coach 46903: changed or gone; mountain cat 63744: changed or gone; holiday at home 2966: changed or gone; knitted jumper 25746: kept, its root shows it in a theme; devilled 66182: changed or gone; wowed 32787: changed or gone; gaffer tape 23803: changed or gone; bootlace 25536: changed or gone; cocoa tree 30015: changed or gone; top up [fuel] 46770: changed or gone; BEV 49248: changed or gone; bin chicken 51194: changed or gone; Gog 55029: changed or gone; Magog 55030: changed or gone; Midi [Languedoc waterway] 65678: kept, its root shows it in a theme; trainers [shoes] 27367: kept, its root shows it in a theme
+Difficulty spread and gap of the themes touched (usable words; band 1-2 easy, 3 middle, 4-5 hard; gap = 4th-easiest band - theme difficulty), before -> after:
+First synonym aliases harder than root familiarity + 1: 30 -> 30: valley 1900 f1 / dale 1901 f3, Big Ben 2314 f1 / Elizabeth Tower 2315 f4, Union Jack 2531 f1 / Union Flag 2532 f3, license plate 2581 f1 / tag 2584 f4, railroad crossing 2879 f2 / grade crossing 2878 f4, garbage truck 3113 f1 / dustcart 3115 f4, notebook 4504 f1 / jotter 4506 f4, dress 4869 f1 / frock 4870 f3, handbag 4957 f1 / pocketbook 4959 f4, peanut 17350 f1 / monkey nut 17369 f3, powdered sugar 18198 f2 / confectioners' sugar 18200 f4, jasmine rice 62895 f1 / Thai jasmine 18688 f3, sub 63368 f1 / hoagie 19023 f4, joust 20904 f2 / tilting 20914 f4, toilet paper 23138 f1 / loo roll 23144 f3, sunrise 25416 f1 / sunup 25424 f3, bricklayer 32956 f2 / bricky 32969 f4, PhD 34934 f2 / DPhil 34952 f5, speed bump 38427 f1 / sleeping policeman 38429 f4, cell membrane 68617 f2 / plasma membrane 40904 f4, fire engine 62692 f1 / fire tender 49032 f3, horn 46600 f1 / hooter 49208 f3, alley 38309 f1 / ginnel 60595 f5, bad breath 68964 f1 / halitosis 62959 f3, egg white 64688 f1 / albumen 63421 f4, whole wheat flour 62548 f2 / wholemeal 64810 f4, vault 33919 f2 / strongroom 66239 f4, checkerboard 38905 f2 / draughtboard 66326 f4, sandpaper 4802 f1 / glass paper 66609 f3, backdrop 12279 f2 / backcloth 66709 f4
+Entries left in no theme (kept in the library, not exported) 0: none
+Entries added 0: none
+Entries deleted 0: none
+library changes 0; entries changed 9; status set to rev 0; themes deleted 0; entries merged 0
+Checks: changed kinds: none
+Checks after (errors and warnings): head-word-mix 41, rating-vs-zipf 167, region-root-equiv 17
+Export contract (game export, Word Safari slim): no change; after: contract-dup-root 170, contract-root-region 1444
+Committed family export equals the in-memory export of the library before the changes: NO (the library or export code changed since it was written: compared with the in-memory export before the changes)
+Theme rows 3346 -> 3346; gone none; new none; theme indexes shift: none
+Theme rows whose fields changed (parent compared by id): 0: none
+Entry rows 61135 -> 61135; first row whose entry changed: none; rows that moved: 0; added none; removed none
+root -> alias rows 0: none; alias -> root rows 0: none
+Rows whose flags changed: 0
+Links 102518 -> 102518; rows whose link count changed: 0
+Link-index shifts: none
+Rows whose text changed: none
+New characters in the export (list them in the notice: the game font needs them): none
+Root links by theme + shown text + row: gone 0, new 0, rating changed 0
+  gone (other than the deleted themes): none
+  new: none
+  rating: none
+new issues: none

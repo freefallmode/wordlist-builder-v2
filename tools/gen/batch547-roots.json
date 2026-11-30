@@ -1,0 +1,306 @@
+[
+ {
+  "n": 4,
+  "id": 51692,
+  "from": "afrobeats",
+  "text": "afrobeats",
+  "why": "Afrobeats (2010s West African pop) is a different genre from afrobeat, not its plural; grouped with afrobeat so the two never show as two answers",
+  "gloss": "",
+  "pos": "noun",
+  "type": "common",
+  "fam": 3,
+  "region": [],
+  "links": [
+   {
+    "theme": "world_music_styles",
+    "typ": 3,
+    "groupWith": [
+     10891
+    ]
+   },
+   {
+    "theme": "african_music_styles",
+    "typ": 2,
+    "groupWith": [
+     10891
+    ]
+   }
+  ],
+  "kin": [],
+  "breaks": {},
+  "moveAliases": [],
+  "mergeIn": []
+ },
+ {
+  "n": 48,
+  "id": 67397,
+  "from": "physician",
+  "text": "physician",
+  "why": "in UK usage a physician is a specialist, not any doctor: its own word, grouped with doctor as one answer",
+  "gloss": "",
+  "pos": "noun",
+  "type": "common",
+  "fam": 2,
+  "region": [],
+  "links": [
+   {
+    "theme": "medical_jobs",
+    "typ": 3,
+    "groupWith": [
+     3448
+    ]
+   },
+   {
+    "theme": "medicine",
+    "typ": 3,
+    "groupWith": [
+     3448
+    ]
+   }
+  ],
+  "kin": [],
+  "breaks": {},
+  "moveAliases": [],
+  "mergeIn": []
+ },
+ {
+  "n": 73,
+  "id": 1874,
+  "from": "allotment",
+  "text": "allotment",
+  "why": "an allotment is an individual rented plot, not a community garden",
+  "gloss": "",
+  "pos": "noun",
+  "type": "common",
+  "fam": 3,
+  "region": [
+   "UK"
+  ],
+  "links": [
+   {
+    "theme": "garden",
+    "typ": 4
+   }
+  ],
+  "kin": [],
+  "breaks": {},
+  "moveAliases": [],
+  "mergeIn": []
+ },
+ {
+  "n": 74,
+  "id": 1261,
+  "from": "coley",
+  "text": "coley",
+  "why": "coley is saithe, a different fish from pollock",
+  "gloss": "",
+  "pos": "noun",
+  "type": "common",
+  "fam": 4,
+  "region": [
+   "UK"
+  ],
+  "links": [
+   {
+    "theme": "fish",
+    "typ": 4
+   },
+   {
+    "theme": "sea_fish",
+    "typ": 3
+   },
+   {
+    "theme": "fish_to_eat",
+    "typ": 3
+   }
+  ],
+  "kin": [
+   {
+    "id": 3545,
+    "text": "colic",
+    "kin": false,
+    "why": "not one family: shares letters only (allow-list in js/family-allow.js)"
+   },
+   {
+    "id": 31803,
+    "text": "collier",
+    "kin": false,
+    "why": "not one family: coal miner/ship, shares letters only (allow-list)"
+   },
+   {
+    "id": 59158,
+    "text": "collier",
+    "kin": false,
+    "why": "not one family: shares letters only (allow-list)"
+   }
+  ],
+  "breaks": {},
+  "moveAliases": [],
+  "mergeIn": []
+ },
+ {
+  "n": 77,
+  "id": 2884,
+  "from": "buffet car",
+  "text": "buffet car",
+  "why": "a buffet car has counter service; a dining car table service",
+  "gloss": "",
+  "pos": "noun",
+  "type": "common",
+  "fam": 3,
+  "region": [
+   "UK"
+  ],
+  "links": [
+   {
+    "theme": "trains",
+    "typ": 3
+   },
+   {
+    "theme": "parts_of_a_train",
+    "typ": 4
+   },
+   {
+    "theme": "on_a_train",
+    "typ": 3
+   }
+  ],
+  "kin": [],
+  "breaks": {},
+  "moveAliases": [],
+  "mergeIn": []
+ },
+ {
+  "n": 78,
+  "id": 2892,
+  "from": "ticket inspector",
+  "text": "ticket inspector",
+  "why": "a ticket inspector checks tickets; not the conductor or guard",
+  "gloss": "",
+  "pos": "noun",
+  "type": "common",
+  "fam": 2,
+  "region": [],
+  "links": [
+   {
+    "theme": "ticket_words",
+    "typ": 3,
+    "show": "inspector"
+   },
+   {
+    "theme": "on_a_train",
+    "typ": 3,
+    "groupWith": [
+     2862
+    ]
+   },
+   {
+    "theme": "railroad_jobs",
+    "typ": 2,
+    "groupWith": [
+     47830
+    ]
+   }
+  ],
+  "kin": [],
+  "breaks": {},
+  "moveAliases": [],
+  "mergeIn": [
+   46964
+  ]
+ },
+ {
+  "n": 79,
+  "id": 3004,
+  "from": "holiday home",
+  "text": "holiday home",
+  "why": "a holiday home is an owned second home, not a rental",
+  "gloss": "",
+  "pos": "noun",
+  "type": "common",
+  "fam": 2,
+  "region": [],
+  "links": [
+   {
+    "theme": "vacation_homes",
+    "typ": 2,
+    "nameOk": true,
+    "groupWith": [
+     48391
+    ]
+   }
+  ],
+  "kin": [],
+  "breaks": {},
+  "moveAliases": [],
+  "mergeIn": []
+ },
+ {
+  "n": 86,
+  "id": 30236,
+  "from": "logging",
+  "text": "logging",
+  "why": "logging is the activity, not a form of log [wood]",
+  "gloss": "",
+  "pos": "noun",
+  "type": "common",
+  "fam": 2,
+  "region": [],
+  "links": [
+   {
+    "theme": "forestry_words",
+    "typ": 1,
+    "groupWith": [
+     28504
+    ]
+   }
+  ],
+  "kin": [
+   {
+    "id": 30135,
+    "text": "log [wood]",
+    "kin": false,
+    "why": "same clash group already (both in the forestry_words group), so no kin needed; family-kin does not ask"
+   },
+   {
+    "id": 28504,
+    "text": "logger",
+    "kin": false,
+    "why": "same forestry_words group (one family, kept apart by the group)"
+   },
+   {
+    "id": 41631,
+    "text": "log [math]",
+    "kin": false,
+    "why": "not one family: logarithm (allow-list in js/family-allow.js)"
+   }
+  ],
+  "breaks": {},
+  "moveAliases": [],
+  "mergeIn": []
+ },
+ {
+  "n": 91,
+  "id": 24463,
+  "from": "ear defenders",
+  "text": "ear defenders",
+  "why": "ear defenders are earmuffs, one kind of hearing protection",
+  "gloss": "",
+  "pos": "noun",
+  "type": "common",
+  "fam": 4,
+  "region": [
+   "UK"
+  ],
+  "links": [
+   {
+    "theme": "hearing_words",
+    "typ": 4
+   }
+  ],
+  "kin": [],
+  "breaks": {},
+  "moveAliases": [],
+  "mergeIn": []
+ }
+]

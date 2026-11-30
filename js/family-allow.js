@@ -2657,4 +2657,8 @@ export const FAMILY_OK = new Set([
   '49823|70280',   // surgery (specialty) / surge: not one family (v540, Simon 2026-11-30: "Approve and apply")
   '14771|70285',   // pongal (rice dish) / pong: not one family (v540, Simon 2026-11-30: "Approve and apply")
   '26568|70281',   // jeep (military) / jeepers: not one family (v540, Simon 2026-11-30: "Approve and apply")
+  '1261|3545',   // coley / colic: not one family, letters only (v547, Simon 2026-11-30: "apply your ✓s")
+  '1261|31803',   // coley / collier: not one family, letters only (v547, Simon 2026-11-30: "apply your ✓s")
+  '1261|59158',   // coley / collier: not one family, letters only (v547, Simon 2026-11-30: "apply your ✓s")
+  '30236|41631',   // logging (felling trees) / log (logarithm): not one family (v547, Simon 2026-11-30: "apply your ✓s")
 ]);
