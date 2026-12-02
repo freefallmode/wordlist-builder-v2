@@ -1,0 +1,4 @@
+GAME NOTICE (draft: send to `_WS_` only on Simon's word)
+Library v554 (Simon, 2026-12-02: "Set the colors theme to always be in level 1 easy"): colors must appear in easy level 1.
+- The theme colors has mustLevels [[1], [], []]: the game must show it in level 1 of easy mode (medium and hard unchanged). It is the first theme in the library with mustLevels. Please confirm the game reads mustLevels; if it does not yet, this needs it.
+- Theme rows 3346, no index shift; only the mustLevels column of colors changes. Entry rows 61118, links 102418, unchanged. New characters: none.

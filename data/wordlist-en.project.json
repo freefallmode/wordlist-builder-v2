@@ -1,4 +1,4 @@
-{"project":{"schema":1,"lang":"en","lib":{"version":553,"modified":"2026-12-02 14:47"},"nextId":70301,"settings":{"minWords":4,"maxWords":4,"maxLen":20}},
+{"project":{"schema":1,"lang":"en","lib":{"version":554,"modified":"2026-12-02 20:26"},"nextId":70301,"settings":{"minWords":4,"maxWords":4,"maxLen":20}},
 "themes":[
 {"id":"food_drink","name":"Food & Drink","parent":null,"group":true,"enabled":true,"complete":false,"adult":false,"tm":false,"lang":false,"region":[],"note":"","pop":0},
 {"id":"fruits","name":"fruits","parent":"food_drink","group":false,"enabled":true,"complete":false,"adult":false,"tm":false,"lang":false,"region":[],"note":"","pop":1,"groups":[[385,387,386],[98,99],[363,364],[361,362],[355,356],[78,79]],"ident":1},
@@ -3153,7 +3153,7 @@
 {"id":"chinese_surnames","name":"Chinese surnames","parent":"surnames","group":false,"enabled":true,"complete":false,"adult":false,"tm":false,"lang":false,"region":["CN"],"note":"Wang, Li, Zhang, Chen, Liu","pop":4,"ident":3,"tkind":"name"},
 {"id":"opposites","name":"opposites","parent":"language_wordplay","group":false,"enabled":true,"complete":false,"adult":false,"tm":false,"lang":false,"region":[],"note":"one half of an opposite pair: hot, cold, big, small, up, down, happy, sad, open, closed","pop":2,"ident":4,"groups":[[28113,39237],[39289,39268]]},
 {"id":"qualities","name":"Qualities","parent":null,"group":true,"enabled":true,"complete":false,"adult":false,"tm":false,"lang":false,"region":[],"note":"","pop":0},
-{"id":"colors","name":"colors","parent":"qualities","group":false,"enabled":true,"complete":false,"adult":false,"tm":false,"lang":false,"region":[],"note":"","pop":1,"groups":[[7668,7669,7670],[7674,7675],[7684,7685],[7710,7727]],"ident":1},
+{"id":"colors","name":"colors","parent":"qualities","group":false,"enabled":true,"complete":false,"adult":false,"tm":false,"lang":false,"region":[],"note":"","pop":1,"groups":[[7668,7669,7670],[7674,7675],[7684,7685],[7710,7727]],"ident":1,"mustLevels":[[1],[],[]]},
 {"id":"shades_of_red","name":"shades of red","parent":"colors","group":false,"enabled":true,"complete":false,"adult":false,"tm":false,"lang":false,"region":[],"note":"","pop":2,"groups":[[7710,7727]],"ident":2},
 {"id":"shades_of_blue","name":"shades of blue","parent":"colors","group":false,"enabled":true,"complete":false,"adult":false,"tm":false,"lang":false,"region":[],"note":"","pop":2,"ident":2},
 {"id":"shades_of_green","name":"shades of green","parent":"colors","group":false,"enabled":true,"complete":false,"adult":false,"tm":false,"lang":false,"region":[],"note":"","pop":2,"ident":2},
