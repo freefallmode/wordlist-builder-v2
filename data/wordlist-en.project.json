@@ -1,4 +1,4 @@
-{"project":{"schema":1,"lang":"en","lib":{"version":552,"modified":"2026-11-30 17:44"},"nextId":70301,"settings":{"minWords":4,"maxWords":4,"maxLen":20}},
+{"project":{"schema":1,"lang":"en","lib":{"version":553,"modified":"2026-12-02 14:47"},"nextId":70301,"settings":{"minWords":4,"maxWords":4,"maxLen":20}},
 "themes":[
 {"id":"food_drink","name":"Food & Drink","parent":null,"group":true,"enabled":true,"complete":false,"adult":false,"tm":false,"lang":false,"region":[],"note":"","pop":0},
 {"id":"fruits","name":"fruits","parent":"food_drink","group":false,"enabled":true,"complete":false,"adult":false,"tm":false,"lang":false,"region":[],"note":"","pop":1,"groups":[[385,387,386],[98,99],[363,364],[361,362],[355,356],[78,79]],"ident":1},
@@ -4828,7 +4828,7 @@
 {"id":1432,"text":"hoverfly","fam":4,"typ":{"insects_and_bugs":4,"garden_bugs":3,"flies":3,"striped_animals":4,"pollinators":2,"garden_helpers":3,"blank_fly":3},"status":"gen","nameOkIn":["blank_fly"],"show":{"blank_fly":"hover"}},
 {"id":1433,"text":"robber fly","fam":5,"typ":{"insects_and_bugs":5,"blank_fly":4,"flies":4},"status":"gen","nameOkIn":["blank_fly"],"show":{"blank_fly":"robber","flies":"robber"}},
 {"id":1434,"text":"antlion","fam":5,"typ":{"insects_and_bugs":5},"status":"rev"},
-{"id":1435,"text":"dog","gloss":"pet animal","fam":1,"typ":{"domestic_animals":1,"pets":1,"male_animals":1,"chinese_zodiac":2,"reversible_words":1,"things_with_teeth":2,"things_with_eyes":2,"things_with_tongues":3,"things_with_tails":1,"things_you_brush":3,"things_that_swim":3,"four_legged_animals":1,"backyard":2},"status":"rev","kin":[27280,27624,67057]},
+{"id":1435,"text":"dog","gloss":"pet animal","fam":1,"typ":{"domestic_animals":1,"pets":1,"chinese_zodiac":2,"reversible_words":1,"things_with_teeth":2,"things_with_eyes":2,"things_with_tongues":3,"things_with_tails":1,"things_you_brush":3,"things_that_swim":3,"four_legged_animals":1,"backyard":2},"status":"rev","kin":[27280,27624,67057]},
 {"id":1436,"text":"hound","fam":2,"typ":{"hunting_words":2,"domestic_animals":3,"pets":4},"status":"rev"},
 {"id":1437,"text":"pooch","fam":2,"typ":{"domestic_animals":3,"pets":3},"status":"rev"},
 {"id":1438,"text":"mutt","fam":2,"typ":{"domestic_animals":3,"pets":3},"status":"rev"},
