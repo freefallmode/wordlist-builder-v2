@@ -258,7 +258,7 @@ export function buildExport(P, opt0 = {}) {
     const pr = used.has(t.id) ? themeProfile(P, t.id) : null;   // worked out from every usable word of the theme (not only the ones that pass the filters)
     const [rlo, rhi] = rMask(f.region);
     const row = [t.id, t.name, t.parent ? tIndex.get(t.parent) : -1, bits, rlo, t.pop || 0, pr ? pr.counts.slice(1) : [0, 0, 0, 0, 0], pr ? [pr.lo, pr.hi] : [0, 0], rhi, Math.max(0, THEME_KINDS.indexOf(t.tkind || 'category')), t.rule || '', t.ident || 0, themeDifficulty(t), o.slimBreaks ? [] : bp(t.name)];   // slimBreaks: the game never breaks a theme name
-    // Level fields (2026-11-27; the game does not read them yet): firstLevel [easy, medium, hard] (null = anywhere) and mustLevels [[easy], [medium], [hard]], each null when the theme has none; null on group rows.
+    // Level fields (2026-11-27; the game reads the theme fields: firstLevel since g28, mustLevels since g29): firstLevel [easy, medium, hard] (null = anywhere) and mustLevels [[easy], [medium], [hard]], each null when the theme has none; null on group rows.
     const play = !t.group && used.has(t.id);
     row.push(play && hasFirstLevel(t) ? t.firstLevel.map(v => v ?? null) : null, play && hasMustLevels(t) ? t.mustLevels.map(l => [...l]) : null);
     if (o.notes) row.push(t.note);

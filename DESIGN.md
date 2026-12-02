@@ -236,8 +236,8 @@ A **link number** n is the n-th link in file order: `entries.links[4n .. 4n+3]`.
 | 11 | `identifiability` | number | 1 (obvious) to 5 (obscure), 0 unrated. |
 | 12 | `difficulty` | number | identifiability + 0.5 x (popularity - 3), kept to 1..5, one decimal; identifiability alone when popularity is unrated; 0 when identifiability is unrated. |
 | 13 | `breaks` | number[] | hyphen points in `name` (as for entries). |
-| 14 | `firstLevel` | (number or null)[3] or null | new 2026-11-27, unread by the game until it adopts it: the first level per mode [easy, medium, hard], null = anywhere; null when the theme has none and on group rows. |
-| 15 | `mustLevels` | number[][3] or null | new 2026-11-27, unread by the game until it adopts it: the levels per mode in which the game must show the theme; null when the theme has none and on group rows. |
+| 14 | `firstLevel` | (number or null)[3] or null | new 2026-11-27, read by the game since generator g28: the first level per mode [easy, medium, hard], null = anywhere; null when the theme has none and on group rows. |
+| 15 | `mustLevels` | number[][3] or null | new 2026-11-27, read by the game since generator g29 (it places each required theme on its level in its mode, every lap): the levels per mode in which the game must show the theme; null when the theme has none and on group rows. |
 | 16 | `note` | string | only with the `notes` option (it was 14 before 2026-11-27). |
 
 **Entries**, in library order (an alias can come before its root). Columns, each the same length:
