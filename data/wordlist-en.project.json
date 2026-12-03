@@ -1,4 +1,4 @@
-{"project":{"schema":1,"lang":"en","lib":{"version":570,"modified":"2026-12-03 18:20"},"nextId":70302,"settings":{"minWords":4,"maxWords":4,"maxLen":20}},
+{"project":{"schema":1,"lang":"en","lib":{"version":571,"modified":"2026-12-03 18:20"},"nextId":70302,"settings":{"minWords":4,"maxWords":4,"maxLen":20}},
 "themes":[
 {"id":"food_drink","name":"Food & Drink","parent":null,"group":true,"enabled":true,"complete":false,"adult":false,"tm":false,"lang":false,"region":[],"note":"","pop":0},
 {"id":"fruits","name":"fruits","parent":"food_drink","group":false,"enabled":true,"complete":false,"adult":false,"tm":false,"lang":false,"region":[],"note":"","pop":1,"groups":[[385,387,386],[98,99],[363,364],[361,362],[355,356],[78,79]],"ident":1},
@@ -38950,7 +38950,7 @@
 {"id":38092,"text":"Cathay","type":"place","fam":4,"typ":{"old_country_names":4},"status":"gen"},
 {"id":38093,"text":"Malaya","type":"place","fam":3,"typ":{"old_country_names":3},"status":"gen"},
 {"id":38094,"text":"Muscovy","gloss":"old state","type":"place","fam":5,"typ":{"old_country_names":5},"status":"gen"},
-{"id":38095,"text":"Leningrad","type":"place","fam":2,"typ":{"old_city_names":1,"world_war_ii_battles":3},"status":"gen"},
+{"id":38095,"text":"Leningrad","type":"place","fam":2,"adult":true,"typ":{"old_city_names":1,"world_war_ii_battles":3},"status":"rev"},
 {"id":38096,"text":"Smyrna","type":"place","fam":4,"typ":{"old_city_names":3,"ancient_sites_of_turkey":4},"status":"gen"},
 {"id":38097,"text":"Madras","gloss":"city","type":"place","fam":3,"typ":{"old_city_names":2},"status":"gen"},
 {"id":38098,"text":"Danzig","type":"place","fam":3,"typ":{"old_city_names":3},"status":"gen"},
@@ -66164,7 +66164,7 @@
 {"id":69166,"text":"Christkind","type":"proper","fam":4,"firstLevel":[31,31,31],"typ":{"gift_bringers":3},"status":"rev"},
 {"id":69167,"text":"Yule Lads","type":"proper","fam":4,"typ":{"gift_bringers":3},"status":"rev"},
 {"id":69168,"text":"Windy City","type":"place","fam":2,"typ":{"city_nicknames":1},"status":"rev","nameOkIn":["city_nicknames"]},
-{"id":69169,"text":"Sin City","type":"place","fam":2,"typ":{"city_nicknames":1},"status":"rev","nameOkIn":["city_nicknames"]},
+{"id":69169,"text":"Sin City","type":"place","fam":2,"adult":true,"typ":{"city_nicknames":1},"status":"rev","nameOkIn":["city_nicknames"]},
 {"id":69170,"text":"Big Easy","type":"place","fam":3,"typ":{"city_nicknames":2},"status":"rev"},
 {"id":69171,"text":"Eternal City","type":"place","fam":3,"typ":{"city_nicknames":2},"status":"rev","nameOkIn":["city_nicknames"]},
 {"id":69172,"text":"City of Light","type":"place","fam":3,"typ":{"city_nicknames":2},"status":"rev","nameOkIn":["city_nicknames"]},
