@@ -1,4 +1,4 @@
-{"project":{"schema":1,"lang":"en","lib":{"version":585,"modified":"2026-12-03 22:40"},"nextId":70303,"settings":{"minWords":4,"maxWords":4,"maxLen":20}},
+{"project":{"schema":1,"lang":"en","lib":{"version":586,"modified":"2026-12-03 22:41"},"nextId":70303,"settings":{"minWords":4,"maxWords":4,"maxLen":20}},
 "themes":[
 {"id":"food_drink","name":"Food & Drink","parent":null,"group":true,"enabled":true,"complete":false,"adult":false,"tm":false,"lang":false,"region":[],"note":"","pop":0},
 {"id":"fruits","name":"fruits","parent":"food_drink","group":false,"enabled":true,"complete":false,"adult":false,"tm":false,"lang":false,"region":[],"note":"","pop":1,"groups":[[385,387,386],[98,99],[363,364],[361,362],[355,356],[78,79]],"ident":1},
@@ -2137,7 +2137,7 @@
 {"id":"dynamics_markings","name":"dynamics markings","parent":"music_words","group":false,"enabled":true,"complete":false,"adult":false,"tm":false,"lang":false,"region":[],"note":"","pop":4,"ident":3,"groups":[[11114,11125],[11115,11126],[11116,11127],[11117,11128],[6120,11129],[11130,11132],[11131,11133],[11118,11119],[11113,11136]]},
 {"id":"notes_and_rests","name":"notes and rests","parent":"music_words","group":false,"enabled":true,"complete":false,"adult":false,"tm":false,"lang":false,"region":[],"note":"","pop":4,"groups":[[6106,6107]],"ident":3},
 {"id":"concert_words","name":"concert words","parent":"music_words","group":false,"enabled":true,"complete":false,"adult":false,"tm":false,"lang":false,"region":[],"note":"","pop":2,"ident":2,"groups":[[11188,11217],[11184,11192]]},
-{"id":"recording_studio_words","name":"recording studio words","parent":"music_words","group":false,"enabled":true,"complete":false,"adult":false,"tm":false,"lang":false,"region":[],"note":"","pop":3,"groups":[[7330,7331],[11255,11256],[11224,11245]],"ident":3},
+{"id":"recording_studio_words","name":"recording studio words","parent":"music_words","group":false,"enabled":true,"complete":false,"adult":false,"tm":false,"lang":false,"region":[],"note":"","pop":3,"groups":[[7330,7331],[11255,11256],[11224,11245,11268,11267]],"ident":3},
 {"id":"music_festivals","name":"music festivals","parent":"music_words","group":false,"enabled":true,"complete":false,"adult":false,"tm":false,"lang":false,"region":[],"note":"","pop":4,"ident":2},
 {"id":"music_players","name":"music players","parent":"music_words","group":false,"enabled":true,"complete":false,"adult":false,"tm":false,"lang":false,"region":[],"note":"","pop":2,"groups":[[11307,11317,10687,11328],[7351,11329],[11320,11315]],"ident":2},
 {"id":"rock_band_lineup","name":"rock band lineup","parent":"music_words","group":false,"enabled":true,"complete":false,"adult":false,"tm":false,"lang":false,"region":[],"note":"","pop":3,"groups":[[6134,6135],[11354,11030,6131,6132,6193],[11342,6194]],"ident":2},
