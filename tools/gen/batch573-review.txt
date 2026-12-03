@@ -1,0 +1,49 @@
+Library batch v573 (for Simon's review): Places & Geography, places to visit branch: airport gets plane, suitcase, passport; beach gets sunglasses, swimsuit; ski resort gets snow
+1. beach
+  linked: sunglasses 4952 in beach (typicality 1): well known here; it was not linked
+  linked: swimsuit 24469 in beach (typicality 1): well known here; it was not linked
+2. airport
+  linked: plane 2709 [aircraft] in airport (typicality 1): well known here; it was not linked
+  linked: suitcase 23183 in airport (typicality 1): well known here; it was not linked
+  linked: passport 48763 in airport (typicality 1): well known here; it was not linked
+3. ski resort
+  linked: snow 1967 [weather] in ski_resort (typicality 1): well known here; it was not linked
+Difficulty spread and gap of the themes touched (usable words; band 1-2 easy, 3 middle, 4-5 hard; gap = 4th-easiest band - theme difficulty), before -> after:
+  airport: "airport" pop 2 ident 2: 51 words, easy/middle/hard 22/13/16, theme difficulty 1.5, 4th-easiest band 1, gap -0.5 -> "airport" pop 2 ident 2: 54 words, easy/middle/hard 25/13/16, theme difficulty 1.5, 4th-easiest band 1, gap -0.5
+  beach: "beach" pop 1 ident 1: 46 words, easy/middle/hard 19/15/12, theme difficulty 1, 4th-easiest band 1, gap 0.0 -> "beach" pop 1 ident 1: 48 words, easy/middle/hard 21/15/12, theme difficulty 1, 4th-easiest band 1, gap 0.0
+  ski_resort: "ski resort" pop 2 ident 2: 35 words, easy/middle/hard 9/11/15, theme difficulty 1.5, 4th-easiest band 2, gap 0.5 -> "ski resort" pop 2 ident 2: 36 words, easy/middle/hard 10/11/15, theme difficulty 1.5, 4th-easiest band 1, gap -0.5
+First synonym aliases harder than root familiarity + 1: 30 -> 30: valley 1900 f1 / dale 1901 f3, Big Ben 2314 f1 / Elizabeth Tower 2315 f4, Union Jack 2531 f1 / Union Flag 2532 f3, license plate 2581 f1 / tag 2584 f4, railroad crossing 2879 f2 / grade crossing 2878 f4, garbage truck 3113 f1 / dustcart 3115 f4, notebook 4504 f1 / jotter 4506 f4, dress 4869 f1 / frock 4870 f3, handbag 4957 f1 / pocketbook 4959 f4, peanut 17350 f1 / monkey nut 17369 f3, powdered sugar 18198 f2 / confectioners' sugar 18200 f4, jasmine rice 62895 f1 / Thai jasmine 18688 f3, sub 63368 f1 / hoagie 19023 f4, joust 20904 f2 / tilting 20914 f4, toilet paper 23138 f1 / loo roll 23144 f3, sunrise 25416 f1 / sunup 25424 f3, bricklayer 32956 f2 / bricky 32969 f4, PhD 34934 f2 / DPhil 34952 f5, speed bump 38427 f1 / sleeping policeman 38429 f4, cell membrane 68617 f2 / plasma membrane 40904 f4, fire engine 62692 f1 / fire tender 49032 f3, horn 46600 f1 / hooter 49208 f3, alley 38309 f1 / ginnel 60595 f5, bad breath 68964 f1 / halitosis 62959 f3, egg white 64688 f1 / albumen 63421 f4, whole wheat flour 62548 f2 / wholemeal 64810 f4, vault 33919 f2 / strongroom 66239 f4, checkerboard 38905 f2 / draughtboard 66326 f4, sandpaper 4802 f1 / glass paper 66609 f3, backdrop 12279 f2 / backcloth 66709 f4
+Entries left in no theme (kept in the library, not exported) 0: none
+Entries added 0: none
+Entries deleted 0: none
+library changes 6; entries changed 6; status set to rev 0; themes deleted 0; entries merged 0
+Checks: changed kinds: info:overlap 4768 -> 4771
+Checks after (errors and warnings): head-word-mix 42, rating-vs-zipf 166, region-root-equiv 17
+Export contract (game export, Word Safari slim): no change; after: contract-dup-root 169, contract-root-region 1444
+Committed family export equals the in-memory export of the library before the changes: yes
+Theme rows 3348 -> 3348; gone none; new none; theme indexes shift: none
+Theme rows whose fields changed (parent compared by id): 3: beach (index 954 -> 954: counts [8,13,15,12,2] -> [10,14,16,13,2]); airport (index 956 -> 956: counts [10,12,13,8,9] -> [13,12,13,8,9]); ski_resort (index 964 -> 964: counts [3,6,11,15,1] -> [4,6,11,15,1], range [2,4] -> [1,4])
+Entry rows 61053 -> 61053; first row whose entry changed: none; rows that moved: 0; added none; removed none
+root -> alias rows 0: none; alias -> root rows 0: none
+Rows whose flags changed: 0
+Links 102399 -> 102405; rows whose link count changed: 6
+Link-index shifts: from row 1909 (snowfall 1968) on, link positions move
+Rows whose text changed: none
+New characters in the export (list them in the notice: the game font needs them): none
+Root links by theme + shown text + row: gone 0, new 6, rating changed 0
+  gone (other than the deleted themes): none
+  new: ski_resort: "snow" (1967), airport: "plane" (2709), beach: "sunglasses" (4952), airport: "suitcase" (23183), beach: "swimsuit" (24469), airport: "passport" (48763)
+  rating: none
+new issues: none
+
+How the branch was reviewed (Places & Geography, 2026-12-03): all 13 themes read word by word; every word checked for its sense and its fit, and the words a player would name first looked up.
+  - None of the 6 new links existed earlier and was removed (all 308 library versions and 372 batch notices and reviews checked).
+  - Spread (LIBRARY-RULES 3.7): see the list above. At most about 8 additions a theme; themes made short and easy on purpose are left as they are or get easy words only.
+
+Considered and left out:
+  - ski stays out of ski resort: it is the theme's own word (as v551)
+  - passport beside passport control, and snow beside snow cannon and snow groomer, are different things; the overlap notes are expected
+  - the other themes of the branch stay as they are
+
+For Simon:
+  1. First answers: airport gets plane [aircraft], suitcase and passport; beach gets sunglasses and swimsuit; ski resort gets snow.
