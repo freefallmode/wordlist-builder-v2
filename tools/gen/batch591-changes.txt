@@ -1,0 +1,84 @@
+Library batch v591 (for Simon's review): Arts & Entertainment, literature branch: new theme Hogwarts houses (4, complete), kids' book characters gets Harry Potter and Peter Pan, magical beings gets unicorn and mermaid, Deadpool and final girl flagged adult
+1. magical beings
+  linked: unicorn 6990 [creature] in magical_beings (typicality 1): well known here; it was not linked
+  linked: mermaid 12538 in magical_beings (typicality 2): well known here; it was not linked
+2. superheroes
+  Deadpool 52820: adult false -> true: the hero of R-rated violent films (flag, do not remove; it leaves the game)
+3. story roles
+  final girl 13543: adult false -> true: a slasher film term, like slasher (flagged) (flag, do not remove; it leaves the game)
+4. kids' book characters
+  new entry: Harry Potter 70320 noun, proper, familiarity 1: a common word that was not in the library
+  linked: Harry Potter 70320 in children_s_book_characters (typicality 1): a common word that was not in the library
+  new entry: Peter Pan 70321 noun, proper, familiarity 1: a common word that was not in the library
+  linked: Peter Pan 70321 in children_s_book_characters (typicality 1): a common word that was not in the library
+5. Hogwarts houses (new)
+  new theme: hogwarts_houses "Hogwarts houses" under literature (after children_s_book_characters), pop 2, ident 1: a complete set every Harry Potter reader knows (Hogwarts and Dumbledore are in the library, the houses were not)
+  new entry: Gryffindor 70322 noun, proper, familiarity 2: a common word that was not in the library
+  linked: Gryffindor 70322 in hogwarts_houses (typicality 1): a common word that was not in the library
+  new entry: Slytherin 70323 noun, proper, familiarity 2: a common word that was not in the library
+  linked: Slytherin 70323 in hogwarts_houses (typicality 1): a common word that was not in the library
+  new entry: Hufflepuff 70324 noun, proper, familiarity 2: a common word that was not in the library
+  linked: Hufflepuff 70324 in hogwarts_houses (typicality 2): a common word that was not in the library
+  new entry: Ravenclaw 70325 noun, proper, familiarity 2: a common word that was not in the library
+  linked: Ravenclaw 70325 in hogwarts_houses (typicality 2): a common word that was not in the library
+theme and entry fields
+  theme hogwarts_houses: tm false -> true: from the Harry Potter books (tm: brands, titles, characters)
+  theme hogwarts_houses: complete false -> true: a finite set with one agreed membership: the four houses of Hogwarts
+  Harry Potter 70320: tm false -> true: from the Harry Potter books, tm as Hogwarts, Dumbledore and Hedwig
+  Gryffindor 70322: tm false -> true: from the Harry Potter books, tm as Hogwarts, Dumbledore and Hedwig
+  Slytherin 70323: tm false -> true: from the Harry Potter books, tm as Hogwarts, Dumbledore and Hedwig
+  Hufflepuff 70324: tm false -> true: from the Harry Potter books, tm as Hogwarts, Dumbledore and Hedwig
+  Ravenclaw 70325: tm false -> true: from the Harry Potter books, tm as Hogwarts, Dumbledore and Hedwig
+split points
+  split points: gryffindor (none) -> gryf-fin-dor: a new word of this batch (8 or more letters)
+  split points: slytherin (none) -> slyth-er-in: a new word of this batch (8 or more letters)
+  split points: hufflepuff (none) -> huf-fle-puff: a new word of this batch (8 or more letters)
+  split points: ravenclaw (none) -> ra-ven-claw: a new word of this batch (8 or more letters)
+Difficulty spread and gap of the themes touched (usable words; band 1-2 easy, 3 middle, 4-5 hard; gap = 4th-easiest band - theme difficulty), before -> after:
+  children_s_book_characters: "kids' book characters" pop 2 ident 2: 37 words, easy/middle/hard 11/15/11, theme difficulty 1.5, 4th-easiest band 1, gap -0.5 -> "kids' book characters" pop 2 ident 2: 39 words, easy/middle/hard 13/15/11, theme difficulty 1.5, 4th-easiest band 1, gap -0.5
+  hogwarts_houses: new -> "Hogwarts houses" pop 2 ident 1: 4 words, easy/middle/hard 4/0/0, theme difficulty 1, 4th-easiest band 2, gap 1.0
+  magical_beings: "magical beings" pop 1 ident 3: 11 words, easy/middle/hard 2/5/4, theme difficulty 2, 4th-easiest band 3, gap 1.0 -> "magical beings" pop 1 ident 3: 13 words, easy/middle/hard 4/5/4, theme difficulty 2, 4th-easiest band 2, gap 0.0
+First synonym aliases harder than root familiarity + 1: 30 -> 30: valley 1900 f1 / dale 1901 f3, Big Ben 2314 f1 / Elizabeth Tower 2315 f4, Union Jack 2531 f1 / Union Flag 2532 f3, license plate 2581 f1 / tag 2584 f4, railroad crossing 2879 f2 / grade crossing 2878 f4, garbage truck 3113 f1 / dustcart 3115 f4, notebook 4504 f1 / jotter 4506 f4, dress 4869 f1 / frock 4870 f3, handbag 4957 f1 / pocketbook 4959 f4, peanut 17350 f1 / monkey nut 17369 f3, powdered sugar 18198 f2 / confectioners' sugar 18200 f4, jasmine rice 62895 f1 / Thai jasmine 18688 f3, sub 63368 f1 / hoagie 19023 f4, joust 20904 f2 / tilting 20914 f4, toilet paper 23138 f1 / loo roll 23144 f3, sunrise 25416 f1 / sunup 25424 f3, bricklayer 32956 f2 / bricky 32969 f4, PhD 34934 f2 / DPhil 34952 f5, speed bump 38427 f1 / sleeping policeman 38429 f4, cell membrane 68617 f2 / plasma membrane 40904 f4, fire engine 62692 f1 / fire tender 49032 f3, horn 46600 f1 / hooter 49208 f3, alley 38309 f1 / ginnel 60595 f5, bad breath 68964 f1 / halitosis 62959 f3, egg white 64688 f1 / albumen 63421 f4, whole wheat flour 62548 f2 / wholemeal 64810 f4, vault 33919 f2 / strongroom 66239 f4, checkerboard 38905 f2 / draughtboard 66326 f4, sandpaper 4802 f1 / glass paper 66609 f3, backdrop 12279 f2 / backcloth 66709 f4
+Entries left in no theme (kept in the library, not exported) 0: none
+Entries added 6: Harry Potter 70320, Peter Pan 70321, Gryffindor 70322, Slytherin 70323, Hufflepuff 70324, Ravenclaw 70325
+Entries deleted 0: none
+library changes 31; entries changed 10; status set to rev 3; themes deleted 0; entries merged 0
+Checks: changed kinds: none
+Checks after (errors and warnings): head-word-mix 42, rating-vs-zipf 166, region-root-equiv 17
+Export contract (game export, Word Safari slim): no change; after: contract-dup-root 169, contract-root-region 1443
+Committed family export equals the in-memory export of the library before the changes: yes
+Theme rows 3352 -> 3353; gone none; new hogwarts_houses; theme indexes shift: from index 2275 ("hogwarts_houses", was "nursery_rhyme_characters") to the last index 3352
+Theme rows whose fields changed (parent compared by id): 2: magical_beings (index 2254 -> 2254: counts [0,3,5,3,1] -> [1,4,5,3,1], range [3,4] -> [2,4]); children_s_book_characters (index 2274 -> 2274: counts [4,7,15,11,0] -> [6,7,15,11,0])
+Entry rows 61028 -> 61032; first row whose entry changed: 12783 (love rival 13544, was final girl 13543); rows that moved: 48243; added Harry Potter 70320 (row 61026), Peter Pan 70321 (row 61027), Gryffindor 70322 (row 61028), Slytherin 70323 (row 61029), Hufflepuff 70324 (row 61030), Ravenclaw 70325 (row 61031); removed 13543 (row 12783), 52820 (row 47635)
+root -> alias rows 0: none; alias -> root rows 0: none
+Rows whose flags changed: 0
+Links 102407 -> 102413; rows whose link count changed: 2
+Link-index shifts: from row 6585 (wand 6991) on, link positions move
+Rows whose text changed: none
+New characters in the export (list them in the notice: the game font needs them): none
+Root links by theme + shown text + row: gone 2, new 8, rating changed 0
+  gone (other than the deleted themes): story_roles: "final girl" (13543), superheroes: "Deadpool" (52820)
+  new: magical_beings: "unicorn" (6990), magical_beings: "mermaid" (12538), children_s_book_characters: "Harry Potter" (70320), children_s_book_characters: "Peter Pan" (70321), hogwarts_houses: "Gryffindor" (70322), hogwarts_houses: "Slytherin" (70323), hogwarts_houses: "Hufflepuff" (70324), hogwarts_houses: "Ravenclaw" (70325)
+  rating: none
+new issues: none
+
+How the branch was reviewed (Arts & Entertainment, 2026-12-03): all 50 themes read word by word; every word checked for its sense and its fit, and the words a player would name first looked up.
+  - None of the 8 new links existed earlier and was removed (all 326 library versions and 408 batch notices and reviews checked).
+  - Spread (LIBRARY-RULES 3.7): see the list above. At most about 8 additions a theme; themes made short and easy on purpose are left as they are or get easy words only.
+
+Considered and left out:
+  - the other themes of the branch stay as they are
+
+For Simon:
+  1. New theme after kids' book characters: Hogwarts houses (complete, tm), Gryffindor, Slytherin, Hufflepuff and Ravenclaw, all new entries.
+  2. kids' book characters gets Harry Potter and Peter Pan (new entries) as first answers, magical beings gets unicorn and mermaid.
+  3. Flagged adult: Deadpool (superheroes, the hero of R-rated violent films) and final girl (story roles, a slasher film term, like slasher).
+
+=== Notice to _WS_ for v591 (send when Simon says) ===
+GAME NOTICE (DRAFT, not sent: only on Simon's word)
+Library v591 (Arts & Entertainment, literature branch): 1 new theme (Hogwarts houses), 8 new links, 0 links out, 6 new entries (Harry Potter, Peter Pan, Gryffindor, Slytherin, Hufflepuff, Ravenclaw).
+Theme rows 3352 -> 3353; gone none; new hogwarts_houses; theme indexes shift: from index 2275 ("hogwarts_houses", was "nursery_rhyme_characters") to the last index 3352
+Entry rows 61028 -> 61032. Removed: 13543 (row 12783), 52820 (row 47635).
+Link-index shifts: from row 6585 (wand 6991) on, link positions move
+Line breaks: 4 new (gryf-fin-dor, slyth-er-in, huf-fle-puff, ra-ven-claw).
+New characters: none.
