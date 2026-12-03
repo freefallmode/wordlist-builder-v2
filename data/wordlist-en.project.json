@@ -1,4 +1,4 @@
-{"project":{"schema":1,"lang":"en","lib":{"version":574,"modified":"2026-12-03 18:22"},"nextId":70302,"settings":{"minWords":4,"maxWords":4,"maxLen":20}},
+{"project":{"schema":1,"lang":"en","lib":{"version":575,"modified":"2026-12-03 18:22"},"nextId":70302,"settings":{"minWords":4,"maxWords":4,"maxLen":20}},
 "themes":[
 {"id":"food_drink","name":"Food & Drink","parent":null,"group":true,"enabled":true,"complete":false,"adult":false,"tm":false,"lang":false,"region":[],"note":"","pop":0},
 {"id":"fruits","name":"fruits","parent":"food_drink","group":false,"enabled":true,"complete":false,"adult":false,"tm":false,"lang":false,"region":[],"note":"","pop":1,"groups":[[385,387,386],[98,99],[363,364],[361,362],[355,356],[78,79]],"ident":1},
@@ -5936,7 +5936,7 @@
 {"id":2555,"text":"springbok","fam":3,"typ":{"national_symbols":3,"hoofed_mammals":3,"african_animals":4,"savanna_animals":3,"migrating_animals":3,"animals_with_horns":3,"fast_animals":3,"game_meats":4,"words_from_afrikaans":1,"national_animals":3,"things_that_bounce":4,"things_with_horns":4,"antelopes":2},"status":"rev"},
 {"id":2556,"text":"Gallic rooster","type":"proper","fam":4,"typ":{"national_symbols":3},"status":"gen"},
 {"id":2557,"text":"double-headed eagle","fam":4,"typ":{"national_symbols":4},"status":"rev"},
-{"id":2558,"text":"hammer and sickle","fam":2,"firstLevel":[31,31,31],"typ":{"national_symbols":3},"status":"rev"},
+{"id":2558,"text":"hammer and sickle","fam":2,"adult":true,"firstLevel":[31,31,31],"typ":{"national_symbols":3},"status":"rev"},
 {"id":2559,"text":"cedar of Lebanon","type":"proper","fam":4,"typ":{"national_symbols":4,"evergreen_trees":3,"mediterranean_trees":3,"plants_of_the_middle_east":2},"status":"gen"},
 {"id":2560,"text":"quetzal","gloss":"bird","fam":4,"typ":{"national_symbols":4,"colorful_birds":3,"rainforest_animals":4,"words_from_nahuatl":3,"national_animals":4},"status":"gen"},
 {"id":2561,"text":"Andean condor","type":"proper","fam":4,"typ":{"national_symbols":3,"birds_of_prey":3,"andes":1,"national_animals":3,"vultures":3,"american_raptors":3,"andean_animals":1},"status":"gen","show":{"andean_animals":"condor"}},
