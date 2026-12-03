@@ -1,0 +1,51 @@
+Library batch v588 (for Simon's review): Arts & Entertainment, art branch: photography words gets photo, glue rated 2 in art materials
+1. art materials
+  typicality: glue 12018 in art_materials 4 -> 2: well known: one of the first answers
+2. photography words
+  linked: photo 23291 in photography_words (typicality 1): well known here; it was not linked
+Difficulty spread and gap of the themes touched (usable words; band 1-2 easy, 3 middle, 4-5 hard; gap = 4th-easiest band - theme difficulty), before -> after:
+  art_materials: "art materials" pop 2 ident 2: 59 words, easy/middle/hard 17/22/20, theme difficulty 1.5, 4th-easiest band 1, gap -0.5 -> "art materials" pop 2 ident 2: 59 words, easy/middle/hard 18/22/19, theme difficulty 1.5, 4th-easiest band 1, gap -0.5
+  photography_words: "photography words" pop 2 ident 2: 43 words, easy/middle/hard 9/18/16, theme difficulty 1.5, 4th-easiest band 2, gap 0.5 -> "photography words" pop 2 ident 2: 44 words, easy/middle/hard 10/18/16, theme difficulty 1.5, 4th-easiest band 2, gap 0.5
+First synonym aliases harder than root familiarity + 1: 30 -> 30: valley 1900 f1 / dale 1901 f3, Big Ben 2314 f1 / Elizabeth Tower 2315 f4, Union Jack 2531 f1 / Union Flag 2532 f3, license plate 2581 f1 / tag 2584 f4, railroad crossing 2879 f2 / grade crossing 2878 f4, garbage truck 3113 f1 / dustcart 3115 f4, notebook 4504 f1 / jotter 4506 f4, dress 4869 f1 / frock 4870 f3, handbag 4957 f1 / pocketbook 4959 f4, peanut 17350 f1 / monkey nut 17369 f3, powdered sugar 18198 f2 / confectioners' sugar 18200 f4, jasmine rice 62895 f1 / Thai jasmine 18688 f3, sub 63368 f1 / hoagie 19023 f4, joust 20904 f2 / tilting 20914 f4, toilet paper 23138 f1 / loo roll 23144 f3, sunrise 25416 f1 / sunup 25424 f3, bricklayer 32956 f2 / bricky 32969 f4, PhD 34934 f2 / DPhil 34952 f5, speed bump 38427 f1 / sleeping policeman 38429 f4, cell membrane 68617 f2 / plasma membrane 40904 f4, fire engine 62692 f1 / fire tender 49032 f3, horn 46600 f1 / hooter 49208 f3, alley 38309 f1 / ginnel 60595 f5, bad breath 68964 f1 / halitosis 62959 f3, egg white 64688 f1 / albumen 63421 f4, whole wheat flour 62548 f2 / wholemeal 64810 f4, vault 33919 f2 / strongroom 66239 f4, checkerboard 38905 f2 / draughtboard 66326 f4, sandpaper 4802 f1 / glass paper 66609 f3, backdrop 12279 f2 / backcloth 66709 f4
+Entries left in no theme (kept in the library, not exported) 0: none
+Entries added 0: none
+Entries deleted 0: none
+library changes 3; entries changed 2; status set to rev 1; themes deleted 0; entries merged 0
+Checks: changed kinds: none
+Checks after (errors and warnings): head-word-mix 42, rating-vs-zipf 166, region-root-equiv 17
+Export contract (game export, Word Safari slim): no change; after: contract-dup-root 169, contract-root-region 1443
+Committed family export equals the in-memory export of the library before the changes: yes
+Theme rows 3350 -> 3350; gone none; new none; theme indexes shift: none
+Theme rows whose fields changed (parent compared by id): 2: art_materials (index 2163 -> 2163: counts [6,11,22,13,7] -> [6,12,22,12,7]); photography_words (index 2166 -> 2166: counts [2,7,18,9,7] -> [3,7,18,9,7])
+Entry rows 61021 -> 61021; first row whose entry changed: none; rows that moved: 0; added none; removed none
+root -> alias rows 0: none; alias -> root rows 0: none
+Rows whose flags changed: 0
+Links 102388 -> 102389; rows whose link count changed: 1
+Link-index shifts: from row 21285 (coins 23292) on, link positions move
+Rows whose text changed: none
+New characters in the export (list them in the notice: the game font needs them): none
+Root links by theme + shown text + row: gone 0, new 1, rating changed 1
+  gone (other than the deleted themes): none
+  new: photography_words: "photo" (23291)
+  rating: art_materials: "glue" (12018) 3.1/4 -> 1.7/2
+new issues: none
+
+How the branch was reviewed (Arts & Entertainment, 2026-12-03): all 27 themes read word by word; every word checked for its sense and its fit, and the words a player would name first looked up.
+  - None of the 1 new links existed earlier and was removed (all 326 library versions and 408 batch notices and reviews checked).
+  - Spread (LIBRARY-RULES 3.7): see the list above. At most about 8 additions a theme; themes made short and easy on purpose are left as they are or get easy words only.
+
+Considered and left out:
+  - the other themes of the branch stay as they are
+
+For Simon:
+  1. photography words gets photo as a first answer (camera was in, photo was not).
+  2. art materials: glue rated 2 (was 4), a first answer of the theme.
+
+=== Notice to _WS_ for v588 (send when Simon says) ===
+GAME NOTICE (DRAFT, not sent: only on Simon's word)
+Library v588 (Arts & Entertainment, art branch): 0 new themes, 1 new links, 0 links out, 0 new entries.
+Theme rows 3350 -> 3350; gone none; new none; theme indexes shift: none
+Entry rows 61021 -> 61021.
+Link-index shifts: from row 21285 (coins 23292) on, link positions move
+Line breaks: none.
+New characters: none.

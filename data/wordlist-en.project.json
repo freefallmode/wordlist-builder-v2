@@ -1,4 +1,4 @@
-{"project":{"schema":1,"lang":"en","lib":{"version":587,"modified":"2026-12-03 22:42"},"nextId":70303,"settings":{"minWords":4,"maxWords":4,"maxLen":20}},
+{"project":{"schema":1,"lang":"en","lib":{"version":588,"modified":"2026-12-03 22:43"},"nextId":70303,"settings":{"minWords":4,"maxWords":4,"maxLen":20}},
 "themes":[
 {"id":"food_drink","name":"Food & Drink","parent":null,"group":true,"enabled":true,"complete":false,"adult":false,"tm":false,"lang":false,"region":[],"note":"","pop":0},
 {"id":"fruits","name":"fruits","parent":"food_drink","group":false,"enabled":true,"complete":false,"adult":false,"tm":false,"lang":false,"region":[],"note":"","pop":1,"groups":[[385,387,386],[98,99],[363,364],[361,362],[355,356],[78,79]],"ident":1},
@@ -15104,7 +15104,7 @@
 {"id":12015,"text":"sketchbook","fam":2,"typ":{"art_materials":2,"blank_book":2},"status":"gen","nameOkIn":["blank_book"],"show":{"blank_book":"sketch"}},
 {"id":12016,"text":"paintbrush","fam":1,"aliasOf":6289,"aliasKind":"synonym","status":"rev"},
 {"id":12017,"text":"eraser","fam":1,"typ":{"art_materials":3,"stationery":1,"pink_things":4,"math_tools":3,"things_made_of_rubber":1,"in_a_school_bag":2,"in_a_pencil_case":1,"rectangular_things":4},"status":"rev","kin":[67327]},
-{"id":12018,"text":"glue","fam":1,"typ":{"art_materials":4,"adhesives":1,"rhymes_with_blue":1,"sticky_things":1,"in_a_toolbox":4,"things_you_do_at_school":2},"status":"gen"},
+{"id":12018,"text":"glue","fam":1,"typ":{"art_materials":2,"adhesives":1,"rhymes_with_blue":1,"sticky_things":1,"in_a_toolbox":4,"things_you_do_at_school":2},"status":"rev"},
 {"id":12019,"text":"plasticine","fam":3,"typ":{"art_materials":3},"status":"gen"},
 {"id":12020,"text":"modeling clay","fam":2,"typ":{"art_materials":3},"status":"gen"},
 {"id":12021,"text":"fine liner","fam":3,"typ":{"art_materials":4},"status":"gen"},
@@ -25498,7 +25498,7 @@
 {"id":23288,"text":"driver's license","fam":1,"typ":{"in_a_wallet":1,"travel_documents":2},"status":"rev"},
 {"id":23289,"text":"driving licence","fam":1,"region":["UK"],"aliasOf":23288,"aliasKind":"regional","status":"gen"},
 {"id":23290,"text":"receipt","fam":1,"typ":{"in_a_wallet":2,"things_you_read":3,"shopping_words":1,"restaurant":4,"supermarket":1,"things_made_of_paper":3,"in_a_pocket":2,"in_a_glove_box":3,"taxi_ride":2,"things_with_numbers":4},"status":"rev"},
-{"id":23291,"text":"photo","fam":1,"typ":{"in_a_wallet":2,"sightseeing_words":2,"flat_things":4},"status":"rev"},
+{"id":23291,"text":"photo","fam":1,"typ":{"in_a_wallet":2,"sightseeing_words":2,"flat_things":4,"photography_words":1},"status":"rev"},
 {"id":23292,"text":"coins","gloss":"money","fam":1,"aliasOf":21717,"aliasKind":"form","status":"rev"},
 {"id":23293,"text":"banknotes","fam":2,"typ":{"in_a_wallet":1,"collecting_hobbies":3},"status":"gen"},
 {"id":23294,"text":"ID card","type":"proper","fam":1,"typ":{"in_a_wallet":1,"travel_documents":2,"airport_security":3},"status":"rev"},
