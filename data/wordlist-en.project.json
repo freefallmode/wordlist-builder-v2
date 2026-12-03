@@ -1,4 +1,4 @@
-{"project":{"schema":1,"lang":"en","lib":{"version":557,"modified":"2026-12-03 14:17"},"nextId":70301,"settings":{"minWords":4,"maxWords":4,"maxLen":20}},
+{"project":{"schema":1,"lang":"en","lib":{"version":558,"modified":"2026-12-03 14:18"},"nextId":70301,"settings":{"minWords":4,"maxWords":4,"maxLen":20}},
 "themes":[
 {"id":"food_drink","name":"Food & Drink","parent":null,"group":true,"enabled":true,"complete":false,"adult":false,"tm":false,"lang":false,"region":[],"note":"","pop":0},
 {"id":"fruits","name":"fruits","parent":"food_drink","group":false,"enabled":true,"complete":false,"adult":false,"tm":false,"lang":false,"region":[],"note":"","pop":1,"groups":[[385,387,386],[98,99],[363,364],[361,362],[355,356],[78,79]],"ident":1},
@@ -12079,7 +12079,7 @@
 {"id":8853,"text":"backbone","fam":2,"typ":{"fish_body_parts":4,"back_blank":2},"status":"gen","nameOkIn":["back_blank"],"show":{"back_blank":"bone"}},
 {"id":8855,"text":"scutes","fam":5,"typ":{"fish_body_parts":5,"animal_coverings":5},"status":"gen"},
 {"id":8856,"text":"peduncle","gloss":"fish tail base","fam":5,"typ":{"fish_body_parts":5},"status":"gen"},
-{"id":8857,"text":"milt","fam":5,"typ":{"fish_body_parts":5},"status":"gen"},
+{"id":8857,"text":"milt","fam":5,"adult":true,"typ":{"fish_body_parts":5},"status":"rev"},
 {"id":8858,"text":"whiskers","gloss":"fish","fam":2,"typ":{"fish_body_parts":4},"status":"gen","kin":[928,19840]},
 {"id":8859,"text":"pharyngeal teeth","fam":5,"typ":{"fish_body_parts":5},"status":"gen"},
 {"id":8860,"text":"fish bones","fam":2,"typ":{"fish_body_parts":4},"status":"gen","show":{"fish_body_parts":"bones"}},
