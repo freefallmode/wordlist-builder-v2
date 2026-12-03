@@ -1,4 +1,4 @@
-{"project":{"schema":1,"lang":"en","lib":{"version":568,"modified":"2026-12-03 18:18"},"nextId":70302,"settings":{"minWords":4,"maxWords":4,"maxLen":20}},
+{"project":{"schema":1,"lang":"en","lib":{"version":569,"modified":"2026-12-03 18:19"},"nextId":70302,"settings":{"minWords":4,"maxWords":4,"maxLen":20}},
 "themes":[
 {"id":"food_drink","name":"Food & Drink","parent":null,"group":true,"enabled":true,"complete":false,"adult":false,"tm":false,"lang":false,"region":[],"note":"","pop":0},
 {"id":"fruits","name":"fruits","parent":"food_drink","group":false,"enabled":true,"complete":false,"adult":false,"tm":false,"lang":false,"region":[],"note":"","pop":1,"groups":[[385,387,386],[98,99],[363,364],[361,362],[355,356],[78,79]],"ident":1},
@@ -38202,7 +38202,7 @@
 {"id":37309,"text":"Egyptian Museum","type":"place","fam":3,"typ":{"famous_museums":3},"status":"gen","show":{"famous_museums":"Egyptian"}},
 {"id":37311,"text":"Musee d'Orsay","type":"place","fam":3,"aliasOf":57407,"aliasKind":"spelling","status":"gen"},
 {"id":37312,"text":"Centre Pompidou","type":"place","fam":3,"typ":{"famous_museums":3,"paris_landmarks":2},"status":"gen"},
-{"id":37313,"text":"Anne Frank House","type":"place","fam":3,"firstLevel":[31,31,31],"typ":{"famous_museums":4},"status":"gen"},
+{"id":37313,"text":"Anne Frank House","type":"place","fam":3,"adult":true,"firstLevel":[31,31,31],"typ":{"famous_museums":4},"status":"rev"},
 {"id":37314,"text":"Air and Space Museum","type":"place","fam":3,"typ":{"famous_museums":3},"status":"gen","show":{"famous_museums":"Air and Space"}},
 {"id":37315,"text":"Pergamon Museum","type":"place","fam":4,"typ":{"famous_museums":4},"status":"gen","show":{"famous_museums":"Pergamon"}},
 {"id":37316,"text":"Acropolis Museum","type":"place","fam":4,"typ":{"famous_museums":4},"status":"gen","show":{"famous_museums":"Acropolis"}},
@@ -38214,7 +38214,7 @@
 {"id":37323,"text":"Exploratorium","type":"place","fam":4,"typ":{"famous_museums":4},"status":"gen"},
 {"id":37324,"text":"Te Papa","type":"place","fam":4,"typ":{"famous_museums":4,"new_zealand_landmarks":3},"status":"gen"},
 {"id":37325,"text":"Deutsches Museum","type":"place","fam":4,"typ":{"famous_museums":4},"status":"rev","show":{"famous_museums":"Deutsches"}},
-{"id":37326,"text":"Imperial War Museum","type":"place","fam":4,"typ":{"famous_museums":4},"status":"gen","show":{"famous_museums":"Imperial War"}},
+{"id":37326,"text":"Imperial War Museum","type":"place","fam":4,"adult":true,"typ":{"famous_museums":4},"status":"rev","show":{"famous_museums":"Imperial War"}},
 {"id":37328,"text":"Hunterian","type":"place","fam":5,"typ":{"famous_museums":5},"status":"gen"},
 {"id":37329,"text":"Mauritshuis","type":"place","fam":5,"typ":{"famous_museums":5},"status":"gen"},
 {"id":37330,"text":"Pitt Rivers Museum","type":"place","fam":5,"typ":{"famous_museums":5},"status":"rev","show":{"famous_museums":"Pitt Rivers"}},
