@@ -1,0 +1,52 @@
+Library batch v570 (for Simon's review): Places & Geography, landmarks by place branch: war, attack and red-light landmarks flagged adult
+1. Turkish landmarks
+  Anzac Cove 37479: adult false -> true: the Gallipoli landing site, war remembrance (flag, do not remove; it leaves the game)
+2. Japanese landmarks
+  Atomic Bomb Dome 37586: adult false -> true: the ruin left by the atomic bomb (flag, do not remove; it leaves the game)
+  Hiroshima Peace Park 37597: adult false -> true: the memorial to the atomic bomb (flag, do not remove; it leaves the game)
+  Kabukicho 37598: adult false -> true: a red-light district (flag, do not remove; it leaves the game)
+3. Australian landmarks
+  Port Arthur 37619: adult false -> true: a convict prison, known for a mass shooting (flag, do not remove; it leaves the game)
+4. US landmarks
+  Ground Zero 37712: adult false -> true: the site of the 9/11 attacks (flag, do not remove; it leaves the game)
+  Arlington Cemetery 37718: adult false -> true: a war cemetery (flag, do not remove; it leaves the game)
+  Vietnam Memorial 37728: adult false -> true: a war memorial (flag, do not remove; it leaves the game)
+5. London landmarks
+  Cenotaph 70279: adult false -> true: a war memorial (flag, do not remove; it leaves the game)
+6. Spanish landmarks
+  Valley of the Fallen 37802: adult false -> true: a civil war memorial built for Franco (flag, do not remove; it leaves the game)
+Difficulty spread and gap of the themes touched (usable words; band 1-2 easy, 3 middle, 4-5 hard; gap = 4th-easiest band - theme difficulty), before -> after:
+First synonym aliases harder than root familiarity + 1: 30 -> 30: valley 1900 f1 / dale 1901 f3, Big Ben 2314 f1 / Elizabeth Tower 2315 f4, Union Jack 2531 f1 / Union Flag 2532 f3, license plate 2581 f1 / tag 2584 f4, railroad crossing 2879 f2 / grade crossing 2878 f4, garbage truck 3113 f1 / dustcart 3115 f4, notebook 4504 f1 / jotter 4506 f4, dress 4869 f1 / frock 4870 f3, handbag 4957 f1 / pocketbook 4959 f4, peanut 17350 f1 / monkey nut 17369 f3, powdered sugar 18198 f2 / confectioners' sugar 18200 f4, jasmine rice 62895 f1 / Thai jasmine 18688 f3, sub 63368 f1 / hoagie 19023 f4, joust 20904 f2 / tilting 20914 f4, toilet paper 23138 f1 / loo roll 23144 f3, sunrise 25416 f1 / sunup 25424 f3, bricklayer 32956 f2 / bricky 32969 f4, PhD 34934 f2 / DPhil 34952 f5, speed bump 38427 f1 / sleeping policeman 38429 f4, cell membrane 68617 f2 / plasma membrane 40904 f4, fire engine 62692 f1 / fire tender 49032 f3, horn 46600 f1 / hooter 49208 f3, alley 38309 f1 / ginnel 60595 f5, bad breath 68964 f1 / halitosis 62959 f3, egg white 64688 f1 / albumen 63421 f4, whole wheat flour 62548 f2 / wholemeal 64810 f4, vault 33919 f2 / strongroom 66239 f4, checkerboard 38905 f2 / draughtboard 66326 f4, sandpaper 4802 f1 / glass paper 66609 f3, backdrop 12279 f2 / backcloth 66709 f4
+Entries left in no theme (kept in the library, not exported) 0: none
+Entries added 0: none
+Entries deleted 0: none
+library changes 18; entries changed 10; status set to rev 8; themes deleted 0; entries merged 0
+Checks: changed kinds: none
+Checks after (errors and warnings): head-word-mix 42, rating-vs-zipf 166, region-root-equiv 17
+Export contract (game export, Word Safari slim): no change; after: contract-dup-root 169, contract-root-region 1444
+Committed family export equals the in-memory export of the library before the changes: yes
+Theme rows 3348 -> 3348; gone none; new none; theme indexes shift: none
+Theme rows whose fields changed (parent compared by id): 0: none
+Entry rows 61069 -> 61059; first row whose entry changed: 33732 (Aspendos 37480, was Anzac Cove 37479); rows that moved: 27327; added none; removed 37479 (row 33732), 37586 (row 33836), 37597 (row 33847), 37598 (row 33848), 37619 (row 33868), 37712 (row 33955), 37718 (row 33961), 37728 (row 33970), 37802 (row 34041), 70279 (row 61047)
+root -> alias rows 0: none; alias -> root rows 0: none
+Rows whose flags changed: 0
+Links 102417 -> 102403; rows whose link count changed: 0
+Link-index shifts: from row 33732 (Aspendos 37480) on, link positions move
+Rows whose text changed: none
+New characters in the export (list them in the notice: the game font needs them): none
+Root links by theme + shown text + row: gone 14, new 0, rating changed 0
+  gone (other than the deleted themes): turkish_landmarks: "Anzac Cove" (37479), anzac_day: "Anzac Cove" (37479), japanese_landmarks: "Atomic Bomb Dome" (37586), japanese_landmarks: "Hiroshima Peace Park" (37597), japanese_landmarks: "Kabukicho" (37598), tokyo_districts: "Kabukicho" (37598), australian_landmarks: "Port Arthur" (37619), us_landmarks: "Ground Zero" (37712), us_landmarks: "Arlington Cemetery" (37718), capital_sights: "Arlington Cemetery" (37718), us_landmarks: "Vietnam Memorial" (37728), capital_sights: "Vietnam Memorial" (37728), spanish_landmarks: "Valley of the Fallen" (37802), london_landmarks: "Cenotaph" (70279)
+  new: none
+  rating: none
+new issues: none
+
+How the branch was reviewed (Places & Geography, 2026-12-03): all 25 themes read word by word; every word checked for its sense and its fit, and the words a player would name first looked up.
+  - None of the 0 new links existed earlier and was removed (all 308 library versions and 372 batch notices and reviews checked).
+  - Spread (LIBRARY-RULES 3.7): see the list above. At most about 8 additions a theme; themes made short and easy on purpose are left as they are or get easy words only.
+
+Considered and left out:
+  - Pearl Harbor is flagged already; World Trade Center and Robben Island stay held to level 31
+  - the other themes of the branch stay as they are
+
+For Simon:
+  1. Flagged adult, war, attack and red-light landmarks, most held to level 31 until now: Ground Zero, Arlington Cemetery and Vietnam Memorial (US landmarks; the last two also leave capital city landmarks), Atomic Bomb Dome, Hiroshima Peace Park and Kabukicho (Japanese landmarks; Kabukicho also leaves Tokyo districts), Valley of the Fallen (Spanish landmarks), Anzac Cove (Turkish landmarks), Port Arthur (Australian landmarks) and Cenotaph [Whitehall] (London landmarks).
