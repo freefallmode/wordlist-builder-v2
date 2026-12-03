@@ -1,0 +1,90 @@
+Library batch v563 (for Simon's review): Animals, traits branch: new theme predators (32); serpent, hoopoe, pangolin out of three themes; bushbaby and slow loris in tree-dwelling animals
+1. hibernating animals
+  out of hibernating_animals: serpent 1136 [snake]: an old word for snake, and snake is in already (stays in reptiles_and_amphibians, snakes, long_things)
+2. black and white animals
+  out of black_and_white_animals: hoopoe 8339: mostly orange-pink, only its wings are black and white (stays in colorful_birds, middle_eastern_animals, african_birds)
+3. animals with shells
+  out of animals_with_shells: pangolin 1035: covered in scales, not a shell (stays in mammals, african_animals, asian_animals, nocturnal_animals, spiny_animals, insect_eaters, endangered_animals, things_that_roll, things_with_tongues, things_with_tails, southeast_asian_animals, indian_animals)
+4. tree-dwelling animals
+  linked: bushbaby 7820 in tree_dwelling_animals (typicality 3): well known here; it was not linked
+  linked: slow loris 7819 in tree_dwelling_animals (typicality 4): well known here; it was not linked
+5. predators (new)
+  new theme: predators "predators" under animal_traits (after scavengers), pop 2, ident 2: a rival-game staple the library lacks
+  linked: lion 215 in predators (typicality 1): a well-known member of the new theme
+  linked: tiger 216 [animal] in predators (typicality 1): a well-known member of the new theme
+  linked: wolf 995 [animal] in predators (typicality 1): a well-known member of the new theme
+  linked: shark 1215 [fish] in predators (typicality 1): a well-known member of the new theme
+  linked: crocodile 1138 in predators (typicality 1): a well-known member of the new theme
+  linked: eagle 1062 [bird] in predators (typicality 1): a well-known member of the new theme
+  linked: polar bear 7943 in predators (typicality 1): a well-known member of the new theme
+  linked: leopard 217 [big cat] in predators (typicality 2): a well-known member of the new theme
+  linked: cheetah 218 [animal] in predators (typicality 2): a well-known member of the new theme
+  linked: orca 1304 in predators (typicality 2): a well-known member of the new theme
+  linked: hyena 1020 in predators (typicality 2): a well-known member of the new theme
+  linked: hawk 1080 [bird] in predators (typicality 2): a well-known member of the new theme
+  linked: owl 1063 in predators (typicality 2): a well-known member of the new theme
+  linked: jaguar 219 [animal] in predators (typicality 3): a well-known member of the new theme
+  linked: alligator 1140 in predators (typicality 3): a well-known member of the new theme
+  linked: falcon 1081 in predators (typicality 3): a well-known member of the new theme
+  linked: Komodo dragon 1152 in predators (typicality 3): a well-known member of the new theme
+  linked: piranha 1216 in predators (typicality 3): a well-known member of the new theme
+  linked: barracuda 1230 in predators (typicality 3): a well-known member of the new theme
+  linked: cougar 220 in predators (typicality 3): a well-known member of the new theme
+  linked: lynx 1039 [cat] in predators (typicality 3): a well-known member of the new theme
+  linked: grizzly bear 7946 in predators (typicality 3): a well-known member of the new theme
+  linked: dingo 7961 in predators (typicality 3): a well-known member of the new theme
+  linked: wolverine 1045 [animal] in predators (typicality 4): a well-known member of the new theme
+  linked: moray eel 1320 in predators (typicality 4): a well-known member of the new theme
+  linked: African wild dog 7969 in predators (typicality 4): a well-known member of the new theme
+  linked: fossa 51111 in predators (typicality 4): a well-known member of the new theme
+  linked: osprey 1104 in predators (typicality 4): a well-known member of the new theme
+  linked: serval 7773 in predators (typicality 4): a well-known member of the new theme
+  linked: honey badger 8003 in predators (typicality 4): a well-known member of the new theme
+  linked: caracal 7774 in predators (typicality 4): a well-known member of the new theme
+  linked: ocelot 7772 in predators (typicality 4): a well-known member of the new theme
+Difficulty spread and gap of the themes touched (usable words; band 1-2 easy, 3 middle, 4-5 hard; gap = 4th-easiest band - theme difficulty), before -> after:
+  animals_with_shells: "animals with shells" pop 2 ident 2: 38 words, easy/middle/hard 13/7/18, theme difficulty 1.5, 4th-easiest band 1, gap -0.5 -> "animals with shells" pop 2 ident 2: 37 words, easy/middle/hard 13/7/17, theme difficulty 1.5, 4th-easiest band 1, gap -0.5
+  black_and_white_animals: "black and white animals" pop 2 ident 2: 26 words, easy/middle/hard 12/4/10, theme difficulty 1.5, 4th-easiest band 1, gap -0.5 -> "black and white animals" pop 2 ident 2: 25 words, easy/middle/hard 12/4/9, theme difficulty 1.5, 4th-easiest band 1, gap -0.5
+  hibernating_animals: "hibernating animals" pop 2 ident 2: 46 words, easy/middle/hard 9/17/20, theme difficulty 1.5, 4th-easiest band 1, gap -0.5 -> "hibernating animals" pop 2 ident 2: 45 words, easy/middle/hard 9/16/20, theme difficulty 1.5, 4th-easiest band 1, gap -0.5
+  predators: new -> "predators" pop 2 ident 2: 32 words, easy/middle/hard 13/10/9, theme difficulty 1.5, 4th-easiest band 1, gap -0.5
+  tree_dwelling_animals: "tree-dwelling animals" pop 2 ident 2: 24 words, easy/middle/hard 8/14/2, theme difficulty 1.5, 4th-easiest band 1, gap -0.5 -> "tree-dwelling animals" pop 2 ident 2: 26 words, easy/middle/hard 8/15/3, theme difficulty 1.5, 4th-easiest band 1, gap -0.5
+First synonym aliases harder than root familiarity + 1: 30 -> 30: valley 1900 f1 / dale 1901 f3, Big Ben 2314 f1 / Elizabeth Tower 2315 f4, Union Jack 2531 f1 / Union Flag 2532 f3, license plate 2581 f1 / tag 2584 f4, railroad crossing 2879 f2 / grade crossing 2878 f4, garbage truck 3113 f1 / dustcart 3115 f4, notebook 4504 f1 / jotter 4506 f4, dress 4869 f1 / frock 4870 f3, handbag 4957 f1 / pocketbook 4959 f4, peanut 17350 f1 / monkey nut 17369 f3, powdered sugar 18198 f2 / confectioners' sugar 18200 f4, jasmine rice 62895 f1 / Thai jasmine 18688 f3, sub 63368 f1 / hoagie 19023 f4, joust 20904 f2 / tilting 20914 f4, toilet paper 23138 f1 / loo roll 23144 f3, sunrise 25416 f1 / sunup 25424 f3, bricklayer 32956 f2 / bricky 32969 f4, PhD 34934 f2 / DPhil 34952 f5, speed bump 38427 f1 / sleeping policeman 38429 f4, cell membrane 68617 f2 / plasma membrane 40904 f4, fire engine 62692 f1 / fire tender 49032 f3, horn 46600 f1 / hooter 49208 f3, alley 38309 f1 / ginnel 60595 f5, bad breath 68964 f1 / halitosis 62959 f3, egg white 64688 f1 / albumen 63421 f4, whole wheat flour 62548 f2 / wholemeal 64810 f4, vault 33919 f2 / strongroom 66239 f4, checkerboard 38905 f2 / draughtboard 66326 f4, sandpaper 4802 f1 / glass paper 66609 f3, backdrop 12279 f2 / backcloth 66709 f4
+Entries left in no theme (kept in the library, not exported) 0: none
+Entries added 0: none
+Entries deleted 0: none
+library changes 52; entries changed 37; status set to rev 14; themes deleted 0; entries merged 0
+Checks: changed kinds: none
+Checks after (errors and warnings): head-word-mix 42, rating-vs-zipf 166, region-root-equiv 17
+Export contract (game export, Word Safari slim): no change; after: contract-dup-root 169, contract-root-region 1444
+Committed family export equals the in-memory export of the library before the changes: yes
+Theme rows 3346 -> 3347; gone none; new predators; theme indexes shift: from index 440 ("predators", was "pollinators") to the last index 3346
+Theme rows whose fields changed (parent compared by id): 4: hibernating_animals (index 427 -> 427: counts [4,7,17,14,8] -> [4,7,16,14,8]); black_and_white_animals (index 433 -> 433: counts [6,6,4,8,4] -> [6,6,4,7,4]); animals_with_shells (index 436 -> 436: counts [4,9,8,14,7] -> [4,9,8,14,6]); tree_dwelling_animals (index 451 -> 452: counts [5,3,14,2,0] -> [5,3,15,3,0])
+Entry rows 61110 -> 61110; first row whose entry changed: none; rows that moved: 0; added none; removed none
+root -> alias rows 0: none; alias -> root rows 0: none
+Rows whose flags changed: 0
+Links 102417 -> 102448; rows whose link count changed: 37
+Link-index shifts: from row 209 (tiger 216) on, link positions move
+Rows whose text changed: none
+New characters in the export (list them in the notice: the game font needs them): none
+Root links by theme + shown text + row: gone 3, new 34, rating changed 0
+  gone (other than the deleted themes): animals_with_shells: "pangolin" (1035), hibernating_animals: "serpent" (1136), black_and_white_animals: "hoopoe" (8339)
+  new: predators: "lion" (215), predators: "tiger" (216), predators: "leopard" (217), predators: "cheetah" (218), predators: "jaguar" (219), predators: "cougar" (220), predators: "wolf" (995), predators: "hyena" (1020), predators: "lynx" (1039), predators: "wolverine" (1045), predators: "eagle" (1062), predators: "owl" (1063), predators: "hawk" (1080), predators: "falcon" (1081), predators: "osprey" (1104), predators: "crocodile" (1138), predators: "alligator" (1140), predators: "Komodo dragon" (1152), predators: "shark" (1215), predators: "piranha" (1216), predators: "barracuda" (1230), predators: "orca" (1304), predators: "moray eel" (1320), predators: "ocelot" (7772), predators: "serval" (7773), predators: "caracal" (7774), tree_dwelling_animals: "slow loris" (7819), tree_dwelling_animals: "bushbaby" (7820), predators: "polar bear" (7943), predators: "grizzly bear" (7946), predators: "dingo" (7961), predators: "African wild dog" (7969), predators: "honey badger" (8003), predators: "fossa" (51111)
+  rating: none
+new issues: none
+
+How the branch was reviewed (Animals, 2026-12-03): all 28 themes read word by word; every word checked for its sense and its fit, and the words a player would name first looked up.
+  - None of the 34 new links existed earlier and was removed (all 298 library versions and 352 batch notices and reviews checked).
+  - Spread (LIBRARY-RULES 3.7): see the list above. At most about 8 additions a theme; themes made short and easy on purpose are left as they are or get easy words only.
+
+Considered and left out:
+  - tree frog and tree kangaroo in tree-dwelling animals: the name gives the theme away
+  - flying squirrel in tree-dwelling animals and spider monkey beside monkey: overlap with a generic word already in
+  - snow leopard, leopard seal and harpy eagle in predators: overlap with leopard, seal and eagle
+  - a herd animals theme: it would repeat most of hoofed mammals
+  - a flying insects theme: the word fly would give it away
+  - the other themes of the branch stay as they are
+
+For Simon:
+  1. New theme predators (32 words) in animal traits after scavengers: animals that hunt other animals, from lion, wolf, shark and eagle to fossa, serval and caracal.
+  2. serpent [snake] leaves hibernating animals (snake is the word there); hoopoe leaves black and white animals (it is mostly orange-pink); pangolin leaves animals with shells (it has scales, and it stays in spiny animals).
+  3. bushbaby and slow loris come into tree-dwelling animals.
