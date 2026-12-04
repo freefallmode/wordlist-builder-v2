@@ -1,0 +1,84 @@
+Library batch v565 (for Simon's review): Animals, animal words branch: new theme bird sounds (22); animal categories get fish, crustacean (new), bivalve, gastropod, cephalopod; cannibal, bestial, murder [crows], mongrel, cloaca flagged adult
+1. collective nouns
+  murder 10240: adult false -> true: a violent word (flag, do not remove; it leaves the game)
+2. animal body parts
+  cloaca 8403: adult false -> true: the vent for waste and mating, like anal fin (flagged) (flag, do not remove; it leaves the game)
+3. animal adjectives
+  bestial 10447: adult false -> true: savagely cruel, and the root of bestiality (flag, do not remove; it leaves the game)
+4. animal diets
+  cannibal 10499: adult false -> true: a grim word (flag, do not remove; it leaves the game)
+5. hybrid animals
+  mongrel 10532: adult false -> true: also an insult (taken out of the game on request) (flag, do not remove; it leaves the game)
+6. animal categories
+  linked: fish 59990 [animal] in animal_categories (typicality 1): well known here; it was not linked
+  linked: bivalve 8893 in animal_categories (typicality 3): well known here; it was not linked
+  linked: gastropod 8894 in animal_categories (typicality 3): well known here; it was not linked
+  linked: cephalopod 8895 in animal_categories (typicality 3): well known here; it was not linked
+  new entry: crustacean 70301 noun, common, familiarity 3: a common word that was not in the library
+  linked: crustacean 70301 in animal_categories (typicality 2): a common word that was not in the library
+7. bird sounds (new)
+  new theme: bird_sounds "bird sounds" in animal_sounds (its first child), pop 3, ident 2: a rival-game theme; animal sounds is wide (62 words)
+  linked: tweet 10192 [bird sound] in bird_sounds (typicality 1): a well-known member of the new theme
+  linked: chirp 10203 in bird_sounds (typicality 1): a well-known member of the new theme
+  linked: hoot 10197 in bird_sounds (typicality 1): a well-known member of the new theme
+  linked: quack 10189 [duck sound] in bird_sounds (typicality 1): a well-known member of the new theme
+  linked: cock-a-doodle-doo 10214 in bird_sounds (typicality 1): a well-known member of the new theme
+  linked: caw 10206 in bird_sounds (typicality 2): a well-known member of the new theme
+  linked: coo 8493 [dove] in bird_sounds (typicality 2): a well-known member of the new theme
+  linked: squawk 10211 in bird_sounds (typicality 2): a well-known member of the new theme
+  linked: honk 10209 in bird_sounds (typicality 2): a well-known member of the new theme
+  linked: cluck 10196 in bird_sounds (typicality 2): a well-known member of the new theme
+  linked: gobble 10219 in bird_sounds (typicality 2): a well-known member of the new theme
+  linked: cheep 10207 in bird_sounds (typicality 2): a well-known member of the new theme
+  linked: twitter 60103 [bird] in bird_sounds (typicality 2): a well-known member of the new theme
+  linked: peep 10228 [chirp] in bird_sounds (typicality 3): a well-known member of the new theme
+  linked: warble 10224 in bird_sounds (typicality 3): a well-known member of the new theme
+  linked: trill 10225 [sound] in bird_sounds (typicality 3): a well-known member of the new theme
+  linked: screech 10226 [shriek] in bird_sounds (typicality 3): a well-known member of the new theme
+  linked: cackle 10229 in bird_sounds (typicality 3): a well-known member of the new theme
+  linked: chatter 10223 in bird_sounds (typicality 3): a well-known member of the new theme
+  linked: cuckoo 1088 [migrant bird] in bird_sounds (typicality 3): a well-known member of the new theme
+  linked: chirr 60096 in bird_sounds (typicality 4): a well-known member of the new theme
+  linked: boom 60102 [bittern] in bird_sounds (typicality 5): a well-known member of the new theme
+split points
+  split points: crustacean (none) -> crus-ta-cean: a new word of this batch (8 or more letters)
+Difficulty spread and gap of the themes touched (usable words; band 1-2 easy, 3 middle, 4-5 hard; gap = 4th-easiest band - theme difficulty), before -> after:
+  animal_categories: "animal categories" pop 3 ident 2: 16 words, easy/middle/hard 6/5/5, theme difficulty 2, 4th-easiest band 2, gap 0.0 -> "animal categories" pop 3 ident 2: 21 words, easy/middle/hard 7/6/8, theme difficulty 2, 4th-easiest band 1, gap -1.0
+  bird_sounds: new -> "bird sounds" pop 3 ident 2: 22 words, easy/middle/hard 12/8/2, theme difficulty 2, 4th-easiest band 1, gap -1.0
+First synonym aliases harder than root familiarity + 1: 30 -> 30: valley 1900 f1 / dale 1901 f3, Big Ben 2314 f1 / Elizabeth Tower 2315 f4, Union Jack 2531 f1 / Union Flag 2532 f3, license plate 2581 f1 / tag 2584 f4, railroad crossing 2879 f2 / grade crossing 2878 f4, garbage truck 3113 f1 / dustcart 3115 f4, notebook 4504 f1 / jotter 4506 f4, dress 4869 f1 / frock 4870 f3, handbag 4957 f1 / pocketbook 4959 f4, peanut 17350 f1 / monkey nut 17369 f3, powdered sugar 18198 f2 / confectioners' sugar 18200 f4, jasmine rice 62895 f1 / Thai jasmine 18688 f3, sub 63368 f1 / hoagie 19023 f4, joust 20904 f2 / tilting 20914 f4, toilet paper 23138 f1 / loo roll 23144 f3, sunrise 25416 f1 / sunup 25424 f3, bricklayer 32956 f2 / bricky 32969 f4, PhD 34934 f2 / DPhil 34952 f5, speed bump 38427 f1 / sleeping policeman 38429 f4, cell membrane 68617 f2 / plasma membrane 40904 f4, fire engine 62692 f1 / fire tender 49032 f3, horn 46600 f1 / hooter 49208 f3, alley 38309 f1 / ginnel 60595 f5, bad breath 68964 f1 / halitosis 62959 f3, egg white 64688 f1 / albumen 63421 f4, whole wheat flour 62548 f2 / wholemeal 64810 f4, vault 33919 f2 / strongroom 66239 f4, checkerboard 38905 f2 / draughtboard 66326 f4, sandpaper 4802 f1 / glass paper 66609 f3, backdrop 12279 f2 / backcloth 66709 f4
+Entries left in no theme (kept in the library, not exported) 0: none
+Entries added 1: crustacean 70301
+Entries deleted 0: none
+library changes 54; entries changed 32; status set to rev 19; themes deleted 0; entries merged 0
+Checks: changed kinds: info:orphan 4 -> 1
+Checks after (errors and warnings): head-word-mix 42, rating-vs-zipf 166, region-root-equiv 17
+Export contract (game export, Word Safari slim): no change; after: contract-dup-root 169, contract-root-region 1444
+Committed family export equals the in-memory export of the library before the changes: yes
+Theme rows 3347 -> 3348; gone none; new bird_sounds; theme indexes shift: from index 472 ("bird_sounds", was "collective_nouns") to the last index 3347
+Theme rows whose fields changed (parent compared by id): 1: animal_categories (index 483 -> 484: counts [3,3,6,2,3] -> [4,3,7,5,3], range [2,4] -> [1,4])
+Entry rows 61110 -> 61109; first row whose entry changed: 7917 (air sac 8404, was cloaca 8403); rows that moved: 53137; added bivalve 8893 (row 8377), gastropod 8894 (row 8378), cephalopod 8895 (row 8379), crustacean 70301 (row 61108); removed 8403 (row 7917), 10240 (row 9614), 10447 (row 9806), 10499 (row 9858), 10532 (row 9891)
+root -> alias rows 0: none; alias -> root rows 0: none
+Rows whose flags changed: 0
+Links 102447 -> 102467; rows whose link count changed: 23
+Link-index shifts: from row 1060 (magpie 1089) on, link positions move
+Rows whose text changed: none
+New characters in the export (list them in the notice: the game font needs them): none
+Root links by theme + shown text + row: gone 7, new 27, rating changed 0
+  gone (other than the deleted themes): bird_body_parts: "cloaca" (8403), animal_body_parts: "cloaca" (8403), inner_organs_and_bones: "cloaca" (8403), collective_nouns: "murder" (10240), animal_adjectives: "bestial" (10447), animal_diets: "cannibal" (10499), hybrid_animals: "mongrel" (10532)
+  new: bird_sounds: "cuckoo" (1088), bird_sounds: "coo" (8493), animal_categories: "bivalve" (8893), animal_categories: "gastropod" (8894), animal_categories: "cephalopod" (8895), bird_sounds: "quack" (10189), bird_sounds: "tweet" (10192), bird_sounds: "cluck" (10196), bird_sounds: "hoot" (10197), bird_sounds: "chirp" (10203), bird_sounds: "caw" (10206), bird_sounds: "cheep" (10207), bird_sounds: "honk" (10209), bird_sounds: "squawk" (10211), bird_sounds: "cock-a-doodle-doo" (10214), bird_sounds: "gobble" (10219), bird_sounds: "chatter" (10223), bird_sounds: "warble" (10224), bird_sounds: "trill" (10225), bird_sounds: "screech" (10226), bird_sounds: "peep" (10228), bird_sounds: "cackle" (10229), animal_categories: "fish" (59990), bird_sounds: "chirr" (60096), bird_sounds: "boom" (60102), bird_sounds: "twitter" (60103), animal_categories: "crustacean" (70301)
+  rating: none
+new issues: none
+
+How the branch was reviewed (Animals, 2026-12-03): all 18 themes read word by word; every word checked for its sense and its fit, and the words a player would name first looked up.
+  - None of the 27 new links existed earlier and was removed (all 298 library versions and 352 batch notices and reviews checked).
+  - Spread (LIBRARY-RULES 3.7): see the list above. At most about 8 additions a theme; themes made short and easy on purpose are left as they are or get easy words only.
+
+Considered and left out:
+  - bird in animal categories: overlap with bird of prey
+  - seal in Arctic animals and Antarctic animals: overlap with the seal kinds already in
+  - the other themes of the branch stay as they are
+
+For Simon:
+  1. New theme bird sounds (22 words), the first child of animal sounds: tweet, chirp, hoot, quack, caw, coo and others, up to chirr and boom [bittern].
+  2. animal categories get fish, crustacean (a new entry, split points crus-ta-cean), bivalve, gastropod and cephalopod.
+  3. Flagged adult: cannibal (animal diets), bestial (animal adjectives), murder [crows] (collective nouns: the crows sense is harmless, but the word is violent), mongrel (hybrid animals: also an insult, taken out of the game on request) and cloaca (animal body parts, like anal fin; the flag is on the word, so it also leaves bird body parts and bird organs and bones in the game).

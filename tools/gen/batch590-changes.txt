@@ -1,0 +1,136 @@
+Library batch v590 (for Simon's review): Arts & Entertainment, film and TV branch: new themes cartoon characters (18) and Star Wars characters (12), six movie genres flagged adult, groups in film and TV and TV genres
+1. film and TV
+  group in film_and_tv: movie theater 2477 = multiplex 6419: the same answer, or a word and its more specific form
+2. movie genres
+  body horror 12580: adult false -> true: gory horror, like slasher (flagged) (flag, do not remove; it leaves the game)
+  giallo 12597: adult false -> true: gory horror, like slasher (flagged) (flag, do not remove; it leaves the game)
+  exploitation film 12586: adult false -> true: films sold on sex and violence (flag, do not remove; it leaves the game)
+  grindhouse 12596: adult false -> true: films sold on sex and violence (flag, do not remove; it leaves the game)
+  blaxploitation 12585: adult false -> true: films sold on sex and violence (held at level 31 already) (flag, do not remove; it leaves the game)
+  war movie 12568: adult false -> true: a war word, like Pearl Harbor and Thermopylae (flagged) (flag, do not remove; it leaves the game)
+3. TV genres
+  group in tv_genres: game show 12600 = quiz show 12609: the same answer, or a word and its more specific form
+4. cartoon characters (new)
+  new theme: cartoon_characters "cartoon characters" under film_and_tv (after cartoon_words), pop 2, ident 1: a common quiz theme the library lacks: cartoon words mixes the characters with cartoon terms and shows (superheroes and kids' book characters have their own themes)
+  linked: Mickey Mouse 12720 in cartoon_characters (typicality 1): a well-known member of the new theme
+  linked: Bugs Bunny 12719 in cartoon_characters (typicality 1): a well-known member of the new theme
+  linked: SpongeBob 12721 in cartoon_characters (typicality 1): a well-known member of the new theme
+  linked: Scooby-Doo 12722 in cartoon_characters (typicality 1): a well-known member of the new theme
+  linked: Homer Simpson 40096 in cartoon_characters (typicality 1): a well-known member of the new theme
+  linked: Peppa Pig 40144 in cartoon_characters (typicality 2): a well-known member of the new theme
+  linked: Popeye 12723 in cartoon_characters (typicality 2): a well-known member of the new theme
+  linked: Garfield 40136 [cat] in cartoon_characters (typicality 2): a well-known member of the new theme
+  linked: Pink Panther 40142 in cartoon_characters (typicality 2): a well-known member of the new theme
+  new entry: Donald Duck 70303 noun, proper, familiarity 1: a common word that was not in the library
+  linked: Donald Duck 70303 in cartoon_characters (typicality 1): a common word that was not in the library
+  new entry: Snoopy 70304 noun, proper, familiarity 1: a common word that was not in the library
+  linked: Snoopy 70304 in cartoon_characters (typicality 1): a common word that was not in the library
+  new entry: Daffy Duck 70305 noun, proper, familiarity 2: a common word that was not in the library
+  linked: Daffy Duck 70305 in cartoon_characters (typicality 2): a common word that was not in the library
+  new entry: Tweety 70306 noun, proper, familiarity 2: a common word that was not in the library
+  linked: Tweety 70306 in cartoon_characters (typicality 2): a common word that was not in the library
+  new entry: Fred Flintstone 70307 noun, proper, familiarity 2: a common word that was not in the library
+  linked: Fred Flintstone 70307 in cartoon_characters (typicality 2): a common word that was not in the library
+  new entry: Minnie Mouse 70308 noun, proper, familiarity 1: a common word that was not in the library
+  linked: Minnie Mouse 70308 in cartoon_characters (typicality 2): a common word that was not in the library
+  new entry: Bart Simpson 70309 noun, proper, familiarity 1: a common word that was not in the library
+  linked: Bart Simpson 70309 in cartoon_characters (typicality 2): a common word that was not in the library
+  new entry: Yogi Bear 70310 noun, proper, familiarity 2: a common word that was not in the library
+  linked: Yogi Bear 70310 in cartoon_characters (typicality 3): a common word that was not in the library
+  new entry: Wile E. Coyote 70311 noun, proper, familiarity 2: a common word that was not in the library
+  linked: Wile E. Coyote 70311 in cartoon_characters (typicality 3): a common word that was not in the library
+5. Star Wars characters (new)
+  new theme: star_wars_characters "Star Wars characters" under film_and_tv (after cartoon_characters), pop 2, ident 1: a common quiz theme the library lacks: Darth Vader, Yoda, R2-D2 and C-3PO were in it with no Star Wars theme
+  linked: Darth Vader 12558 in star_wars_characters (typicality 1): a well-known member of the new theme
+  linked: Yoda 40105 in star_wars_characters (typicality 1): a well-known member of the new theme
+  linked: R2-D2 49389 [robot] in star_wars_characters (typicality 2): a well-known member of the new theme
+  linked: C-3PO 49390 [robot] in star_wars_characters (typicality 2): a well-known member of the new theme
+  new entry: Luke Skywalker 70312 noun, proper, familiarity 1: a common word that was not in the library
+  linked: Luke Skywalker 70312 in star_wars_characters (typicality 1): a common word that was not in the library
+  new entry: Han Solo 70313 noun, proper, familiarity 1: a common word that was not in the library
+  linked: Han Solo 70313 in star_wars_characters (typicality 1): a common word that was not in the library
+  new entry: Princess Leia 70314 noun, proper, familiarity 1: a common word that was not in the library
+  linked: Princess Leia 70314 in star_wars_characters (typicality 1): a common word that was not in the library
+  new entry: Chewbacca 70315 noun, proper, familiarity 1: a common word that was not in the library
+  linked: Chewbacca 70315 in star_wars_characters (typicality 1): a common word that was not in the library
+  new entry: Obi-Wan Kenobi 70316 noun, proper, familiarity 2: a common word that was not in the library
+  linked: Obi-Wan Kenobi 70316 in star_wars_characters (typicality 2): a common word that was not in the library
+  new entry: Jabba the Hutt 70317 noun, proper, familiarity 2: a common word that was not in the library
+  linked: Jabba the Hutt 70317 in star_wars_characters (typicality 2): a common word that was not in the library
+  new entry: Boba Fett 70318 noun, proper, familiarity 3: a common word that was not in the library
+  linked: Boba Fett 70318 in star_wars_characters (typicality 3): a common word that was not in the library
+  new entry: Kylo Ren 70319 noun, proper, familiarity 3: a common word that was not in the library
+  linked: Kylo Ren 70319 in star_wars_characters (typicality 3): a common word that was not in the library
+theme and entry fields
+  theme cartoon_characters: tm false -> true: characters from films and TV (tm: brands, titles, characters), as superheroes
+  theme star_wars_characters: tm false -> true: characters from films and TV (tm: brands, titles, characters), as superheroes
+  Donald Duck 70303: tm false -> true: a film or TV character, tm as Mickey Mouse, Darth Vader and Yoda
+  Snoopy 70304: tm false -> true: a film or TV character, tm as Mickey Mouse, Darth Vader and Yoda
+  Daffy Duck 70305: tm false -> true: a film or TV character, tm as Mickey Mouse, Darth Vader and Yoda
+  Tweety 70306: tm false -> true: a film or TV character, tm as Mickey Mouse, Darth Vader and Yoda
+  Fred Flintstone 70307: tm false -> true: a film or TV character, tm as Mickey Mouse, Darth Vader and Yoda
+  Minnie Mouse 70308: tm false -> true: a film or TV character, tm as Mickey Mouse, Darth Vader and Yoda
+  Bart Simpson 70309: tm false -> true: a film or TV character, tm as Mickey Mouse, Darth Vader and Yoda
+  Yogi Bear 70310: tm false -> true: a film or TV character, tm as Mickey Mouse, Darth Vader and Yoda
+  Wile E. Coyote 70311: tm false -> true: a film or TV character, tm as Mickey Mouse, Darth Vader and Yoda
+  Luke Skywalker 70312: tm false -> true: a film or TV character, tm as Mickey Mouse, Darth Vader and Yoda
+  Han Solo 70313: tm false -> true: a film or TV character, tm as Mickey Mouse, Darth Vader and Yoda
+  Princess Leia 70314: tm false -> true: a film or TV character, tm as Mickey Mouse, Darth Vader and Yoda
+  Chewbacca 70315: tm false -> true: a film or TV character, tm as Mickey Mouse, Darth Vader and Yoda
+  Obi-Wan Kenobi 70316: tm false -> true: a film or TV character, tm as Mickey Mouse, Darth Vader and Yoda
+  Jabba the Hutt 70317: tm false -> true: a film or TV character, tm as Mickey Mouse, Darth Vader and Yoda
+  Boba Fett 70318: tm false -> true: a film or TV character, tm as Mickey Mouse, Darth Vader and Yoda
+  Kylo Ren 70319: tm false -> true: a film or TV character, tm as Mickey Mouse, Darth Vader and Yoda
+split points
+  split points: skywalker (none) -> sky-walk-er: a new word of this batch (8 or more letters)
+  split points: chewbacca (none) -> chew-bac-ca: a new word of this batch (8 or more letters)
+Difficulty spread and gap of the themes touched (usable words; band 1-2 easy, 3 middle, 4-5 hard; gap = 4th-easiest band - theme difficulty), before -> after:
+  cartoon_characters: new -> "cartoon characters" pop 2 ident 1: 18 words, easy/middle/hard 16/2/0, theme difficulty 1, 4th-easiest band 1, gap 0.0
+  film_and_tv: "film and TV" pop 2 ident 3: 60 words, easy/middle/hard 28/21/11, theme difficulty 2.5, 4th-easiest band 1, gap -1.5 -> "film and TV" pop 2 ident 3: 60 words, easy/middle/hard 28/21/11, theme difficulty 2.5, 4th-easiest band 1, gap -1.5
+  star_wars_characters: new -> "Star Wars characters" pop 2 ident 1: 12 words, easy/middle/hard 10/2/0, theme difficulty 1, 4th-easiest band 1, gap 0.0
+  tv_genres: "TV genres" pop 2 ident 2: 39 words, easy/middle/hard 13/13/13, theme difficulty 1.5, 4th-easiest band 1, gap -0.5 -> "TV genres" pop 2 ident 2: 39 words, easy/middle/hard 13/13/13, theme difficulty 1.5, 4th-easiest band 1, gap -0.5
+First synonym aliases harder than root familiarity + 1: 30 -> 30: valley 1900 f1 / dale 1901 f3, Big Ben 2314 f1 / Elizabeth Tower 2315 f4, Union Jack 2531 f1 / Union Flag 2532 f3, license plate 2581 f1 / tag 2584 f4, railroad crossing 2879 f2 / grade crossing 2878 f4, garbage truck 3113 f1 / dustcart 3115 f4, notebook 4504 f1 / jotter 4506 f4, dress 4869 f1 / frock 4870 f3, handbag 4957 f1 / pocketbook 4959 f4, peanut 17350 f1 / monkey nut 17369 f3, powdered sugar 18198 f2 / confectioners' sugar 18200 f4, jasmine rice 62895 f1 / Thai jasmine 18688 f3, sub 63368 f1 / hoagie 19023 f4, joust 20904 f2 / tilting 20914 f4, toilet paper 23138 f1 / loo roll 23144 f3, sunrise 25416 f1 / sunup 25424 f3, bricklayer 32956 f2 / bricky 32969 f4, PhD 34934 f2 / DPhil 34952 f5, speed bump 38427 f1 / sleeping policeman 38429 f4, cell membrane 68617 f2 / plasma membrane 40904 f4, fire engine 62692 f1 / fire tender 49032 f3, horn 46600 f1 / hooter 49208 f3, alley 38309 f1 / ginnel 60595 f5, bad breath 68964 f1 / halitosis 62959 f3, egg white 64688 f1 / albumen 63421 f4, whole wheat flour 62548 f2 / wholemeal 64810 f4, vault 33919 f2 / strongroom 66239 f4, checkerboard 38905 f2 / draughtboard 66326 f4, sandpaper 4802 f1 / glass paper 66609 f3, backdrop 12279 f2 / backcloth 66709 f4
+Entries left in no theme (kept in the library, not exported) 0: none
+Entries added 17: Donald Duck 70303, Snoopy 70304, Daffy Duck 70305, Tweety 70306, Fred Flintstone 70307, Minnie Mouse 70308, Bart Simpson 70309, Yogi Bear 70310, Wile E. Coyote 70311, Luke Skywalker 70312, Han Solo 70313, Princess Leia 70314, Chewbacca 70315, Obi-Wan Kenobi 70316, Jabba the Hutt 70317, Boba Fett 70318, Kylo Ren 70319
+Entries deleted 0: none
+library changes 94; entries changed 36; status set to rev 16; themes deleted 0; entries merged 0
+Checks: changed kinds: none
+Checks after (errors and warnings): head-word-mix 42, rating-vs-zipf 166, region-root-equiv 17
+Export contract (game export, Word Safari slim): no change; after: contract-dup-root 169, contract-root-region 1443
+Committed family export equals the in-memory export of the library before the changes: yes
+Theme rows 3350 -> 3352; gone none; new cartoon_characters, star_wars_characters; theme indexes shift: from index 2206 ("cartoon_characters", was "award_words") to the last index 3351
+Theme rows whose fields changed (parent compared by id): 0: none
+Entry rows 61017 -> 61028; first row whose entry changed: 11852 (adventure 12569, was war movie 12568); rows that moved: 49159; added Donald Duck 70303 (row 61011), Snoopy 70304 (row 61012), Daffy Duck 70305 (row 61013), Tweety 70306 (row 61014), Fred Flintstone 70307 (row 61015), Minnie Mouse 70308 (row 61016), Bart Simpson 70309 (row 61017), Yogi Bear 70310 (row 61018), Wile E. Coyote 70311 (row 61019), Luke Skywalker 70312 (row 61020), Han Solo 70313 (row 61021), Princess Leia 70314 (row 61022), Chewbacca 70315 (row 61023), Obi-Wan Kenobi 70316 (row 61024), Jabba the Hutt 70317 (row 61025), Boba Fett 70318 (row 61026), Kylo Ren 70319 (row 61027); removed 12568 (row 11852), 12580 (row 11864), 12585 (row 11869), 12586 (row 11870), 12596 (row 11879), 12597 (row 11880)
+root -> alias rows 0: none; alias -> root rows 0: none
+Rows whose flags changed: 0
+Links 102385 -> 102407; rows whose link count changed: 13
+Link-index shifts: from row 11843 (action 12559) on, link positions move
+Rows whose text changed: none
+New characters in the export (list them in the notice: the game font needs them): none
+Root links by theme + shown text + row: gone 8, new 30, rating changed 0
+  gone (other than the deleted themes): movie_genres: "war" (12568), movie_genres: "body horror" (12580), genres_that_scare_people: "body horror" (12580), movie_genres: "blaxploitation" (12585), movie_genres: "exploitation film" (12586), movie_genres: "grindhouse" (12596), movie_genres: "giallo" (12597), genres_that_scare_people: "giallo" (12597)
+  new: star_wars_characters: "Darth Vader" (12558), cartoon_characters: "Bugs Bunny" (12719), cartoon_characters: "Mickey Mouse" (12720), cartoon_characters: "SpongeBob" (12721), cartoon_characters: "Scooby-Doo" (12722), cartoon_characters: "Popeye" (12723), cartoon_characters: "Homer Simpson" (40096), star_wars_characters: "Yoda" (40105), cartoon_characters: "Garfield" (40136), cartoon_characters: "Pink Panther" (40142), cartoon_characters: "Peppa Pig" (40144), star_wars_characters: "R2-D2" (49389), star_wars_characters: "C-3PO" (49390), cartoon_characters: "Donald Duck" (70303), cartoon_characters: "Snoopy" (70304), cartoon_characters: "Daffy Duck" (70305), cartoon_characters: "Tweety" (70306), cartoon_characters: "Fred Flintstone" (70307), cartoon_characters: "Minnie Mouse" (70308), cartoon_characters: "Bart Simpson" (70309), cartoon_characters: "Yogi Bear" (70310), cartoon_characters: "Wile E. Coyote" (70311), star_wars_characters: "Luke Skywalker" (70312), star_wars_characters: "Han Solo" (70313), star_wars_characters: "Princess Leia" (70314), star_wars_characters: "Chewbacca" (70315), star_wars_characters: "Obi-Wan Kenobi" (70316), star_wars_characters: "Jabba the Hutt" (70317), star_wars_characters: "Boba Fett" (70318), star_wars_characters: "Kylo Ren" (70319)
+  rating: none
+new issues: none
+
+How the branch was reviewed (Arts & Entertainment, 2026-12-03): all 25 themes read word by word; every word checked for its sense and its fit, and the words a player would name first looked up.
+  - None of the 30 new links existed earlier and was removed (all 326 library versions and 408 batch notices and reviews checked).
+  - Spread (LIBRARY-RULES 3.7): see the list above. At most about 8 additions a theme; themes made short and easy on purpose are left as they are or get easy words only.
+
+Considered and left out:
+  - cartoon words keeps its characters: it mixes them with cartoon terms and shows (the new theme shares 5 words with it)
+  - the other themes of the branch stay as they are
+
+For Simon:
+  1. New themes after cartoon words: cartoon characters (18: Mickey Mouse, Bugs Bunny, SpongeBob, Scooby-Doo, Homer Simpson, Peppa Pig, Popeye, Garfield, Pink Panther, and new entries Donald Duck, Snoopy, Daffy Duck, Tweety, Fred Flintstone, Minnie Mouse, Bart Simpson, Yogi Bear, Wile E. Coyote) and Star Wars characters (12: Darth Vader, Yoda, R2-D2, C-3PO, and new entries Luke Skywalker, Han Solo, Princess Leia, Chewbacca, Obi-Wan Kenobi, Jabba the Hutt, Boba Fett, Kylo Ren). Both are tm and have no firstLevel, as superheroes. Kids' book characters and video game characters are held to level 41 since v523: one field each if these should be too.
+  2. Flagged adult in movie genres: body horror and giallo (gory horror, like slasher, also in scary movie genres), exploitation film, grindhouse and blaxploitation (films sold on sex and violence, blaxploitation held at level 31 already) and war movie (a war word, like Pearl Harbor and Thermopylae).
+  3. Grouped as one answer: movie theater = multiplex (film and TV), game show = quiz show (TV genres).
+
+=== Notice to _WS_ for v590 (send when Simon says) ===
+GAME NOTICE (DRAFT, not sent: only on Simon's word)
+Library v590 (Arts & Entertainment, film and TV branch): 2 new themes (cartoon characters, Star Wars characters), 30 new links, 0 links out, 17 new entries (Donald Duck, Snoopy, Daffy Duck, Tweety, Fred Flintstone, Minnie Mouse, Bart Simpson, Yogi Bear, Wile E. Coyote, Luke Skywalker, Han Solo, Princess Leia, Chewbacca, Obi-Wan Kenobi, Jabba the Hutt, Boba Fett, Kylo Ren).
+Theme rows 3350 -> 3352; gone none; new cartoon_characters, star_wars_characters; theme indexes shift: from index 2206 ("cartoon_characters", was "award_words") to the last index 3351
+Entry rows 61017 -> 61028. Removed: 12568 (row 11852), 12580 (row 11864), 12585 (row 11869), 12586 (row 11870), 12596 (row 11879), 12597 (row 11880).
+Link-index shifts: from row 11843 (action 12559) on, link positions move
+Line breaks: 2 new (sky-walk-er, chew-bac-ca).
+New characters: none.

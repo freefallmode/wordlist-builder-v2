@@ -1,0 +1,77 @@
+Library batch v581 (for Simon's review): Science & Tech, science history branch: new themes branches of math (7) and branches of physics (7); inventions gets computer, internet, car; guillotine, Trinity test, four held-back experiments, wine cask, totalisator flagged adult
+1. inventions
+  linked: computer 7250 [electronic device] in inventions (typicality 1): well known here; it was not linked
+  linked: internet 4558 in inventions (typicality 1): well known here; it was not linked
+  linked: car 23150 [automobile] in inventions (typicality 1): well known here; it was not linked
+2. European inventions
+  guillotine 33828: adult false -> true: an execution device, in punishments (an adult theme) (flag, do not remove; it leaves the game)
+3. Australian inventions
+  wine cask 58237: adult false -> true: alcohol (taken out of the game on request) (flag, do not remove; it leaves the game)
+  totalisator 58242: adult false -> true: a betting machine, like roulette and slot machine (flagged) (flag, do not remove; it leaves the game)
+4. famous experiments
+  Trinity test 42172: adult false -> true: the first atomic bomb test, a war word, like Pearl Harbor and Thermopylae (flagged) (flag, do not remove; it leaves the game)
+  Stanford prison 42153: adult false -> true: a cruel experiment on people (flag, do not remove; it leaves the game)
+  Milgram 62937: adult false -> true: an experiment ordering people to give painful shocks (flag, do not remove; it leaves the game)
+  Little Albert 42166: adult false -> true: an experiment that taught a baby to fear (flag, do not remove; it leaves the game)
+  Harlow's monkeys 42167: adult false -> true: cruel experiments on baby monkeys (flag, do not remove; it leaves the game)
+5. branches of math (new)
+  new theme: branches_of_math "branches of math" under science_fields (after branches_of_biology), pop 3, ident 3: a common quiz theme the library lacks; branches of biology and earth sciences have their own themes, math does not (school subjects and math terms mix the branches with other words)
+  linked: arithmetic 41470 in branches_of_math (typicality 1): a well-known member of the new theme
+  linked: algebra 29415 in branches_of_math (typicality 1): a well-known member of the new theme
+  linked: geometry 34745 in branches_of_math (typicality 1): a well-known member of the new theme
+  linked: calculus 34746 in branches_of_math (typicality 2): a well-known member of the new theme
+  linked: trigonometry 34754 in branches_of_math (typicality 2): a well-known member of the new theme
+  linked: statistics 7477 in branches_of_math (typicality 2): a well-known member of the new theme
+  linked: probability 41452 in branches_of_math (typicality 3): a well-known member of the new theme
+6. branches of physics (new)
+  new theme: branches_of_physics "branches of physics" under science_fields (after branches_of_math), pop 3, ident 3: a common quiz theme the library lacks; physics words mixes the branches with terms like gravity and friction
+  linked: mechanics 40607 in branches_of_physics (typicality 1): a well-known member of the new theme
+  linked: thermodynamics 7445 in branches_of_physics (typicality 2): a well-known member of the new theme
+  linked: optics 40608 in branches_of_physics (typicality 2): a well-known member of the new theme
+  linked: electromagnetism 40609 in branches_of_physics (typicality 2): a well-known member of the new theme
+  linked: relativity 40593 in branches_of_physics (typicality 2): a well-known member of the new theme
+  linked: cosmology 7180 in branches_of_physics (typicality 4): a well-known member of the new theme
+  new entry: acoustics 70302 noun, common, familiarity 3: a common word that was not in the library
+  linked: acoustics 70302 in branches_of_physics (typicality 2): a common word that was not in the library
+Difficulty spread and gap of the themes touched (usable words; band 1-2 easy, 3 middle, 4-5 hard; gap = 4th-easiest band - theme difficulty), before -> after:
+  branches_of_math: new -> "branches of math" pop 3 ident 3: 7 words, easy/middle/hard 5/2/0, theme difficulty 3, 4th-easiest band 2, gap -1.0
+  branches_of_physics: new -> "branches of physics" pop 3 ident 3: 7 words, easy/middle/hard 1/4/2, theme difficulty 3, 4th-easiest band 3, gap 0.0
+  inventions: "inventions" pop 2 ident 2: 71 words, easy/middle/hard 29/24/18, theme difficulty 1.5, 4th-easiest band 1, gap -0.5 -> "inventions" pop 2 ident 2: 74 words, easy/middle/hard 32/24/18, theme difficulty 1.5, 4th-easiest band 1, gap -0.5
+First synonym aliases harder than root familiarity + 1: 30 -> 30: valley 1900 f1 / dale 1901 f3, Big Ben 2314 f1 / Elizabeth Tower 2315 f4, Union Jack 2531 f1 / Union Flag 2532 f3, license plate 2581 f1 / tag 2584 f4, railroad crossing 2879 f2 / grade crossing 2878 f4, garbage truck 3113 f1 / dustcart 3115 f4, notebook 4504 f1 / jotter 4506 f4, dress 4869 f1 / frock 4870 f3, handbag 4957 f1 / pocketbook 4959 f4, peanut 17350 f1 / monkey nut 17369 f3, powdered sugar 18198 f2 / confectioners' sugar 18200 f4, jasmine rice 62895 f1 / Thai jasmine 18688 f3, sub 63368 f1 / hoagie 19023 f4, joust 20904 f2 / tilting 20914 f4, toilet paper 23138 f1 / loo roll 23144 f3, sunrise 25416 f1 / sunup 25424 f3, bricklayer 32956 f2 / bricky 32969 f4, PhD 34934 f2 / DPhil 34952 f5, speed bump 38427 f1 / sleeping policeman 38429 f4, cell membrane 68617 f2 / plasma membrane 40904 f4, fire engine 62692 f1 / fire tender 49032 f3, horn 46600 f1 / hooter 49208 f3, alley 38309 f1 / ginnel 60595 f5, bad breath 68964 f1 / halitosis 62959 f3, egg white 64688 f1 / albumen 63421 f4, whole wheat flour 62548 f2 / wholemeal 64810 f4, vault 33919 f2 / strongroom 66239 f4, checkerboard 38905 f2 / draughtboard 66326 f4, sandpaper 4802 f1 / glass paper 66609 f3, backdrop 12279 f2 / backcloth 66709 f4
+Entries left in no theme (kept in the library, not exported) 0: none
+Entries added 1: acoustics 70302
+Entries deleted 0: none
+library changes 46; entries changed 25; status set to rev 18; themes deleted 0; entries merged 0
+Checks: changed kinds: none
+Checks after (errors and warnings): head-word-mix 42, rating-vs-zipf 166, region-root-equiv 17
+Export contract (game export, Word Safari slim): contract-root-region 1444 -> 1443; after: contract-dup-root 169, contract-root-region 1443
+Committed family export equals the in-memory export of the library before the changes: yes
+Theme rows 3348 -> 3350; gone none; new branches_of_math, branches_of_physics; theme indexes shift: from index 2652 ("branches_of_math", was "earth_sciences") to the last index 3349
+Theme rows whose fields changed (parent compared by id): 1: inventions (index 2636 -> 2636: counts [12,18,25,11,9] -> [15,18,25,11,9])
+Entry rows 61038 -> 61031; first row whose entry changed: 30519 (agent 33829, was guillotine 33828); rows that moved: 30511; added acoustics 70302 (row 61030); removed 33828 (row 30519), 42153 (row 37999), 42166 (row 38011), 42167 (row 38012), 42172 (row 38017), 58237 (row 52622), 58242 (row 52627), 62937 (row 56923)
+root -> alias rows 0: none; alias -> root rows 0: none
+Rows whose flags changed: 0
+Links 102391 -> 102398; rows whose link count changed: 16
+Link-index shifts: from row 4373 (website 4559) on, link positions move
+Rows whose text changed: none
+New characters in the export (list them in the notice: the game font needs them): none
+Root links by theme + shown text + row: gone 10, new 17, rating changed 0
+  gone (other than the deleted themes): words_named_after_people: "guillotine" (33828), french_revolution: "guillotine" (33828), european_inventions: "guillotine" (33828), famous_experiments: "Stanford prison" (42153), famous_experiments: "Little Albert" (42166), famous_experiments: "Harlow's monkeys" (42167), famous_experiments: "Trinity test" (42172), australian_inventions: "wine cask" (58237), australian_inventions: "totalisator" (58242), famous_experiments: "Milgram" (62937)
+  new: inventions: "internet" (4558), branches_of_physics: "cosmology" (7180), inventions: "computer" (7250), branches_of_physics: "thermodynamics" (7445), branches_of_math: "statistics" (7477), inventions: "car" (23150), branches_of_math: "algebra" (29415), branches_of_math: "geometry" (34745), branches_of_math: "calculus" (34746), branches_of_math: "trigonometry" (34754), branches_of_physics: "relativity" (40593), branches_of_physics: "mechanics" (40607), branches_of_physics: "optics" (40608), branches_of_physics: "electromagnetism" (40609), branches_of_math: "probability" (41452), branches_of_math: "arithmetic" (41470), branches_of_physics: "acoustics" (70302)
+  rating: none
+new issues: none
+
+How the branch was reviewed (Science & Tech, 2026-12-03): all 33 themes read word by word; every word checked for its sense and its fit, and the words a player would name first looked up.
+  - None of the 17 new links existed earlier and was removed (all 318 library versions and 392 batch notices and reviews checked).
+  - Spread (LIBRARY-RULES 3.7): see the list above. At most about 8 additions a theme; themes made short and easy on purpose are left as they are or get easy words only.
+
+Considered and left out:
+  - astrophysics and nuclear physics stay out of branches of physics: they would give the name away
+  - the closest themes are school subjects (5 of the 7 math words) and physics words (5 of the 7 physics words): both mix the branches with other words, so the new themes are not twins
+  - gunpowder and crossbow stay in: gunpowder is one of the four great Chinese inventions (a complete set), the crossbow is also archery; dynamite stays in too (mining, accidental inventions)
+  - the other themes of the branch stay as they are
+
+For Simon:
+  1. New themes under science fields, after branches of biology: branches of math (7: arithmetic, algebra, geometry, calculus, statistics, trigonometry, probability) and branches of physics (7: relativity, mechanics, thermodynamics, optics, acoustics, electromagnetism, cosmology). acoustics is a new entry; its split acous-tics was in the library already.
+  2. inventions gets computer, internet and car as first answers.
+  3. Flagged adult: guillotine (European inventions; an execution device, in punishments, an adult theme; it also leaves French Revolution and words named after people), Trinity test (famous experiments; the first atomic bomb test, a war word like Pearl Harbor), Stanford prison, Milgram, Little Albert and Harlow's monkeys (famous experiments; cruel experiments, each held to level 31 already), wine cask (Australian inventions; alcohol, taken out of the game on request) and totalisator (Australian inventions; a betting machine, like roulette and slot machine).
