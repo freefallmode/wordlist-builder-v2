@@ -524,6 +524,7 @@ export const OFFENSIVE_WORDS = [
   "sexy",
   "shaved beaver",
   "shaved pussy",
+  "shag",   // Simon 2026-12-04: "flag offensive: willie wagtail, shag" (v593)
   "sheeny",
   "sheep shagger",
   "shemale",

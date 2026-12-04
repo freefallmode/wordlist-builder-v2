@@ -29,7 +29,6 @@ export const OFFENSIVE_OK = new Set([
   46860,   // mud flaps: harmless phrase, car part (batch 432)
   47882,   // spoke nipple: bicycle part; nipple not anatomical (batch 432)
   48517,   // pegging loop: tent part; pegging means tent peg (batch 432)
-  51191,   // willie wagtail: names an Australian bird (batch 432)
   51582,   // tone knob: harmless phrase, guitar part (batch 432)
   55485,   // beaver hat: names a hat made of beaver fur (batch 432)
   59559,   // arroz negro: Spanish: black rice (brief example) (batch 432)

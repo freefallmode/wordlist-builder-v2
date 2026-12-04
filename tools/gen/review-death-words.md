@@ -1,5 +1,7 @@
 # Death words: what the new rule takes out of the game (2026-12-04)
 
+**Applied in v593 (Simon: "Take recommendations"):** section 1 as a block, and section 2's kinds 3, 8 (requiem, dirge, threnody), 10 (USS Arizona), 12, 13 and 22 (death metal, Death Note) adult; the rest kept; kind 14 (hospice) left as it is; kind 15 (deadly diseases) to I42.
+
 Simon, 2026-12-04: "death topics/words should be adult" (LIBRARY-RULES 4 updated; until then death was firstLevel 31). An adult theme or word never plays, so this list decides what leaves the game.
 
 How it was made: a script picked every theme and root that has firstLevel 31 or a death-like word in its text, gloss or theme name (180 themes, 1,308 entries, from Julia's v592 library). Three Opus reviewers sorted each line: DEATH (adult), ASK (your call, by kind), NO (not about death; religion, politics and alcohol at 31 stay), DONE (already adult). Totals: DEATH 1 theme and 51 entries; ASK 10 themes and about 125 entries in 25 kinds; NO 117 themes and about 1,000 entries; DONE 52 themes and 123 entries. Detail per line: the three part files are summarised here; ids are given.
