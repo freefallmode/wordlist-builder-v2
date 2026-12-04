@@ -8,6 +8,14 @@ Simon: "review the branch". 37 batches, one per branch of the theme tree: Animal
 
 **Already decided:** nuclear words adult (v577): accepted (Simon, 2026-12-04). **Decide later (I42):** wine regions adult (v567), RoboCop and Terminator adult (v583, and Deadpool, v591, goes with them), the franchise themes (v590-v591).
 
+## Simon's answers (2026-12-04)
+
+- **Death:** "death topics/words should be adult" (a new rule; LIBRARY-RULES 4 updated). So Julia's adult flags on cemetery (v574), the memorials, war cemeteries and museums (v569-v570: Arlington, Vietnam Memorial, Cenotaph [Whitehall], Hiroshima Peace Park, Anne Frank House, Imperial War Museum) stay; section 3's A1 and B2 are answered. The rest of the library's death words get the same flag in a separate pass (list for Simon first).
+- **Harmless words:** "those harmless words should be flagged offensive, except rock genres are ok": dope [slang], murder [crows], Kinky Boots and war dance get `offensive` in place of `adult`; the drug-named rock genres (psychedelic rock, acid rock, stoner rock, acid house) keep Julia's adult flag.
+- **Illness** (HIV, herpes, papillomavirus, v578): to-do list (I42).
+- Earlier: nuclear words adult (v577) accepted; wine regions, RoboCop/Terminator (and Deadpool), franchise themes: to-do list (I42).
+- Still open: the other questions and the clear fixes.
+
 ## Summary
 
 Verdict: nothing is broken in the data (checks clean, every batch reruns to 0 changes), and most batches are right. The problems are in the flags and in work left half done.

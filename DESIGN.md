@@ -111,7 +111,7 @@ Tags: `[complete] [adult] [trademark] [lang] [foreign] [off] [pop:3] [ident:2] [
 **Flag meanings** (`FLAG_HELP` in `js/model.js`, used by the editors and the generation prompt so the wording stays identical):
 - **Trademark / copyright:** brands, titles, characters, and so on.
 - **Adult:** drugs, sexual content, violence, and so on.
-- **Sensitive:** religion, politics, death, and so on. The game can keep these out of early or easy levels.
+- **Sensitive:** religion, politics, alcohol, and so on (death was here; adult since 2026-12-04, Simon). The game can keep these out of early or easy levels.
 - **Language-specific:** depends on the library language's spelling, sound or slang, so it will not translate: rhymes, puns, slang, acronyms, anagrams, spoonerisms, wordplay, and so on.
 - **Vulgar** (entries only): crude or offensive wording in this meaning.
 - **Region:** who mainly knows it.
