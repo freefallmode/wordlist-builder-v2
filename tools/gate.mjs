@@ -19,7 +19,7 @@
 //   d. tools/gen/style-case.mjs and tools/gen/propword-exceptions.mjs, without --apply, report 0 changes.
 //   e. The committed data/export/wordlist-game-family.json equals a fresh export (parsed JSON, `generated` ignored).
 //   f. When the library content changed, its version is higher than in the base.
-//   g. Each batch script (tools/gen/batchNNN.mjs) new or changed in the diff makes 0 changes when rerun as a dry run. WARN only, not FAIL:
+//   g. Each batch script (tools/gen/batchNNN.mjs) new or changed in the diff makes 0 changes when rerun as a dry run (at most 3 at once). WARN only, not FAIL:
 //      some replays legitimately flip-flop (batch409).
 //   h. The export contract (tools/export-contract.mjs, GAME-CONTRACT.md) on the fresh export of step c: 0 errors; each warning kind at most its
 //      count in the "contract" section of tools/checks-baseline.json. Contract info (contract-root-region) is reported, not gated.
@@ -142,6 +142,15 @@ try {
   });
   const tail = (s, n = 15) => s.trim().split(/\r?\n/).slice(-n).map(l => '      ' + l.slice(0, 220)).join('\n');
   const node = (...a) => run(process.execPath, a);
+  // Run fn over items at most `limit` at a time, results in item order (T35: a push with 39 batch scripts started them all at once,
+  // each loading the 8 MB library, and CI killed the job with exit 143).
+  const mapLimit = async (items, limit, fn) => {
+    const out = new Array(items.length); let next = 0;
+    const worker = async () => { while (next < items.length) { const i = next++; out[i] = await fn(items[i]); } };
+    await Promise.all(Array.from({ length: Math.min(limit, items.length) }, worker));
+    return out;
+  };
+  const BATCH_JOBS = Math.max(1, Math.min(3, os.cpus().length - 1));   // batch reruns at once (step g)
   const R = []; // { id, name, status: PASS | FAIL | WARN | SKIP, ms, detail }
   const result = (id, name, status, ms, detail = '') => R.push({ id, name, status, ms, detail });
 
@@ -224,11 +233,12 @@ try {
 
   // g. changed batch scripts rerun as a dry run make 0 changes (WARN)
   const batches = relevant.filter(f => BATCH.test(f) && fs.existsSync(path.join(T, f)));
-  const stepG = Promise.all(batches.map(f => node(f))).then(rs => {
+  const sG = Date.now();
+  const stepG = mapLimit(batches, BATCH_JOBS, f => node(f)).then(rs => {
     if (!batches.length) return result('g', 'changed batch scripts rerun to 0 changes', 'SKIP', 0, 'no batch script new or changed');
     const parts = rs.map((r, i) => { const m = [...r.out.matchAll(/(\d+) (?:library )?changes\b/g)].pop(); return { f: path.basename(batches[i]), n: m ? +m[1] : null, r }; });
     const ok = parts.every(p => p.r.code === 0 && p.n === 0);
-    result('g', 'changed batch scripts rerun to 0 changes', ok ? 'PASS' : 'WARN', Math.max(...rs.map(r => r.ms)),
+    result('g', 'changed batch scripts rerun to 0 changes', ok ? 'PASS' : 'WARN', Date.now() - sG,
       parts.map(p => `${p.f}: ${p.r.code ? 'exit ' + p.r.code : (p.n ?? '?') + ' changes'}`).join('; ') + (ok ? '' : '\n' + parts.filter(p => p.r.code || p.n !== 0).map(p => tail(p.r.out, 8)).join('\n') + '\n      A replay that is not idempotent (some flip-flop legitimately, as batch409) does not block; check it is intended.'));
   });
 
