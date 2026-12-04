@@ -14,7 +14,8 @@ Simon: "review the branch". 37 batches, one per branch of the theme tree: Animal
 - **Harmless words:** "those harmless words should be flagged offensive, except rock genres are ok": dope [slang], murder [crows], Kinky Boots and war dance get `offensive` in place of `adult`; the drug-named rock genres (psychedelic rock, acid rock, stoner rock, acid house) keep Julia's adult flag.
 - **Illness** (HIV, herpes, papillomavirus, v578): to-do list (I42).
 - Earlier: nuclear words adult (v577) accepted; wine regions, RoboCop/Terminator (and Deadpool), franchise themes: to-do list (I42).
-- Still open: the other questions and the clear fixes.
+- **The other questions and the clear fixes:** "Take recommendations" (2026-12-04). Applied in v594 (tools/gen/batch594.mjs, items 1-24 as put to Simon): king of the jungle back in big cats; bird sounds lang; predators gets killer whale, puma, mountain lion (grouped), fox, snake; sum out of math operations; ft an abbreviation alias of foot; alt = option, F1 = function key, PCIe slot = expansion slot, the two feed senses merged and grouped with newsfeed; Optimus [Tesla robot] out of the Optimus Prime group; slit drum, taiko, panpipes and quena groups completed; Peter Pan tm; pig, sheep, goat, rabbit in mammals; horse, goat in farm; bird in animal categories; cloaca, mongrel, hammer and sickle offensive in place of adult; bomb disposal dog plays; Gallipoli split into the battle (adult) and the peninsula (peninsulas, Turkish landmarks, Ottoman Empire); suitcase = luggage at the airport; branches of math pop 2, ident 2; psychedelia and psytrance adult; toucan and beetle out. Accepted as they are: the mollusk classes (v559), Lonesome George (v564), and the other "accept" questions.
+- **Still open:** item 25, the question for Julia about "taken out of the game on request" (summary pattern 2).
 
 ## Summary
 
