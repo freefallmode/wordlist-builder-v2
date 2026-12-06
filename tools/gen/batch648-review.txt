@@ -1,0 +1,188 @@
+Library batch v648 (for Simon's review): Home & Everyday, household objects branch: first answers in spoon, cup, bowl and carrying-handle themes, chef's knife new; misfits out of cords and strings, crockery and paper goods; casket [small box] flagged offensive; kiddush cup held to level 31
+1. containers
+  casket 25516: offensive false -> true: a harmless sense of casket, whose coffin sense is adult (a death word): offensive, not adult, as murder [crows] (flagged offensive) (flag, do not remove; it leaves the game)
+  typicality: bag 34004 in containers 3 -> 2: well known: one of the first answers
+  typicality: basket 33998 in containers 3 -> 2: well known: one of the first answers
+2. glass vessels
+  linked: test tube 40393 in glass_vessels (typicality 2): well known here; it was not linked
+  linked: beaker 40416 in glass_vessels (typicality 2): well known here; it was not linked
+  linked: jam jar 25800 in glass_vessels (typicality 2): well known here; it was not linked
+3. things with a carrying handle
+  out of things_with_a_carrying_handle: creel 25513: carried on a shoulder strap, not by a handle (stays in containers, fishing_words, fishing_tackle)
+  out of things_with_a_carrying_handle: pannier 25512: hung on a bike rack or a pack animal, not carried by a handle (stays in containers, bicycle_parts)
+  linked: suitcase 23183 in things_with_a_carrying_handle (typicality 1): well known here; it was not linked
+  linked: briefcase 4995 in things_with_a_carrying_handle (typicality 1): well known here; it was not linked
+  linked: handbag 4957 in things_with_a_carrying_handle (typicality 2): well known here; it was not linked
+  linked: shopping bag 24714 in things_with_a_carrying_handle (typicality 2): well known here; it was not linked
+  linked: watering can 1845 in things_with_a_carrying_handle (typicality 2): well known here; it was not linked
+  linked: paint can 23772 in things_with_a_carrying_handle (typicality 3): well known here; it was not linked
+  linked: cooler 3035 in things_with_a_carrying_handle (typicality 3): well known here; it was not linked
+4. food storage
+  linked: fridge 4716 [refrigerator] in food_storage (typicality 1): well known here; it was not linked
+  linked: freezer 4718 in food_storage (typicality 2): well known here; it was not linked
+  linked: Mason jar 25508 in food_storage (typicality 2): well known here; it was not linked
+  linked: pantry 23128 in food_storage (typicality 3): well known here; it was not linked
+5. cords and strings
+  out of cords_and_strings: braid 14277: the hairstyle, not a cord (stays in hair, hairstyles, starts_with_bra)
+  out of cords_and_strings: rubber band 25544: an elastic loop, not a cord or string (stays in stationery, stretchy_things, things_that_bounce, in_a_pencil_case, in_a_pocket, things_made_of_rubber, junk_drawer)
+  out of cords_and_strings: hair tie 3798: an elastic loop, not a cord or string (stays in personal_care, stretchy_things, grooming_tools, hair_accessories, in_a_handbag)
+  out of cords_and_strings: cable tie 23716: a plastic strap, not a cord or string (stays in fixings)
+  linked: cable 28704 [wire] in cords_and_strings (typicality 2): well known here; it was not linked
+  linked: dental floss 14517 in cords_and_strings (typicality 3): well known here; it was not linked
+6. paper goods
+  out of paper_goods: tablecloth 19942: a table linen, mostly cloth (it stays in kitchen linens) (stays in picnic_basket, table_setting, dining_room, soft_furnishings, restaurant, party_supplies, kitchen_linens)
+  out of paper_goods: placemat 20140: a table linen, mostly cloth (it stays in kitchen linens) (stays in table_setting, dining_room, kitchen_linens)
+  linked: greeting card 57830 in paper_goods (typicality 2): well known here; it was not linked
+7. office and school supplies
+  out of office_and_school_supplies: stationery 25557: the theme's own topic, not one of its things (stays in paper_goods, homophones)
+8. candle words
+  group in candle_words: taper 25585 = dinner candle 25615: the same answer, or a word and its more specific form
+9. emergency supplies
+  linked: lantern 3027 in emergency_supplies (typicality 2): well known here; it was not linked
+10. blackout supplies
+  out of energy_and_light_sources: road flare 25631: a roadside warning signal, not a blackout supply (stays in emergency_supplies)
+  out of energy_and_light_sources: ferro rod 3078: a camping fire starter that gives neither light nor power (stays in campsite, emergency_supplies)
+  linked: lantern 3027 in energy_and_light_sources (typicality 1): well known here; it was not linked
+  linked: headlamp 2572 in energy_and_light_sources (typicality 2): well known here; it was not linked
+  linked: oil lamp 21723 in energy_and_light_sources (typicality 3): well known here; it was not linked
+11. retro household items
+  out of retro_household_items: cathode ray tube 25671: the tube inside a CRT television, which is in (a part, not an item) (stays in retro_tech)
+  out of retro_household_items: party line 25672 [phone]: a shared phone line service, not a household item (stays in phone_words, old_ways_to_communicate, blank_line)
+  linked: cassette 49503 [tape] in retro_household_items (typicality 2): well known here; it was not linked
+12. old office tech
+  linked: overhead projector 34788 in old_office_tech (typicality 2): well known here; it was not linked
+  linked: punch card 23310 in old_office_tech (typicality 3): well known here; it was not linked
+  linked: dot matrix printer 49505 in old_office_tech (typicality 3): well known here; it was not linked
+  group in old_office_tech: answering machine 25651 = message machine 50006: the same answer, or a word and its more specific form
+13. home decor
+  out of home_decor: mantelpiece 23109: a part of the room, not a decoration (stays in living_room, parts_of_a_house, fireplace_words)
+  linked: lamp 34150 [light] in home_decor (typicality 2): well known here; it was not linked
+  linked: candles 16276 in home_decor (typicality 2): well known here; it was not linked
+14. knife types
+  typicality: bread knife 19861 in knife_types 3 -> 2: well known: one of the first answers
+  steak knife 20155: fam 3 -> 2: a well-known word: easier than its rating
+  butter knife 20154: fam 3 -> 2: a well-known word: easier than its rating
+  linked: paring knife 19860 in knife_types (typicality 3, shown "paring"): well known here; it was not linked
+  linked: boning knife 17904 in knife_types (typicality 4, shown "boning"): well known here; it was not linked
+  new entry: chef's knife 70395 noun, common, familiarity 2: a common word that was not in the library
+  linked: chef's knife 70395 in knife_types (typicality 2, shown "chef's"): a common word that was not in the library
+15. spoon types
+  linked: teaspoon 19952 in spoon_types (typicality 1): well known here; it was not linked
+  linked: tablespoon 19950 in spoon_types (typicality 1): well known here; it was not linked
+  linked: wooden spoon 19847 in spoon_types (typicality 1, shown "wooden"): well known here; it was not linked
+  linked: slotted spoon 19856 in spoon_types (typicality 2, shown "slotted"): well known here; it was not linked
+  linked: measuring spoon 19849 in spoon_types (typicality 2, shown "measuring"): well known here; it was not linked
+16. crockery
+  out of crockery: dinnerware 67150: a synonym of crockery, the theme's own word (now in no theme: not exported)
+  out of crockery: stoneware 46010: a material (in pottery words), not a piece of crockery (stays in pottery_words)
+  out of crockery: earthenware 46011: a material (in pottery words), not a piece of crockery (stays in pottery_words)
+  out of crockery: bone china 55825: a material (in pottery words), not a piece of crockery (stays in fragile_things)
+  saucer 20160: fam 3 -> 2: a well-known word: easier than its rating
+17. bowl types
+  typicality: soup bowl 55818 in bowl_types 2 -> 1: well known: one of the first answers
+  linked: salad bowl 55852 in bowl_types (typicality 1, shown "salad"): well known here; it was not linked
+  linked: fruit bowl 55858 in bowl_types (typicality 2, shown "fruit"): well known here; it was not linked
+  linked: dog bowl 50836 in bowl_types (typicality 2, shown "dog"): well known here; it was not linked
+18. drinking vessels
+  kiddush cup 55847: firstLevel null -> [31,31,31]: the cup for the blessing over wine: a religion word plays from level 31 (LIBRARY-RULES 4), as menorah and church candle (LIBRARY-RULES 4)
+  out of drinking_vessels: jam jar 25800: a food jar, not a drinking vessel (it moves to glass vessels) (stays in things_with_lids, cockney_rhyming_slang, things_made_of_glass, glass_vessels)
+19. drinking glass types
+  linked: champagne flute 20163 in drinking_glass_types (typicality 2): well known here; it was not linked
+  linked: goblet 55832 [wine glass] in drinking_glass_types (typicality 3): well known here; it was not linked
+  linked: tumbler 55831 [glass] in drinking_glass_types (typicality 3): well known here; it was not linked
+  group in drinking_glass_types: water glass 20142 = tumbler 55831: the same answer, or a word and its more specific form
+20. cup types
+  typicality: paper cup 25552 in cup_types 3 -> 1: well known: one of the first answers
+  typicality: sippy cup 15828 in cup_types 4 -> 2: well known: one of the first answers
+  linked: teacup 20144 [cup] in cup_types (typicality 1): well known here; it was not linked
+  linked: coffee cup 25789 in cup_types (typicality 1, shown "coffee"): well known here; it was not linked
+  linked: measuring cup 19848 in cup_types (typicality 2, shown "measuring"): well known here; it was not linked
+  linked: egg cup 55820 in cup_types (typicality 2, shown "egg"): well known here; it was not linked
+  linked: espresso cup 55824 in cup_types (typicality 3, shown "espresso"): well known here; it was not linked
+21. serving dishes
+  group in serving_dishes: serving plate 55855 = platter 55823: the same answer, or a word and its more specific form
+22. things you brush
+  linked: cat 1440 [pet] in things_you_brush (typicality 2): well known here; it was not linked
+  linked: beard 14290 in things_you_brush (typicality 3): well known here; it was not linked
+23. things you open
+  linked: drawer 25765 in things_you_open (typicality 1): well known here; it was not linked
+  linked: envelope 12745 [mail] in things_you_open (typicality 2): well known here; it was not linked
+  linked: gate 1842 [garden] in things_you_open (typicality 2): well known here; it was not linked
+  linked: mouth 3184 [body part] in things_you_open (typicality 2): well known here; it was not linked
+  linked: fridge 4716 [refrigerator] in things_you_open (typicality 2): well known here; it was not linked
+  linked: package 35158 in things_you_open (typicality 2): well known here; it was not linked
+  linked: cupboard 4679 in things_you_open (typicality 2): well known here; it was not linked
+  linked: suitcase 23183 in things_you_open (typicality 3): well known here; it was not linked
+24. things you pour
+  out of things_you_pour: rain 1965 [weather]: figurative: rain pours by itself, nobody pours rain (stays in weather, homophones, kinds_of_precipitation, candle_scents, things_that_drip, weather_conditions, wet_things, water_sources)
+  linked: cream 517 [dairy] in things_you_pour (typicality 2): well known here; it was not linked
+  linked: syrup 29419 [food] in things_you_pour (typicality 2): well known here; it was not linked
+  linked: olive oil 733 in things_you_pour (typicality 2): well known here; it was not linked
+  linked: soda 867 [fizzy drink] in things_you_pour (typicality 2): well known here; it was not linked
+  linked: concrete 7396 [building material] in things_you_pour (typicality 3): well known here; it was not linked
+Difficulty spread and gap of the themes touched (usable words; band 1-2 easy, 3 middle, 4-5 hard; gap = 4th-easiest band - theme difficulty), before -> after:
+  bowl_types: "bowl types" pop 3 ident 3: 7 words, easy/middle/hard 2/3/2, theme difficulty 3, 4th-easiest band 3, gap 0.0 -> "bowl types" pop 3 ident 3: 10 words, easy/middle/hard 5/3/2, theme difficulty 3, 4th-easiest band 2, gap -1.0
+  candle_words: "candle words" pop 3 ident 3: 36 words, easy/middle/hard 7/10/19, theme difficulty 3, 4th-easiest band 2, gap -1.0 -> "candle words" pop 3 ident 3: 36 words, easy/middle/hard 7/10/19, theme difficulty 3, 4th-easiest band 2, gap -1.0
+  containers: "containers" pop 2 ident 2: 57 words, easy/middle/hard 12/15/30, theme difficulty 1.5, 4th-easiest band 1, gap -0.5 -> "containers" pop 2 ident 2: 56 words, easy/middle/hard 14/13/29, theme difficulty 1.5, 4th-easiest band 1, gap -0.5
+  cords_and_strings: "cords and strings" pop 3 ident 3: 47 words, easy/middle/hard 7/14/26, theme difficulty 3, 4th-easiest band 2, gap -1.0 -> "cords and strings" pop 3 ident 3: 45 words, easy/middle/hard 8/14/23, theme difficulty 3, 4th-easiest band 2, gap -1.0
+  crockery: "crockery" pop 2 ident 2: 34 words, easy/middle/hard 10/13/11, theme difficulty 1.5, 4th-easiest band 1, gap -0.5 -> "crockery" pop 2 ident 2: 30 words, easy/middle/hard 11/12/7, theme difficulty 1.5, 4th-easiest band 1, gap -0.5
+  cup_types: "cup types" pop 4 ident 5: 5 words, easy/middle/hard 0/1/4, theme difficulty 5, 4th-easiest band 5, gap 0.0 -> "cup types" pop 4 ident 5: 10 words, easy/middle/hard 6/1/3, theme difficulty 5, 4th-easiest band 2, gap -3.0
+  drinking_glass_types: "drinking glass types" pop 3 ident 3: 8 words, easy/middle/hard 4/2/2, theme difficulty 3, 4th-easiest band 2, gap -1.0 -> "drinking glass types" pop 3 ident 3: 11 words, easy/middle/hard 4/5/2, theme difficulty 3, 4th-easiest band 2, gap -1.0
+  drinking_vessels: "drinking vessels" pop 2 ident 2: 34 words, easy/middle/hard 9/11/14, theme difficulty 1.5, 4th-easiest band 2, gap 0.5 -> "drinking vessels" pop 2 ident 2: 33 words, easy/middle/hard 9/11/13, theme difficulty 1.5, 4th-easiest band 2, gap 0.5
+  emergency_supplies: "emergency supplies" pop 2 ident 2: 47 words, easy/middle/hard 13/15/19, theme difficulty 1.5, 4th-easiest band 1, gap -0.5 -> "emergency supplies" pop 2 ident 2: 48 words, easy/middle/hard 14/15/19, theme difficulty 1.5, 4th-easiest band 1, gap -0.5
+  energy_and_light_sources: "blackout supplies" pop 2 ident 3: 10 words, easy/middle/hard 4/3/3, theme difficulty 2.5, 4th-easiest band 2, gap -0.5 -> "blackout supplies" pop 2 ident 3: 11 words, easy/middle/hard 5/5/1, theme difficulty 2.5, 4th-easiest band 2, gap -0.5
+  food_storage: "food storage" pop 2 ident 2: 16 words, easy/middle/hard 9/6/1, theme difficulty 1.5, 4th-easiest band 2, gap 0.5 -> "food storage" pop 2 ident 2: 20 words, easy/middle/hard 12/7/1, theme difficulty 1.5, 4th-easiest band 2, gap 0.5
+  glass_vessels: "glass vessels" pop 3 ident 3: 12 words, easy/middle/hard 2/3/7, theme difficulty 3, 4th-easiest band 3, gap 0.0 -> "glass vessels" pop 3 ident 3: 15 words, easy/middle/hard 5/3/7, theme difficulty 3, 4th-easiest band 2, gap -1.0
+  home_decor: "home decor" pop 2 ident 3: 48 words, easy/middle/hard 10/23/15, theme difficulty 2.5, 4th-easiest band 2, gap -0.5 -> "home decor" pop 2 ident 3: 49 words, easy/middle/hard 12/22/15, theme difficulty 2.5, 4th-easiest band 2, gap -0.5
+  knife_types: "knife types" pop 3 ident 3: 7 words, easy/middle/hard 0/4/3, theme difficulty 3, 4th-easiest band 3, gap 0.0 -> "knife types" pop 3 ident 3: 10 words, easy/middle/hard 2/4/4, theme difficulty 3, 4th-easiest band 3, gap 0.0
+  office_and_school_supplies: "office and school supplies" pop 2 ident 3: 13 words, easy/middle/hard 4/5/4, theme difficulty 2.5, 4th-easiest band 2, gap -0.5 -> "office and school supplies" pop 2 ident 3: 12 words, easy/middle/hard 4/4/4, theme difficulty 2.5, 4th-easiest band 2, gap -0.5
+  old_office_tech: "old office tech" pop 3 ident 2: 9 words, easy/middle/hard 3/3/3, theme difficulty 2, 4th-easiest band 3, gap 1.0 -> "old office tech" pop 3 ident 2: 12 words, easy/middle/hard 3/6/3, theme difficulty 2, 4th-easiest band 3, gap 1.0
+  paper_goods: "paper goods" pop 3 ident 3: 48 words, easy/middle/hard 13/12/23, theme difficulty 3, 4th-easiest band 1, gap -2.0 -> "paper goods" pop 3 ident 3: 47 words, easy/middle/hard 14/12/21, theme difficulty 3, 4th-easiest band 1, gap -2.0
+  retro_household_items: "retro household items" pop 3 ident 3: 52 words, easy/middle/hard 11/12/29, theme difficulty 3, 4th-easiest band 2, gap -1.0 -> "retro household items" pop 3 ident 3: 51 words, easy/middle/hard 12/12/27, theme difficulty 3, 4th-easiest band 2, gap -1.0
+  serving_dishes: "serving dishes" pop 3 ident 3: 31 words, easy/middle/hard 6/11/14, theme difficulty 3, 4th-easiest band 2, gap -1.0 -> "serving dishes" pop 3 ident 3: 31 words, easy/middle/hard 6/11/14, theme difficulty 3, 4th-easiest band 2, gap -1.0
+  spoon_types: "spoon types" pop 3 ident 3: 6 words, easy/middle/hard 1/2/3, theme difficulty 3, 4th-easiest band 4, gap 1.0 -> "spoon types" pop 3 ident 3: 11 words, easy/middle/hard 6/2/3, theme difficulty 3, 4th-easiest band 2, gap -1.0
+  things_with_a_carrying_handle: "things with a carrying handle" pop 3 ident 3: 10 words, easy/middle/hard 2/3/5, theme difficulty 3, 4th-easiest band 3, gap 0.0 -> "things with a carrying handle" pop 3 ident 3: 15 words, easy/middle/hard 7/5/3, theme difficulty 3, 4th-easiest band 2, gap -1.0
+  things_you_brush: "things you brush" pop 1 ident 3: 9 words, easy/middle/hard 3/6/0, theme difficulty 2, 4th-easiest band 3, gap 1.0 -> "things you brush" pop 1 ident 3: 11 words, easy/middle/hard 4/7/0, theme difficulty 2, 4th-easiest band 2, gap 0.0
+  things_you_open: "things you open" pop 1 ident 3: 12 words, easy/middle/hard 11/1/0, theme difficulty 2, 4th-easiest band 1, gap -1.0 -> "things you open" pop 1 ident 3: 20 words, easy/middle/hard 18/2/0, theme difficulty 2, 4th-easiest band 1, gap -1.0
+  things_you_pour: "things you pour" pop 1 ident 3: 11 words, easy/middle/hard 9/2/0, theme difficulty 2, 4th-easiest band 1, gap -1.0 -> "things you pour" pop 1 ident 3: 15 words, easy/middle/hard 13/2/0, theme difficulty 2, 4th-easiest band 1, gap -1.0
+First synonym aliases harder than root familiarity + 1: 30 -> 30: valley 1900 f1 / dale 1901 f3, Big Ben 2314 f1 / Elizabeth Tower 2315 f4, Union Jack 2531 f1 / Union Flag 2532 f3, license plate 2581 f1 / tag 2584 f4, railroad crossing 2879 f2 / grade crossing 2878 f4, garbage truck 3113 f1 / dustcart 3115 f4, notebook 4504 f1 / jotter 4506 f4, dress 4869 f1 / frock 4870 f3, handbag 4957 f1 / pocketbook 4959 f4, peanut 17350 f1 / monkey nut 17369 f3, powdered sugar 18198 f2 / confectioners' sugar 18200 f4, jasmine rice 62895 f1 / Thai jasmine 18688 f3, sub 63368 f1 / hoagie 19023 f4, joust 20904 f2 / tilting 20914 f4, toilet paper 23138 f1 / loo roll 23144 f3, sunrise 25416 f1 / sunup 25424 f3, bricklayer 32956 f2 / bricky 32969 f4, PhD 34934 f2 / DPhil 34952 f5, speed bump 38427 f1 / sleeping policeman 38429 f4, cell membrane 68617 f2 / plasma membrane 40904 f4, fire engine 62692 f1 / fire tender 49032 f3, horn 46600 f1 / hooter 49208 f3, alley 38309 f1 / ginnel 60595 f5, bad breath 68964 f1 / halitosis 62959 f3, egg white 64688 f1 / albumen 63421 f4, whole wheat flour 62548 f2 / wholemeal 64810 f4, vault 33919 f2 / strongroom 66239 f4, checkerboard 38905 f2 / draughtboard 66326 f4, sandpaper 4802 f1 / glass paper 66609 f3, backdrop 12279 f2 / backcloth 66709 f4
+Entries left in no theme (kept in the library, not exported) 1: dinnerware 67150
+Entries added 1: chef's knife 70395
+Entries deleted 0: none
+library changes 138; entries changed 88; status set to rev 41; themes deleted 0; entries merged 0
+Checks: changed kinds: info:offensive-unlisted 153 -> 154, info:orphan 86 -> 87, info:overlap 4825 -> 4830
+Checks after (errors and warnings): head-word-mix 42, rating-vs-zipf 166, region-root-equiv 17
+Export contract (game export, Word Safari slim): no change; after: contract-dup-root 168, contract-root-region 1431
+Committed family export equals the in-memory export of the library before the changes: yes
+Theme rows 3353 -> 3353; gone none; new none; theme indexes shift: none
+Theme rows whose fields changed (parent compared by id): 23: containers (index 1744 -> 1744: counts [5,7,15,16,15] -> [5,9,13,16,15]); glass_vessels (index 1746 -> 1746: counts [2,0,3,2,5] -> [2,3,3,2,5], range [3,5] -> [2,5]); things_with_a_carrying_handle (index 1747 -> 1747: counts [0,2,3,3,3] -> [1,6,5,5,1], range [3,4] -> [2,3]); food_storage (index 1748 -> 1748: counts [2,7,7,2,0] -> [3,9,8,2,0]); cords_and_strings (index 1749 -> 1749: counts [3,4,14,17,9] -> [3,5,15,15,8]); paper_goods (index 1750 -> 1750: counts [4,10,14,17,8] -> [4,11,14,16,7]); office_and_school_supplies (index 1752 -> 1752: counts [1,3,6,4,1] -> [1,3,5,4,1]); emergency_supplies (index 1754 -> 1754: counts [5,8,15,17,3] -> [5,9,15,17,3]); energy_and_light_sources (index 1755 -> 1755: counts [1,3,3,2,1] -> [2,5,5,1,0]); retro_household_items (index 1756 -> 1756: counts [1,10,14,20,11] -> [1,11,14,19,10]); old_office_tech (index 1758 -> 1758: counts [0,3,3,1,2] -> [0,3,6,1,2]); home_decor (index 1759 -> 1759: counts [2,8,23,10,6] -> [2,10,22,10,6]); knife_types (index 1762 -> 1762: counts [0,0,4,2,1] -> [0,2,4,3,1], range [3,3] -> [3,4]); spoon_types (index 1763 -> 1763: counts [0,1,2,1,2] -> [3,3,4,1,2], range [4,3] -> [2,3]); crockery (index 1764 -> 1764: counts [5,6,13,10,1] -> [5,7,12,6,1]); bowl_types (index 1765 -> 1765: counts [0,2,3,2,0] -> [2,3,3,2,0], range [3,3] -> [2,3]); drinking_vessels (index 1766 -> 1766: counts [2,7,11,9,5] -> [2,7,11,8,5]); drinking_glass_types (index 1767 -> 1767: counts [0,4,2,2,0] -> [0,4,5,2,0]); cup_types (index 1768 -> 1768: counts [0,0,1,1,3] -> [2,4,1,0,3], range [5,4] -> [2,3]); things_you_brush (index 1771 -> 1771: counts [2,1,6,0,0] -> [2,2,7,0,0], range [3,3] -> [2,3]); things_you_open (index 1772 -> 1772: counts [8,3,1,0,0] -> [9,9,2,0,0]); things_you_pour (index 1773 -> 1773: counts [6,3,2,0,0] -> [6,7,2,0,0]); things_that_cut (index 3326 -> 3326: counts [5,11,17,6,4] -> [5,12,16,6,4])
+Entry rows 60767 -> 60765; first row whose entry changed: 23234 (coffer 25517, was casket 25516); rows that moved: 37530; added chef's knife 70395 (row 60764); removed 25516 (row 23234), 55826 (row 50007), 67150 (row 58280)
+root -> alias rows 0: none; alias -> root rows 0: none
+Rows whose flags changed: 0
+Links 102619 -> 102658; rows whose link count changed: 74
+Link-index shifts: from row 507 (egg 518) on, link positions move
+Rows whose text changed: none
+New characters in the export (list them in the notice: the game font needs them): none
+Root links by theme + shown text + row: gone 22, new 61, rating changed 17
+  gone (other than the deleted themes): things_you_pour: "rain" (1965), energy_and_light_sources: "ferro rod" (3078), cords_and_strings: "hair tie" (3798), cords_and_strings: "braid" (14277), paper_goods: "tablecloth" (19942), paper_goods: "placemat" (20140), home_decor: "mantelpiece" (23109), cords_and_strings: "cable tie" (23716), things_with_a_carrying_handle: "pannier" (25512), things_with_a_carrying_handle: "creel" (25513), containers: "casket" (25516), things_with_lids: "casket" (25516), cords_and_strings: "rubber band" (25544), office_and_school_supplies: "stationery" (25557), energy_and_light_sources: "road flare" (25631), retro_household_items: "cathode ray tube" (25671), retro_household_items: "party line" (25672), drinking_vessels: "jam jar" (25800), crockery: "stoneware" (46010), crockery: "earthenware" (46011), crockery: "bone china" (55825), crockery: "dinnerware" (67150)
+  new: things_you_pour: "cream" (517), things_you_pour: "olive oil" (733), things_you_pour: "soda" (867), things_you_brush: "cat" (1440), things_you_open: "gate" (1842), things_with_a_carrying_handle: "watering can" (1845), energy_and_light_sources: "headlamp" (2572), emergency_supplies: "lantern" (3027), energy_and_light_sources: "lantern" (3027), things_with_a_carrying_handle: "cooler" (3035), things_you_open: "mouth" (3184), things_you_open: "cupboard" (4679), food_storage: "fridge" (4716), things_you_open: "fridge" (4716), food_storage: "freezer" (4718), things_with_a_carrying_handle: "handbag" (4957), things_with_a_carrying_handle: "briefcase" (4995), things_you_pour: "concrete" (7396), things_you_open: "envelope" (12745), things_you_brush: "beard" (14290), cords_and_strings: "dental floss" (14517), home_decor: "candles" (16276), knife_types: "boning" (17904), spoon_types: "wooden" (19847), cup_types: "measuring" (19848), spoon_types: "measuring" (19849), spoon_types: "slotted" (19856), knife_types: "paring" (19860), spoon_types: "tablespoon" (19950), spoon_types: "teaspoon" (19952), cup_types: "teacup" (20144), drinking_glass_types: "champagne flute" (20163), energy_and_light_sources: "oil lamp" (21723), food_storage: "pantry" (23128), things_with_a_carrying_handle: "suitcase" (23183), things_you_open: "suitcase" (23183), old_office_tech: "punch card" (23310), things_with_a_carrying_handle: "paint can" (23772), things_with_a_carrying_handle: "shopping bag" (24714), food_storage: "Mason jar" (25508), things_you_open: "drawer" (25765), cup_types: "coffee" (25789), glass_vessels: "jam jar" (25800), cords_and_strings: "cable" (28704), things_you_pour: "syrup" (29419), home_decor: "lamp" (34150), old_office_tech: "overhead projector" (34788), things_you_open: "package" (35158), glass_vessels: "test tube" (40393), glass_vessels: "beaker" (40416), retro_household_items: "cassette" (49503), old_office_tech: "dot matrix printer" (49505), bowl_types: "dog" (50836), cup_types: "egg" (55820), cup_types: "espresso" (55824), drinking_glass_types: "tumbler" (55831), drinking_glass_types: "goblet" (55832), bowl_types: "salad" (55852), bowl_types: "fruit" (55858), paper_goods: "greeting card" (57830), knife_types: "chef's" (70395)
+  rating: cup_types: "sippy" (15828) 3.4/4 -> 2/2, knife_types: "bread" (19861) 2.7/3 -> 2/2, table_setting: "butter knife" (20154) 3/3 -> 2.7/3, cutlery: "butter knife" (20154) 3/3 -> 2.7/3, knife_types: "butter" (20154) 3/3 -> 2.7/3, table_setting: "steak knife" (20155) 3/3 -> 2.7/3, things_that_cut: "steak knife" (20155) 2.7/2 -> 2/2, cutlery: "steak knife" (20155) 3/3 -> 2.7/3, knife_types: "steak" (20155) 3/3 -> 2.7/3, table_setting: "saucer" (20160) 3.7/4 -> 3.4/4, cafe: "saucer" (20160) 3/3 -> 2.7/3, crockery: "saucer" (20160) 2.7/2 -> 2/2, round_things: "saucer" (20160) 3/3 -> 2.7/3, cup_types: "paper" (25552) 2.4/3 -> 1/1, containers: "basket" (33998) 2.4/3 -> 1.7/2, containers: "bag" (34004) 2.4/3 -> 1.7/2, bowl_types: "soup" (55818) 1.7/2 -> 1/1
+new issues: none
+
+How the branch was reviewed (Home & Everyday, 2026-12-06): all 29 themes read word by word; every word checked for its sense and its fit, and the words a player would name first looked up.
+  - None of the 61 new links existed earlier and was removed (all 378 library versions and 512 batch notices and reviews checked).
+  - Spread (LIBRARY-RULES 3.7): see the list above. At most about 8 additions a theme; themes made short and easy on purpose are left as they are or get easy words only.
+
+Considered and left out:
+  - urn stays in containers: the death-word review kept it (section 3)
+  - brewery containers is not held: barrels, casks and kegs are containers, not drinks
+  - the other themes of the branch stay as they are
+
+For Simon:
+  1. Left in no theme (kept in the library, not exported) 1: dinnerware 67150
+  2. Flagged offensive: casket (containers, also leaves things with lids). Harmless senses that contain a word some players object to are flagged offensive, not adult, as murder [crows] and war dance (Simon, 2026-12-04).
+  3. Held to level 31 (entry firstLevel [31, 31, 31]): kiddush cup (played early in drinking vessels and cup types). A religion word plays from level 31 (LIBRARY-RULES 4), as menorah and church candle in the same branch.
+  4. Out of the theme, as misfits: things with a carrying handle: creel (carried on a shoulder strap, not by a handle). things with a carrying handle: pannier (hung on a bike rack or a pack animal, not carried by a handle). cords and strings: braid (the hairstyle, not a cord). cords and strings: rubber band and hair tie (an elastic loop, not a cord or string). cords and strings: cable tie (a plastic strap, not a cord or string). paper goods: tablecloth and placemat (a table linen, mostly cloth (it stays in kitchen linens)). office and school supplies: stationery (the theme's own topic, not one of its things). blackout supplies: road flare (a roadside warning signal, not a blackout supply). blackout supplies: ferro rod (a camping fire starter that gives neither light nor power). retro household items: cathode ray tube (the tube inside a CRT television, which is in (a part, not an item)). retro household items: party line (a shared phone line service, not a household item). home decor: mantelpiece (a part of the room, not a decoration). crockery: dinnerware (a synonym of crockery, the theme's own word). crockery: stoneware, earthenware and bone china (a material (in pottery words), not a piece of crockery). drinking vessels: jam jar (a food jar, not a drinking vessel (it moves to glass vessels)). things you pour: rain (figurative: rain pours by itself, nobody pours rain).
+  5. Linked as well-known members (new entries marked *): glass vessels: test tube, beaker and jam jar. things with a carrying handle: suitcase, briefcase, handbag, shopping bag, watering can, paint can and cooler. food storage: fridge, freezer, Mason jar and pantry. cords and strings: cable and dental floss. paper goods: greeting card. emergency supplies: lantern. blackout supplies: lantern, headlamp and oil lamp. retro household items: cassette. old office tech: overhead projector, punch card and dot matrix printer. home decor: lamp and candles. knife types: chef's knife* (shown as chef's), paring knife (shown as paring) and boning knife (shown as boning). spoon types: teaspoon, tablespoon, wooden spoon (shown as wooden), slotted spoon (shown as slotted) and measuring spoon (shown as measuring). bowl types: salad bowl (shown as salad), fruit bowl (shown as fruit) and dog bowl (shown as dog). drinking glass types: champagne flute, goblet and tumbler. cup types: teacup, coffee cup (shown as coffee), measuring cup (shown as measuring), egg cup (shown as egg) and espresso cup (shown as espresso). things you brush: cat and beard. things you open: drawer, envelope, gate, mouth, fridge, package, cupboard and suitcase. things you pour: cream, syrup, olive oil, soda and concrete.
+  6. Grouped as one answer: taper = dinner candle (candle words), answering machine = message machine (old office tech), water glass = tumbler (drinking glass types) and serving plate = platter (serving dishes).
+  7. Rated easier, as first answers: bag 3 -> 2 (containers), basket 3 -> 2 (containers), bread knife 3 -> 2 (knife types), steak knife fam 3 -> 2, butter knife fam 3 -> 2, saucer fam 3 -> 2, soup bowl 2 -> 1 (bowl types), paper cup 3 -> 1 (cup types) and sippy cup 4 -> 2 (cup types).
