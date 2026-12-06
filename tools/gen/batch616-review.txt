@@ -1,0 +1,93 @@
+Library batch v616 (for Simon's review): Language & Wordplay, hidden words branch: words that are the thing itself out, well-known hosts linked, cyanide, mangonel, taxidermy, ashtray flagged adult
+1. hidden birds
+  out of hidden_birds: Scoot 59098 [airline]: this entry is an airline (fam4): scooter hides the same COOT (stays in asian_airlines, low_cost_airlines)
+  linked: scooter 5954 in hidden_birds (typicality 2): well known here; it was not linked
+  linked: mohawk 14283 [haircut] in hidden_birds (typicality 2): well known here; it was not linked
+  linked: knowledge 56047 in hidden_birds (typicality 2): well known here; it was not linked
+  linked: swanky 67068 in hidden_birds (typicality 3): well known here; it was not linked
+2. hidden insects
+  out of hidden_insects: beetle 1350 [insect]: the word is itself an insect, not a word with one hidden inside (stays in insects_and_bugs, beetles, pollinators, forest_floor, black_things, things_with_shells, dark_creatures, things_that_buzz, in_a_compost_bin)
+  out of hidden_insects: termite 1376: the word is itself an insect, not a word with one hidden inside (stays in insects_and_bugs, ants_and_termites, savanna_animals, city_animals, burrowing_animals, household_pests)
+  linked: elephant 979 [animal] in hidden_insects (typicality 1): well known here; it was not linked
+  linked: blouse 4881 in hidden_insects (typicality 2): well known here; it was not linked
+3. hidden body parts
+  out of hidden_body_parts: heart 3238 [organ]: the word is itself a body part (stays in inside_the_body, organs, blood_words, anagrams_of_each_other, things_you_break)
+  linked: Earth 21 [planet] in hidden_body_parts (typicality 2): well known here; it was not linked
+  linked: chestnut 20261 [nut] in hidden_body_parts (typicality 2): well known here; it was not linked
+  linked: warm 31463 [not hot] in hidden_body_parts (typicality 2): well known here; it was not linked
+  linked: handle 28555 [grip] in hidden_body_parts (typicality 2): well known here; it was not linked
+4. hidden colors
+  cyanide 28651: adult false -> true: a deadly poison, a death word: death words are adult, as autopsy, coffin and funeral (flagged) (flag, do not remove; it leaves the game)
+  linked: bread 552 [food] in hidden_colors (typicality 1): well known here; it was not linked
+  linked: aquarium 10169 in hidden_colors (typicality 2): well known here; it was not linked
+5. hidden numbers
+  linked: bone 3243 in hidden_numbers (typicality 1): well known here; it was not linked
+  linked: someone 26436 [pronoun] in hidden_numbers (typicality 1): well known here; it was not linked
+6. hidden fruits
+  mangonel 20804: adult false -> true: a siege catapult, a weapon, the real thing: historic weapons is an adult theme and bayonet is flagged (flag, do not remove; it leaves the game)
+  out of hidden_fruits: pineapple 96: the word is itself a fruit (it stays in hidden trees, where PINE is hidden) (stays in fruits, tropical_fruits, pizza_toppings, burger_toppings, foods_you_peel, canned_foods, hidden_trees, prickly_things, yellow_things, things_with_eyes, pacific_islands_food, soda_flavors, yellow_fruits, rough_things, thorny_plants, crops)
+  linked: spearmint 18697 [herb] in hidden_fruits (typicality 2): well known here; it was not linked
+7. hidden names
+  linked: jacket 4871 [coat] in hidden_names (typicality 1): well known here; it was not linked
+  linked: lizard 1137 [reptile] in hidden_names (typicality 2): well known here; it was not linked
+  linked: willow 1633 [tree] in hidden_names (typicality 2): well known here; it was not linked
+  linked: billion 41530 in hidden_names (typicality 2): well known here; it was not linked
+8. hidden vehicles
+  taxidermy 28710: adult false -> true: stuffing dead animals: hunting words is an adult theme (flag, do not remove; it leaves the game)
+  out of hidden_vehicles: omnibus 49180 [horse-drawn]: the word is itself a vehicle: omnibus [book] hides the same BUS (stays in horse_drawn_vehicles, bus_types)
+  linked: omnibus 13551 [book] in hidden_vehicles (typicality 3): well known here; it was not linked
+  linked: carpet 23501 [floor covering] in hidden_vehicles (typicality 1): well known here; it was not linked
+9. hidden trees
+  ashtray 15440: adult false -> true: a tobacco word: smoking words is an adult theme and smoking [habit] is flagged (flag, do not remove; it leaves the game)
+  out of hidden_trees: ash 39899 [residue]: the word ash itself, not a longer word with a tree inside (stays in fire_words, fireplace_words, gray_things)
+  out of hidden_trees: cashew tree 30000: the word is itself a tree: cashew [nut] hides the same ASH (stays in south_american_trees, nut_trees, tropical_trees)
+  linked: cashew 17351 in hidden_trees (typicality 2): well known here; it was not linked
+  linked: cash 23285 in hidden_trees (typicality 1): well known here; it was not linked
+  new entry: fashion 70337 noun, common, familiarity 1: a common word that was not in the library
+  linked: fashion 70337 in hidden_trees (typicality 2): a common word that was not in the library
+Difficulty spread and gap of the themes touched (usable words; band 1-2 easy, 3 middle, 4-5 hard; gap = 4th-easiest band - theme difficulty), before -> after:
+  hidden_birds: "hidden birds" pop 4 ident 4: 27 words, easy/middle/hard 4/3/20, theme difficulty 4.5, 4th-easiest band 2, gap -2.5 -> "hidden birds" pop 4 ident 4: 30 words, easy/middle/hard 7/4/19, theme difficulty 4.5, 4th-easiest band 2, gap -2.5
+  hidden_body_parts: "hidden body parts" pop 4 ident 4: 30 words, easy/middle/hard 7/9/14, theme difficulty 4.5, 4th-easiest band 2, gap -2.5 -> "hidden body parts" pop 4 ident 4: 33 words, easy/middle/hard 11/9/13, theme difficulty 4.5, 4th-easiest band 2, gap -2.5
+  hidden_colors: "hidden colors" pop 4 ident 4: 39 words, easy/middle/hard 10/9/20, theme difficulty 4.5, 4th-easiest band 1, gap -3.5 -> "hidden colors" pop 4 ident 4: 40 words, easy/middle/hard 12/9/19, theme difficulty 4.5, 4th-easiest band 1, gap -3.5
+  hidden_fruits: "hidden fruits" pop 4 ident 4: 21 words, easy/middle/hard 6/5/10, theme difficulty 4.5, 4th-easiest band 2, gap -2.5 -> "hidden fruits" pop 4 ident 4: 20 words, easy/middle/hard 6/5/9, theme difficulty 4.5, 4th-easiest band 2, gap -2.5
+  hidden_insects: "hidden insects" pop 4 ident 4: 20 words, easy/middle/hard 5/7/8, theme difficulty 4.5, 4th-easiest band 2, gap -2.5 -> "hidden insects" pop 4 ident 4: 20 words, easy/middle/hard 6/6/8, theme difficulty 4.5, 4th-easiest band 1, gap -3.5
+  hidden_names: "hidden names" pop 4 ident 4: 47 words, easy/middle/hard 7/6/34, theme difficulty 4.5, 4th-easiest band 1, gap -3.5 -> "hidden names" pop 4 ident 4: 51 words, easy/middle/hard 11/6/34, theme difficulty 4.5, 4th-easiest band 1, gap -3.5
+  hidden_numbers: "hidden numbers" pop 3 ident 4: 30 words, easy/middle/hard 7/9/14, theme difficulty 4, 4th-easiest band 1, gap -3.0 -> "hidden numbers" pop 3 ident 4: 32 words, easy/middle/hard 9/9/14, theme difficulty 4, 4th-easiest band 1, gap -3.0
+  hidden_trees: "hidden trees" pop 4 ident 4: 28 words, easy/middle/hard 6/4/18, theme difficulty 4.5, 4th-easiest band 2, gap -2.5 -> "hidden trees" pop 4 ident 4: 28 words, easy/middle/hard 7/4/17, theme difficulty 4.5, 4th-easiest band 2, gap -2.5
+  hidden_vehicles: "hidden vehicles" pop 4 ident 4: 21 words, easy/middle/hard 4/2/15, theme difficulty 4.5, 4th-easiest band 2, gap -2.5 -> "hidden vehicles" pop 4 ident 4: 21 words, easy/middle/hard 5/2/14, theme difficulty 4.5, 4th-easiest band 2, gap -2.5
+First synonym aliases harder than root familiarity + 1: 30 -> 30: valley 1900 f1 / dale 1901 f3, Big Ben 2314 f1 / Elizabeth Tower 2315 f4, Union Jack 2531 f1 / Union Flag 2532 f3, license plate 2581 f1 / tag 2584 f4, railroad crossing 2879 f2 / grade crossing 2878 f4, garbage truck 3113 f1 / dustcart 3115 f4, notebook 4504 f1 / jotter 4506 f4, dress 4869 f1 / frock 4870 f3, handbag 4957 f1 / pocketbook 4959 f4, peanut 17350 f1 / monkey nut 17369 f3, powdered sugar 18198 f2 / confectioners' sugar 18200 f4, jasmine rice 62895 f1 / Thai jasmine 18688 f3, sub 63368 f1 / hoagie 19023 f4, joust 20904 f2 / tilting 20914 f4, toilet paper 23138 f1 / loo roll 23144 f3, sunrise 25416 f1 / sunup 25424 f3, bricklayer 32956 f2 / bricky 32969 f4, PhD 34934 f2 / DPhil 34952 f5, speed bump 38427 f1 / sleeping policeman 38429 f4, cell membrane 68617 f2 / plasma membrane 40904 f4, fire engine 62692 f1 / fire tender 49032 f3, horn 46600 f1 / hooter 49208 f3, alley 38309 f1 / ginnel 60595 f5, bad breath 68964 f1 / halitosis 62959 f3, egg white 64688 f1 / albumen 63421 f4, whole wheat flour 62548 f2 / wholemeal 64810 f4, vault 33919 f2 / strongroom 66239 f4, checkerboard 38905 f2 / draughtboard 66326 f4, sandpaper 4802 f1 / glass paper 66609 f3, backdrop 12279 f2 / backcloth 66709 f4
+Entries left in no theme (kept in the library, not exported) 0: none
+Entries added 1: fashion 70337
+Entries deleted 0: none
+library changes 52; entries changed 36; status set to rev 15; themes deleted 0; entries merged 0
+Checks: changed kinds: none
+Checks after (errors and warnings): head-word-mix 42, rating-vs-zipf 166, region-root-equiv 17
+Export contract (game export, Word Safari slim): no change; after: contract-dup-root 169, contract-root-region 1441
+Committed family export equals the in-memory export of the library before the changes: yes
+Theme rows 3351 -> 3351; gone none; new none; theme indexes shift: none
+Theme rows whose fields changed (parent compared by id): 8: hidden_birds (index 2916 -> 2916: counts [2,2,4,9,11] -> [2,5,5,10,10]); hidden_insects (index 2917 -> 2917: counts [3,3,7,4,4] -> [4,3,6,4,4], range [2,5] -> [1,5]); hidden_body_parts (index 2918 -> 2918: counts [2,5,9,9,5] -> [2,9,9,9,4]); hidden_colors (index 2919 -> 2919: counts [6,4,10,11,9] -> [7,5,10,11,9]); hidden_numbers (index 2920 -> 2920: counts [4,3,9,7,7] -> [6,3,9,7,7]); hidden_names (index 2922 -> 2922: counts [4,3,6,15,19] -> [5,6,6,15,19]); hidden_vehicles (index 2923 -> 2923: counts [2,3,2,1,14] -> [3,4,2,2,13]); hidden_trees (index 2924 -> 2924: counts [2,4,4,11,7] -> [2,6,4,10,7])
+Entry rows 60845 -> 60842; first row whose entry changed: 14501 (cigarette lighter 15441, was ashtray 15440); rows that moved: 46340; added fashion 70337 (row 60841); removed 15440 (row 14501), 20804 (row 19156), 28651 (row 25725), 28710 (row 25774)
+root -> alias rows 0: none; alias -> root rows 0: none
+Rows whose flags changed: 0
+Links 102231 -> 102238; rows whose link count changed: 31
+Link-index shifts: from row 21 (Mars 22) on, link positions move
+Rows whose text changed: none
+New characters in the export (list them in the notice: the game font needs them): none
+Root links by theme + shown text + row: gone 17, new 24, rating changed 0
+  gone (other than the deleted themes): hidden_fruits: "pineapple" (96), hidden_insects: "beetle" (1350), hidden_insects: "termite" (1376), hidden_body_parts: "heart" (3238), retro_household_items: "ashtray" (15440), starts_with_a_color: "ashtray" (15440), hidden_trees: "ashtray" (15440), hidden_fruits: "mangonel" (20804), hidden_colors: "cyanide" (28651), starts_with_a_color: "cyanide" (28651), hidden_vehicles: "taxidermy" (28710), museum: "taxidermy" (28710), starts_with_public_transport: "taxidermy" (28710), hidden_trees: "cashew" (30000), hidden_trees: "ashes" (39899), hidden_vehicles: "omnibus" (49180), hidden_birds: "Scoot" (59098)
+  new: hidden_body_parts: "Earth" (21), hidden_colors: "bread" (552), hidden_insects: "elephant" (979), hidden_names: "lizard" (1137), hidden_names: "willow" (1633), hidden_numbers: "bone" (3243), hidden_names: "jacket" (4871), hidden_insects: "blouse" (4881), hidden_birds: "scooter" (5954), hidden_colors: "aquarium" (10169), hidden_vehicles: "omnibus" (13551), hidden_birds: "mohawk" (14283), hidden_trees: "cashew" (17351), hidden_fruits: "spearmint" (18697), hidden_body_parts: "chestnut" (20261), hidden_trees: "cash" (23285), hidden_vehicles: "carpet" (23501), hidden_numbers: "someone" (26436), hidden_body_parts: "handle" (28555), hidden_body_parts: "warm" (31463), hidden_names: "billion" (41530), hidden_birds: "knowledge" (56047), hidden_birds: "swanky" (67068), hidden_trees: "fashion" (70337)
+  rating: none
+new issues: none
+
+How the branch was reviewed (Language & Wordplay, 2026-12-06): all 9 themes read word by word; every word checked for its sense and its fit, and the words a player would name first looked up.
+  - omnibus [book] replaces omnibus [horse-drawn] (a sense swap), and cashew [nut], linked until v348, replaces cashew tree again (shown as cashew). The links taken out in v446 by the hidden-word test (kitchen, bugle, police, snail, cabinet, cabbage, trampoline, update) are not added again, nor deliver, elderly, mumble, figure and socket, which fail the same test (all 351 library versions and 458 batch notices and reviews checked).
+  - Spread (LIBRARY-RULES 3.7): see the list above. At most about 8 additions a theme; themes made short and easy on purpose are left as they are or get easy words only.
+
+Considered and left out:
+  - the other themes of the branch stay as they are
+
+For Simon:
+  1. Flagged adult: cyanide (hidden colors, also leaves starts with a color), mangonel (hidden fruits, also leaves medieval weapons, siege weapons and historic weapons), taxidermy (hidden vehicles, also leaves hunting words, museum and starts with transport) and ashtray (hidden trees, also leaves smoking words, retro household items and starts with a color).
+  2. Out of the theme, as misfits: hidden birds: Scoot (this entry is an airline (fam4): scooter hides the same COOT). hidden insects: beetle and termite (the word is itself an insect, not a word with one hidden inside). hidden body parts: heart (the word is itself a body part). hidden fruits: pineapple (the word is itself a fruit (it stays in hidden trees, where PINE is hidden)). hidden vehicles: omnibus (the word is itself a vehicle: omnibus [book] hides the same BUS). hidden trees: ash (the word ash itself, not a longer word with a tree inside). hidden trees: cashew tree (the word is itself a tree: cashew [nut] hides the same ASH).
+  3. Linked as well-known members (new entries marked *): hidden birds: scooter, mohawk, knowledge and swanky. hidden insects: elephant and blouse. hidden body parts: Earth, chestnut, warm and handle. hidden colors: bread and aquarium. hidden numbers: bone and someone. hidden fruits: spearmint. hidden names: jacket, lizard, willow and billion. hidden vehicles: omnibus and carpet. hidden trees: cashew, cash and fashion*.
+  4. Not held at level 31 although they are alcohol words (Simon: alcohol is never adult, it gets firstLevel 31): shandy (hidden body parts). Left as they are: the batch tools cannot set firstLevel.
