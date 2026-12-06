@@ -1,0 +1,59 @@
+Library batch v622 (for Simon's review): Food & Drink, fruits branch: melon in fruits, apple seed, pea seed, millet, sorghum and teff out of edible seeds, almond out of stone fruits
+1. fruits
+  linked: melon 20294 [fruit] in fruits (typicality 2): well known here; it was not linked
+2. stone fruits
+  out of stone_fruits: almond 17235 [nut]: a nut, the seed inside the stone, not eaten as a stone fruit (it stays in nuts) (stays in nuts, foods_with_shells, things_with_shells, oval_things, superfoods, healthy_snacks, crunchy_foods, things_that_grow_on_trees)
+3. edible seeds
+  out of edible_seeds: apple seed 17408: apple pips are not eaten as a food seed (now in no theme: not exported)
+  out of edible_seeds: pea seed 17407: a pea is itself the seed: a near-twin of pea (now in no theme: not exported)
+  out of edible_seeds: millet 682 [grain]: a cereal grain (in grains), not a seed sold as one (quinoa, buckwheat and amaranth stay) (stays in pasta_rice_and_grains, grains, crops)
+  out of edible_seeds: sorghum 699: a cereal grain (in grains), not a seed sold as one (quinoa, buckwheat and amaranth stay) (stays in pasta_rice_and_grains, grains, crops)
+  out of edible_seeds: teff 707 [grain]: a cereal grain (in grains), not a seed sold as one (quinoa, buckwheat and amaranth stay) (stays in pasta_rice_and_grains, superfoods, grains)
+Difficulty spread and gap of the themes touched (usable words; band 1-2 easy, 3 middle, 4-5 hard; gap = 4th-easiest band - theme difficulty), before -> after:
+  edible_seeds: "edible seeds" pop 3 ident 3: 34 words, easy/middle/hard 4/12/18, theme difficulty 3, 4th-easiest band 2, gap -1.0 -> "edible seeds" pop 3 ident 3: 29 words, easy/middle/hard 4/12/13, theme difficulty 3, 4th-easiest band 2, gap -1.0
+  fruits: "fruits" pop 1 ident 1: 74 words, easy/middle/hard 32/13/29, theme difficulty 1, 4th-easiest band 1, gap 0.0 -> "fruits" pop 1 ident 1: 75 words, easy/middle/hard 33/13/29, theme difficulty 1, 4th-easiest band 1, gap 0.0
+  stone_fruits: "stone fruits" pop 2 ident 2: 33 words, easy/middle/hard 4/6/23, theme difficulty 1.5, 4th-easiest band 2, gap 0.5 -> "stone fruits" pop 2 ident 2: 32 words, easy/middle/hard 4/6/22, theme difficulty 1.5, 4th-easiest band 2, gap 0.5
+First synonym aliases harder than root familiarity + 1: 30 -> 30: valley 1900 f1 / dale 1901 f3, Big Ben 2314 f1 / Elizabeth Tower 2315 f4, Union Jack 2531 f1 / Union Flag 2532 f3, license plate 2581 f1 / tag 2584 f4, railroad crossing 2879 f2 / grade crossing 2878 f4, garbage truck 3113 f1 / dustcart 3115 f4, notebook 4504 f1 / jotter 4506 f4, dress 4869 f1 / frock 4870 f3, handbag 4957 f1 / pocketbook 4959 f4, peanut 17350 f1 / monkey nut 17369 f3, powdered sugar 18198 f2 / confectioners' sugar 18200 f4, jasmine rice 62895 f1 / Thai jasmine 18688 f3, sub 63368 f1 / hoagie 19023 f4, joust 20904 f2 / tilting 20914 f4, toilet paper 23138 f1 / loo roll 23144 f3, sunrise 25416 f1 / sunup 25424 f3, bricklayer 32956 f2 / bricky 32969 f4, PhD 34934 f2 / DPhil 34952 f5, speed bump 38427 f1 / sleeping policeman 38429 f4, cell membrane 68617 f2 / plasma membrane 40904 f4, fire engine 62692 f1 / fire tender 49032 f3, horn 46600 f1 / hooter 49208 f3, alley 38309 f1 / ginnel 60595 f5, bad breath 68964 f1 / halitosis 62959 f3, egg white 64688 f1 / albumen 63421 f4, whole wheat flour 62548 f2 / wholemeal 64810 f4, vault 33919 f2 / strongroom 66239 f4, checkerboard 38905 f2 / draughtboard 66326 f4, sandpaper 4802 f1 / glass paper 66609 f3, backdrop 12279 f2 / backcloth 66709 f4
+Entries left in no theme (kept in the library, not exported) 2: apple seed 17408, pea seed 17407
+Entries added 0: none
+Entries deleted 0: none
+library changes 9; entries changed 7; status set to rev 2; themes deleted 0; entries merged 0
+Checks: changed kinds: info:orphan 25 -> 27, info:overlap 4768 -> 4769
+Checks after (errors and warnings): head-word-mix 42, rating-vs-zipf 166, region-root-equiv 17
+Export contract (game export, Word Safari slim): no change; after: contract-dup-root 168, contract-root-region 1441
+Committed family export equals the in-memory export of the library before the changes: yes
+Theme rows 3351 -> 3351; gone none; new none; theme indexes shift: none
+Theme rows whose fields changed (parent compared by id): 3: fruits (index 1 -> 1: counts [9,26,14,20,10] -> [9,27,14,20,10]); stone_fruits (index 7 -> 7: counts [2,3,6,11,12] -> [2,3,6,11,11]); edible_seeds (index 15 -> 15: counts [2,3,12,10,11] -> [2,3,12,9,7])
+Entry rows 60838 -> 60836; first row whose entry changed: 16190 (wattleseed 17409, was pea seed 17407); rows that moved: 44646; added none; removed 17407 (row 16190), 17408 (row 16191)
+root -> alias rows 0: none; alias -> root rows 0: none
+Rows whose flags changed: 0
+Links 102412 -> 102407; rows whose link count changed: 5
+Link-index shifts: from row 665 (buckwheat 683) on, link positions move
+Rows whose text changed: none
+New characters in the export (list them in the notice: the game font needs them): none
+Root links by theme + shown text + row: gone 6, new 1, rating changed 0
+  gone (other than the deleted themes): edible_seeds: "millet" (682), edible_seeds: "sorghum" (699), edible_seeds: "teff" (707), stone_fruits: "almond" (17235), edible_seeds: "pea" (17407), edible_seeds: "apple" (17408)
+  new: fruits: "melon" (20294)
+  rating: none
+new issues: none
+
+How the branch was reviewed (Food & Drink, 2026-12-06): all 16 themes read word by word; every word checked for its sense and its fit, and the words a player would name first looked up.
+  - None of the 1 new links existed earlier and was removed (all 364 library versions and 484 batch notices and reviews checked).
+  - Spread (LIBRARY-RULES 3.7): see the list above. At most about 8 additions a theme; themes made short and easy on purpose are left as they are or get easy words only.
+
+Considered and left out:
+  - the other themes of the branch stay as they are
+
+For Simon:
+  1. Left in no theme (kept in the library, not exported) 2: apple seed 17408, pea seed 17407
+  2. Out of the theme, as misfits: stone fruits: almond (a nut, the seed inside the stone, not eaten as a stone fruit (it stays in nuts)). edible seeds: apple seed (apple pips are not eaten as a food seed). edible seeds: pea seed (a pea is itself the seed: a near-twin of pea). edible seeds: millet, sorghum and teff (a cereal grain (in grains), not a seed sold as one (quinoa, buckwheat and amaranth stay)).
+  3. Linked as well-known members (new entries marked *): fruits: melon.
+
+=== Notice to _WS_ for v622 (send when Simon says) ===
+GAME NOTICE (DRAFT, not sent: only on Simon's word)
+Library v622 (Food & Drink, fruits branch): 0 new themes, 1 new links, 6 links out, 0 new entries.
+Theme rows 3351 -> 3351; gone none; new none; theme indexes shift: none
+Entry rows 60838 -> 60836. Removed: 17407 (row 16190), 17408 (row 16191).
+Link-index shifts: from row 665 (buckwheat 683) on, link positions move
+Line breaks: none.
+New characters: none.
