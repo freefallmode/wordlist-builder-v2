@@ -1,0 +1,70 @@
+Library batch v628 (for Simon's review): Food & Drink, herbs, spices and sauces branch: ginger and garlic added, soy sauce a first answer, verjuice and sesame oil out, peter pepper flagged offensive
+1. herbs, spices and sauces
+  linked: garlic 404 in herbs_spices_and_sauces (typicality 2): well known here; it was not linked
+2. herbs
+  out of herbs: winter savory 59607: a kind of savory, which is in the theme: a near-twin (now in no theme: not exported)
+  linked: chamomile 30459 [plant] in herbs (typicality 3): well known here; it was not linked
+3. spices
+  typicality: curry powder 745 in spices 3 -> 2: well known: one of the first answers
+  linked: ginger 718 [spice root] in spices (typicality 1): well known here; it was not linked
+  linked: vanilla 719 [flavouring] in spices (typicality 2): well known here; it was not linked
+4. chili peppers
+  peter pepper 18784: offensive false -> true: named for its phallic shape (peter is slang for penis): a harmless name with a sexual word, offensive, not adult (flag, do not remove; it leaves the game)
+  out of chili_peppers: red chili 18779: the colour or ripeness of any chili, not a variety (now in no theme: not exported)
+  out of chili_peppers: green chili 18780: the colour or ripeness of any chili, not a variety (now in no theme: not exported)
+  group in chili_peppers: ghost pepper 18758 = bhut jolokia 18759: the same answer, or a word and its more specific form
+5. sauces and condiments
+  linked: buffalo sauce 39181 in sauces_and_condiments (typicality 2, shown "buffalo"): well known here; it was not linked
+6. spreads
+  typicality: honey 15594 in spreads 3 -> 2: well known: one of the first answers
+  typicality: margarine 525 in spreads 3 -> 2: well known: one of the first answers
+  typicality: cream cheese 530 in spreads 3 -> 2: well known: one of the first answers
+7. oils and vinegars
+  out of oils_and_vinegars: verjuice 18914: the juice of unripe grapes, neither an oil nor a vinegar (stays in juices, sour_foods)
+  typicality: coconut oil 15644 in oils_and_vinegars 3 -> 2: well known: one of the first answers
+Difficulty spread and gap of the themes touched (usable words; band 1-2 easy, 3 middle, 4-5 hard; gap = 4th-easiest band - theme difficulty), before -> after:
+  chili_peppers: "chili peppers" pop 2 ident 2: 37 words, easy/middle/hard 1/10/26, theme difficulty 1.5, 4th-easiest band 3, gap 1.5 -> "chili peppers" pop 2 ident 2: 34 words, easy/middle/hard 1/10/23, theme difficulty 1.5, 4th-easiest band 3, gap 1.5
+  herbs: "herbs" pop 1 ident 1: 41 words, easy/middle/hard 11/6/24, theme difficulty 1, 4th-easiest band 1, gap 0.0 -> "herbs" pop 1 ident 1: 41 words, easy/middle/hard 11/7/23, theme difficulty 1, 4th-easiest band 1, gap 0.0
+  herbs_spices_and_sauces: "herbs, spices and sauces" pop 1 ident 2: 77 words, easy/middle/hard 29/20/28, theme difficulty 1, 4th-easiest band 1, gap 0.0 -> "herbs, spices and sauces" pop 1 ident 2: 78 words, easy/middle/hard 30/20/28, theme difficulty 1, 4th-easiest band 1, gap 0.0
+  oils_and_vinegars: "oils and vinegars" pop 2 ident 3: 32 words, easy/middle/hard 11/10/11, theme difficulty 2.5, 4th-easiest band 2, gap -0.5 -> "oils and vinegars" pop 2 ident 3: 31 words, easy/middle/hard 12/9/10, theme difficulty 2.5, 4th-easiest band 2, gap -0.5
+  sauces_and_condiments: "sauces and condiments" pop 1 ident 2: 41 words, easy/middle/hard 13/15/13, theme difficulty 1, 4th-easiest band 1, gap 0.0 -> "sauces and condiments" pop 1 ident 2: 42 words, easy/middle/hard 14/15/13, theme difficulty 1, 4th-easiest band 1, gap 0.0
+  spices: "spices" pop 1 ident 1: 47 words, easy/middle/hard 11/13/23, theme difficulty 1, 4th-easiest band 1, gap 0.0 -> "spices" pop 1 ident 1: 49 words, easy/middle/hard 14/12/23, theme difficulty 1, 4th-easiest band 1, gap 0.0
+  spreads: "spreads" pop 2 ident 3: 34 words, easy/middle/hard 10/10/14, theme difficulty 2.5, 4th-easiest band 1, gap -1.5 -> "spreads" pop 2 ident 3: 34 words, easy/middle/hard 13/7/14, theme difficulty 2.5, 4th-easiest band 1, gap -1.5
+First synonym aliases harder than root familiarity + 1: 30 -> 30: valley 1900 f1 / dale 1901 f3, Big Ben 2314 f1 / Elizabeth Tower 2315 f4, Union Jack 2531 f1 / Union Flag 2532 f3, license plate 2581 f1 / tag 2584 f4, railroad crossing 2879 f2 / grade crossing 2878 f4, garbage truck 3113 f1 / dustcart 3115 f4, notebook 4504 f1 / jotter 4506 f4, dress 4869 f1 / frock 4870 f3, handbag 4957 f1 / pocketbook 4959 f4, peanut 17350 f1 / monkey nut 17369 f3, powdered sugar 18198 f2 / confectioners' sugar 18200 f4, jasmine rice 62895 f1 / Thai jasmine 18688 f3, sub 63368 f1 / hoagie 19023 f4, joust 20904 f2 / tilting 20914 f4, toilet paper 23138 f1 / loo roll 23144 f3, sunrise 25416 f1 / sunup 25424 f3, bricklayer 32956 f2 / bricky 32969 f4, PhD 34934 f2 / DPhil 34952 f5, speed bump 38427 f1 / sleeping policeman 38429 f4, cell membrane 68617 f2 / plasma membrane 40904 f4, fire engine 62692 f1 / fire tender 49032 f3, horn 46600 f1 / hooter 49208 f3, alley 38309 f1 / ginnel 60595 f5, bad breath 68964 f1 / halitosis 62959 f3, egg white 64688 f1 / albumen 63421 f4, whole wheat flour 62548 f2 / wholemeal 64810 f4, vault 33919 f2 / strongroom 66239 f4, checkerboard 38905 f2 / draughtboard 66326 f4, sandpaper 4802 f1 / glass paper 66609 f3, backdrop 12279 f2 / backcloth 66709 f4
+Entries left in no theme (kept in the library, not exported) 3: winter savory 59607, red chili 18779, green chili 18780
+Entries added 0: none
+Entries deleted 0: none
+library changes 24; entries changed 15; status set to rev 8; themes deleted 0; entries merged 0
+Checks: changed kinds: info:offensive-unlisted 145 -> 146, info:orphan 31 -> 34, info:overlap 4773 -> 4772
+Checks after (errors and warnings): head-word-mix 42, rating-vs-zipf 166, region-root-equiv 17
+Export contract (game export, Word Safari slim): no change; after: contract-dup-root 168, contract-root-region 1439
+Committed family export equals the in-memory export of the library before the changes: yes
+Theme rows 3351 -> 3351; gone none; new none; theme indexes shift: none
+Theme rows whose fields changed (parent compared by id): 7: herbs_spices_and_sauces (index 95 -> 95: counts [16,13,21,18,11] -> [16,14,21,18,11]); herbs (index 96 -> 96: counts [6,5,6,7,17] -> [6,5,7,7,16]); spices (index 97 -> 97: counts [4,7,13,13,10] -> [5,9,12,13,10]); chili_peppers (index 100 -> 100: counts [0,1,10,12,15] -> [0,1,10,12,13]); sauces_and_condiments (index 101 -> 101: counts [7,6,16,11,3] -> [7,7,16,11,3]); spreads (index 106 -> 106: counts [5,5,10,7,7] -> [5,8,7,7,7]); oils_and_vinegars (index 108 -> 108: counts [3,8,11,5,6] -> [3,9,10,5,5])
+Entry rows 60828 -> 60824; first row whose entry changed: 17356 (Tabasco pepper 18781, was red chili 18779); rows that moved: 43468; added none; removed 18779 (row 17356), 18780 (row 17357), 18784 (row 17361), 59607 (row 53682)
+root -> alias rows 0: none; alias -> root rows 0: none
+Rows whose flags changed: 0
+Links 102435 -> 102435; rows whose link count changed: 6
+Link-index shifts: from row 396 (radish 405) on, link positions move
+Rows whose text changed: none
+New characters in the export (list them in the notice: the game font needs them): none
+Root links by theme + shown text + row: gone 5, new 5, rating changed 5
+  gone (other than the deleted themes): chili_peppers: "red" (18779), chili_peppers: "green" (18780), chili_peppers: "peter" (18784), oils_and_vinegars: "verjuice" (18914), herbs: "winter savory" (59607)
+  new: herbs_spices_and_sauces: "garlic" (404), spices: "ginger" (718), spices: "vanilla" (719), herbs: "chamomile" (30459), sauces_and_condiments: "buffalo" (39181)
+  rating: spreads: "margarine" (525) 2.7/3 -> 2/2, spreads: "cream cheese" (530) 2.7/3 -> 2/2, spices: "curry powder" (745) 2.7/3 -> 2/2, spreads: "honey" (15594) 2.4/3 -> 1.7/2, oils_and_vinegars: "coconut" (15644) 2.4/3 -> 1.7/2
+new issues: none
+
+How the branch was reviewed (Food & Drink, 2026-12-06): all 14 themes read word by word; every word checked for its sense and its fit, and the words a player would name first looked up.
+  - None of the 5 new links existed earlier and was removed (all 364 library versions and 484 batch notices and reviews checked).
+  - Spread (LIBRARY-RULES 3.7): see the list above. At most about 8 additions a theme; themes made short and easy on purpose are left as they are or get easy words only.
+
+Considered and left out:
+  - the other themes of the branch stay as they are
+
+For Simon:
+  1. Left in no theme (kept in the library, not exported) 3: winter savory 59607, red chili 18779, green chili 18780
+  2. Flagged offensive: peter pepper (chili peppers). Harmless senses that contain a word some players object to are flagged offensive, not adult, as murder [crows] and war dance (Simon, 2026-12-04). Drug words are flagged offensive, as heroin and cocaine.
+  3. Out of the theme, as misfits: herbs: winter savory (a kind of savory, which is in the theme: a near-twin). chili peppers: red chili and green chili (the colour or ripeness of any chili, not a variety). oils and vinegars: verjuice (the juice of unripe grapes, neither an oil nor a vinegar).
+  4. Linked as well-known members (new entries marked *): herbs, spices and sauces: garlic. herbs: chamomile. spices: ginger and vanilla. sauces and condiments: buffalo sauce (shown as buffalo).
+  5. Grouped as one answer: ghost pepper = bhut jolokia (chili peppers).
+  6. Rated easier, as first answers: curry powder 3 -> 2 (spices), honey 3 -> 2 (spreads), margarine 3 -> 2 (spreads), cream cheese 3 -> 2 (spreads) and coconut oil 3 -> 2 (oils and vinegars).
