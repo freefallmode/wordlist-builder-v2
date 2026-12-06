@@ -1,0 +1,64 @@
+Library batch v627 (for Simon's review): Food & Drink, pasta, rice and grains branch: whole grain and chicken and dumplings out, pasta all'assassina flagged offensive
+1. tube pasta
+  linked: ditalini 18504 in tube_pasta (typicality 3): well known here; it was not linked
+2. pasta dishes
+  pasta all'assassina 59530: offensive false -> true: a harmless sense that contains assassin (flagged adult), a word some players object to: offensive, not adult, as murder [crows] and war dance (flagged offensive) (flag, do not remove; it leaves the game)
+3. rice dishes
+  group in rice_dishes: musubi 18595 = onigiri 18576: the same answer, or a word and its more specific form
+4. East Asian grain dishes
+  linked: tteokbokki 19134 in east_asian_dishes (typicality 3): well known here; it was not linked
+  group in east_asian_dishes: musubi 18595 = onigiri 18576: the same answer, or a word and its more specific form
+5. Indian grain dishes
+  out of indian_dishes: kedgeree 17840: a British breakfast dish (Anglo-Indian): its Indian source khichdi is in the theme (stays in seafood_dishes, rice_dishes, british_food, breakfast_foods, british_morning_foods)
+  linked: dosa 19136 in indian_dishes (typicality 3): well known here; it was not linked
+  linked: idli 20218 in indian_dishes (typicality 3): well known here; it was not linked
+6. grains
+  out of grains: whole grain 3857: a description of grain foods, not a grain (stays in nutrition, food_groups, healthy_habits)
+7. dumplings
+  out of dumplings: chicken and dumplings 18656: a stew served with dumplings, not a kind of dumpling (now in no theme: not exported)
+  group in dumplings: pierogi 841 = vareniki 18652: the same answer, or a word and its more specific form
+  group in dumplings: knödel 53331 = canederli 59583: the same answer, or a word and its more specific form
+Difficulty spread and gap of the themes touched (usable words; band 1-2 easy, 3 middle, 4-5 hard; gap = 4th-easiest band - theme difficulty), before -> after:
+  dumplings: "dumplings" pop 3 ident 2: 41 words, easy/middle/hard 4/7/30, theme difficulty 2, 4th-easiest band 2, gap 0.0 -> "dumplings" pop 3 ident 2: 40 words, easy/middle/hard 4/6/30, theme difficulty 2, 4th-easiest band 2, gap 0.0
+  east_asian_dishes: "East Asian grain dishes" pop 3 ident 4: 13 words, easy/middle/hard 3/2/8, theme difficulty 4, 4th-easiest band 3, gap -1.0 -> "East Asian grain dishes" pop 3 ident 4: 14 words, easy/middle/hard 3/2/9, theme difficulty 4, 4th-easiest band 3, gap -1.0
+  grains: "grains" pop 2 ident 2: 41 words, easy/middle/hard 8/10/23, theme difficulty 1.5, 4th-easiest band 2, gap 0.5 -> "grains" pop 2 ident 2: 40 words, easy/middle/hard 7/10/23, theme difficulty 1.5, 4th-easiest band 2, gap 0.5
+  indian_dishes: "Indian grain dishes" pop 4 ident 4: 8 words, easy/middle/hard 0/1/7, theme difficulty 4.5, 4th-easiest band 4, gap -0.5 -> "Indian grain dishes" pop 4 ident 4: 9 words, easy/middle/hard 0/1/8, theme difficulty 4.5, 4th-easiest band 4, gap -0.5
+  rice_dishes: "rice dishes" pop 3 ident 3: 51 words, easy/middle/hard 7/10/34, theme difficulty 3, 4th-easiest band 2, gap -1.0 -> "rice dishes" pop 3 ident 3: 51 words, easy/middle/hard 7/10/34, theme difficulty 3, 4th-easiest band 2, gap -1.0
+  tube_pasta: "tube pasta" pop 2 ident 3: 11 words, easy/middle/hard 3/4/4, theme difficulty 2.5, 4th-easiest band 3, gap 0.5 -> "tube pasta" pop 2 ident 3: 12 words, easy/middle/hard 3/4/5, theme difficulty 2.5, 4th-easiest band 3, gap 0.5
+First synonym aliases harder than root familiarity + 1: 30 -> 30: valley 1900 f1 / dale 1901 f3, Big Ben 2314 f1 / Elizabeth Tower 2315 f4, Union Jack 2531 f1 / Union Flag 2532 f3, license plate 2581 f1 / tag 2584 f4, railroad crossing 2879 f2 / grade crossing 2878 f4, garbage truck 3113 f1 / dustcart 3115 f4, notebook 4504 f1 / jotter 4506 f4, dress 4869 f1 / frock 4870 f3, handbag 4957 f1 / pocketbook 4959 f4, peanut 17350 f1 / monkey nut 17369 f3, powdered sugar 18198 f2 / confectioners' sugar 18200 f4, jasmine rice 62895 f1 / Thai jasmine 18688 f3, sub 63368 f1 / hoagie 19023 f4, joust 20904 f2 / tilting 20914 f4, toilet paper 23138 f1 / loo roll 23144 f3, sunrise 25416 f1 / sunup 25424 f3, bricklayer 32956 f2 / bricky 32969 f4, PhD 34934 f2 / DPhil 34952 f5, speed bump 38427 f1 / sleeping policeman 38429 f4, cell membrane 68617 f2 / plasma membrane 40904 f4, fire engine 62692 f1 / fire tender 49032 f3, horn 46600 f1 / hooter 49208 f3, alley 38309 f1 / ginnel 60595 f5, bad breath 68964 f1 / halitosis 62959 f3, egg white 64688 f1 / albumen 63421 f4, whole wheat flour 62548 f2 / wholemeal 64810 f4, vault 33919 f2 / strongroom 66239 f4, checkerboard 38905 f2 / draughtboard 66326 f4, sandpaper 4802 f1 / glass paper 66609 f3, backdrop 12279 f2 / backcloth 66709 f4
+Entries left in no theme (kept in the library, not exported) 1: chicken and dumplings 18656
+Entries added 0: none
+Entries deleted 0: none
+library changes 19; entries changed 8; status set to rev 7; themes deleted 0; entries merged 0
+Checks: changed kinds: info:offensive-unlisted 144 -> 145, info:orphan 30 -> 31
+Checks after (errors and warnings): head-word-mix 42, rating-vs-zipf 166, region-root-equiv 17
+Export contract (game export, Word Safari slim): no change; after: contract-dup-root 168, contract-root-region 1439
+Committed family export equals the in-memory export of the library before the changes: yes
+Theme rows 3351 -> 3351; gone none; new none; theme indexes shift: none
+Theme rows whose fields changed (parent compared by id): 5: tube_pasta (index 84 -> 84: counts [2,1,4,2,2] -> [2,1,4,3,2]); east_asian_dishes (index 89 -> 89: counts [2,1,2,4,4] -> [2,1,2,5,4]); indian_dishes (index 90 -> 90: counts [0,0,1,5,2] -> [0,0,1,6,2]); grains (index 91 -> 91: counts [3,5,10,10,14] -> [3,4,10,10,14]); dumplings (index 93 -> 93: counts [1,3,7,14,16] -> [1,3,6,14,16])
+Entry rows 60830 -> 60828; first row whose entry changed: 17250 (apple dumpling 18657, was chicken and dumplings 18656); rows that moved: 43578; added none; removed 18656 (row 17250), 59530 (row 53609)
+root -> alias rows 0: none; alias -> root rows 0: none
+Rows whose flags changed: 0
+Links 102435 -> 102435; rows whose link count changed: 6
+Link-index shifts: from row 3701 (saturated fat 3858) on, link positions move
+Rows whose text changed: none
+New characters in the export (list them in the notice: the game font needs them): none
+Root links by theme + shown text + row: gone 4, new 4, rating changed 0
+  gone (other than the deleted themes): grains: "whole grain" (3857), indian_dishes: "kedgeree" (17840), dumplings: "chicken and dumplings" (18656), pasta_dishes: "all'assassina" (59530)
+  new: tube_pasta: "ditalini" (18504), east_asian_dishes: "tteokbokki" (19134), indian_dishes: "dosa" (19136), indian_dishes: "idli" (20218)
+  rating: none
+new issues: none
+
+How the branch was reviewed (Food & Drink, 2026-12-06): all 15 themes read word by word; every word checked for its sense and its fit, and the words a player would name first looked up.
+  - None of the 4 new links existed earlier and was removed (all 364 library versions and 484 batch notices and reviews checked).
+  - Spread (LIBRARY-RULES 3.7): see the list above. At most about 8 additions a theme; themes made short and easy on purpose are left as they are or get easy words only.
+
+Considered and left out:
+  - the other themes of the branch stay as they are
+
+For Simon:
+  1. Left in no theme (kept in the library, not exported) 1: chicken and dumplings 18656
+  2. Flagged offensive: pasta all'assassina (pasta dishes). Harmless senses that contain a word some players object to are flagged offensive, not adult, as murder [crows] and war dance (Simon, 2026-12-04). Drug words are flagged offensive, as heroin and cocaine.
+  3. Out of the theme, as misfits: Indian grain dishes: kedgeree (a British breakfast dish (Anglo-Indian): its Indian source khichdi is in the theme). grains: whole grain (a description of grain foods, not a grain). dumplings: chicken and dumplings (a stew served with dumplings, not a kind of dumpling).
+  4. Linked as well-known members (new entries marked *): tube pasta: ditalini. East Asian grain dishes: tteokbokki. Indian grain dishes: dosa and idli.
+  5. Grouped as one answer: musubi = onigiri (rice dishes), musubi = onigiri (East Asian grain dishes), pierogi = vareniki (dumplings) and knödel = canederli (dumplings).
