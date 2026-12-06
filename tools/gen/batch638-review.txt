@@ -1,0 +1,80 @@
+Library batch v638 (for Simon's review): Home & Everyday, furniture branch: table in tables and desks, other first answers in; shutters, venetian blind and tieback out of soft furnishings and window coverings
+1. furniture
+  linked: side table 23418 in furniture (typicality 2): well known here; it was not linked
+  linked: shelf 23463 [furniture] in furniture (typicality 2): well known here; it was not linked
+  linked: office chair 23216 in furniture (typicality 2): well known here; it was not linked
+  linked: cradle 3569 in furniture (typicality 3): well known here; it was not linked
+  group in furniture: footstool 4680 = pouf 4683 = tuffet 4710: the same answer, or a word and its more specific form
+2. seating
+  typicality: office chair 23216 in seating 3 -> 2: well known: one of the first answers
+  linked: futon 4687 in seating (typicality 3): well known here; it was not linked
+  linked: sofa bed 4689 in seating (typicality 3): well known here; it was not linked
+3. tables and desks
+  linked: table 4663 [furniture] in tables_and_desks (typicality 1): well known here; it was not linked
+  linked: patio table 30739 in tables_and_desks (typicality 2, shown "patio"): well known here; it was not linked
+  linked: changing table 15780 in tables_and_desks (typicality 3, shown "changing"): well known here; it was not linked
+4. storage furniture
+  linked: toy box 66402 in storage_furniture (typicality 2): well known here; it was not linked
+  group in storage_furniture: toy box 66402 = toy chest 23464: the same answer, or a word and its more specific form
+5. lights and lamps
+  typicality: flashlight 3028 in lights_and_lamps 3 -> 2: well known: one of the first answers
+  typicality: lantern 3027 in lights_and_lamps 3 -> 2: well known: one of the first answers
+  linked: headlamp 2572 in lights_and_lamps (typicality 3): well known here; it was not linked
+6. soft furnishings
+  out of soft_furnishings: shutters 23507: made of wood or metal, not soft (it stays in window coverings) (stays in windows_and_doors, window_coverings, things_that_block_the_sun)
+  out of soft_furnishings: venetian blind 55234: made of wood or metal, not soft (it stays in window coverings) (stays in window_coverings)
+  linked: blanket 3668 [bedding] in soft_furnishings (typicality 2): well known here; it was not linked
+  linked: pillow 3667 [bedding] in soft_furnishings (typicality 2): well known here; it was not linked
+  linked: comforter 3670 [bedding] in soft_furnishings (typicality 2): well known here; it was not linked
+  group in soft_furnishings: comforter 3670 = quilt 3671: the same answer, or a word and its more specific form
+7. window coverings
+  out of window_coverings: tieback 23516: holds a curtain back, not a window covering (it stays in soft furnishings) (stays in soft_furnishings)
+8. antique furniture
+  typicality: grandfather clock 23524 in antique_furniture 4 -> 2: well known: one of the first answers
+  typicality: rocking chair 342 in antique_furniture 3 -> 2: well known: one of the first answers
+  linked: four-poster bed 4694 in antique_furniture (typicality 3): well known here; it was not linked
+Difficulty spread and gap of the themes touched (usable words; band 1-2 easy, 3 middle, 4-5 hard; gap = 4th-easiest band - theme difficulty), before -> after:
+  antique_furniture: "antique furniture" pop 3 ident 4: 30 words, easy/middle/hard 2/6/22, theme difficulty 4, 4th-easiest band 3, gap -1.0 -> "antique furniture" pop 3 ident 4: 31 words, easy/middle/hard 4/6/21, theme difficulty 4, 4th-easiest band 2, gap -2.0
+  furniture: "furniture" pop 1 ident 1: 59 words, easy/middle/hard 21/15/23, theme difficulty 1, 4th-easiest band 1, gap 0.0 -> "furniture" pop 1 ident 1: 63 words, easy/middle/hard 24/16/23, theme difficulty 1, 4th-easiest band 1, gap 0.0
+  lights_and_lamps: "lights and lamps" pop 2 ident 3: 32 words, easy/middle/hard 10/11/11, theme difficulty 2.5, 4th-easiest band 1, gap -1.5 -> "lights and lamps" pop 2 ident 3: 33 words, easy/middle/hard 12/10/11, theme difficulty 2.5, 4th-easiest band 1, gap -1.5
+  seating: "seating" pop 1 ident 1: 34 words, easy/middle/hard 12/11/11, theme difficulty 1, 4th-easiest band 1, gap 0.0 -> "seating" pop 1 ident 1: 36 words, easy/middle/hard 13/12/11, theme difficulty 1, 4th-easiest band 1, gap 0.0
+  soft_furnishings: "soft furnishings" pop 3 ident 3: 32 words, easy/middle/hard 5/8/19, theme difficulty 3, 4th-easiest band 2, gap -1.0 -> "soft furnishings" pop 3 ident 3: 33 words, easy/middle/hard 8/7/18, theme difficulty 3, 4th-easiest band 2, gap -1.0
+  storage_furniture: "storage furniture" pop 2 ident 2: 33 words, easy/middle/hard 8/12/13, theme difficulty 1.5, 4th-easiest band 1, gap -0.5 -> "storage furniture" pop 2 ident 2: 34 words, easy/middle/hard 9/12/13, theme difficulty 1.5, 4th-easiest band 1, gap -0.5
+  tables_and_desks: "tables and desks" pop 2 ident 4: 34 words, easy/middle/hard 7/6/21, theme difficulty 3.5, 4th-easiest band 1, gap -2.5 -> "tables and desks" pop 2 ident 4: 37 words, easy/middle/hard 9/7/21, theme difficulty 3.5, 4th-easiest band 1, gap -2.5
+  window_coverings: "window coverings" pop 3 ident 2: 17 words, easy/middle/hard 6/5/6, theme difficulty 2, 4th-easiest band 2, gap 0.0 -> "window coverings" pop 3 ident 2: 16 words, easy/middle/hard 6/5/5, theme difficulty 2, 4th-easiest band 2, gap 0.0
+First synonym aliases harder than root familiarity + 1: 30 -> 30: valley 1900 f1 / dale 1901 f3, Big Ben 2314 f1 / Elizabeth Tower 2315 f4, Union Jack 2531 f1 / Union Flag 2532 f3, license plate 2581 f1 / tag 2584 f4, railroad crossing 2879 f2 / grade crossing 2878 f4, garbage truck 3113 f1 / dustcart 3115 f4, notebook 4504 f1 / jotter 4506 f4, dress 4869 f1 / frock 4870 f3, handbag 4957 f1 / pocketbook 4959 f4, peanut 17350 f1 / monkey nut 17369 f3, powdered sugar 18198 f2 / confectioners' sugar 18200 f4, jasmine rice 62895 f1 / Thai jasmine 18688 f3, sub 63368 f1 / hoagie 19023 f4, joust 20904 f2 / tilting 20914 f4, toilet paper 23138 f1 / loo roll 23144 f3, sunrise 25416 f1 / sunup 25424 f3, bricklayer 32956 f2 / bricky 32969 f4, PhD 34934 f2 / DPhil 34952 f5, speed bump 38427 f1 / sleeping policeman 38429 f4, cell membrane 68617 f2 / plasma membrane 40904 f4, fire engine 62692 f1 / fire tender 49032 f3, horn 46600 f1 / hooter 49208 f3, alley 38309 f1 / ginnel 60595 f5, bad breath 68964 f1 / halitosis 62959 f3, egg white 64688 f1 / albumen 63421 f4, whole wheat flour 62548 f2 / wholemeal 64810 f4, vault 33919 f2 / strongroom 66239 f4, checkerboard 38905 f2 / draughtboard 66326 f4, sandpaper 4802 f1 / glass paper 66609 f3, backdrop 12279 f2 / backcloth 66709 f4
+Entries left in no theme (kept in the library, not exported) 0: none
+Entries added 0: none
+Entries deleted 0: none
+library changes 37; entries changed 22; status set to rev 11; themes deleted 0; entries merged 0
+Checks: changed kinds: info:name-word-link 175 -> 176, info:overlap 4792 -> 4796
+Checks after (errors and warnings): head-word-mix 42, rating-vs-zipf 166, region-root-equiv 17
+Export contract (game export, Word Safari slim): no change; after: contract-dup-root 168, contract-root-region 1437
+Committed family export equals the in-memory export of the library before the changes: yes
+Theme rows 3353 -> 3353; gone none; new none; theme indexes shift: none
+Theme rows whose fields changed (parent compared by id): 8: furniture (index 1578 -> 1578: counts [11,11,17,14,11] -> [11,14,18,14,11]); seating (index 1579 -> 1579: counts [6,7,11,7,4] -> [6,8,12,7,4]); tables_and_desks (index 1580 -> 1580: counts [4,3,6,15,6] -> [5,4,7,15,6]); storage_furniture (index 1582 -> 1582: counts [4,4,13,8,5] -> [4,5,13,8,5]); lights_and_lamps (index 1583 -> 1583: counts [4,6,11,9,2] -> [4,8,10,9,2]); soft_furnishings (index 1584 -> 1584: counts [3,3,8,16,4] -> [3,6,7,15,4]); window_coverings (index 1585 -> 1585: counts [1,6,6,4,2] -> [1,6,6,3,2]); antique_furniture (index 1587 -> 1587: counts [0,2,7,13,12] -> [0,4,7,12,12], range [3,5] -> [2,5])
+Entry rows 60813 -> 60813; first row whose entry changed: none; rows that moved: 0; added none; removed none
+root -> alias rows 0: none; alias -> root rows 0: none
+Rows whose flags changed: 0
+Links 102630 -> 102642; rows whose link count changed: 18
+Link-index shifts: from row 2474 (bumper 2573) on, link positions move
+Rows whose text changed: none
+New characters in the export (list them in the notice: the game font needs them): none
+Root links by theme + shown text + row: gone 3, new 15, rating changed 5
+  gone (other than the deleted themes): soft_furnishings: "shutters" (23507), window_coverings: "tieback" (23516), soft_furnishings: "venetian blinds" (55234)
+  new: lights_and_lamps: "headlamp" (2572), furniture: "cradle" (3569), soft_furnishings: "pillow" (3667), soft_furnishings: "blanket" (3668), soft_furnishings: "comforter" (3670), tables_and_desks: "table" (4663), seating: "futon" (4687), seating: "sofa bed" (4689), antique_furniture: "four-poster bed" (4694), tables_and_desks: "changing" (15780), furniture: "office chair" (23216), furniture: "side table" (23418), furniture: "shelf" (23463), tables_and_desks: "patio" (30739), storage_furniture: "toy box" (66402)
+  rating: antique_furniture: "rocking chair" (342) 2.7/3 -> 2/2, lights_and_lamps: "lantern" (3027) 2.4/3 -> 1.7/2, lights_and_lamps: "flashlight" (3028) 2.4/3 -> 1.7/2, seating: "office chair" (23216) 2.4/3 -> 1.7/2, antique_furniture: "grandfather clock" (23524) 3.4/4 -> 2/2
+new issues: none
+
+How the branch was reviewed (Home & Everyday, 2026-12-06): all 10 themes read word by word; every word checked for its sense and its fit, and the words a player would name first looked up.
+  - None of the 15 new links existed earlier and was removed (all 378 library versions and 512 batch notices and reviews checked).
+  - Spread (LIBRARY-RULES 3.7): see the list above. At most about 8 additions a theme; themes made short and easy on purpose are left as they are or get easy words only.
+
+Considered and left out:
+  - the other themes of the branch stay as they are
+
+For Simon:
+  1. Out of the theme, as misfits: soft furnishings: shutters and venetian blind (made of wood or metal, not soft (it stays in window coverings)). window coverings: tieback (holds a curtain back, not a window covering (it stays in soft furnishings)).
+  2. Linked as well-known members (new entries marked *): furniture: side table, shelf, office chair and cradle. seating: futon and sofa bed. tables and desks: table, patio table (shown as patio) and changing table (shown as changing). storage furniture: toy box. lights and lamps: headlamp. soft furnishings: blanket, pillow and comforter. antique furniture: four-poster bed.
+  3. Grouped as one answer: footstool = pouf = tuffet (furniture), toy box = toy chest (storage furniture) and comforter = quilt (soft furnishings).
+  4. Rated easier, as first answers: office chair 3 -> 2 (seating), flashlight 3 -> 2 (lights and lamps), lantern 3 -> 2 (lights and lamps), grandfather clock 4 -> 2 (antique furniture) and rocking chair 3 -> 2 (antique furniture).
