@@ -1,0 +1,73 @@
+Library batch v633 (for Simon's review): Food & Drink, eating out branch: restaurant and coffee shop added, aperitif and digestif held to level 31, nightcap, greasy spoon and hamper out
+1. kitchen brigade
+  sous chef 944: fam 3 -> 2: a well-known word: easier than its rating
+  group in kitchen_brigade: plongeur 60570 = dishwasher 20049: the same answer, or a word and its more specific form
+  group in kitchen_brigade: saucier 20062 = sauté cook 20077: the same answer, or a word and its more specific form
+2. courses of a meal
+  aperitif 20091: firstLevel null -> [31,31,31]: an alcoholic drink: alcohol is never adult, it plays from level 31 (Simon, 2026-12-04), as beer, wine and vodka (LIBRARY-RULES 4)
+  digestif 20092: firstLevel null -> [31,31,31]: an alcoholic drink: alcohol is never adult, it plays from level 31 (Simon, 2026-12-04), as beer, wine and vodka (LIBRARY-RULES 4)
+  out of courses_of_a_meal: nightcap 13901 [drink]: a bedtime drink, not a course of a meal (stays in nightclub_words)
+3. meals of the day
+  out of meals_of_the_day: midday meal 20133: a description of lunch, not the name of a meal (now in no theme: not exported)
+  out of meals_of_the_day: Sunday roast 20122: a dish, not a meal of the day (stays in british_food)
+  group in meals_of_the_day: lunch 20112 = luncheon 20123: the same answer, or a word and its more specific form
+4. places to eat
+  linked: restaurant 29271 in places_to_eat (typicality 1): well known here; it was not linked
+  linked: coffee shop 66569 in places_to_eat (typicality 1): well known here; it was not linked
+  group in places_to_eat: cafe 29284 = coffee shop 66569: the same answer, or a word and its more specific form
+5. fork types
+  linked: dessert fork 55810 in fork_types (typicality 2, shown "dessert"): well known here; it was not linked
+  linked: fish fork 55814 in fork_types (typicality 3, shown "fish"): well known here; it was not linked
+  new entry: serving fork 70387 noun, common, familiarity 2: a common word that was not in the library
+  linked: serving fork 70387 in fork_types (typicality 2, shown "serving"): a common word that was not in the library
+6. diner
+  out of diner: greasy spoon 20177: another name for a diner itself (stays in places_to_eat)
+  linked: waitress 4112 [server] in diner (typicality 1): well known here; it was not linked
+  linked: menu 26281 [restaurant] in diner (typicality 2): well known here; it was not linked
+  linked: ketchup 723 in diner (typicality 2): well known here; it was not linked
+  linked: coffee 226 [drink] in diner (typicality 1): well known here; it was not linked
+Difficulty spread and gap of the themes touched (usable words; band 1-2 easy, 3 middle, 4-5 hard; gap = 4th-easiest band - theme difficulty), before -> after:
+  courses_of_a_meal: "courses of a meal" pop 2 ident 2: 30 words, easy/middle/hard 7/6/17, theme difficulty 1.5, 4th-easiest band 2, gap 0.5 -> "courses of a meal" pop 2 ident 2: 29 words, easy/middle/hard 7/6/16, theme difficulty 1.5, 4th-easiest band 2, gap 0.5
+  diner: "diner" pop 2 ident 3: 37 words, easy/middle/hard 12/15/10, theme difficulty 2.5, 4th-easiest band 1, gap -1.5 -> "diner" pop 2 ident 3: 40 words, easy/middle/hard 16/14/10, theme difficulty 2.5, 4th-easiest band 1, gap -1.5
+  fork_types: "fork types" pop 4 ident 4: 4 words, easy/middle/hard 0/2/2, theme difficulty 4.5, 4th-easiest band 5, gap 0.5 -> "fork types" pop 4 ident 4: 7 words, easy/middle/hard 1/3/3, theme difficulty 4.5, 4th-easiest band 3, gap -1.5
+  kitchen_brigade: "kitchen brigade" pop 4 ident 3: 34 words, easy/middle/hard 5/8/21, theme difficulty 3.5, 4th-easiest band 2, gap -1.5 -> "kitchen brigade" pop 4 ident 3: 34 words, easy/middle/hard 6/7/21, theme difficulty 3.5, 4th-easiest band 2, gap -1.5
+  meals_of_the_day: "meals of the day" pop 1 ident 1: 22 words, easy/middle/hard 7/7/8, theme difficulty 1, 4th-easiest band 1, gap 0.0 -> "meals of the day" pop 1 ident 1: 20 words, easy/middle/hard 7/5/8, theme difficulty 1, 4th-easiest band 1, gap 0.0
+  places_to_eat: "places to eat" pop 2 ident 1: 22 words, easy/middle/hard 10/8/4, theme difficulty 1, 4th-easiest band 2, gap 1.0 -> "places to eat" pop 2 ident 1: 24 words, easy/middle/hard 12/8/4, theme difficulty 1, 4th-easiest band 2, gap 1.0
+First synonym aliases harder than root familiarity + 1: 30 -> 30: valley 1900 f1 / dale 1901 f3, Big Ben 2314 f1 / Elizabeth Tower 2315 f4, Union Jack 2531 f1 / Union Flag 2532 f3, license plate 2581 f1 / tag 2584 f4, railroad crossing 2879 f2 / grade crossing 2878 f4, garbage truck 3113 f1 / dustcart 3115 f4, notebook 4504 f1 / jotter 4506 f4, dress 4869 f1 / frock 4870 f3, handbag 4957 f1 / pocketbook 4959 f4, peanut 17350 f1 / monkey nut 17369 f3, powdered sugar 18198 f2 / confectioners' sugar 18200 f4, jasmine rice 62895 f1 / Thai jasmine 18688 f3, sub 63368 f1 / hoagie 19023 f4, joust 20904 f2 / tilting 20914 f4, toilet paper 23138 f1 / loo roll 23144 f3, sunrise 25416 f1 / sunup 25424 f3, bricklayer 32956 f2 / bricky 32969 f4, PhD 34934 f2 / DPhil 34952 f5, speed bump 38427 f1 / sleeping policeman 38429 f4, cell membrane 68617 f2 / plasma membrane 40904 f4, fire engine 62692 f1 / fire tender 49032 f3, horn 46600 f1 / hooter 49208 f3, alley 38309 f1 / ginnel 60595 f5, bad breath 68964 f1 / halitosis 62959 f3, egg white 64688 f1 / albumen 63421 f4, whole wheat flour 62548 f2 / wholemeal 64810 f4, vault 33919 f2 / strongroom 66239 f4, checkerboard 38905 f2 / draughtboard 66326 f4, sandpaper 4802 f1 / glass paper 66609 f3, backdrop 12279 f2 / backcloth 66709 f4
+Entries left in no theme (kept in the library, not exported) 1: midday meal 20133
+Entries added 1: serving fork 70387
+Entries deleted 0: none
+library changes 30; entries changed 16; status set to rev 9; themes deleted 0; entries merged 0
+Checks: changed kinds: info:orphan 43 -> 44, info:overlap 4784 -> 4786
+Checks after (errors and warnings): head-word-mix 42, rating-vs-zipf 166, region-root-equiv 17
+Export contract (game export, Word Safari slim): no change; after: contract-dup-root 168, contract-root-region 1437
+Committed family export equals the in-memory export of the library before the changes: yes
+Theme rows 3351 -> 3351; gone none; new none; theme indexes shift: none
+Theme rows whose fields changed (parent compared by id): 7: kitchen_brigade (index 218 -> 218: counts [2,3,8,11,10] -> [2,4,7,11,10]); courses_of_a_meal (index 219 -> 219: counts [2,5,8,11,6] -> [2,5,8,11,5]); meals_of_the_day (index 220 -> 220: counts [4,3,7,3,5] -> [4,3,5,3,5]); places_to_eat (index 221 -> 221: counts [1,9,9,4,0] -> [3,9,9,4,0]); fork_types (index 223 -> 223: counts [0,0,2,1,1] -> [0,1,3,2,1], range [5,3] -> [3,3]); diner (index 224 -> 224: counts [4,8,16,8,2] -> [6,10,16,8,2]); food_jobs (index 1378 -> 1378: counts [4,5,11,9,5] -> [4,6,10,9,5])
+Entry rows 60816 -> 60815; first row whose entry changed: 13100 (Sambadrome 13902, was nightcap 13901); rows that moved: 47714; added serving fork 70387 (row 60814); removed 13901 (row 13100), 20133 (row 18526)
+root -> alias rows 0: none; alias -> root rows 0: none
+Rows whose flags changed: 0
+Links 102554 -> 102559; rows whose link count changed: 10
+Link-index shifts: from row 220 (hot chocolate 227) on, link positions move
+Rows whose text changed: none
+New characters in the export (list them in the notice: the game font needs them): none
+Root links by theme + shown text + row: gone 4, new 9, rating changed 4
+  gone (other than the deleted themes): courses_of_a_meal: "nightcap" (13901), meals_of_the_day: "Sunday roast" (20122), meals_of_the_day: "midday meal" (20133), diner: "greasy spoon" (20177)
+  new: diner: "coffee" (226), diner: "ketchup" (723), diner: "waitress" (4112), diner: "menu" (26281), places_to_eat: "restaurant" (29271), fork_types: "dessert" (55810), fork_types: "fish" (55814), places_to_eat: "coffee shop" (66569), fork_types: "serving" (70387)
+  rating: cooking: "sous chef" (944) 3/3 -> 2.7/3, kitchen_brigade: "sous chef" (944) 2.4/1 -> 1.7/1, food_jobs: "sous chef" (944) 2.7/2 -> 2/2, restaurant: "sous chef" (944) 3/3 -> 2.7/3
+new issues: none
+
+How the branch was reviewed (Food & Drink, 2026-12-06): all 9 themes read word by word; every word checked for its sense and its fit, and the words a player would name first looked up.
+  - None of the 9 new links existed earlier and was removed (all 364 library versions and 484 batch notices and reviews checked).
+  - Spread (LIBRARY-RULES 3.7): see the list above. At most about 8 additions a theme; themes made short and easy on purpose are left as they are or get easy words only.
+
+Considered and left out:
+  - the other themes of the branch stay as they are
+
+For Simon:
+  1. Left in no theme (kept in the library, not exported) 1: midday meal 20133
+  2. Held to level 31 (entry firstLevel [31, 31, 31]): aperitif (played early in courses of a meal) and digestif (played early in courses of a meal). Alcohol is never adult: it plays from level 31 (Simon, 2026-12-04, LIBRARY-RULES 4). Only drinks are held: foods made with alcohol (tiramisu, trifle, coq au vin) and bar or wine-trade words (pub, vineyard, cellar, corkscrew) are held nowhere.
+  3. Out of the theme, as misfits: courses of a meal: nightcap (a bedtime drink, not a course of a meal). meals of the day: midday meal (a description of lunch, not the name of a meal). meals of the day: Sunday roast (a dish, not a meal of the day). diner: greasy spoon (another name for a diner itself).
+  4. Linked as well-known members (new entries marked *): places to eat: restaurant and coffee shop. fork types: dessert fork (shown as dessert), fish fork (shown as fish) and serving fork* (shown as serving). diner: waitress, menu, ketchup and coffee.
+  5. Grouped as one answer: plongeur = dishwasher (kitchen brigade), saucier = sauté cook (kitchen brigade), lunch = luncheon (meals of the day) and cafe = coffee shop (places to eat).
+  6. Rated easier, as first answers: sous chef fam 3 -> 2.
