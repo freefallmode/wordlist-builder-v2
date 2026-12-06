@@ -1,0 +1,123 @@
+Library batch v636 (for Simon's review): Home & Everyday, rooms branch: new themes basement and hallway; first answers in the rooms (sink in bathroom, closet in bedroom); laundry basket out of bathroom; the street postbox and downlight out of outside the house
+1. living room
+  typicality: bookshelf 4665 in living_room 3 -> 2: well known: one of the first answers
+  linked: side table 23418 in living_room (typicality 2): well known here; it was not linked
+  linked: houseplant 25676 in living_room (typicality 3): well known here; it was not linked
+2. kitchen
+  linked: coffee maker 4732 in kitchen (typicality 2): well known here; it was not linked
+  linked: blender 4731 in kitchen (typicality 2): well known here; it was not linked
+  linked: faucet 16278 in kitchen (typicality 2): well known here; it was not linked
+  linked: trash can 23251 [household] in kitchen (typicality 2): well known here; it was not linked
+  linked: table 4663 [furniture] in kitchen (typicality 2): well known here; it was not linked
+  linked: pot 19810 [cookware] in kitchen (typicality 2): well known here; it was not linked
+3. bathroom
+  out of bathroom: laundry basket 23886: a laundry thing (it stays in laundry words), not a bathroom thing (stays in laundry_words)
+  linked: sink 23117 in bathroom (typicality 1): well known here; it was not linked
+  linked: faucet 16278 in bathroom (typicality 2): well known here; it was not linked
+  linked: shower gel 3756 in bathroom (typicality 2): well known here; it was not linked
+  linked: medicine cabinet 23615 in bathroom (typicality 3): well known here; it was not linked
+  linked: hair dryer 3767 in bathroom (typicality 3): well known here; it was not linked
+4. bedroom
+  linked: closet 23462 [storage] in bedroom (typicality 2): well known here; it was not linked
+  linked: mirror 23136 [glass] in bedroom (typicality 2): well known here; it was not linked
+5. garage
+  linked: drill 4799 [tool] in garage (typicality 2): well known here; it was not linked
+  linked: rake 1851 [garden] in garage (typicality 3): well known here; it was not linked
+6. dining room
+  linked: glass 20139 [drinking] in dining_room (typicality 2): well known here; it was not linked
+  linked: bowl 20138 [dish] in dining_room (typicality 2): well known here; it was not linked
+7. home office
+  linked: pen 34758 [writing] in home_office (typicality 2): well known here; it was not linked
+  linked: bookshelf 4665 in home_office (typicality 3): well known here; it was not linked
+  linked: sticky note 23311 in home_office (typicality 3): well known here; it was not linked
+8. outside the house
+  out of outside_the_house: mailbox 38221 [postbox]: the street postbox (UK players see postbox), not part of a house, as Simon fixed mailbox earlier (stays in post_office, street_furniture, blank_box, red_things)
+  out of outside_the_house: downlight 23260: a light set into a ceiling, mostly indoors (it stays in lights and lamps) (stays in lights_and_lamps)
+  linked: garage 2470 [building] in outside_the_house (typicality 2): well known here; it was not linked
+  linked: path 1833 [garden] in outside_the_house (typicality 2): well known here; it was not linked
+  linked: backyard 66712 in outside_the_house (typicality 1): well known here; it was not linked
+  linked: hose 1844 [pipe] in outside_the_house (typicality 3): well known here; it was not linked
+  group in outside_the_house: backyard 66712 = garden 23241: the same answer, or a word and its more specific form
+9. basement (new)
+  new theme: basement "basement" under rooms (after attic), pop 2, ident 3: the rooms lacked it, attic and garage have their own themes
+  linked: furnace 23577 in basement (typicality 1): a well-known member of the new theme
+  linked: boiler 23576 [heating] in basement (typicality 1): a well-known member of the new theme
+  linked: water heater 4776 in basement (typicality 1): a well-known member of the new theme
+  linked: washing machine 4725 in basement (typicality 2): a well-known member of the new theme
+  linked: dryer 4727 [clothes dryer] in basement (typicality 2): a well-known member of the new theme
+  linked: sump pump 23793 in basement (typicality 2): a well-known member of the new theme
+  linked: workbench 4817 in basement (typicality 2): a well-known member of the new theme
+  linked: dehumidifier 4745 in basement (typicality 2): a well-known member of the new theme
+  linked: fuse box 23648 in basement (typicality 2): a well-known member of the new theme
+  linked: chest freezer 4786 in basement (typicality 2): a well-known member of the new theme
+  linked: shelving 23160 in basement (typicality 2): a well-known member of the new theme
+  linked: cardboard boxes 23184 in basement (typicality 2): a well-known member of the new theme
+  linked: water pipes 23373 in basement (typicality 2): a well-known member of the new theme
+  linked: stairs 24068 [house] in basement (typicality 3): a well-known member of the new theme
+  linked: cobweb 9114 in basement (typicality 2): a well-known member of the new theme
+10. hallway (new)
+  new theme: hallway "hallway" under rooms (after living_room), pop 2, ident 3: the rooms lacked it
+  linked: coat rack 4697 in hallway (typicality 1): a well-known member of the new theme
+  linked: coat hooks 23363 in hallway (typicality 1): a well-known member of the new theme
+  linked: umbrella stand 4699 in hallway (typicality 1): a well-known member of the new theme
+  linked: shoe rack 14038 in hallway (typicality 1): a well-known member of the new theme
+  linked: doormat 23503 in hallway (typicality 1): a well-known member of the new theme
+  linked: front door 23240 [house] in hallway (typicality 1): a well-known member of the new theme
+  linked: mirror 23136 [glass] in hallway (typicality 2): a well-known member of the new theme
+  linked: stairs 24068 [house] in hallway (typicality 2): a well-known member of the new theme
+  linked: light switch 23652 in hallway (typicality 2): a well-known member of the new theme
+  linked: banister 24077 in hallway (typicality 3): a well-known member of the new theme
+  linked: radiator 23573 [heater] in hallway (typicality 3): a well-known member of the new theme
+  linked: console table 4692 in hallway (typicality 3): a well-known member of the new theme
+  linked: mail slot 35174 in hallway (typicality 3): a well-known member of the new theme
+  linked: runner 23510 [rug] in hallway (typicality 3): a well-known member of the new theme
+Difficulty spread and gap of the themes touched (usable words; band 1-2 easy, 3 middle, 4-5 hard; gap = 4th-easiest band - theme difficulty), before -> after:
+  basement: new -> "basement" pop 2 ident 3: 15 words, easy/middle/hard 10/4/1, theme difficulty 2.5, 4th-easiest band 2, gap -0.5
+  bathroom: "bathroom" pop 1 ident 1: 42 words, easy/middle/hard 13/11/18, theme difficulty 1, 4th-easiest band 1, gap 0.0 -> "bathroom" pop 1 ident 1: 46 words, easy/middle/hard 16/13/17, theme difficulty 1, 4th-easiest band 1, gap 0.0
+  bedroom: "bedroom" pop 1 ident 1: 37 words, easy/middle/hard 13/11/13, theme difficulty 1, 4th-easiest band 1, gap 0.0 -> "bedroom" pop 1 ident 1: 39 words, easy/middle/hard 15/11/13, theme difficulty 1, 4th-easiest band 1, gap 0.0
+  dining_room: "dining room" pop 1 ident 2: 34 words, easy/middle/hard 12/10/12, theme difficulty 1, 4th-easiest band 1, gap 0.0 -> "dining room" pop 1 ident 2: 36 words, easy/middle/hard 14/10/12, theme difficulty 1, 4th-easiest band 1, gap 0.0
+  garage: "garage" pop 2 ident 3: 34 words, easy/middle/hard 9/11/14, theme difficulty 2.5, 4th-easiest band 2, gap -0.5 -> "garage" pop 2 ident 3: 36 words, easy/middle/hard 10/12/14, theme difficulty 2.5, 4th-easiest band 2, gap -0.5
+  hallway: new -> "hallway" pop 2 ident 3: 14 words, easy/middle/hard 7/7/0, theme difficulty 2.5, 4th-easiest band 2, gap -0.5
+  home_office: "home office" pop 1 ident 2: 42 words, easy/middle/hard 12/11/19, theme difficulty 1, 4th-easiest band 1, gap 0.0 -> "home office" pop 1 ident 2: 45 words, easy/middle/hard 13/13/19, theme difficulty 1, 4th-easiest band 1, gap 0.0
+  kitchen: "kitchen" pop 1 ident 1: 34 words, easy/middle/hard 18/9/7, theme difficulty 1, 4th-easiest band 1, gap 0.0 -> "kitchen" pop 1 ident 1: 40 words, easy/middle/hard 24/9/7, theme difficulty 1, 4th-easiest band 1, gap 0.0
+  living_room: "living room" pop 1 ident 2: 30 words, easy/middle/hard 13/12/5, theme difficulty 1, 4th-easiest band 1, gap 0.0 -> "living room" pop 1 ident 2: 32 words, easy/middle/hard 15/12/5, theme difficulty 1, 4th-easiest band 1, gap 0.0
+  outside_the_house: "outside the house" pop 2 ident 3: 34 words, easy/middle/hard 15/9/10, theme difficulty 2.5, 4th-easiest band 1, gap -1.5 -> "outside the house" pop 2 ident 3: 36 words, easy/middle/hard 18/9/9, theme difficulty 2.5, 4th-easiest band 1, gap -1.5
+First synonym aliases harder than root familiarity + 1: 30 -> 30: valley 1900 f1 / dale 1901 f3, Big Ben 2314 f1 / Elizabeth Tower 2315 f4, Union Jack 2531 f1 / Union Flag 2532 f3, license plate 2581 f1 / tag 2584 f4, railroad crossing 2879 f2 / grade crossing 2878 f4, garbage truck 3113 f1 / dustcart 3115 f4, notebook 4504 f1 / jotter 4506 f4, dress 4869 f1 / frock 4870 f3, handbag 4957 f1 / pocketbook 4959 f4, peanut 17350 f1 / monkey nut 17369 f3, powdered sugar 18198 f2 / confectioners' sugar 18200 f4, jasmine rice 62895 f1 / Thai jasmine 18688 f3, sub 63368 f1 / hoagie 19023 f4, joust 20904 f2 / tilting 20914 f4, toilet paper 23138 f1 / loo roll 23144 f3, sunrise 25416 f1 / sunup 25424 f3, bricklayer 32956 f2 / bricky 32969 f4, PhD 34934 f2 / DPhil 34952 f5, speed bump 38427 f1 / sleeping policeman 38429 f4, cell membrane 68617 f2 / plasma membrane 40904 f4, fire engine 62692 f1 / fire tender 49032 f3, horn 46600 f1 / hooter 49208 f3, alley 38309 f1 / ginnel 60595 f5, bad breath 68964 f1 / halitosis 62959 f3, egg white 64688 f1 / albumen 63421 f4, whole wheat flour 62548 f2 / wholemeal 64810 f4, vault 33919 f2 / strongroom 66239 f4, checkerboard 38905 f2 / draughtboard 66326 f4, sandpaper 4802 f1 / glass paper 66609 f3, backdrop 12279 f2 / backcloth 66709 f4
+Entries left in no theme (kept in the library, not exported) 0: none
+Entries added 0: none
+Entries deleted 0: none
+library changes 86; entries changed 55; status set to rev 24; themes deleted 0; entries merged 0
+Checks: changed kinds: info:overlap 4786 -> 4790
+Checks after (errors and warnings): head-word-mix 42, rating-vs-zipf 166, region-root-equiv 17
+Export contract (game export, Word Safari slim): no change; after: contract-dup-root 168, contract-root-region 1437
+Committed family export equals the in-memory export of the library before the changes: yes
+Theme rows 3351 -> 3353; gone none; new hallway, basement; theme indexes shift: from index 1553 ("hallway", was "kitchen") to the last index 3352
+Theme rows whose fields changed (parent compared by id): 8: living_room (index 1552 -> 1552: counts [6,9,12,6,3] -> [6,11,12,6,3]); kitchen (index 1553 -> 1554: counts [9,11,9,7,1] -> [9,17,9,7,1]); bathroom (index 1555 -> 1556: counts [8,5,12,12,6] -> [9,7,14,12,5]); bedroom (index 1556 -> 1557: counts [9,4,13,10,4] -> [9,6,13,10,4]); garage (index 1557 -> 1558: counts [2,7,11,10,4] -> [2,8,12,10,4]); dining_room (index 1559 -> 1561: counts [7,5,10,8,4] -> [7,7,10,8,4]); home_office (index 1560 -> 1562: counts [7,5,11,11,8] -> [7,6,13,11,8]); outside_the_house (index 1561 -> 1563: counts [7,8,9,7,3] -> [8,10,9,7,2])
+Entry rows 60814 -> 60814; first row whose entry changed: none; rows that moved: 0; added none; removed none
+root -> alias rows 0: none; alias -> root rows 0: none
+Rows whose flags changed: 0
+Links 102564 -> 102616; rows whose link count changed: 55
+Link-index shifts: from row 1778 (patio 1834) on, link positions move
+Rows whose text changed: none
+New characters in the export (list them in the notice: the game font needs them): none
+Root links by theme + shown text + row: gone 3, new 55, rating changed 1
+  gone (other than the deleted themes): outside_the_house: "downlight" (23260), bathroom: "laundry basket" (23886), outside_the_house: "mailbox" (38221)
+  new: outside_the_house: "path" (1833), outside_the_house: "hose" (1844), garage: "rake" (1851), outside_the_house: "garage" (2470), bathroom: "shower gel" (3756), bathroom: "hair dryer" (3767), kitchen: "table" (4663), home_office: "bookshelf" (4665), hallway: "console table" (4692), hallway: "coat rack" (4697), hallway: "umbrella stand" (4699), basement: "washing machine" (4725), basement: "dryer" (4727), kitchen: "blender" (4731), kitchen: "coffee maker" (4732), basement: "dehumidifier" (4745), basement: "water heater" (4776), basement: "chest freezer" (4786), garage: "drill" (4799), basement: "workbench" (4817), basement: "cobweb" (9114), hallway: "shoe rack" (14038), kitchen: "faucet" (16278), bathroom: "faucet" (16278), kitchen: "pot" (19810), dining_room: "bowl" (20138), dining_room: "glass" (20139), bathroom: "sink" (23117), bedroom: "mirror" (23136), hallway: "mirror" (23136), basement: "shelving" (23160), basement: "cardboard boxes" (23184), hallway: "front door" (23240), kitchen: "trash can" (23251), home_office: "sticky note" (23311), hallway: "coat hooks" (23363), basement: "water pipes" (23373), living_room: "side table" (23418), bedroom: "closet" (23462), hallway: "doormat" (23503), hallway: "runner" (23510), hallway: "radiator" (23573), basement: "boiler" (23576), basement: "furnace" (23577), bathroom: "medicine cabinet" (23615), basement: "fuse box" (23648), hallway: "light switch" (23652), basement: "sump pump" (23793), basement: "stairs" (24068), hallway: "stairs" (24068), hallway: "banister" (24077), living_room: "houseplant" (25676), home_office: "pen" (34758), hallway: "mail slot" (35174), outside_the_house: "backyard" (66712)
+  rating: living_room: "bookshelf" (4665) 2.4/3 -> 1.7/2
+new issues: none
+
+How the branch was reviewed (Home & Everyday, 2026-12-06): all 10 themes read word by word; every word checked for its sense and its fit, and the words a player would name first looked up.
+  - None of the 55 new links existed earlier and was removed (all 378 library versions and 512 batch notices and reviews checked).
+  - Spread (LIBRARY-RULES 3.7): see the list above. At most about 8 additions a theme; themes made short and easy on purpose are left as they are or get easy words only.
+
+Considered and left out:
+  - spider and laundry are not in basement: associations, not things kept there
+  - bath bomb (bathroom) is not flagged: a harmless bath product, as squirt gun stays in the game
+  - the other themes of the branch stay as they are
+
+For Simon:
+  1. Out of the theme, as misfits: bathroom: laundry basket (a laundry thing (it stays in laundry words), not a bathroom thing). outside the house: mailbox (the street postbox (UK players see postbox), not part of a house, as Simon fixed mailbox earlier). outside the house: downlight (a light set into a ceiling, mostly indoors (it stays in lights and lamps)).
+  2. Linked as well-known members (new entries marked *): living room: side table and houseplant. kitchen: coffee maker, blender, faucet, trash can, table and pot. bathroom: sink, faucet, shower gel, medicine cabinet and hair dryer. bedroom: closet and mirror. garage: drill and rake. dining room: glass and bowl. home office: pen, bookshelf and sticky note. outside the house: garage, path, backyard and hose. basement: furnace, boiler, water heater, washing machine, dryer, sump pump, workbench, dehumidifier, fuse box, chest freezer, shelving, cardboard boxes, water pipes, stairs and cobweb. hallway: coat rack, coat hooks, umbrella stand, shoe rack, doormat, front door, mirror, stairs, light switch, banister, radiator, console table, mail slot and runner.
+  3. Grouped as one answer: backyard = garden (outside the house).
+  4. Rated easier, as first answers: bookshelf 3 -> 2 (living room).
+  5. New themes basement (15 words) and hallway (14 words) under rooms: the rooms had attic, garage and dining room but neither of these. Only things kept or fitted there: spider and laundry were left out as associations (members, not associations).
