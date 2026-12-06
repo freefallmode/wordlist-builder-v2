@@ -1,0 +1,84 @@
+Library batch v644 (for Simon's review): Home & Everyday, accessories branch: boots in shoes, sunglasses in glasses types, new ski helmet, diving mask and masquerade mask; toque, snood, dog tag, arm warmers and opera glasses out
+1. accessories
+  typicality: handbag 4957 in accessories 4 -> 2: well known: one of the first answers
+2. shoes
+  typicality: slippers 34144 in shoes 3 -> 2: well known: one of the first answers
+  linked: boots 21315 in shoes (typicality 1): well known here; it was not linked
+3. boots
+  linked: rain boots 24597 in boots (typicality 2, shown "rain"): well known here; it was not linked
+  group in boots: rain boots 24597 = rubber boots 24589: the same answer, or a word and its more specific form
+4. historical hats
+  out of historical_hats: toque 24465 [hat]: the modern knitted beanie (grouped with beanie in hats), not the old brimless toque (stays in winter_clothes, hats, canadian_slang)
+  out of historical_hats: snood 24500: the knitted neck tube (in knitwear and neckwear), not the old hair net (stays in knitwear, winter_clothes, scarves_and_gloves, neckwear, sports_clothing)
+5. helmets
+  new entry: ski helmet 70389 noun, common, familiarity 2: a common word that was not in the library
+  linked: ski helmet 70389 in helmets (typicality 2, shown "ski"): a common word that was not in the library
+6. bags
+  typicality: handbag 4957 in bags 4 -> 1: well known: one of the first answers
+  linked: plastic bag 66541 in bags (typicality 2, shown "plastic"): well known here; it was not linked
+  linked: paper bag 25559 in bags (typicality 2, shown "paper"): well known here; it was not linked
+  linked: beach bag 48811 in bags (typicality 3, shown "beach"): well known here; it was not linked
+7. jewelry
+  out of jewelry: dog tag 4414: a military ID tag, not jewelry (stays in military, army_words, army_kit)
+8. scarves and gloves
+  out of scarves_and_gloves: arm warmers 24781: neither a scarf nor a glove (stays in sports_clothing, layers_for_cold_weather)
+9. glasses types
+  out of glasses_types: opera glasses 24793: small binoculars, not spectacles (stays in eyewear, optical_instruments)
+  linked: sunglasses 4952 in glasses_types (typicality 1): well known here; it was not linked
+  linked: bifocals 24787 in glasses_types (typicality 3): well known here; it was not linked
+  linked: aviators 24788 in glasses_types (typicality 3): well known here; it was not linked
+10. tie types
+  linked: cravat 5010 in tie_types (typicality 3): well known here; it was not linked
+11. masks
+  new entry: diving mask 70390 noun, common, familiarity 2: a common word that was not in the library
+  linked: diving mask 70390 in masks (typicality 2, shown "diving"): a common word that was not in the library
+  new entry: masquerade mask 70391 noun, common, familiarity 2: a common word that was not in the library
+  linked: masquerade mask 70391 in masks (typicality 2, shown "masquerade"): a common word that was not in the library
+Difficulty spread and gap of the themes touched (usable words; band 1-2 easy, 3 middle, 4-5 hard; gap = 4th-easiest band - theme difficulty), before -> after:
+  accessories: "accessories" pop 2 ident 3: 60 words, easy/middle/hard 15/23/22, theme difficulty 2.5, 4th-easiest band 1, gap -1.5 -> "accessories" pop 2 ident 3: 60 words, easy/middle/hard 16/23/21, theme difficulty 2.5, 4th-easiest band 1, gap -1.5
+  bags: "bags" pop 2 ident 2: 30 words, easy/middle/hard 9/8/13, theme difficulty 1.5, 4th-easiest band 2, gap 0.5 -> "bags" pop 2 ident 2: 33 words, easy/middle/hard 12/9/12, theme difficulty 1.5, 4th-easiest band 2, gap 0.5
+  boots: "boots" pop 2 ident 3: 30 words, easy/middle/hard 11/10/9, theme difficulty 2.5, 4th-easiest band 2, gap -0.5 -> "boots" pop 2 ident 3: 31 words, easy/middle/hard 12/10/9, theme difficulty 2.5, 4th-easiest band 2, gap -0.5
+  glasses_types: "glasses types" pop 3 ident 3: 9 words, easy/middle/hard 2/2/5, theme difficulty 3, 4th-easiest band 3, gap 0.0 -> "glasses types" pop 3 ident 3: 11 words, easy/middle/hard 3/4/4, theme difficulty 3, 4th-easiest band 3, gap 0.0
+  helmets: "helmets" pop 3 ident 2: 16 words, easy/middle/hard 6/5/5, theme difficulty 2, 4th-easiest band 2, gap 0.0 -> "helmets" pop 3 ident 2: 17 words, easy/middle/hard 7/5/5, theme difficulty 2, 4th-easiest band 2, gap 0.0
+  historical_hats: "historical hats" pop 3 ident 3: 33 words, easy/middle/hard 2/5/26, theme difficulty 3, 4th-easiest band 3, gap 0.0 -> "historical hats" pop 3 ident 3: 31 words, easy/middle/hard 2/5/24, theme difficulty 3, 4th-easiest band 3, gap 0.0
+  jewelry: "jewelry" pop 1 ident 1: 36 words, easy/middle/hard 10/12/14, theme difficulty 1, 4th-easiest band 1, gap 0.0 -> "jewelry" pop 1 ident 1: 35 words, easy/middle/hard 10/12/13, theme difficulty 1, 4th-easiest band 1, gap 0.0
+  masks: "masks" pop 3 ident 2: 14 words, easy/middle/hard 3/8/3, theme difficulty 2, 4th-easiest band 3, gap 1.0 -> "masks" pop 3 ident 2: 16 words, easy/middle/hard 5/8/3, theme difficulty 2, 4th-easiest band 2, gap 0.0
+  scarves_and_gloves: "scarves and gloves" pop 1 ident 2: 31 words, easy/middle/hard 8/11/12, theme difficulty 1, 4th-easiest band 2, gap 1.0 -> "scarves and gloves" pop 1 ident 2: 30 words, easy/middle/hard 8/11/11, theme difficulty 1, 4th-easiest band 2, gap 1.0
+  shoes: "shoes" pop 1 ident 1: 32 words, easy/middle/hard 10/13/9, theme difficulty 1, 4th-easiest band 1, gap 0.0 -> "shoes" pop 1 ident 1: 33 words, easy/middle/hard 12/12/9, theme difficulty 1, 4th-easiest band 1, gap 0.0
+  tie_types: "tie types" pop 3 ident 3: 6 words, easy/middle/hard 1/3/2, theme difficulty 3, 4th-easiest band 3, gap 0.0 -> "tie types" pop 3 ident 3: 7 words, easy/middle/hard 1/3/3, theme difficulty 3, 4th-easiest band 3, gap 0.0
+First synonym aliases harder than root familiarity + 1: 30 -> 30: valley 1900 f1 / dale 1901 f3, Big Ben 2314 f1 / Elizabeth Tower 2315 f4, Union Jack 2531 f1 / Union Flag 2532 f3, license plate 2581 f1 / tag 2584 f4, railroad crossing 2879 f2 / grade crossing 2878 f4, garbage truck 3113 f1 / dustcart 3115 f4, notebook 4504 f1 / jotter 4506 f4, dress 4869 f1 / frock 4870 f3, handbag 4957 f1 / pocketbook 4959 f4, peanut 17350 f1 / monkey nut 17369 f3, powdered sugar 18198 f2 / confectioners' sugar 18200 f4, jasmine rice 62895 f1 / Thai jasmine 18688 f3, sub 63368 f1 / hoagie 19023 f4, joust 20904 f2 / tilting 20914 f4, toilet paper 23138 f1 / loo roll 23144 f3, sunrise 25416 f1 / sunup 25424 f3, bricklayer 32956 f2 / bricky 32969 f4, PhD 34934 f2 / DPhil 34952 f5, speed bump 38427 f1 / sleeping policeman 38429 f4, cell membrane 68617 f2 / plasma membrane 40904 f4, fire engine 62692 f1 / fire tender 49032 f3, horn 46600 f1 / hooter 49208 f3, alley 38309 f1 / ginnel 60595 f5, bad breath 68964 f1 / halitosis 62959 f3, egg white 64688 f1 / albumen 63421 f4, whole wheat flour 62548 f2 / wholemeal 64810 f4, vault 33919 f2 / strongroom 66239 f4, checkerboard 38905 f2 / draughtboard 66326 f4, sandpaper 4802 f1 / glass paper 66609 f3, backdrop 12279 f2 / backcloth 66709 f4
+Entries left in no theme (kept in the library, not exported) 0: none
+Entries added 3: ski helmet 70389, diving mask 70390, masquerade mask 70391
+Entries deleted 0: none
+library changes 29; entries changed 19; status set to rev 5; themes deleted 0; entries merged 0
+Checks: changed kinds: none
+Checks after (errors and warnings): head-word-mix 42, rating-vs-zipf 166, region-root-equiv 17
+Export contract (game export, Word Safari slim): no change; after: contract-dup-root 168, contract-root-region 1433
+Committed family export equals the in-memory export of the library before the changes: yes
+Theme rows 3353 -> 3353; gone none; new none; theme indexes shift: none
+Theme rows whose fields changed (parent compared by id): 11: accessories (index 1661 -> 1661: counts [9,6,25,19,7] -> [9,7,25,19,7]); shoes (index 1662 -> 1662: counts [4,7,14,11,0] -> [5,9,13,11,0]); boots (index 1664 -> 1664: counts [2,10,11,6,3] -> [2,11,11,6,3]); historical_hats (index 1666 -> 1666: counts [1,1,5,18,9] -> [1,1,5,18,7]); helmets (index 1667 -> 1667: counts [2,4,5,4,1] -> [2,5,5,4,1]); bags (index 1668 -> 1668: counts [1,9,10,8,5] -> [2,12,11,8,5]); jewelry (index 1669 -> 1669: counts [6,4,12,11,4] -> [6,4,12,10,4]); scarves_and_gloves (index 1671 -> 1671: counts [3,6,11,9,3] -> [3,6,11,8,3]); glasses_types (index 1673 -> 1673: counts [0,2,3,4,1] -> [1,2,5,3,1]); tie_types (index 1676 -> 1676: counts [1,0,4,2,0] -> [1,0,4,3,0]); masks (index 1677 -> 1677: counts [1,3,8,3,0] -> [1,5,8,3,0])
+Entry rows 60786 -> 60789; first row whose entry changed: 60786 (ski helmet 70389, was undefined); rows that moved: 0; added ski helmet 70389 (row 60786), diving mask 70390 (row 60787), masquerade mask 70391 (row 60788); removed none
+root -> alias rows 0: none; alias -> root rows 0: none
+Rows whose flags changed: 0
+Links 102645 -> 102652; rows whose link count changed: 14
+Link-index shifts: from row 4240 (mission 4415) on, link positions move
+Rows whose text changed: none
+New characters in the export (list them in the notice: the game font needs them): none
+Root links by theme + shown text + row: gone 5, new 12, rating changed 3
+  gone (other than the deleted themes): jewelry: "dog tag" (4414), historical_hats: "toque" (24465), historical_hats: "snood" (24500), scarves_and_gloves: "arm warmers" (24781), glasses_types: "opera" (24793)
+  new: glasses_types: "sunglasses" (4952), tie_types: "cravat" (5010), shoes: "boots" (21315), boots: "rain" (24597), glasses_types: "bifocals" (24787), glasses_types: "aviators" (24788), bags: "paper" (25559), bags: "beach" (48811), bags: "plastic" (66541), helmets: "ski" (70389), masks: "diving" (70390), masks: "masquerade" (70391)
+  rating: accessories: "handbag" (4957) 3.1/4 -> 1.7/2, bags: "handbag" (4957) 3.1/4 -> 1/1, shoes: "slippers" (34144) 2.7/3 -> 2/2
+new issues: none
+
+How the branch was reviewed (Home & Everyday, 2026-12-06): all 17 themes read word by word; every word checked for its sense and its fit, and the words a player would name first looked up.
+  - None of the 12 new links existed earlier and was removed (all 378 library versions and 512 batch notices and reviews checked).
+  - Spread (LIBRARY-RULES 3.7): see the list above. At most about 8 additions a theme; themes made short and easy on purpose are left as they are or get easy words only.
+
+Considered and left out:
+  - the other themes of the branch stay as they are
+
+For Simon:
+  1. Out of the theme, as misfits: historical hats: toque (the modern knitted beanie (grouped with beanie in hats), not the old brimless toque). historical hats: snood (the knitted neck tube (in knitwear and neckwear), not the old hair net). jewelry: dog tag (a military ID tag, not jewelry). scarves and gloves: arm warmers (neither a scarf nor a glove). glasses types: opera glasses (small binoculars, not spectacles).
+  2. Linked as well-known members (new entries marked *): shoes: boots. boots: rain boots (shown as rain). helmets: ski helmet* (shown as ski). bags: plastic bag (shown as plastic), paper bag (shown as paper) and beach bag (shown as beach). glasses types: sunglasses, bifocals and aviators. tie types: cravat. masks: diving mask* (shown as diving) and masquerade mask* (shown as masquerade).
+  3. Grouped as one answer: rain boots = rubber boots (boots).
+  4. Rated easier, as first answers: handbag 4 -> 2 (accessories), slippers 3 -> 2 (shoes) and handbag 4 -> 1 (bags).
