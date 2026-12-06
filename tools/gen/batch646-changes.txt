@@ -1,0 +1,210 @@
+Library batch v646 (for Simon's review): Home & Everyday, holidays and celebrations branch: places, months and other holidays out of the holiday themes; April Fools' Day, May Day and countdown [New Year] new; cherry bomb and smoke bomb flagged offensive; Dry January and osmanthus wine held to level 31
+1. holidays and celebrations
+  out of holidays_and_celebrations: public holiday 5158: the general word beside the named holidays (now in no theme: not exported)
+  typicality: anniversary 3905 in holidays_and_celebrations 3 -> 2: well known: one of the first answers
+  typicality: graduation 5178 in holidays_and_celebrations 3 -> 2: well known: one of the first answers
+  linked: New Year's Day 25070 in holidays_and_celebrations (typicality 1): well known here; it was not linked
+  linked: Christmas Eve 25024 in holidays_and_celebrations (typicality 2): well known here; it was not linked
+  new entry: April Fools' Day 70392 noun, proper, familiarity 1: a common word that was not in the library
+  linked: April Fools' Day 70392 in holidays_and_celebrations (typicality 2): a common word that was not in the library
+  new entry: May Day 70393 noun, proper, familiarity 3: a common word that was not in the library
+  linked: May Day 70393 in holidays_and_celebrations (typicality 3): a common word that was not in the library
+2. Christmas
+  linked: angel 4295 [spirit] in christmas (typicality 2): well known here; it was not linked
+  linked: card 25138 [greeting] in christmas (typicality 2): well known here; it was not linked
+  linked: turkey 156 [bird] in christmas (typicality 2): well known here; it was not linked
+  linked: Three Wise Men 69164 in christmas (typicality 3): well known here; it was not linked
+3. Halloween
+  out of halloween: Day of the Dead 5145: a different holiday, not part of this one (the word stays in festivals of the world, held at 31) (stays in holidays_and_celebrations, latin_american_folklore, festivals_of_the_world)
+  out of halloween: Samhain 20669: a different holiday, not part of this one (the Celtic festival it grew from) (stays in celts, celtic_folklore, religious_festivals)
+  out of halloween: Mischief Night 61486: a different holiday, not part of this one (the night before) (now in no theme: not exported)
+  out of halloween: All Hallows' Eve 25039: another name for Halloween itself, not one of its things (now in no theme: not exported)
+  linked: monster 6916 [scary creature] in halloween (typicality 1): well known here; it was not linked
+  linked: skull 3246 in halloween (typicality 2): well known here; it was not linked
+  linked: spider web 39072 in halloween (typicality 2): well known here; it was not linked
+  group in halloween: spider web 39072 = cobweb 9114: the same answer, or a word and its more specific form
+4. Easter
+  out of easter: Passover 5118: a different holiday, not part of this one (stays in holidays_and_celebrations, religious_festivals, judaism_words, jewish_holidays)
+  out of easter: tulip 1694 [flower]: a spring flower, not an Easter one (Easter lily and daffodil stay) (stays in flowers, hidden_body_parts, words_from_persian, words_from_turkish, garden_flowers, spring_flowers, bouquet_flowers, edible_flowers, flower_bulbs, national_flowers, red_things, anatolian_flowers, red_flowers, ends_with_a_body_part, ends_with_lip, signs_of_spring, pink_flowers, orange_flowers)
+5. New Year
+  Dry January 16527: firstLevel null -> [31,31,31]: a month without alcohol: a word about alcohol plays from level 31 (Simon, 2026-12-04), as beer and happy hour (LIBRARY-RULES 4)
+  out of new_year: Diwali 5114: a different holiday, not part of this one (stays in holidays_and_celebrations, festivals_of_the_world, religious_festivals, hinduism_words, hindu_festivals)
+  out of new_year: countdown 7153 [space]: the rocket-launch countdown (a new countdown [New Year] takes its place) (stays in space, spaceflight_words, launch_pad)
+  out of new_year: Times Square 2350: a place linked to the holiday, not one of its things (the countries, cities and months of the other holidays leave too) (stays in landmarks, famous_squares, us_landmarks, new_york_landmarks)
+  out of new_year: Big Ben 2314: a place linked to the holiday, not one of its things (the countries, cities and months of the other holidays leave too) (stays in landmarks, famous_towers, tall_things, things_that_tick, london_landmarks, big_blank)
+  out of new_year: Lantern Festival 25078: a different holiday, not part of this one (the end of Lunar New Year, in its own theme) (stays in festivals_of_the_world, lunar_new_year)
+  new entry: countdown 70394 [New Year] noun, common, familiarity 1: a common word that was not in the library
+  linked: countdown 70394 [New Year] in new_year (typicality 1): a common word that was not in the library
+6. Thanksgiving
+  out of thanksgiving: Abraham Lincoln 21515: a president, not one of the holiday's things (stays in famous_leaders, mount_rushmore_presidents, us_presidents)
+  out of thanksgiving: Sarah Hale 25094: a campaigner for the holiday, not one of its things (now in no theme: not exported)
+  out of thanksgiving: Plymouth Rock 23030 [landmark]: a place linked to the holiday, not one of its things (the countries, cities and months of the other holidays leave too) (stays in colonial_america)
+  out of thanksgiving: Plymouth Colony 25097: a place linked to the holiday, not one of its things (the countries, cities and months of the other holidays leave too) (now in no theme: not exported)
+  out of thanksgiving: Black Friday 25086: a different day (the shopping day after) (stays in shopping_words, black_blank)
+  out of thanksgiving: autumn leaves 25090: an autumn thing, not a Thanksgiving one (stays in orange_things)
+7. weddings
+  out of weddings: silver anniversary 25131: a later celebration, not part of a wedding (stays in life_events)
+  out of weddings: golden anniversary 25132: a later celebration, not part of a wedding (now in no theme: not exported)
+  out of weddings: paper anniversary 25133: a later celebration, not part of a wedding (now in no theme: not exported)
+  linked: tuxedo 4885 [suit] in weddings (typicality 2): well known here; it was not linked
+8. wedding anniversaries
+  out of wedding_anniversaries: golden wedding 32562: the 50th anniversary's name, not a gift material (gold stays) (stays in life_events)
+9. wedding preparations
+  linked: venue 11193 in things_arranged_before_the_big_day (typicality 2): well known here; it was not linked
+  linked: rehearsal dinner 60903 in things_arranged_before_the_big_day (typicality 3): well known here; it was not linked
+  linked: wedding planner 25115 in things_arranged_before_the_big_day (typicality 2, shown "planner"): well known here; it was not linked
+10. wedding outfit items
+  veil 5008: fam 3 -> 2: a well-known word: easier than its rating
+  linked: suit 4884 [clothing] in what_the_couple_wears_and_carries (typicality 2): well known here; it was not linked
+  linked: tuxedo 4885 [suit] in what_the_couple_wears_and_carries (typicality 2): well known here; it was not linked
+  linked: cufflinks 4963 in what_the_couple_wears_and_carries (typicality 3): well known here; it was not linked
+  linked: tiara 5007 in what_the_couple_wears_and_carries (typicality 3): well known here; it was not linked
+11. birthdays
+  out of birthdays: birthday suit 25153: a figure of speech for naked, not a birthday thing (now in no theme: not exported)
+  out of birthdays: milestone 25155: a general word, not a birthday thing (stays in blank_stone)
+  linked: party 25067 [celebration] in birthdays (typicality 1): well known here; it was not linked
+  linked: invitation 25117 in birthdays (typicality 2): well known here; it was not linked
+12. Valentine's Day
+  out of valentine_s_day: Galentine's Day 25181: a different holiday, not part of this one (now in no theme: not exported)
+  out of valentine_s_day: Singles Awareness Day 25182: a different holiday, not part of this one (now in no theme: not exported)
+  out of valentine_s_day: lonely hearts 25183: a loose association, not one of the day's things (now in no theme: not exported)
+  out of valentine_s_day: mix tape 25188: a loose association, not one of the day's things (now in no theme: not exported)
+  linked: card 25138 [greeting] in valentine_s_day (typicality 1): well known here; it was not linked
+  linked: love 3981 [emotion] in valentine_s_day (typicality 1): well known here; it was not linked
+  linked: red 1 [color] in valentine_s_day (typicality 2): well known here; it was not linked
+13. festivals of the world
+  group in festivals_of_the_world: Eid 5116 = Eid al-Fitr 25201: the same answer, or a word and its more specific form
+14. Diwali
+  out of diwali: Ayodhya 36067: a place linked to the holiday, not one of its things (the countries, cities and months of the other holidays leave too) (stays in holy_cities)
+15. Holi
+  out of holi: India 2153 [country]: a country linked to the holiday, not one of its things (stays in countries, phonetic_alphabet, asian_countries, tricolor_flags, countries_ending_in_ia)
+  out of holi: spring 25301 [season]: a season, not one of the festival's things (stays in season_words, rhymes_with_ring, the_four_seasons)
+  out of holi: dancing 20993: too general (the Holi sweets are in) (stays in medieval_pastimes)
+  out of holi: candy 607: too general (the Holi sweets are in) (stays in halloween, hidden_names, words_from_arabic, words_from_persian, movie_theater, in_a_pocket, in_a_glove_box)
+16. Mid-Autumn Festival
+  osmanthus wine 55692: firstLevel null -> [31,31,31]: an alcoholic drink: alcohol is never adult, it plays from level 31 (Simon, 2026-12-04), as beer, wine and vodka (LIBRARY-RULES 4)
+  out of mid_autumn_festival: Chuseok 55697: a different holiday, not part of this one (on the same date) (now in no theme: not exported)
+  out of mid_autumn_festival: Tsukimi 55698: a different holiday, not part of this one (on the same date) (now in no theme: not exported)
+17. Ramadan and Eid
+  out of ramadan_and_eid: Mecca 34296: a place linked to the holiday, not one of its things (the countries, cities and months of the other holidays leave too) (stays in pilgrimage_sites, islam_words, middle_eastern_cities, holy_cities, pilgrimage_words)
+18. Hanukkah
+  out of hanukkah: Jerusalem 20922: a place linked to the holiday, not one of its things (the countries, cities and months of the other holidays leave too) (stays in crusades, pilgrimage_sites, middle_eastern_cities, holy_cities)
+  out of hanukkah: Kislev 55728 [Hebrew month]: a month, not one of the holiday's things (now in no theme: not exported)
+  out of hanukkah: Hebrew 7530 [Semitic language]: a language, a loose association (stays in languages, middle_eastern_languages, ancient_languages, judaism_words)
+19. ANZAC Day
+  out of anzac_day: April 15 [month]: a month, not one of the holiday's things (stays in months_with_30_days, months, months_in_german)
+  out of anzac_day: Australia 2155 [country]: a country linked to the holiday, not one of its things (stays in countries, oceanian_countries, flags_with_stars, flags_with_crosses, countries_ending_in_ia)
+  out of anzac_day: New Zealand 2156: a country linked to the holiday, not one of its things (stays in countries, oceanian_countries, island_nations, flags_with_stars, flags_with_crosses, places_ending_in_land, places_after_new)
+  out of anzac_day: Turkey 2169 [country]: a country linked to the holiday, not one of its things (stays in countries, flags_with_stars, flags_with_crescents, red_and_white_flags, places_that_are_also_words, middle_eastern_countries)
+  out of anzac_day: Dardanelles 36910: a place linked to the holiday, not one of its things (the countries, cities and months of the other holidays leave too) (stays in straits_and_canals, turkish_landmarks)
+  out of anzac_day: Lone Pine 55748: a place linked to the holiday, not one of its things (the countries, cities and months of the other holidays leave too) (now in no theme: not exported)
+  out of anzac_day: dawn 25413: too general (dawn service stays) (stays in times_of_day, quiet_things)
+20. Midsummer
+  out of midsummer: Sweden 2145: a country linked to the holiday, not one of its things (stays in countries, european_countries, nordic_countries, flags_with_crosses)
+  out of midsummer: Finland 2165: a country linked to the holiday, not one of its things (stays in countries, european_countries, nordic_countries, flags_with_crosses, places_ending_in_land)
+  out of midsummer: Stonehenge 2322: a place linked to the holiday, not one of its things (the countries, cities and months of the other holidays leave too) (stays in landmarks, archaeology, stone_age, bronze_age, ancient_sites_of_europe, famous_ruins_and_monuments)
+  out of midsummer: June 16 [month]: a month, not one of the holiday's things (stays in months_with_30_days, months)
+21. Oktoberfest
+  out of oktoberfest: Munich 2272: a place linked to the holiday, not one of its things (the countries, cities and months of the other holidays leave too) (stays in cities, european_cities, olympic_host_cities, german_cities)
+  out of oktoberfest: Bavaria 36388: a place linked to the holiday, not one of its things (the countries, cities and months of the other holidays leave too) (stays in german_states)
+  out of oktoberfest: Theresienwiese 55764: a place linked to the holiday, not one of its things (the countries, cities and months of the other holidays leave too) (now in no theme: not exported)
+22. St. Patrick's Day
+  out of st_patrick_s_day: Ireland 2138: a country linked to the holiday, not one of its things (stays in countries, celts, european_countries, island_nations, famous_islands, tricolor_flags, places_ending_in_land, western_european_countries, islands_near_britain)
+  out of st_patrick_s_day: Dublin 2251: a place linked to the holiday, not one of its things (the countries, cities and months of the other holidays leave too) (stays in cities, capital_cities, european_cities, european_capitals)
+  out of st_patrick_s_day: Chicago River 55780: a place linked to the holiday, not one of its things (the countries, cities and months of the other holidays leave too) (now in no theme: not exported)
+  out of st_patrick_s_day: March 25266 [month]: a month, not one of the holiday's things (stays in months, months_with_31_days)
+23. fireworks
+  cherry bomb 25252: offensive false -> true: a harmless sense that contains bomb (flagged adult), a word some players object to: offensive, not adult, as murder [crows] and war dance (flagged offensive) (flag, do not remove; it leaves the game)
+  smoke bomb 25238: offensive false -> true: a harmless sense that contains bomb (flagged adult), a word some players object to: offensive, not adult, as murder [crows] and war dance (flagged offensive) (flag, do not remove; it leaves the game)
+  out of fireworks: fuse 40676 [electric]: the electric fuse, not a firework's fuse (stays in electricity_words, electrical_fittings, electronics_workbench, junk_drawer, electronic_parts, in_a_glove_box)
+  out of fireworks: sparkle 25255: the word for glitter, not a firework (sparkler stays) (now in no theme: not exported)
+24. milestone celebrations
+  typicality: graduation 5178 in life_milestones 3 -> 1: well known: one of the first answers
+  typicality: anniversary 3905 in life_milestones 3 -> 2: well known: one of the first answers
+  typicality: baby shower 3590 in life_milestones 3 -> 2: well known: one of the first answers
+  linked: engagement party 60904 in life_milestones (typicality 2): well known here; it was not linked
+  linked: sweet sixteen 25148 [birthday] in life_milestones (typicality 3): well known here; it was not linked
+  linked: golden anniversary 25132 in life_milestones (typicality 3): well known here; it was not linked
+  linked: silver anniversary 25131 in life_milestones (typicality 3): well known here; it was not linked
+  linked: bat mitzvah 32552 in life_milestones (typicality 3): well known here; it was not linked
+  linked: first communion 32553 in life_milestones (typicality 3): well known here; it was not linked
+Difficulty spread and gap of the themes touched (usable words; band 1-2 easy, 3 middle, 4-5 hard; gap = 4th-easiest band - theme difficulty), before -> after:
+  anzac_day: "ANZAC Day" pop 4 ident 3: 27 words, easy/middle/hard 6/9/12, theme difficulty 3.5, 4th-easiest band 2, gap -1.5 -> "ANZAC Day" pop 4 ident 3: 20 words, easy/middle/hard 6/5/9, theme difficulty 3.5, 4th-easiest band 2, gap -1.5
+  birthdays: "birthdays" pop 1 ident 1: 36 words, easy/middle/hard 14/15/7, theme difficulty 1, 4th-easiest band 1, gap 0.0 -> "birthdays" pop 1 ident 1: 36 words, easy/middle/hard 16/15/5, theme difficulty 1, 4th-easiest band 1, gap 0.0
+  christmas: "Christmas" pop 1 ident 1: 40 words, easy/middle/hard 19/13/8, theme difficulty 1, 4th-easiest band 1, gap 0.0 -> "Christmas" pop 1 ident 1: 44 words, easy/middle/hard 22/14/8, theme difficulty 1, 4th-easiest band 1, gap 0.0
+  diwali: "Diwali" pop 3 ident 2: 25 words, easy/middle/hard 3/2/20, theme difficulty 2, 4th-easiest band 3, gap 1.0 -> "Diwali" pop 3 ident 2: 24 words, easy/middle/hard 3/2/19, theme difficulty 2, 4th-easiest band 3, gap 1.0
+  easter: "Easter" pop 1 ident 1: 38 words, easy/middle/hard 11/11/16, theme difficulty 1, 4th-easiest band 1, gap 0.0 -> "Easter" pop 1 ident 1: 36 words, easy/middle/hard 11/9/16, theme difficulty 1, 4th-easiest band 1, gap 0.0
+  festivals_of_the_world: "festivals of the world" pop 2 ident 2: 43 words, easy/middle/hard 11/4/28, theme difficulty 1.5, 4th-easiest band 2, gap 0.5 -> "festivals of the world" pop 2 ident 2: 43 words, easy/middle/hard 11/4/28, theme difficulty 1.5, 4th-easiest band 2, gap 0.5
+  fireworks: "fireworks" pop 2 ident 2: 34 words, easy/middle/hard 5/10/19, theme difficulty 1.5, 4th-easiest band 2, gap 0.5 -> "fireworks" pop 2 ident 2: 30 words, easy/middle/hard 5/8/17, theme difficulty 1.5, 4th-easiest band 2, gap 0.5
+  halloween: "Halloween" pop 1 ident 1: 41 words, easy/middle/hard 20/9/12, theme difficulty 1, 4th-easiest band 1, gap 0.0 -> "Halloween" pop 1 ident 1: 40 words, easy/middle/hard 23/8/9, theme difficulty 1, 4th-easiest band 1, gap 0.0
+  hanukkah: "Hanukkah" pop 3 ident 2: 29 words, easy/middle/hard 4/8/17, theme difficulty 2, 4th-easiest band 2, gap 0.0 -> "Hanukkah" pop 3 ident 2: 26 words, easy/middle/hard 4/8/14, theme difficulty 2, 4th-easiest band 2, gap 0.0
+  holi: "Holi" pop 3 ident 3: 28 words, easy/middle/hard 4/6/18, theme difficulty 3, 4th-easiest band 2, gap -1.0 -> "Holi" pop 3 ident 3: 24 words, easy/middle/hard 4/3/17, theme difficulty 3, 4th-easiest band 2, gap -1.0
+  holidays_and_celebrations: "holidays and celebrations" pop 2 ident 2: 79 words, easy/middle/hard 27/27/25, theme difficulty 1.5, 4th-easiest band 1, gap -0.5 -> "holidays and celebrations" pop 2 ident 2: 82 words, easy/middle/hard 31/26/25, theme difficulty 1.5, 4th-easiest band 1, gap -0.5
+  life_milestones: "milestone celebrations" pop 2 ident 3: 10 words, easy/middle/hard 2/5/3, theme difficulty 2.5, 4th-easiest band 3, gap 0.5 -> "milestone celebrations" pop 2 ident 3: 16 words, easy/middle/hard 6/7/3, theme difficulty 2.5, 4th-easiest band 2, gap -0.5
+  mid_autumn_festival: "Mid-Autumn Festival" pop 3 ident 3: 26 words, easy/middle/hard 4/5/17, theme difficulty 3, 4th-easiest band 2, gap -1.0 -> "Mid-Autumn Festival" pop 3 ident 3: 24 words, easy/middle/hard 4/5/15, theme difficulty 3, 4th-easiest band 2, gap -1.0
+  midsummer: "Midsummer" pop 3 ident 3: 28 words, easy/middle/hard 5/11/12, theme difficulty 3, 4th-easiest band 2, gap -1.0 -> "Midsummer" pop 3 ident 3: 24 words, easy/middle/hard 4/9/11, theme difficulty 3, 4th-easiest band 2, gap -1.0
+  new_year: "New Year" pop 1 ident 1: 34 words, easy/middle/hard 13/9/12, theme difficulty 1, 4th-easiest band 1, gap 0.0 -> "New Year" pop 1 ident 1: 30 words, easy/middle/hard 12/8/10, theme difficulty 1, 4th-easiest band 1, gap 0.0
+  oktoberfest: "Oktoberfest" pop 3 ident 3: 32 words, easy/middle/hard 8/10/14, theme difficulty 3, 4th-easiest band 2, gap -1.0 -> "Oktoberfest" pop 3 ident 3: 29 words, easy/middle/hard 7/9/13, theme difficulty 3, 4th-easiest band 2, gap -1.0
+  ramadan_and_eid: "Ramadan and Eid" pop 3 ident 2: 30 words, easy/middle/hard 7/5/18, theme difficulty 2, 4th-easiest band 2, gap 0.0 -> "Ramadan and Eid" pop 3 ident 2: 29 words, easy/middle/hard 7/5/17, theme difficulty 2, 4th-easiest band 2, gap 0.0
+  st_patrick_s_day: "St. Patrick's Day" pop 2 ident 2: 33 words, easy/middle/hard 11/12/10, theme difficulty 1.5, 4th-easiest band 2, gap 0.5 -> "St. Patrick's Day" pop 2 ident 2: 29 words, easy/middle/hard 9/11/9, theme difficulty 1.5, 4th-easiest band 2, gap 0.5
+  thanksgiving: "Thanksgiving" pop 1 ident 1: 35 words, easy/middle/hard 14/12/9, theme difficulty 1, 4th-easiest band 1, gap 0.0 -> "Thanksgiving" pop 1 ident 1: 29 words, easy/middle/hard 14/10/5, theme difficulty 1, 4th-easiest band 1, gap 0.0
+  things_arranged_before_the_big_day: "wedding preparations" pop 3 ident 3: 8 words, easy/middle/hard 1/4/3, theme difficulty 3, 4th-easiest band 3, gap 0.0 -> "wedding preparations" pop 3 ident 3: 11 words, easy/middle/hard 3/5/3, theme difficulty 3, 4th-easiest band 3, gap 0.0
+  valentine_s_day: "Valentine's Day" pop 2 ident 2: 36 words, easy/middle/hard 10/13/13, theme difficulty 1.5, 4th-easiest band 1, gap -0.5 -> "Valentine's Day" pop 2 ident 2: 35 words, easy/middle/hard 13/13/9, theme difficulty 1.5, 4th-easiest band 1, gap -0.5
+  wedding_anniversaries: "wedding anniversaries" pop 3 ident 3: 36 words, easy/middle/hard 10/13/13, theme difficulty 3, 4th-easiest band 1, gap -2.0 -> "wedding anniversaries" pop 3 ident 3: 35 words, easy/middle/hard 10/13/12, theme difficulty 3, 4th-easiest band 1, gap -2.0
+  weddings: "weddings" pop 1 ident 1: 44 words, easy/middle/hard 19/10/15, theme difficulty 1, 4th-easiest band 1, gap 0.0 -> "weddings" pop 1 ident 1: 42 words, easy/middle/hard 21/9/12, theme difficulty 1, 4th-easiest band 1, gap 0.0
+  what_the_couple_wears_and_carries: "wedding outfit items" pop 2 ident 3: 6 words, easy/middle/hard 3/1/2, theme difficulty 2.5, 4th-easiest band 3, gap 0.5 -> "wedding outfit items" pop 2 ident 3: 10 words, easy/middle/hard 6/2/2, theme difficulty 2.5, 4th-easiest band 2, gap -0.5
+First synonym aliases harder than root familiarity + 1: 30 -> 30: valley 1900 f1 / dale 1901 f3, Big Ben 2314 f1 / Elizabeth Tower 2315 f4, Union Jack 2531 f1 / Union Flag 2532 f3, license plate 2581 f1 / tag 2584 f4, railroad crossing 2879 f2 / grade crossing 2878 f4, garbage truck 3113 f1 / dustcart 3115 f4, notebook 4504 f1 / jotter 4506 f4, dress 4869 f1 / frock 4870 f3, handbag 4957 f1 / pocketbook 4959 f4, peanut 17350 f1 / monkey nut 17369 f3, powdered sugar 18198 f2 / confectioners' sugar 18200 f4, jasmine rice 62895 f1 / Thai jasmine 18688 f3, sub 63368 f1 / hoagie 19023 f4, joust 20904 f2 / tilting 20914 f4, toilet paper 23138 f1 / loo roll 23144 f3, sunrise 25416 f1 / sunup 25424 f3, bricklayer 32956 f2 / bricky 32969 f4, PhD 34934 f2 / DPhil 34952 f5, speed bump 38427 f1 / sleeping policeman 38429 f4, cell membrane 68617 f2 / plasma membrane 40904 f4, fire engine 62692 f1 / fire tender 49032 f3, horn 46600 f1 / hooter 49208 f3, alley 38309 f1 / ginnel 60595 f5, bad breath 68964 f1 / halitosis 62959 f3, egg white 64688 f1 / albumen 63421 f4, whole wheat flour 62548 f2 / wholemeal 64810 f4, vault 33919 f2 / strongroom 66239 f4, checkerboard 38905 f2 / draughtboard 66326 f4, sandpaper 4802 f1 / glass paper 66609 f3, backdrop 12279 f2 / backcloth 66709 f4
+Entries left in no theme (kept in the library, not exported) 18: public holiday 5158, Mischief Night 61486, All Hallows' Eve 25039, Sarah Hale 25094, Plymouth Colony 25097, paper anniversary 25133, birthday suit 25153, Galentine's Day 25181, Singles Awareness Day 25182, lonely hearts 25183, mix tape 25188, Chuseok 55697, Tsukimi 55698, Kislev 55728, Lone Pine 55748, Theresienwiese 55764, Chicago River 55780, sparkle 25255
+Entries added 3: April Fools' Day 70392, May Day 70393, countdown 70394
+Entries deleted 0: none
+library changes 167; entries changed 94; status set to rev 62; themes deleted 0; entries merged 0
+Checks: changed kinds: info:nameOk-stale 1 -> 2, info:offensive-unlisted 151 -> 153, info:orphan 66 -> 84, info:overlap 4810 -> 4824
+Checks after (errors and warnings): head-word-mix 42, rating-vs-zipf 166, region-root-equiv 17
+Export contract (game export, Word Safari slim): contract-root-region 1433 -> 1431; after: contract-dup-root 168, contract-root-region 1431
+Committed family export equals the in-memory export of the library before the changes: yes
+Theme rows 3353 -> 3353; gone none; new none; theme indexes shift: none
+Theme rows whose fields changed (parent compared by id): 23: holidays_and_celebrations (index 1693 -> 1693: counts [13,16,31,22,6] -> [14,19,30,22,6]); christmas (index 1694 -> 1694: counts [10,10,13,8,0] -> [10,13,14,8,0]); halloween (index 1698 -> 1698: counts [10,13,9,7,7] -> [11,15,8,5,6]); easter (index 1699 -> 1699: counts [7,4,11,10,7] -> [7,4,9,9,7]); new_year (index 1700 -> 1700: counts [8,5,9,7,6] -> [8,4,8,6,4]); thanksgiving (index 1701 -> 1701: counts [8,6,12,7,3] -> [8,6,10,5,1]); weddings (index 1702 -> 1702: counts [6,13,12,9,7] -> [6,15,11,9,4]); wedding_anniversaries (index 1703 -> 1703: counts [4,6,13,9,4] -> [4,6,13,8,4]); things_arranged_before_the_big_day (index 1706 -> 1706: counts [0,1,6,0,3] -> [0,3,7,0,3]); what_the_couple_wears_and_carries (index 1707 -> 1707: counts [1,2,1,3,0] -> [1,5,2,3,0], range [3,3] -> [2,3]); birthdays (index 1708 -> 1708: counts [6,9,15,6,1] -> [7,10,15,5,0]); valentine_s_day (index 1710 -> 1710: counts [5,5,13,8,5] -> [7,6,13,8,1], range [1,5] -> [1,4]); diwali (index 1712 -> 1712: counts [0,3,3,14,7] -> [0,3,3,14,6]); holi (index 1714 -> 1714: counts [0,4,6,6,14] -> [0,4,3,5,14]); mid_autumn_festival (index 1715 -> 1715: counts [1,3,6,7,11] -> [1,3,6,6,10]); ramadan_and_eid (index 1716 -> 1716: counts [1,7,5,7,11] -> [1,7,5,6,11]); hanukkah (index 1717 -> 1717: counts [0,4,8,6,11] -> [0,4,8,5,9]); anzac_day (index 1718 -> 1718: counts [0,6,11,10,5] -> [0,6,7,9,3], range [2,5] -> [2,4]); midsummer (index 1719 -> 1719: counts [0,5,11,9,5] -> [0,4,9,8,3]); oktoberfest (index 1720 -> 1720: counts [2,7,11,9,6] -> [2,6,9,8,5]); st_patrick_s_day (index 1721 -> 1721: counts [3,8,13,8,3] -> [2,7,11,6,3]); fireworks (index 1723 -> 1723: counts [2,3,11,14,5] -> [2,3,9,14,5]); life_milestones (index 1725 -> 1725: counts [2,2,7,3,0] -> [2,6,9,3,0])
+Entry rows 60788 -> 60770; first row whose entry changed: 4945 (Eid al-Adha 5159, was bank holiday 5157); rows that moved: 55822; added April Fools' Day 70392 (row 60767), May Day 70393 (row 60768), countdown 70394 (row 60769); removed 5157 (row 4945), 5158 (row 4946), 25039 (row 22795), 25094 (row 22850), 25097 (row 22853), 25133 (row 22887), 25153 (row 22905), 25181 (row 22931), 25182 (row 22932), 25183 (row 22933), 25188 (row 22938), 25238 (row 22986), 25252 (row 23000), 25255 (row 23003), 55697 (row 49913), 55698 (row 49914), 55728 (row 49943), 55748 (row 49954), 55764 (row 49970), 55780 (row 49985), 61486 (row 55371)
+root -> alias rows 0: none; alias -> root rows 0: none
+Rows whose flags changed: 0
+Links 102650 -> 102620; rows whose link count changed: 63
+Link-index shifts: from row 1 (orange 2) on, link positions move
+Rows whose text changed: none
+New characters in the export (list them in the notice: the game font needs them): none
+Root links by theme + shown text + row: gone 61, new 31, rating changed 13
+  gone (other than the deleted themes): anzac_day: "April" (15), midsummer: "June" (16), holi: "candy" (607), easter: "tulip" (1694), st_patrick_s_day: "Ireland" (2138), midsummer: "Sweden" (2145), holi: "India" (2153), anzac_day: "Australia" (2155), anzac_day: "New Zealand" (2156), midsummer: "Finland" (2165), anzac_day: "Turkey" (2169), st_patrick_s_day: "Dublin" (2251), oktoberfest: "Munich" (2272), new_year: "Big Ben" (2314), midsummer: "Stonehenge" (2322), new_year: "Times Square" (2350), new_year: "Diwali" (5114), easter: "Passover" (5118), halloween: "Day of the Dead" (5145), holidays_and_celebrations: "public holiday" (5158), new_year: "countdown" (7153), hanukkah: "Hebrew" (7530), halloween: "Samhain" (20669), hanukkah: "Jerusalem" (20922), holi: "dancing" (20993), thanksgiving: "Abraham Lincoln" (21515), thanksgiving: "Plymouth Rock" (23030), halloween: "All Hallows' Eve" (25039), new_year: "Lantern Festival" (25078), thanksgiving: "Black Friday" (25086), thanksgiving: "autumn leaves" (25090), thanksgiving: "Sarah Hale" (25094), thanksgiving: "Plymouth Colony" (25097), weddings: "silver anniversary" (25131), weddings: "golden anniversary" (25132), weddings: "paper anniversary" (25133), birthdays: "birthday suit" (25153), birthdays: "milestone" (25155), valentine_s_day: "Galentine's Day" (25181), valentine_s_day: "Singles Awareness Day" (25182), valentine_s_day: "lonely hearts" (25183), valentine_s_day: "mix tape" (25188), fireworks: "smoke bomb" (25238), fireworks: "cherry bomb" (25252), fireworks: "sparkle" (25255), st_patrick_s_day: "March" (25266), holi: "spring" (25301), anzac_day: "dawn" (25413), wedding_anniversaries: "golden wedding" (32562), ramadan_and_eid: "Mecca" (34296), diwali: "Ayodhya" (36067), oktoberfest: "Bavaria" (36388), anzac_day: "Dardanelles" (36910), fireworks: "fuse" (40676), mid_autumn_festival: "Chuseok" (55697), mid_autumn_festival: "Tsukimi" (55698), hanukkah: "Kislev" (55728), anzac_day: "Lone Pine" (55748), oktoberfest: "Theresienwiese" (55764), st_patrick_s_day: "Chicago River" (55780), halloween: "Mischief Night" (61486)
+  new: valentine_s_day: "red" (1), christmas: "turkey" (156), halloween: "skull" (3246), valentine_s_day: "love" (3981), christmas: "angel" (4295), what_the_couple_wears_and_carries: "suit" (4884), weddings: "tuxedo" (4885), what_the_couple_wears_and_carries: "tuxedo" (4885), what_the_couple_wears_and_carries: "cufflinks" (4963), what_the_couple_wears_and_carries: "tiara" (5007), halloween: "monster" (6916), things_arranged_before_the_big_day: "venue" (11193), holidays_and_celebrations: "Christmas Eve" (25024), birthdays: "party" (25067), holidays_and_celebrations: "New Year's Day" (25070), things_arranged_before_the_big_day: "planner" (25115), birthdays: "invitation" (25117), life_milestones: "silver anniversary" (25131), life_milestones: "golden anniversary" (25132), christmas: "card" (25138), valentine_s_day: "card" (25138), life_milestones: "sweet sixteen" (25148), life_milestones: "bat mitzvah" (32552), life_milestones: "first communion" (32553), halloween: "spider web" (39072), things_arranged_before_the_big_day: "rehearsal dinner" (60903), life_milestones: "engagement party" (60904), christmas: "Three Wise Men" (69164), holidays_and_celebrations: "April Fools' Day" (70392), holidays_and_celebrations: "May Day" (70393), new_year: "countdown" (70394)
+  rating: life_milestones: "baby shower" (3590) 2.7/3 -> 2/2, holidays_and_celebrations: "anniversary" (3905) 2.4/3 -> 1.7/2, life_milestones: "anniversary" (3905) 2.4/3 -> 1.7/2, accessories: "veil" (5008) 3.7/4 -> 3.4/4, medieval_clothing: "veil" (5008) 3/3 -> 2.7/3, weddings: "veil" (5008) 2.7/2 -> 2/2, anagrams_of_each_other: "veil" (5008) 3.7/4 -> 3.4/4, ottoman_clothing: "veil" (5008) 3.7/4 -> 3.4/4, what_the_couple_wears_and_carries: "veil" (5008) 2.7/2 -> 2/2, things_that_block_the_sun: "veil" (5008) 3.7/4 -> 3.4/4, beekeeping_words: "veil" (5008) 3/3 -> 2.7/3, holidays_and_celebrations: "graduation" (5178) 2.7/3 -> 2/2, life_milestones: "graduation" (5178) 2.7/3 -> 1.7/1
+new issues: none
+
+How the branch was reviewed (Home & Everyday, 2026-12-06): all 34 themes read word by word; every word checked for its sense and its fit, and the words a player would name first looked up.
+  - The one history match is countdown in New Year: the link moves from countdown [space] to the new entry countdown [New Year]. None of the other new links existed earlier and was removed (all 378 library versions and 512 batch notices and reviews checked).
+  - Spread (LIBRARY-RULES 3.7): see the list above. At most about 8 additions a theme; themes made short and easy on purpose are left as they are or get easy words only.
+
+Considered and left out:
+  - M-80 stays in fireworks unflagged: no rule fits (a firework, not a weapon, and the name holds no flagged word)
+  - eggnog stays unheld in Christmas: often made without alcohol (the Food & Drink round left it the same way)
+  - Day of the Dead stays held at 31 in festivals of the world (the death-word review, kind 4)
+  - the other themes of the branch stay as they are
+
+For Simon:
+  1. Left in no theme (kept in the library, not exported) 18: public holiday 5158, Mischief Night 61486, All Hallows' Eve 25039, Sarah Hale 25094, Plymouth Colony 25097, paper anniversary 25133, birthday suit 25153, Galentine's Day 25181, Singles Awareness Day 25182, lonely hearts 25183, mix tape 25188, Chuseok 55697, Tsukimi 55698, Kislev 55728, Lone Pine 55748, Theresienwiese 55764, Chicago River 55780, sparkle 25255
+  2. Flagged offensive: cherry bomb (fireworks) and smoke bomb (fireworks). Harmless senses that contain a word some players object to are flagged offensive, not adult, as murder [crows] and war dance (Simon, 2026-12-04).
+  3. Held to level 31 (entry firstLevel [31, 31, 31]): Dry January (played early in healthy habits and New Year) and osmanthus wine (played early in Mid-Autumn Festival). Alcohol is never adult: it plays from level 31 (Simon, 2026-12-04, LIBRARY-RULES 4), as beer, brew and champagne already do in Home & Everyday.
+  4. Out of the theme, as misfits: holidays and celebrations: public holiday (the general word beside the named holidays). Halloween: Day of the Dead (a different holiday, not part of this one (the word stays in festivals of the world, held at 31)). Halloween: Samhain (a different holiday, not part of this one (the Celtic festival it grew from)). Halloween: Mischief Night (a different holiday, not part of this one (the night before)). Halloween: All Hallows' Eve (another name for Halloween itself, not one of its things). Easter: Passover (a different holiday, not part of this one). Easter: tulip (a spring flower, not an Easter one (Easter lily and daffodil stay)). New Year: Diwali (a different holiday, not part of this one). New Year: countdown (the rocket-launch countdown (a new countdown [New Year] takes its place)). New Year: Times Square and Big Ben (a place linked to the holiday, not one of its things (the countries, cities and months of the other holidays leave too)). New Year: Lantern Festival (a different holiday, not part of this one (the end of Lunar New Year, in its own theme)). Thanksgiving: Abraham Lincoln (a president, not one of the holiday's things). Thanksgiving: Sarah Hale (a campaigner for the holiday, not one of its things). Thanksgiving: Plymouth Rock and Plymouth Colony (a place linked to the holiday, not one of its things (the countries, cities and months of the other holidays leave too)). Thanksgiving: Black Friday (a different day (the shopping day after)). Thanksgiving: autumn leaves (an autumn thing, not a Thanksgiving one). weddings: silver anniversary, golden anniversary and paper anniversary (a later celebration, not part of a wedding). wedding anniversaries: golden wedding (the 50th anniversary's name, not a gift material (gold stays)). birthdays: birthday suit (a figure of speech for naked, not a birthday thing). birthdays: milestone (a general word, not a birthday thing). Valentine's Day: Galentine's Day and Singles Awareness Day (a different holiday, not part of this one). Valentine's Day: lonely hearts and mix tape (a loose association, not one of the day's things). Diwali: Ayodhya (a place linked to the holiday, not one of its things (the countries, cities and months of the other holidays leave too)). Holi: India (a country linked to the holiday, not one of its things). Holi: spring (a season, not one of the festival's things). Holi: dancing and candy (too general (the Holi sweets are in)). Mid-Autumn Festival: Chuseok and Tsukimi (a different holiday, not part of this one (on the same date)). Ramadan and Eid: Mecca (a place linked to the holiday, not one of its things (the countries, cities and months of the other holidays leave too)). Hanukkah: Jerusalem (a place linked to the holiday, not one of its things (the countries, cities and months of the other holidays leave too)). Hanukkah: Kislev (a month, not one of the holiday's things). Hanukkah: Hebrew (a language, a loose association). ANZAC Day: April (a month, not one of the holiday's things). ANZAC Day: Australia, New Zealand and Turkey (a country linked to the holiday, not one of its things). ANZAC Day: Dardanelles and Lone Pine (a place linked to the holiday, not one of its things (the countries, cities and months of the other holidays leave too)). ANZAC Day: dawn (too general (dawn service stays)). Midsummer: Sweden and Finland (a country linked to the holiday, not one of its things). Midsummer: Stonehenge (a place linked to the holiday, not one of its things (the countries, cities and months of the other holidays leave too)). Midsummer: June (a month, not one of the holiday's things). Oktoberfest: Munich, Bavaria and Theresienwiese (a place linked to the holiday, not one of its things (the countries, cities and months of the other holidays leave too)). St. Patrick's Day: Ireland (a country linked to the holiday, not one of its things). St. Patrick's Day: Dublin and Chicago River (a place linked to the holiday, not one of its things (the countries, cities and months of the other holidays leave too)). St. Patrick's Day: March (a month, not one of the holiday's things). fireworks: fuse (the electric fuse, not a firework's fuse). fireworks: sparkle (the word for glitter, not a firework (sparkler stays)).
+  5. Linked as well-known members (new entries marked *): holidays and celebrations: April Fools' Day*, New Year's Day, Christmas Eve and May Day*. Christmas: angel, card, turkey and Three Wise Men. Halloween: monster, skull and spider web. New Year: countdown*. weddings: tuxedo. wedding preparations: venue, wedding planner (shown as planner) and rehearsal dinner. wedding outfit items: suit, tuxedo, cufflinks and tiara. birthdays: party and invitation. Valentine's Day: card, love and red. milestone celebrations: engagement party, sweet sixteen, golden anniversary, silver anniversary, bat mitzvah and first communion.
+  6. Grouped as one answer: spider web = cobweb (Halloween) and Eid = Eid al-Fitr (festivals of the world).
+  7. Rated easier, as first answers: anniversary 3 -> 2 (holidays and celebrations), graduation 3 -> 2 (holidays and celebrations), veil fam 3 -> 2, graduation 3 -> 1 (milestone celebrations), anniversary 3 -> 2 (milestone celebrations) and baby shower 3 -> 2 (milestone celebrations).
+  8. The war remembrance days (Anzac Day, Remembrance Day, Armistice Day, Memorial Day, Veterans Day) and the anzac_day theme stay at level 31, as the death-word review decided (kind 9). Only the countries, places and months leave the anzac_day theme.
+  9. skull joins Halloween: the death-word review keeps skulls and skeletons playing (kind 2).
+  10. Places, countries and months leave the holiday themes that listed them (holi, St. Patrick's Day, midsummer, ANZAC Day, Oktoberfest, New Year, Thanksgiving, Diwali, Ramadan and Eid, Hanukkah), one rule for all of them.
+  11. countdown [New Year] is a new entry beside countdown [space] and Countdown [TV game]: contract-dup-root does not change (168 of 169).
+
+=== Notice to _WS_ for v646 (send when Simon says) ===
+GAME NOTICE (DRAFT, not sent: only on Simon's word)
+Library v646 (Home & Everyday, holidays and celebrations branch): 0 new themes, 31 new links, 59 links out, 3 new entries (April Fools' Day, May Day, countdown).
+Theme rows 3353 -> 3353; gone none; new none; theme indexes shift: none
+Entry rows 60788 -> 60770. Removed: 5157 (row 4945), 5158 (row 4946), 25039 (row 22795), 25094 (row 22850), 25097 (row 22853), 25133 (row 22887), 25153 (row 22905), 25181 (row 22931), 25182 (row 22932), 25183 (row 22933), 25188 (row 22938), 25238 (row 22986), 25252 (row 23000), 25255 (row 23003), 55697 (row 49913), 55698 (row 49914), 55728 (row 49943), 55748 (row 49954), 55764 (row 49970), 55780 (row 49985), 61486 (row 55371).
+Link-index shifts: from row 1 (orange 2) on, link positions move
+Line breaks: none.
+New characters: none.
