@@ -1,4 +1,4 @@
-{"project":{"schema":1,"lang":"en","lib":{"version":609,"modified":"2026-12-06 01:59"},"nextId":70330,"settings":{"minWords":4,"maxWords":4,"maxLen":20}},
+{"project":{"schema":1,"lang":"en","lib":{"version":610,"modified":"2026-12-06 02:00"},"nextId":70330,"settings":{"minWords":4,"maxWords":4,"maxLen":20}},
 "themes":[
 {"id":"food_drink","name":"Food & Drink","parent":null,"group":true,"enabled":true,"complete":false,"adult":false,"tm":false,"lang":false,"region":[],"note":"","pop":0},
 {"id":"fruits","name":"fruits","parent":"food_drink","group":false,"enabled":true,"complete":false,"adult":false,"tm":false,"lang":false,"region":[],"note":"","pop":1,"groups":[[385,387,386],[98,99],[363,364],[361,362],[355,356],[78,79]],"ident":1},
@@ -2858,7 +2858,7 @@
 {"id":"typefaces_without_serifs","name":"typefaces without serifs","parent":"fonts","group":false,"enabled":true,"complete":false,"adult":false,"tm":true,"lang":false,"region":[],"note":"","pop":3,"groups":[[26237,26277]],"ident":3},
 {"id":"things_you_read","name":"things you read","parent":"alphabets_and_writing","group":false,"enabled":true,"complete":false,"adult":false,"tm":false,"lang":false,"region":[],"note":"","pop":2,"groups":[[4502,4503],[4608,4610,4609,26286],[4579,4581],[4597,4598],[6371,6372],[4567,4570,4568,4569]],"ident":2},
 {"id":"periodicals","name":"periodicals","parent":"things_you_read","group":false,"enabled":true,"complete":false,"adult":false,"tm":false,"lang":false,"region":[],"note":"","pop":3,"ident":2,"groups":[[4567,4568,4569,4570]]},
-{"id":"literary_works","name":"literary works","parent":"things_you_read","group":false,"enabled":true,"complete":false,"adult":false,"tm":false,"lang":false,"region":[],"note":"","pop":3,"ident":3},
+{"id":"literary_works","name":"literary works","parent":"things_you_read","group":false,"enabled":true,"complete":false,"adult":false,"tm":false,"lang":false,"region":[],"note":"","pop":3,"ident":3,"groups":[[6371,6372]]},
 {"id":"grammar","name":"grammar","parent":"language_wordplay","group":true,"enabled":true,"complete":false,"adult":false,"tm":false,"lang":false,"region":[],"note":"","pop":0},
 {"id":"parts_of_speech","name":"parts of speech","parent":"grammar","group":false,"enabled":true,"complete":true,"adult":false,"tm":false,"lang":false,"region":[],"note":"the nine parts of speech: noun, verb, adjective, adverb, pronoun, preposition, conjunction, interjection, determiner","pop":2,"groups":[[26295,26296],[26291,26292],[26293,26294],[26300,26301],[26302,26303]],"ident":1},
 {"id":"grammar_terms","name":"grammar terms","parent":"grammar","group":false,"enabled":true,"complete":false,"adult":false,"tm":false,"lang":false,"region":[],"note":"","pop":2,"ident":2},
@@ -7843,7 +7843,7 @@
 {"id":4501,"text":"head","gloss":"principal","fam":4,"region":["UK"],"aliasOf":4497,"aliasKind":"synonym","status":"rev"},
 {"id":4502,"text":"textbook","fam":1,"typ":{"school":2,"book_genres":4,"things_you_read":2,"classroom_items":2,"factual_books":4,"blank_book":1,"in_a_school_bag":2},"status":"gen","nameOkIn":["blank_book"],"show":{"blank_book":"text"}},
 {"id":4503,"text":"coursebook","fam":4,"typ":{"school":4,"classroom_items":5,"book_genres":5,"things_you_read":5,"factual_books":5},"status":"gen"},
-{"id":4504,"text":"notebook","gloss":"paper","fam":1,"typ":{"school":2,"in_a_handbag":3,"paper_goods":2,"stationery":1,"science_lab":3,"things_made_of_paper":2,"handwriting_words":4,"office_and_school_supplies":2,"blank_book":1,"in_a_school_bag":1,"in_a_glove_box":4},"status":"rev","nameOkIn":["blank_book"],"show":{"blank_book":"note"}},
+{"id":4504,"text":"notebook","gloss":"paper","fam":1,"typ":{"school":2,"in_a_handbag":3,"paper_goods":2,"stationery":1,"science_lab":3,"things_made_of_paper":2,"office_and_school_supplies":2,"blank_book":1,"in_a_school_bag":1,"in_a_glove_box":4},"status":"rev","nameOkIn":["blank_book"],"show":{"blank_book":"note"}},
 {"id":4505,"text":"exercise book","type":"phrase","fam":3,"region":["UK"],"aliasOf":4504,"aliasKind":"regional","status":"rev"},
 {"id":4506,"text":"jotter","fam":4,"region":["UK"],"aliasOf":4504,"aliasKind":"synonym","status":"rev"},
 {"id":4507,"text":"copybook","fam":4,"region":["IE","IN"],"aliasOf":4504,"aliasKind":"regional","status":"rev"},
