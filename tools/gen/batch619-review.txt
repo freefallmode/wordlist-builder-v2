@@ -1,0 +1,234 @@
+Library batch v619 (for Simon's review): Language & Wordplay, word origins branch: wrong origins out, loanwords linked, sword, gun, war, tobacco, betting, crime, sex and death words flagged adult, dike, morphine, quisling flagged offensive, same-answer groups
+1. words from French
+  linked: beret 24679 in words_from_french (typicality 2): well known here; it was not linked
+2. French food words
+  linked: baguette 556 [bread] in food_and_dining_words (typicality 1): well known here; it was not linked
+  linked: omelet 532 in food_and_dining_words (typicality 2): well known here; it was not linked
+  linked: quiche 825 in food_and_dining_words (typicality 2): well known here; it was not linked
+  linked: éclair 18073 in food_and_dining_words (typicality 2): well known here; it was not linked
+  linked: crème brûlée 644 in food_and_dining_words (typicality 2): well known here; it was not linked
+  linked: soufflé 17989 in food_and_dining_words (typicality 3): well known here; it was not linked
+  linked: brioche 590 in food_and_dining_words (typicality 3): well known here; it was not linked
+3. words from Spanish
+  cigar 15438: adult false -> true: a tobacco word: smoking words is an adult theme and smoking [habit] is flagged (flag, do not remove; it leaves the game)
+  tobacco 15442: adult false -> true: a tobacco word: smoking words is an adult theme and smoking [habit] is flagged (flag, do not remove; it leaves the game)
+  matador 29313: adult false -> true: the bullfighter who kills the bull: bullfighting words is an adult theme (flag, do not remove; it leaves the game)
+  linked: piñata 25140 in words_from_spanish (typicality 2): well known here; it was not linked
+  linked: amigo 32543 in words_from_spanish (typicality 2): well known here; it was not linked
+  linked: hurricane 1993 [storm] in words_from_spanish (typicality 3): well known here; it was not linked
+4. Spanish food words
+  linked: quesadilla 826 in foods_and_flavors (typicality 2): well known here; it was not linked
+  linked: enchilada 20239 in foods_and_flavors (typicality 2): well known here; it was not linked
+  linked: jalapeño 18749 in foods_and_flavors (typicality 2): well known here; it was not linked
+  linked: tapas 53279 in foods_and_flavors (typicality 2): well known here; it was not linked
+  linked: churros 638 in foods_and_flavors (typicality 2): well known here; it was not linked
+  linked: chorizo 17740 in foods_and_flavors (typicality 2): well known here; it was not linked
+  linked: fajitas 19446 in foods_and_flavors (typicality 2): well known here; it was not linked
+5. cowboy words from Spanish
+  linked: corral 33181 in wild_west_words (typicality 2): well known here; it was not linked
+  linked: bronco 1533 [horse] in wild_west_words (typicality 2): well known here; it was not linked
+  linked: lariat 25525 in wild_west_words (typicality 3): well known here; it was not linked
+  linked: chaps 24444 [cowboy] in wild_west_words (typicality 3): well known here; it was not linked
+6. words from Italian
+  casino 29326: adult false -> true: a betting word, like roulette and slot machine (flagged): betting words is an adult theme (flag, do not remove; it leaves the game)
+  stiletto 34657: adult false -> true: a dagger, a weapon, the real thing: historic weapons is an adult theme and bayonet is flagged (flag, do not remove; it leaves the game)
+  group in words_from_italian: paparazzi 4637 = paparazzo 29333: the same answer, or a word and its more specific form
+7. Italian food words
+  linked: ravioli 663 in italian_food_words (typicality 1): well known here; it was not linked
+  linked: macaroni 656 [pasta] in italian_food_words (typicality 2): well known here; it was not linked
+  linked: mozzarella 239 in italian_food_words (typicality 2): well known here; it was not linked
+  linked: gelato 623 in italian_food_words (typicality 2): well known here; it was not linked
+  linked: risotto 668 in italian_food_words (typicality 2): well known here; it was not linked
+  linked: tiramisu 624 in italian_food_words (typicality 2): well known here; it was not linked
+  linked: latte 229 in italian_food_words (typicality 2): well known here; it was not linked
+  linked: pepperoni 17742 in italian_food_words (typicality 2): well known here; it was not linked
+8. words from German
+  out of words_from_german: Uber 190: this entry is the ride-hailing company, not a German loanword (stays in silicon_valley_companies, brand_names_used_as_words, taxis_of_the_world, tech_companies, app_makers)
+  group in words_from_german: wiener 29341 = frankfurter 29351: the same answer, or a word and its more specific form
+9. words from Dutch
+  smuggle 29371: adult false -> true: a crime word, like bribe (flagged): crimes is an adult theme (flag, do not remove; it leaves the game)
+  dike 29366: offensive false -> true: the same text is a spelling of a slur (flag, do not remove; it leaves the game)
+  out of words_from_dutch: Saint Nick 25006: an English name: only Santa Claus comes from the Dutch Sinterklaas (stays in christmas)
+  linked: sketch 6294 [art] in words_from_dutch (typicality 3): well known here; it was not linked
+10. Dutch sailing words
+  linked: avast 21175 in ships_and_sailing_words (typicality 3): well known here; it was not linked
+11. words from Yiddish
+  chutzpah 29386: fam 3 -> 2: a well-known word: easier than its rating
+  linked: kosher 16720 in words_from_yiddish (typicality 2): well known here; it was not linked
+  linked: latke 19150 in words_from_yiddish (typicality 3): well known here; it was not linked
+  linked: knish 20244 in words_from_yiddish (typicality 3): well known here; it was not linked
+  linked: blintz 19267 in words_from_yiddish (typicality 3): well known here; it was not linked
+12. words from Arabic
+  harem 20635: adult false -> true: wives and concubines, a sex word, kept out of the game (flag, do not remove; it leaves the game)
+  out of words_from_arabic: genie 12542: it comes from French génie: translators used it for the Arabic jinni (djinn is the Arabic word) (stays in dress_up_costumes, fairy_tale_characters, arabian_nights, mythical_creatures, magical_beings)
+  linked: djinn 22266 in words_from_arabic (typicality 3): well known here; it was not linked
+  linked: tamarind 17205 in words_from_arabic (typicality 3): well known here; it was not linked
+13. words from Persian
+  scimitar 20807: adult false -> true: a sword, the real weapon: historic weapons and medieval weapons are adult themes (sword [weapon] itself stays in the game) (flag, do not remove; it leaves the game)
+  linked: kiosk 29437 in words_from_persian (typicality 3): well known here; it was not linked
+  linked: musk 14759 [scent] in words_from_persian (typicality 3): well known here; it was not linked
+  linked: rook 33 [chess] in words_from_persian (typicality 3): well known here; it was not linked
+  linked: seersucker 24857 in words_from_persian (typicality 3): well known here; it was not linked
+  linked: kofta 19329 in words_from_persian (typicality 3): well known here; it was not linked
+14. words from Turkish
+  yataghan 29445: adult false -> true: a sword, the real weapon: historic weapons and medieval weapons are adult themes (sword [weapon] itself stays in the game) (flag, do not remove; it leaves the game)
+  odalisque 29441: adult false -> true: a concubine in a harem, a sex word, kept out of the game (flag, do not remove; it leaves the game)
+  out of words_from_turkish: kofta 19329: English kofta comes from Urdu and Persian (moved to words from Persian) (stays in middle_eastern_food, foods_on_a_stick, kebab_types, indian_food, words_from_persian)
+  typicality: tulip 1694 in words_from_turkish 3 -> 2: well known: one of the first answers
+15. words from Japanese
+  kamikaze 21480: adult false -> true: a wartime suicide attack: World War II terms is an adult theme (flag, do not remove; it leaves the game)
+  katana 20560: adult false -> true: a sword, the real weapon: historic weapons and medieval weapons are adult themes (sword [weapon] itself stays in the game) (flag, do not remove; it leaves the game)
+  kimono 16065: fam 3 -> 2: a well-known word: easier than its rating
+  linked: sashimi 17832 in words_from_japanese (typicality 2): well known here; it was not linked
+  linked: jiu-jitsu 5406 in words_from_japanese (typicality 3): well known here; it was not linked
+  linked: miso 767 [fermented paste] in words_from_japanese (typicality 3): well known here; it was not linked
+  linked: matcha 237 in words_from_japanese (typicality 3): well known here; it was not linked
+  linked: udon 688 in words_from_japanese (typicality 3): well known here; it was not linked
+  linked: aikido 5412 in words_from_japanese (typicality 3): well known here; it was not linked
+  linked: tatami 43867 [mat] in words_from_japanese (typicality 3): well known here; it was not linked
+16. words from Chinese
+  out of words_from_chinese: Pekingese 9296: an English word made from the place name Peking, not a Chinese word (stays in dog_breeds, toy_dogs, dogs_from_asia)
+17. words from Afrikaans
+  sjambok 29482: adult false -> true: a heavy whip for flogging: punishments is an adult theme (flag, do not remove; it leaves the game)
+  aardvark 1034: fam 3 -> 2: a well-known word: easier than its rating
+  wildebeest 1030: fam 3 -> 2: a well-known word: easier than its rating
+  group in words_from_afrikaans: veld 29473 = veldt 29377: the same answer, or a word and its more specific form
+18. Native American words
+  tomahawk 29488: adult false -> true: a war axe, a weapon, the real thing: historic weapons is an adult theme and bayonet is flagged (flag, do not remove; it leaves the game)
+  typicality: igloo 118 in words_from_native_american_languages 3 -> 2: well known: one of the first answers
+  linked: hurricane 1993 [storm] in words_from_native_american_languages (typicality 3): well known here; it was not linked
+  linked: potato 392 [vegetable] in words_from_native_american_languages (typicality 3): well known here; it was not linked
+  linked: Alaska 32111 [state] in words_from_native_american_languages (typicality 2): well known here; it was not linked
+  linked: Massachusetts 36199 in words_from_native_american_languages (typicality 3): well known here; it was not linked
+19. words from Nahuatl
+  atlatl 21789: adult false -> true: a spear-thrower, a weapon, the real thing: historic weapons is an adult theme and bayonet is flagged (flag, do not remove; it leaves the game)
+  group in words_from_nahuatl: cacao 16749 = cocoa 228: the same answer, or a word and its more specific form
+20. words from South America
+  curare 29511: adult false -> true: an arrow poison, a death word: death words are adult, as autopsy, coffin and funeral (flagged) (flag, do not remove; it leaves the game)
+  group in words_from_south_american_languages: cougar 220 = puma 221: the same answer, or a word and its more specific form
+  group in words_from_south_american_languages: cassava 435 = manioc 29510: the same answer, or a word and its more specific form
+21. words from mythology
+  morphine 15122: offensive false -> true: a strong opioid, a drug word, like heroin and cocaine (flagged offensive) (flag, do not remove; it leaves the game)
+  out of words_from_mythology: phobia 16434: from the Greek word phobos (fear), not from the god Phobos (now in no theme: not exported)
+  out of words_from_mythology: hypnosis 29522: coined in the 1880s from the Greek word hypnos (sleep), not from the god Hypnos (stays in ends_with_sis)
+  out of words_from_mythology: mnemonic 29532: from the Greek word mnemon (mindful), not from Mnemosyne (now in no theme: not exported)
+  out of words_from_mythology: hygiene 29529: from the Greek word for healthful, not from the goddess Hygieia (now in no theme: not exported)
+  out of words_from_mythology: plutocrat 29533: from the Greek word ploutos (wealth), not from Plutus (stays in ends_with_rat)
+  out of words_from_mythology: lethargy 15044: from the Greek word lethargos (forgetful), not from the river Lethe (stays in symptoms)
+  linked: Pandora's box 6927 in words_from_mythology (typicality 2): well known here; it was not linked
+22. words named after people
+  nicotine 15448: adult false -> true: a tobacco word: smoking words is an adult theme and smoking [habit] is flagged (flag, do not remove; it leaves the game)
+  shrapnel 29543: adult false -> true: bomb fragments, a weapon, the real thing: historic weapons is an adult theme and bayonet is flagged (flag, do not remove; it leaves the game)
+  quisling 29560: offensive false -> true: named after a Nazi collaborator, as Gestapo (flagged offensive) (flag, do not remove; it leaves the game)
+  linked: Earl Grey 19494 in words_named_after_people (typicality 2): well known here; it was not linked
+  linked: pilates 3625 in words_named_after_people (typicality 2): well known here; it was not linked
+  linked: Granny Smith 17297 in words_named_after_people (typicality 2): well known here; it was not linked
+  linked: hertz 41873 [unit] in words_named_after_people (typicality 3): well known here; it was not linked
+23. flowers named for people
+  out of flowers_named_after_people: iris 1712 [flower]: from the Greek word for rainbow, not named after a person (stays in flowers, spring_flowers, bouquet_flowers, flower_bulbs, national_flowers, perfume_notes, blue_things, purple_things, anatolian_flowers, blue_flowers, purple_flowers, flowers_used_as_girls_names, garden_flowers, flowers_of_east_asia)
+  dahlia 1730: fam 3 -> 2: a well-known word: easier than its rating
+  magnolia 1664: fam 3 -> 2: a well-known word: easier than its rating
+24. words named after places
+  out of words_named_after_places: Spartan 21385 [warrior]: the warrior sense: soldiers of history is an adult theme (stays in soldiers_of_history, ancient_greece, ends_with_tan)
+  linked: turkey 156 [bird] in words_named_after_places (typicality 2): well known here; it was not linked
+  linked: Gouda 243 in words_named_after_places (typicality 2): well known here; it was not linked
+  linked: Olympics 44292 in words_named_after_places (typicality 2): well known here; it was not linked
+  linked: badminton 5242 in words_named_after_places (typicality 3): well known here; it was not linked
+  linked: coach 49164 [carriage] in words_named_after_places (typicality 3): well known here; it was not linked
+  linked: spa 48324 [hotel] in words_named_after_places (typicality 3): well known here; it was not linked
+25. brands used as words
+  taser 29571: adult false -> true: a stun gun, a weapon, the real thing: historic weapons is an adult theme and bayonet is flagged (flag, do not remove; it leaves the game)
+  linked: ping pong 5245 in brand_names_used_as_words (typicality 2): well known here; it was not linked
+  linked: Lycra 24847 in brand_names_used_as_words (typicality 3): well known here; it was not linked
+  linked: plasticine 12019 in brand_names_used_as_words (typicality 3): well known here; it was not linked
+  group in brand_names_used_as_words: Sellotape 23826 = Scotch tape 23805: the same answer, or a word and its more specific form
+26. portmanteau words
+  carjack 29609: adult false -> true: a crime word, like bribe (flagged): crimes is an adult theme (flag, do not remove; it leaves the game)
+  skyjack 29616: adult false -> true: a crime word, like bribe (flagged): crimes is an adult theme (flag, do not remove; it leaves the game)
+  electrocute 29611: adult false -> true: to kill by electric shock, a death word: death words are adult, as autopsy, coffin and funeral (flagged) (flag, do not remove; it leaves the game)
+  typicality: sitcom 6380 in portmanteau_words 3 -> 2: well known: one of the first answers
+  typicality: romcom 29606 in portmanteau_words 3 -> 2: well known: one of the first answers
+  linked: Tex-Mex 19451 [cuisine] in portmanteau_words (typicality 3): well known here; it was not linked
+  linked: pixel 7285 in portmanteau_words (typicality 3): well known here; it was not linked
+  linked: transistor 7415 [electronic part] in portmanteau_words (typicality 3): well known here; it was not linked
+  new entry: Bollywood 70338 noun, proper, familiarity 2: a common word that was not in the library
+  linked: Bollywood 70338 in portmanteau_words (typicality 2): a common word that was not in the library
+27. tech word blends
+  linked: pixel 7285 in tech_blends (typicality 3): well known here; it was not linked
+  linked: transistor 7415 [electronic part] in tech_blends (typicality 3): well known here; it was not linked
+  linked: netiquette 42434 in tech_blends (typicality 3): well known here; it was not linked
+28. showbiz word blends
+  typicality: sitcom 6380 in entertainment_blends 3 -> 2: well known: one of the first answers
+  typicality: romcom 29606 in entertainment_blends 3 -> 2: well known: one of the first answers
+  linked: Bollywood 70338 in entertainment_blends (typicality 2): well known here; it was not linked
+Difficulty spread and gap of the themes touched (usable words; band 1-2 easy, 3 middle, 4-5 hard; gap = 4th-easiest band - theme difficulty), before -> after:
+  brand_names_used_as_words: "brands used as words" pop 2 ident 2: 62 words, easy/middle/hard 27/22/13, theme difficulty 1.5, 4th-easiest band 1, gap -0.5 -> "brands used as words" pop 2 ident 2: 64 words, easy/middle/hard 27/24/13, theme difficulty 1.5, 4th-easiest band 1, gap -0.5
+  entertainment_blends: "showbiz word blends" pop 3 ident 3: 10 words, easy/middle/hard 0/6/4, theme difficulty 3, 4th-easiest band 3, gap 0.0 -> "showbiz word blends" pop 3 ident 3: 11 words, easy/middle/hard 3/4/4, theme difficulty 3, 4th-easiest band 3, gap 0.0
+  flowers_named_after_people: "flowers named for people" pop 4 ident 4: 37 words, easy/middle/hard 1/11/25, theme difficulty 4.5, 4th-easiest band 3, gap -1.5 -> "flowers named for people" pop 4 ident 4: 36 words, easy/middle/hard 3/9/24, theme difficulty 4.5, 4th-easiest band 3, gap -1.5
+  food_and_dining_words: "French food words" pop 3 ident 3: 13 words, easy/middle/hard 7/3/3, theme difficulty 3, 4th-easiest band 1, gap -2.0 -> "French food words" pop 3 ident 3: 20 words, easy/middle/hard 10/7/3, theme difficulty 3, 4th-easiest band 1, gap -2.0
+  foods_and_flavors: "Spanish food words" pop 3 ident 3: 13 words, easy/middle/hard 7/3/3, theme difficulty 3, 4th-easiest band 1, gap -2.0 -> "Spanish food words" pop 3 ident 3: 20 words, easy/middle/hard 13/4/3, theme difficulty 3, 4th-easiest band 1, gap -2.0
+  italian_food_words: "Italian food words" pop 2 ident 2: 11 words, easy/middle/hard 9/2/0, theme difficulty 1.5, 4th-easiest band 1, gap -0.5 -> "Italian food words" pop 2 ident 2: 19 words, easy/middle/hard 17/2/0, theme difficulty 1.5, 4th-easiest band 1, gap -0.5
+  portmanteau_words: "portmanteau words" pop 2 ident 3: 58 words, easy/middle/hard 9/32/17, theme difficulty 2.5, 4th-easiest band 2, gap -0.5 -> "portmanteau words" pop 2 ident 3: 59 words, easy/middle/hard 12/32/15, theme difficulty 2.5, 4th-easiest band 2, gap -0.5
+  ships_and_sailing_words: "Dutch sailing words" pop 5 ident 4: 12 words, easy/middle/hard 1/3/8, theme difficulty 5, 4th-easiest band 3, gap -2.0 -> "Dutch sailing words" pop 5 ident 4: 13 words, easy/middle/hard 1/4/8, theme difficulty 5, 4th-easiest band 3, gap -2.0
+  tech_blends: "tech word blends" pop 3 ident 3: 11 words, easy/middle/hard 3/6/2, theme difficulty 3, 4th-easiest band 3, gap 0.0 -> "tech word blends" pop 3 ident 3: 14 words, easy/middle/hard 3/8/3, theme difficulty 3, 4th-easiest band 3, gap 0.0
+  wild_west_words: "cowboy words from Spanish" pop 3 ident 3: 10 words, easy/middle/hard 4/3/3, theme difficulty 3, 4th-easiest band 2, gap -1.0 -> "cowboy words from Spanish" pop 3 ident 3: 14 words, easy/middle/hard 5/5/4, theme difficulty 3, 4th-easiest band 2, gap -1.0
+  words_from_afrikaans: "words from Afrikaans" pop 4 ident 4: 31 words, easy/middle/hard 1/7/23, theme difficulty 4.5, 4th-easiest band 3, gap -1.5 -> "words from Afrikaans" pop 4 ident 4: 30 words, easy/middle/hard 3/5/22, theme difficulty 4.5, 4th-easiest band 3, gap -1.5
+  words_from_arabic: "words from Arabic" pop 3 ident 4: 60 words, easy/middle/hard 8/31/21, theme difficulty 4, 4th-easiest band 2, gap -2.0 -> "words from Arabic" pop 3 ident 4: 60 words, easy/middle/hard 7/32/21, theme difficulty 4, 4th-easiest band 2, gap -2.0
+  words_from_chinese: "words from Chinese" pop 3 ident 3: 36 words, easy/middle/hard 12/14/10, theme difficulty 3, 4th-easiest band 2, gap -1.0 -> "words from Chinese" pop 3 ident 3: 35 words, easy/middle/hard 12/14/9, theme difficulty 3, 4th-easiest band 2, gap -1.0
+  words_from_dutch: "words from Dutch" pop 4 ident 4: 60 words, easy/middle/hard 8/14/38, theme difficulty 4.5, 4th-easiest band 2, gap -2.5 -> "words from Dutch" pop 4 ident 4: 58 words, easy/middle/hard 9/12/37, theme difficulty 4.5, 4th-easiest band 2, gap -2.5
+  words_from_french: "words from French" pop 2 ident 3: 57 words, easy/middle/hard 24/20/13, theme difficulty 2.5, 4th-easiest band 1, gap -1.5 -> "words from French" pop 2 ident 3: 58 words, easy/middle/hard 25/20/13, theme difficulty 2.5, 4th-easiest band 1, gap -1.5
+  words_from_german: "words from German" pop 2 ident 3: 56 words, easy/middle/hard 10/24/22, theme difficulty 2.5, 4th-easiest band 2, gap -0.5 -> "words from German" pop 2 ident 3: 55 words, easy/middle/hard 10/24/21, theme difficulty 2.5, 4th-easiest band 2, gap -0.5
+  words_from_italian: "words from Italian" pop 2 ident 3: 71 words, easy/middle/hard 20/30/21, theme difficulty 2.5, 4th-easiest band 1, gap -1.5 -> "words from Italian" pop 2 ident 3: 69 words, easy/middle/hard 20/28/21, theme difficulty 2.5, 4th-easiest band 1, gap -1.5
+  words_from_japanese: "words from Japanese" pop 2 ident 2: 46 words, easy/middle/hard 20/15/11, theme difficulty 1.5, 4th-easiest band 1, gap -0.5 -> "words from Japanese" pop 2 ident 2: 51 words, easy/middle/hard 21/19/11, theme difficulty 1.5, 4th-easiest band 1, gap -0.5
+  words_from_mythology: "words from mythology" pop 2 ident 3: 42 words, easy/middle/hard 12/18/12, theme difficulty 2.5, 4th-easiest band 2, gap -0.5 -> "words from mythology" pop 2 ident 3: 36 words, easy/middle/hard 13/14/9, theme difficulty 2.5, 4th-easiest band 2, gap -0.5
+  words_from_nahuatl: "words from Nahuatl" pop 4 ident 4: 35 words, easy/middle/hard 6/10/19, theme difficulty 4.5, 4th-easiest band 1, gap -3.5 -> "words from Nahuatl" pop 4 ident 4: 34 words, easy/middle/hard 6/10/18, theme difficulty 4.5, 4th-easiest band 1, gap -3.5
+  words_from_native_american_languages: "Native American words" pop 3 ident 3: 49 words, easy/middle/hard 14/18/17, theme difficulty 3, 4th-easiest band 2, gap -1.0 -> "Native American words" pop 3 ident 3: 51 words, easy/middle/hard 15/19/17, theme difficulty 3, 4th-easiest band 2, gap -1.0
+  words_from_persian: "words from Persian" pop 4 ident 4: 38 words, easy/middle/hard 9/14/15, theme difficulty 4.5, 4th-easiest band 2, gap -2.5 -> "words from Persian" pop 4 ident 4: 42 words, easy/middle/hard 9/17/16, theme difficulty 4.5, 4th-easiest band 2, gap -2.5
+  words_from_south_american_languages: "words from South America" pop 4 ident 4: 42 words, easy/middle/hard 11/14/17, theme difficulty 4.5, 4th-easiest band 2, gap -2.5 -> "words from South America" pop 4 ident 4: 41 words, easy/middle/hard 11/14/16, theme difficulty 4.5, 4th-easiest band 2, gap -2.5
+  words_from_spanish: "words from Spanish" pop 2 ident 3: 59 words, easy/middle/hard 23/16/20, theme difficulty 2.5, 4th-easiest band 1, gap -1.5 -> "words from Spanish" pop 2 ident 3: 59 words, easy/middle/hard 24/16/19, theme difficulty 2.5, 4th-easiest band 1, gap -1.5
+  words_from_turkish: "words from Turkish" pop 4 ident 4: 36 words, easy/middle/hard 5/11/20, theme difficulty 4.5, 4th-easiest band 2, gap -2.5 -> "words from Turkish" pop 4 ident 4: 33 words, easy/middle/hard 6/9/18, theme difficulty 4.5, 4th-easiest band 2, gap -2.5
+  words_from_yiddish: "words from Yiddish" pop 3 ident 3: 32 words, easy/middle/hard 2/15/15, theme difficulty 3, 4th-easiest band 3, gap 0.0 -> "words from Yiddish" pop 3 ident 3: 36 words, easy/middle/hard 3/16/17, theme difficulty 3, 4th-easiest band 3, gap 0.0
+  words_named_after_people: "words named after people" pop 3 ident 3: 60 words, easy/middle/hard 15/21/24, theme difficulty 3, 4th-easiest band 2, gap -1.0 -> "words named after people" pop 3 ident 3: 61 words, easy/middle/hard 18/20/23, theme difficulty 3, 4th-easiest band 2, gap -1.0
+  words_named_after_places: "words named after places" pop 3 ident 3: 54 words, easy/middle/hard 14/23/17, theme difficulty 3, 4th-easiest band 1, gap -2.0 -> "words named after places" pop 3 ident 3: 59 words, easy/middle/hard 17/25/17, theme difficulty 3, 4th-easiest band 1, gap -2.0
+First synonym aliases harder than root familiarity + 1: 30 -> 30: valley 1900 f1 / dale 1901 f3, Big Ben 2314 f1 / Elizabeth Tower 2315 f4, Union Jack 2531 f1 / Union Flag 2532 f3, license plate 2581 f1 / tag 2584 f4, railroad crossing 2879 f2 / grade crossing 2878 f4, garbage truck 3113 f1 / dustcart 3115 f4, notebook 4504 f1 / jotter 4506 f4, dress 4869 f1 / frock 4870 f3, handbag 4957 f1 / pocketbook 4959 f4, peanut 17350 f1 / monkey nut 17369 f3, powdered sugar 18198 f2 / confectioners' sugar 18200 f4, jasmine rice 62895 f1 / Thai jasmine 18688 f3, sub 63368 f1 / hoagie 19023 f4, joust 20904 f2 / tilting 20914 f4, toilet paper 23138 f1 / loo roll 23144 f3, sunrise 25416 f1 / sunup 25424 f3, bricklayer 32956 f2 / bricky 32969 f4, PhD 34934 f2 / DPhil 34952 f5, speed bump 38427 f1 / sleeping policeman 38429 f4, cell membrane 68617 f2 / plasma membrane 40904 f4, fire engine 62692 f1 / fire tender 49032 f3, horn 46600 f1 / hooter 49208 f3, alley 38309 f1 / ginnel 60595 f5, bad breath 68964 f1 / halitosis 62959 f3, egg white 64688 f1 / albumen 63421 f4, whole wheat flour 62548 f2 / wholemeal 64810 f4, vault 33919 f2 / strongroom 66239 f4, checkerboard 38905 f2 / draughtboard 66326 f4, sandpaper 4802 f1 / glass paper 66609 f3, backdrop 12279 f2 / backcloth 66709 f4
+Entries left in no theme (kept in the library, not exported) 3: phobia 16434, mnemonic 29532, hygiene 29529
+Entries added 1: Bollywood 70338
+Entries deleted 0: none
+library changes 212; entries changed 119; status set to rev 78; themes deleted 0; entries merged 0
+Checks: changed kinds: info:offensive-unlisted 138 -> 141, info:orphan 19 -> 22, info:rating-vs-zipf 1716 -> 1720, info:xwords-twin 1 -> 4
+Checks after (errors and warnings): head-word-mix 42, rating-vs-zipf 166, region-root-equiv 17
+Export contract (game export, Word Safari slim): no change; after: contract-dup-root 169, contract-root-region 1441
+Committed family export equals the in-memory export of the library before the changes: yes
+Theme rows 3351 -> 3351; gone none; new none; theme indexes shift: none
+Theme rows whose fields changed (parent compared by id): 41: hoofed_mammals (index 258 -> 258: counts [7,8,16,18,21] -> [7,9,15,18,21]); antelopes (index 260 -> 260: counts [0,2,3,12,18] -> [0,3,2,12,18]); african_animals (index 388 -> 388: counts [7,7,11,13,9] -> [7,8,10,13,9]); savanna_animals (index 419 -> 419: counts [7,10,10,16,3] -> [7,11,9,16,3]); migrating_animals (index 428 -> 428: counts [2,10,20,17,6] -> [2,11,19,17,6]); burrowing_animals (index 437 -> 437: counts [3,10,9,19,7] -> [3,11,8,19,7]); flowers (index 522 -> 522: counts [7,19,31,16,5] -> [7,20,30,16,5]); garden_flowers (index 523 -> 523: counts [1,15,18,15,8] -> [1,16,17,15,8]); summer_flowers (index 527 -> 527: counts [2,10,16,11,1] -> [2,11,15,11,1]); autumn_flowers (index 528 -> 528: counts [0,5,11,9,4] -> [0,6,10,9,4]); flowers_used_as_girls_names (index 552 -> 552: counts [4,3,5,0,0] -> [4,4,4,0,0]); savanna (index 690 -> 690: counts [6,10,18,12,4] -> [6,11,17,12,4]); national_costumes (index 991 -> 991: counts [0,3,8,20,12] -> [0,4,7,20,12], range [3,5] -> [2,5]); japanese_souvenirs (index 1146 -> 1146: counts [0,5,12,9,9] -> [0,6,11,9,9]); traditional_clothes (index 1638 -> 1638: counts [0,1,7,16,6] -> [0,2,6,16,6]); japanese_clothing (index 1642 -> 1642: counts [0,0,2,9,15] -> [0,1,1,9,15]); words_from_french (index 3038 -> 3038: counts [7,17,20,12,1] -> [7,18,20,12,1]); food_and_dining_words (index 3039 -> 3039: counts [5,2,3,2,1] -> [6,4,7,2,1]); words_from_spanish (index 3040 -> 3040: counts [6,17,19,14,6] -> [6,19,20,14,6]); foods_and_flavors (index 3041 -> 3041: counts [4,3,3,2,1] -> [4,9,4,2,1]); wild_west_words (index 3042 -> 3042: counts [0,4,4,3,0] -> [0,5,6,4,0], range [2,3] -> [2,4]); italian_food_words (index 3044 -> 3044: counts [5,4,2,0,0] -> [5,12,2,0,0]); words_from_german (index 3045 -> 3045: counts [2,8,24,14,9] -> [2,8,24,14,8]); words_from_dutch (index 3047 -> 3047: counts [2,7,15,24,15] -> [2,8,14,24,15]); ships_and_sailing_words (index 3049 -> 3049: counts [1,1,3,9,0] -> [1,1,4,9,0]); words_from_yiddish (index 3050 -> 3050: counts [1,1,15,14,2] -> [1,2,16,16,2]); words_from_arabic (index 3051 -> 3051: counts [1,8,33,16,7] -> [1,7,35,17,7]); words_from_persian (index 3052 -> 3052: counts [1,8,15,14,1] -> [1,8,19,15,1]); words_from_turkish (index 3053 -> 3053: counts [2,4,12,18,5] -> [2,5,10,18,5]); words_from_japanese (index 3054 -> 3054: counts [7,13,15,7,4] -> [7,15,20,7,4]); words_from_chinese (index 3055 -> 3055: counts [2,10,16,8,2] -> [2,10,16,7,2]); words_from_afrikaans (index 3056 -> 3056: counts [0,1,7,19,4] -> [0,3,5,19,4]); words_from_native_american_languages (index 3057 -> 3057: counts [2,12,19,11,6] -> [2,14,21,11,6]); words_from_mythology (index 3060 -> 3060: counts [2,10,19,9,3] -> [2,11,16,7,2]); words_named_after_people (index 3061 -> 3061: counts [2,14,26,23,2] -> [2,17,27,23,2]); flowers_named_after_people (index 3062 -> 3062: counts [0,1,11,10,15] -> [0,3,9,10,14]); words_named_after_places (index 3063 -> 3063: counts [4,10,23,16,2] -> [4,13,25,16,2]); brand_names_used_as_words (index 3064 -> 3064: counts [4,24,22,12,1] -> [4,25,24,12,1]); portmanteau_words (index 3065 -> 3065: counts [2,7,32,17,2] -> [2,10,33,17,2]); tech_blends (index 3066 -> 3066: counts [0,3,6,1,1] -> [0,3,8,2,1]); entertainment_blends (index 3067 -> 3067: counts [0,0,6,4,0] -> [0,3,4,4,0])
+Entry rows 60826 -> 60799; first row whose entry changed: 14194 (painkiller 15123, was morphine 15122); rows that moved: 46604; added Bollywood 70338 (row 60798); removed 15122 (row 14194), 15438 (row 14499), 15442 (row 14501), 15448 (row 14502), 16434 (row 15337), 20560 (row 18943), 20635 (row 19011), 20807 (row 19155), 21480 (row 19612), 21789 (row 19873), 29313 (row 26258), 29326 (row 26270), 29366 (row 26303), 29371 (row 26308), 29441 (row 26369), 29445 (row 26373), 29482 (row 26409), 29488 (row 26415), 29511 (row 26433), 29529 (row 26449), 29532 (row 26451), 29543 (row 26459), 29560 (row 26471), 29571 (row 26480), 29609 (row 26514), 29611 (row 26515), 29616 (row 26520), 34657 (row 31135)
+root -> alias rows 0: none; alias -> root rows 0: none
+Rows whose flags changed: 0
+Links 102335 -> 102357; rows whose link count changed: 79
+Link-index shifts: from row 33 (castle 34) on, link positions move
+Rows whose text changed: none
+New characters in the export (list them in the notice: the game font needs them): none
+Root links by theme + shown text + row: gone 54, new 76, rating changed 67
+  gone (other than the deleted themes): words_from_german: "Uber" (190), flowers_named_after_people: "iris" (1712), words_from_chinese: "Pekingese" (9296), words_from_arabic: "genie" (12542), words_from_mythology: "lethargy" (15044), medicines: "morphine" (15122), words_from_mythology: "morphine" (15122), words_from_spanish: "cigar" (15438), words_from_spanish: "tobacco" (15442), words_from_native_american_languages: "tobacco" (15442), brown_things: "tobacco" (15442), perfume_notes: "tobacco" (15442), words_named_after_people: "nicotine" (15448), words_from_mythology: "phobia" (16434), words_from_turkish: "kofta" (19329), feudal_japan: "katana" (20560), words_from_japanese: "katana" (20560), things_that_cut: "katana" (20560), sharp_things: "katana" (20560), ottoman_empire: "harem" (20635), words_from_arabic: "harem" (20635), words_from_persian: "scimitar" (20807), words_named_after_places: "Spartan" (21385), words_from_japanese: "kamikaze" (21480), stone_age: "atlatl" (21789), words_from_nahuatl: "atlatl" (21789), words_from_dutch: "Saint Nick" (25006), words_from_spanish: "matador" (29313), words_from_italian: "casino" (29326), on_a_cruise_ship: "casino" (29326), words_from_dutch: "dike" (29366), words_from_dutch: "smuggle" (29371), words_from_turkish: "odalisque" (29441), words_from_turkish: "yataghan" (29445), words_from_afrikaans: "sjambok" (29482), safari_words: "sjambok" (29482), words_from_native_american_languages: "tomahawk" (29488), hidden_birds: "tomahawk" (29488), words_from_south_american_languages: "curare" (29511), words_from_mythology: "hypnosis" (29522), words_from_mythology: "hygiene" (29529), words_from_mythology: "mnemonic" (29532), words_from_mythology: "plutocrat" (29533), words_named_after_people: "shrapnel" (29543), words_named_after_people: "quisling" (29560), brand_names_used_as_words: "taser" (29571), police_words: "taser" (29571), police_station: "taser" (29571), officer_s_equipment: "taser" (29571), portmanteau_words: "carjack" (29609), portmanteau_words: "electrocute" (29611), portmanteau_words: "skyjack" (29616), pirate_weapons: "stiletto" (34657), words_from_italian: "stiletto" (34657)
+  new: words_from_persian: "rook" (33), words_named_after_places: "turkey" (156), italian_food_words: "latte" (229), words_from_japanese: "matcha" (237), italian_food_words: "mozzarella" (239), words_named_after_places: "Gouda" (243), words_from_native_american_languages: "potato" (392), food_and_dining_words: "omelet" (532), food_and_dining_words: "baguette" (556), food_and_dining_words: "brioche" (590), italian_food_words: "gelato" (623), italian_food_words: "tiramisu" (624), foods_and_flavors: "churros" (638), food_and_dining_words: "crème brûlée" (644), italian_food_words: "macaroni" (656), italian_food_words: "ravioli" (663), italian_food_words: "risotto" (668), words_from_japanese: "udon" (688), words_from_japanese: "miso" (767), food_and_dining_words: "quiche" (825), foods_and_flavors: "quesadilla" (826), wild_west_words: "bronco" (1533), words_from_spanish: "hurricane" (1993), words_from_native_american_languages: "hurricane" (1993), words_named_after_people: "pilates" (3625), words_named_after_places: "badminton" (5242), brand_names_used_as_words: "ping pong" (5245), words_from_japanese: "jiu-jitsu" (5406), words_from_japanese: "aikido" (5412), words_from_dutch: "sketch" (6294), words_from_mythology: "Pandora's box" (6927), portmanteau_words: "pixel" (7285), tech_blends: "pixel" (7285), portmanteau_words: "transistor" (7415), tech_blends: "transistor" (7415), brand_names_used_as_words: "plasticine" (12019), words_from_persian: "musk" (14759), words_from_yiddish: "kosher" (16720), words_from_arabic: "tamarind" (17205), words_named_after_people: "Granny Smith" (17297), foods_and_flavors: "chorizo" (17740), italian_food_words: "pepperoni" (17742), words_from_japanese: "sashimi" (17832), food_and_dining_words: "soufflé" (17989), food_and_dining_words: "éclair" (18073), foods_and_flavors: "jalapeño" (18749), words_from_yiddish: "latke" (19150), words_from_yiddish: "blintz" (19267), words_from_persian: "kofta" (19329), foods_and_flavors: "fajitas" (19446), portmanteau_words: "Tex-Mex" (19451), words_named_after_people: "Earl Grey" (19494), foods_and_flavors: "enchilada" (20239), words_from_yiddish: "knish" (20244), ships_and_sailing_words: "avast" (21175), words_from_arabic: "djinn" (22266), wild_west_words: "chaps" (24444), words_from_french: "beret" (24679), brand_names_used_as_words: "Lycra" (24847), words_from_persian: "seersucker" (24857), words_from_spanish: "piñata" (25140), wild_west_words: "lariat" (25525), words_from_persian: "kiosk" (29437), words_from_native_american_languages: "Alaska" (32111), words_from_spanish: "amigo" (32543), wild_west_words: "corral" (33181), words_from_native_american_languages: "Massachusetts" (36199), words_named_after_people: "hertz" (41873), tech_blends: "netiquette" (42434), words_from_japanese: "tatami" (43867), words_named_after_places: "Olympics" (44292), words_named_after_places: "spa" (48324), words_named_after_places: "coach" (49164), foods_and_flavors: "tapas" (53279), portmanteau_words: "Bollywood" (70338), entertainment_blends: "Bollywood" (70338)
+  rating: words_from_native_american_languages: "igloo" (118) 2.4/3 -> 1.7/2, mammals: "wildebeest" (1030) 3/3 -> 2.7/3, hoofed_mammals: "wildebeest" (1030) 2.7/2 -> 2/2, african_animals: "wildebeest" (1030) 2.7/2 -> 2/2, savanna_animals: "wildebeest" (1030) 2.7/2 -> 2/2, migrating_animals: "wildebeest" (1030) 2.4/1 -> 1.7/1, animals_with_horns: "wildebeest" (1030) 3/3 -> 2.7/3, fast_animals: "wildebeest" (1030) 3.7/4 -> 3.4/4, game_meats: "wildebeest" (1030) 4.4/5 -> 4.1/5, words_from_afrikaans: "wildebeest" (1030) 2.7/2 -> 2/2, savanna: "wildebeest" (1030) 2.4/1 -> 1.7/1, things_with_horns: "wildebeest" (1030) 3.7/4 -> 3.4/4, antelopes: "wildebeest" (1030) 2.4/1 -> 1.7/1, safari_words: "wildebeest" (1030) 3/3 -> 2.7/3, brown_things: "wildebeest" (1030) 3.7/4 -> 3.4/4, mammals: "aardvark" (1034) 3.7/4 -> 3.4/4, african_animals: "aardvark" (1034) 3/3 -> 2.7/3, savanna_animals: "aardvark" (1034) 3/3 -> 2.7/3, nocturnal_animals: "aardvark" (1034) 3/3 -> 2.7/3, burrowing_animals: "aardvark" (1034) 2.7/2 -> 2/2, insect_eaters: "aardvark" (1034) 3/3 -> 2.7/3, words_from_dutch: "aardvark" (1034) 2.7/2 -> 2/2, words_from_afrikaans: "aardvark" (1034) 2.7/2 -> 2/2, things_with_tails: "aardvark" (1034) 3.7/4 -> 3.4/4, savanna: "aardvark" (1034) 3.7/4 -> 3.4/4, trees: "magnolia" (1664) 3/3 -> 2.7/3, words_named_after_people: "magnolia" (1664) 3.7/4 -> 3.4/4, deciduous_trees: "magnolia" (1664) 3.7/4 -> 3.4/4, spring_flowers: "magnolia" (1664) 3/3 -> 2.7/3, sweet_smelling_flowers: "magnolia" (1664) 3.7/4 -> 3.4/4, colors_named_after_flowers: "magnolia" (1664) 3/3 -> 2.7/3, pink_things: "magnolia" (1664) 3.7/4 -> 3.4/4, flowers_named_after_people: "magnolia" (1664) 2.4/1 -> 1.7/1, flowers_of_east_asia: "magnolia" (1664) 3/3 -> 2.7/3, white_flowers: "magnolia" (1664) 3/3 -> 2.7/3, things_that_smell_good: "magnolia" (1664) 3.7/4 -> 3.4/4, perfume_notes: "magnolia" (1664) 3/3 -> 2.7/3, north_american_trees: "magnolia" (1664) 3/3 -> 2.7/3, flowers: "magnolia" (1664) 3/3 -> 2.7/3, pink_flowers: "magnolia" (1664) 3/3 -> 2.7/3, words_from_turkish: "tulip" (1694) 2.4/3 -> 1.7/2, flowers: "dahlia" (1730) 2.7/2 -> 2/2, words_named_after_people: "dahlia" (1730) 3.7/4 -> 3.4/4, garden_flowers: "dahlia" (1730) 2.7/2 -> 2/2, bouquet_flowers: "dahlia" (1730) 3.7/4 -> 3.4/4, flower_bulbs: "dahlia" (1730) 3/3 -> 2.7/3, national_flowers: "dahlia" (1730) 3/3 -> 2.7/3, flowers_named_after_people: "dahlia" (1730) 2.4/1 -> 1.7/1, red_flowers: "dahlia" (1730) 3/3 -> 2.7/3, flowers_used_as_girls_names: "dahlia" (1730) 2.7/2 -> 2/2, bedding_plants: "dahlia" (1730) 3/3 -> 2.7/3, summer_flowers: "dahlia" (1730) 2.7/2 -> 2/2, autumn_flowers: "dahlia" (1730) 2.7/2 -> 2/2, pink_flowers: "dahlia" (1730) 3/3 -> 2.7/3, orange_flowers: "dahlia" (1730) 3/3 -> 2.7/3, portmanteau_words: "sitcom" (6380) 2.7/3 -> 2/2, entertainment_blends: "sitcom" (6380) 2.7/3 -> 2/2, nightwear: "kimono" (16065) 4.4/5 -> 4.1/5, feudal_japan: "kimono" (16065) 3.7/4 -> 3.4/4, traditional_clothes: "kimono" (16065) 2.4/1 -> 1.7/1, words_from_japanese: "kimono" (16065) 2.7/2 -> 2/2, national_costumes: "kimono" (16065) 2.4/1 -> 1.7/1, japanese_clothing: "kimono" (16065) 2.4/1 -> 1.7/1, japanese_souvenirs: "kimono" (16065) 2.7/2 -> 2/2, words_from_yiddish: "chutzpah" (29386) 2.4/1 -> 1.7/1, portmanteau_words: "romcom" (29606) 2.7/3 -> 2/2, entertainment_blends: "romcom" (29606) 2.7/3 -> 2/2
+new issues: none
+
+How the branch was reviewed (Language & Wordplay, 2026-12-06): all 30 themes read word by word; every word checked for its sense and its fit, and the words a player would name first looked up.
+  - None of the 76 new links existed earlier and was removed (all 351 library versions and 458 batch notices and reviews checked).
+  - Spread (LIBRARY-RULES 3.7): see the list above. At most about 8 additions a theme; themes made short and easy on purpose are left as they are or get easy words only.
+
+Considered and left out:
+  - mummy [embalmed body] stays in words from Arabic, as Simon decided in v593
+  - the other themes of the branch stay as they are
+
+For Simon:
+  1. Left in no theme (kept in the library, not exported) 3: phobia 16434, mnemonic 29532, hygiene 29529
+  2. Flagged adult: cigar (words from Spanish, also leaves smoking words), tobacco (words from Spanish, also leaves smoking words, Native American words and brown things), matador (words from Spanish, also leaves bullfighting words), casino (words from Italian, also leaves on a cruise ship), stiletto (words from Italian, also leaves historic weapons and pirate weapons), smuggle (words from Dutch), harem (words from Arabic, also leaves Ottoman empire), scimitar (words from Persian, also leaves medieval weapons and historic weapons), yataghan (words from Turkish), odalisque (words from Turkish), kamikaze (words from Japanese, also leaves World War II terms), katana (words from Japanese, also leaves feudal Japan, historic weapons and things that cut), sjambok (words from Afrikaans, also leaves safari words), tomahawk (Native American words, also leaves hidden birds), atlatl (words from Nahuatl, also leaves Stone Age and historic weapons), curare (words from South America), nicotine (words named after people, also leaves smoking words), shrapnel (words named after people), taser (brands used as words, also leaves police words, police station and police equipment), carjack (portmanteau words), skyjack (portmanteau words) and electrocute (portmanteau words).
+  3. Flagged offensive: dike (words from Dutch), morphine (words from mythology, also leaves medications) and quisling (words named after people). Harmless senses that contain a word some players object to are flagged offensive, not adult, as murder [crows] and war dance (Simon, 2026-12-04). Drug words are flagged offensive, as heroin and cocaine.
+  4. Out of the theme, as misfits: words from German: Uber (this entry is the ride-hailing company, not a German loanword). words from Dutch: Saint Nick (an English name: only Santa Claus comes from the Dutch Sinterklaas). words from Arabic: genie (it comes from French génie: translators used it for the Arabic jinni (djinn is the Arabic word)). words from Turkish: kofta (English kofta comes from Urdu and Persian (moved to words from Persian)). words from Chinese: Pekingese (an English word made from the place name Peking, not a Chinese word). words from mythology: phobia (from the Greek word phobos (fear), not from the god Phobos). words from mythology: hypnosis (coined in the 1880s from the Greek word hypnos (sleep), not from the god Hypnos). words from mythology: mnemonic (from the Greek word mnemon (mindful), not from Mnemosyne). words from mythology: hygiene (from the Greek word for healthful, not from the goddess Hygieia). words from mythology: plutocrat (from the Greek word ploutos (wealth), not from Plutus). words from mythology: lethargy (from the Greek word lethargos (forgetful), not from the river Lethe). flowers named for people: iris (from the Greek word for rainbow, not named after a person). words named after places: Spartan (the warrior sense: soldiers of history is an adult theme).
+  5. Linked as well-known members (new entries marked *): words from French: beret. French food words: baguette, omelet, quiche, éclair, crème brûlée, soufflé and brioche. words from Spanish: piñata, amigo and hurricane. Spanish food words: quesadilla, enchilada, jalapeño, tapas, churros, chorizo and fajitas. cowboy words from Spanish: corral, bronco, lariat and chaps. Italian food words: ravioli, macaroni, mozzarella, gelato, risotto, tiramisu, latte and pepperoni. words from Dutch: sketch. Dutch sailing words: avast. words from Yiddish: kosher, latke, knish and blintz. words from Arabic: djinn and tamarind. words from Persian: kiosk, musk, rook, seersucker and kofta. words from Japanese: sashimi, jiu-jitsu, miso, matcha, udon, aikido and tatami. Native American words: hurricane, potato, Alaska and Massachusetts. words from mythology: Pandora's box. words named after people: Earl Grey, pilates, Granny Smith and hertz. words named after places: turkey, Gouda, Olympics, badminton, coach and spa. brands used as words: ping pong, Lycra and plasticine. portmanteau words: Bollywood*, Tex-Mex, pixel and transistor. tech word blends: pixel, transistor and netiquette. showbiz word blends: Bollywood.
+  6. Grouped as one answer: paparazzi = paparazzo (words from Italian), wiener = frankfurter (words from German), veld = veldt (words from Afrikaans), cacao = cocoa (words from Nahuatl), cougar = puma (words from South America), cassava = manioc (words from South America) and Sellotape = Scotch tape (brands used as words).
+  7. Rated easier, as first answers: chutzpah fam 3 -> 2, tulip 3 -> 2 (words from Turkish), kimono fam 3 -> 2, aardvark fam 3 -> 2, wildebeest fam 3 -> 2, igloo 3 -> 2 (Native American words), dahlia fam 3 -> 2, magnolia fam 3 -> 2, sitcom 3 -> 2 (portmanteau words), romcom 3 -> 2 (portmanteau words), sitcom 3 -> 2 (showbiz word blends) and romcom 3 -> 2 (showbiz word blends).
+  8. booze (words from Dutch) is flagged adult, against the rule that alcohol is never adult: left as it is for Simon.
+  9. Not held at level 31 although they are alcohol words (Simon: alcohol is never adult, it gets firstLevel 31): lager, alcohol, hooch, pisco and bourbon (words from German, Arabic, Native American languages and South America, words named after places). Left as they are: the batch tools cannot set firstLevel.
