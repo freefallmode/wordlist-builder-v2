@@ -1,0 +1,167 @@
+Library batch v614 (for Simon's review): Language & Wordplay, words before branch: well-known compounds linked, cannonball and battleship swapped to their harmless senses, weapon, war, betting, tobacco and death words flagged adult, war room, devilfish, dime bag flagged offensive
+1. ___ball
+  out of blank_ball: cannonball 21241 [ammunition]: the cannon sense: siege weapons is an adult theme (cannonball [dive] is the same word) (stays in pirate_weapons, siege_weapons, heavy_things, things_that_sink, on_a_pirate_ship)
+  linked: cannonball 43323 [dive] in blank_ball (typicality 2, shown "cannon"): well known here; it was not linked
+  linked: bowling ball 39045 in blank_ball (typicality 2, shown "bowling"): well known here; it was not linked
+  linked: rugby ball 42650 in blank_ball (typicality 3, shown "rugby"): well known here; it was not linked
+2. ___house
+  full house 45259: adult false -> true: this entry is the poker hand: poker [card game] is flagged and poker hands is an adult theme (flag, do not remove; it leaves the game)
+  slaughterhouse 66316: adult false -> true: a place where animals are killed, a death word: death words are adult, as autopsy, coffin and funeral (flagged) (flag, do not remove; it leaves the game)
+  linked: haunted house 13834 in blank_house (typicality 2, shown "haunted"): well known here; it was not linked
+  linked: gingerbread house 13629 in blank_house (typicality 2, shown "gingerbread"): well known here; it was not linked
+  linked: courthouse 57666 in blank_house (typicality 2, shown "court"): well known here; it was not linked
+  linked: beach house 48387 in blank_house (typicality 2, shown "beach"): well known here; it was not linked
+  linked: schoolhouse 55227 in blank_house (typicality 3, shown "school"): well known here; it was not linked
+3. ___board
+  linked: circuit board 42625 in blank_board (typicality 2, shown "circuit"): well known here; it was not linked
+  linked: storyboard 12636 in blank_board (typicality 3, shown "story"): well known here; it was not linked
+  linked: leaderboard 61794 in blank_board (typicality 3, shown "leader"): well known here; it was not linked
+4. ___light
+  linked: streetlight 38357 in blank_light (typicality 1, shown "street"): well known here; it was not linked
+  linked: Christmas lights 25764 in blank_light (typicality 2, shown "Christmas"): well known here; it was not linked
+5. ___cake
+  linked: ice cream cake 18133 in blank_cake (typicality 2, shown "ice cream"): well known here; it was not linked
+  linked: Black Forest cake 18112 in blank_cake (typicality 3, shown "Black Forest"): well known here; it was not linked
+6. ___man
+  hitman 66375: adult false -> true: a contract killer, like assassin (flagged) (flag, do not remove; it leaves the game)
+  linked: doorman 33009 in blank_man (typicality 2, shown "door"): well known here; it was not linked
+  linked: strongman 13696 in blank_man (typicality 3, shown "strong"): well known here; it was not linked
+7. ___box
+  cigar box 66396: adult false -> true: a tobacco word: smoking words is an adult theme and smoking [habit] is flagged (flag, do not remove; it leaves the game)
+  snuffbox 61493: adult false -> true: a tobacco word: smoking words is an adult theme and smoking [habit] is flagged (flag, do not remove; it leaves the game)
+  linked: inbox 42428 in blank_box (typicality 2, shown "in"): well known here; it was not linked
+  linked: boombox 10986 in blank_box (typicality 2, shown "boom"): well known here; it was not linked
+  linked: litter box 39715 in blank_box (typicality 2, shown "litter"): well known here; it was not linked
+  linked: juice box 19918 in blank_box (typicality 2, shown "juice"): well known here; it was not linked
+  linked: pizza box 68046 in blank_box (typicality 2, shown "pizza"): well known here; it was not linked
+8. ___book
+  linked: guest book 12160 in blank_book (typicality 3, shown "guest"): well known here; it was not linked
+  new entry: phone book 70330 noun, common, familiarity 1: a common word that was not in the library
+  linked: phone book 70330 in blank_book (typicality 2, shown "phone"): a common word that was not in the library
+9. ___fish
+  devilfish 66442: offensive false -> true: an animal name that contains devil, a word some players object to (LIBRARY-RULES 5): offensive, not adult (flag, do not remove; it leaves the game)
+  linked: sailfish 8975 in blank_fish (typicality 3, shown "sail"): well known here; it was not linked
+  linked: anglerfish 1319 in blank_fish (typicality 3, shown "angler"): well known here; it was not linked
+10. ___room
+  war room 66216: offensive false -> true: a harmless sense that contains war, a word some players object to: offensive, not adult, as murder [crows] and war dance (flagged offensive) (flag, do not remove; it leaves the game)
+  typicality: classroom 4477 in blank_room 2 -> 1: well known: one of the first answers
+  linked: family room 48362 in blank_room (typicality 2, shown "family"): well known here; it was not linked
+  linked: music room 35017 in blank_room (typicality 3, shown "music"): well known here; it was not linked
+  new entry: laundry room 70331 noun, common, familiarity 1: a common word that was not in the library
+  linked: laundry room 70331 in blank_room (typicality 2, shown "laundry"): a common word that was not in the library
+11. ___time
+  wartime 66248: adult false -> true: a war word, the real thing: war [conflict] is flagged and warships and military vehicles are adult themes (flag, do not remove; it leaves the game)
+12. ___line
+  battle line 66459: adult false -> true: a war word, the real thing: war [conflict] is flagged and warships and military vehicles are adult themes (flag, do not remove; it leaves the game)
+  Maginot Line 21489: adult false -> true: a war word, the real thing: war [conflict] is flagged and warships and military vehicles are adult themes (flag, do not remove; it leaves the game)
+  linked: online 42409 in blank_line (typicality 1, shown "on"): well known here; it was not linked
+  linked: zip line 46079 in blank_line (typicality 2, shown "zip"): well known here; it was not linked
+  linked: jawline 14200 in blank_line (typicality 3, shown "jaw"): well known here; it was not linked
+  new entry: timeline 70332 noun, common, familiarity 1: a common word that was not in the library
+  linked: timeline 70332 in blank_line (typicality 2, shown "time"): a common word that was not in the library
+13. ___wood
+  typicality: Hollywood 28731 in blank_wood 3 -> 1: well known: one of the first answers
+14. ___stone
+  linked: philosopher's stone 22385 in blank_stone (typicality 2, shown "philosopher's"): well known here; it was not linked
+  new entry: grindstone 70333 noun, common, familiarity 3: a common word that was not in the library
+  linked: grindstone 70333 in blank_stone (typicality 3, shown "grind"): a common word that was not in the library
+15. ___ship
+  warship 21234: adult false -> true: a war word, the real thing: war [conflict] is flagged and warships and military vehicles are adult themes (flag, do not remove; it leaves the game)
+  out of blank_ship: battleship 34574 [warship]: the warship sense: warships is an adult theme (Battleship [board game] is the same word) (stays in navy_words, warships, military_vehicles, gray_things)
+  linked: Battleship 5725 [board game] in blank_ship (typicality 1, shown "Battle"): well known here; it was not linked
+  linked: steamship 2787 in blank_ship (typicality 3, shown "steam"): well known here; it was not linked
+  linked: penmanship 7661 in blank_ship (typicality 3, shown "penman"): well known here; it was not linked
+16. ___bag
+  dime bag 66546: offensive false -> true: a bag of drugs, a drug word, like heroin and cocaine (flagged offensive) (flag, do not remove; it leaves the game)
+  linked: gift bag 25206 in blank_bag (typicality 2, shown "gift"): well known here; it was not linked
+17. ___bell
+  passing bell 66557: adult false -> true: a bell rung for a death, a death word: death words are adult, as autopsy, coffin and funeral (flagged) (flag, do not remove; it leaves the game)
+  out of blank_bell: Lutine Bell 66558: too obscure (fam5) (now in no theme: not exported)
+  linked: Tinker Bell 22490 in blank_bell (typicality 2, shown "Tinker"): well known here; it was not linked
+  group in blank_bell: bicycle bell 40305 = bike bell 66554: the same answer, or a word and its more specific form
+18. ___pot
+  jackpot 5704: adult false -> true: a betting word, like roulette and slot machine (flagged): betting words is an adult theme (flag, do not remove; it leaves the game)
+  typicality: melting pot 66566 in blank_pot 3 -> 2: well known: one of the first answers
+19. ___shop
+  bookies 65890: adult false -> true: a betting shop, a betting word, like roulette and slot machine (flagged): betting words is an adult theme (flag, do not remove; it leaves the game)
+  betting shop 45350: adult false -> true: an alias of a word flagged adult: the same flags
+  gun shop 66593: adult false -> true: a gun word, the real thing: rifle [gun] and pistol shooting are flagged (flag, do not remove; it leaves the game)
+  chop shop 66573: adult false -> true: where stolen cars are taken apart, a crime word, like bribe (flagged): crimes is an adult theme (flag, do not remove; it leaves the game)
+20. ___paper
+  rolling paper 15451: adult false -> true: a tobacco word: smoking words is an adult theme and smoking [habit] is flagged (flag, do not remove; it leaves the game)
+21. ___fall
+  linked: pratfall 12705 in blank_fall (typicality 3, shown "prat"): well known here; it was not linked
+22. ___market
+  linked: free market 69426 in blank_market (typicality 3, shown "free"): well known here; it was not linked
+split points
+  split points: timeline (none) -> time-line: a new word of this batch (8 or more letters)
+  split points: grindstone (none) -> grind-stone: a new word of this batch (8 or more letters)
+Difficulty spread and gap of the themes touched (usable words; band 1-2 easy, 3 middle, 4-5 hard; gap = 4th-easiest band - theme difficulty), before -> after:
+  blank_bag: "___bag" pop 2 ident 2: 48 words, easy/middle/hard 17/13/18, theme difficulty 1.5, 4th-easiest band 1, gap -0.5 -> "___bag" pop 2 ident 2: 48 words, easy/middle/hard 18/13/17, theme difficulty 1.5, 4th-easiest band 1, gap -0.5
+  blank_ball: "___ball" pop 1 ident 2: 39 words, easy/middle/hard 18/15/6, theme difficulty 1, 4th-easiest band 1, gap 0.0 -> "___ball" pop 1 ident 2: 41 words, easy/middle/hard 19/16/6, theme difficulty 1, 4th-easiest band 1, gap 0.0
+  blank_bell: "___bell" pop 3 ident 3: 27 words, easy/middle/hard 11/5/11, theme difficulty 3, 4th-easiest band 2, gap -1.0 -> "___bell" pop 3 ident 3: 26 words, easy/middle/hard 12/5/9, theme difficulty 3, 4th-easiest band 2, gap -1.0
+  blank_board: "___board" pop 2 ident 3: 52 words, easy/middle/hard 24/20/8, theme difficulty 2.5, 4th-easiest band 1, gap -1.5 -> "___board" pop 2 ident 3: 55 words, easy/middle/hard 25/22/8, theme difficulty 2.5, 4th-easiest band 1, gap -1.5
+  blank_book: "___book" pop 2 ident 3: 32 words, easy/middle/hard 20/5/7, theme difficulty 2.5, 4th-easiest band 1, gap -1.5 -> "___book" pop 2 ident 3: 34 words, easy/middle/hard 21/6/7, theme difficulty 2.5, 4th-easiest band 1, gap -1.5
+  blank_box: "___box" pop 2 ident 3: 46 words, easy/middle/hard 17/21/8, theme difficulty 2.5, 4th-easiest band 1, gap -1.5 -> "___box" pop 2 ident 3: 49 words, easy/middle/hard 22/20/7, theme difficulty 2.5, 4th-easiest band 1, gap -1.5
+  blank_cake: "___cake" pop 2 ident 2: 39 words, easy/middle/hard 16/13/10, theme difficulty 1.5, 4th-easiest band 1, gap -0.5 -> "___cake" pop 2 ident 2: 41 words, easy/middle/hard 17/14/10, theme difficulty 1.5, 4th-easiest band 1, gap -0.5
+  blank_fall: "___fall" pop 2 ident 3: 13 words, easy/middle/hard 6/5/2, theme difficulty 2.5, 4th-easiest band 2, gap -0.5 -> "___fall" pop 2 ident 3: 14 words, easy/middle/hard 6/6/2, theme difficulty 2.5, 4th-easiest band 2, gap -0.5
+  blank_fish: "___fish" pop 2 ident 3: 39 words, easy/middle/hard 10/9/20, theme difficulty 2.5, 4th-easiest band 1, gap -1.5 -> "___fish" pop 2 ident 3: 40 words, easy/middle/hard 10/11/19, theme difficulty 2.5, 4th-easiest band 1, gap -1.5
+  blank_house: "___house" pop 2 ident 3: 40 words, easy/middle/hard 15/15/10, theme difficulty 2.5, 4th-easiest band 1, gap -1.5 -> "___house" pop 2 ident 3: 43 words, easy/middle/hard 19/15/9, theme difficulty 2.5, 4th-easiest band 1, gap -1.5
+  blank_light: "___light" pop 2 ident 3: 39 words, easy/middle/hard 20/7/12, theme difficulty 2.5, 4th-easiest band 1, gap -1.5 -> "___light" pop 2 ident 3: 41 words, easy/middle/hard 22/7/12, theme difficulty 2.5, 4th-easiest band 1, gap -1.5
+  blank_line: "___line" pop 3 ident 3: 61 words, easy/middle/hard 24/21/16, theme difficulty 3, 4th-easiest band 1, gap -2.0 -> "___line" pop 3 ident 3: 63 words, easy/middle/hard 27/22/14, theme difficulty 3, 4th-easiest band 1, gap -2.0
+  blank_man: "___man" pop 3 ident 3: 48 words, easy/middle/hard 28/13/7, theme difficulty 3, 4th-easiest band 1, gap -2.0 -> "___man" pop 3 ident 3: 49 words, easy/middle/hard 29/13/7, theme difficulty 3, 4th-easiest band 1, gap -2.0
+  blank_market: "___market" pop 3 ident 3: 15 words, easy/middle/hard 6/7/2, theme difficulty 3, 4th-easiest band 2, gap -1.0 -> "___market" pop 3 ident 3: 16 words, easy/middle/hard 6/8/2, theme difficulty 3, 4th-easiest band 2, gap -1.0
+  blank_pot: "___pot" pop 3 ident 3: 17 words, easy/middle/hard 4/6/7, theme difficulty 3, 4th-easiest band 2, gap -1.0 -> "___pot" pop 3 ident 3: 16 words, easy/middle/hard 4/5/7, theme difficulty 3, 4th-easiest band 2, gap -1.0
+  blank_room: "___room" pop 2 ident 3: 66 words, easy/middle/hard 22/25/19, theme difficulty 2.5, 4th-easiest band 1, gap -1.5 -> "___room" pop 2 ident 3: 68 words, easy/middle/hard 23/26/19, theme difficulty 2.5, 4th-easiest band 1, gap -1.5
+  blank_ship: "___ship" pop 3 ident 3: 39 words, easy/middle/hard 16/14/9, theme difficulty 3, 4th-easiest band 1, gap -2.0 -> "___ship" pop 3 ident 3: 40 words, easy/middle/hard 15/15/10, theme difficulty 3, 4th-easiest band 1, gap -2.0
+  blank_stone: "___stone" pop 3 ident 3: 39 words, easy/middle/hard 10/10/19, theme difficulty 3, 4th-easiest band 2, gap -1.0 -> "___stone" pop 3 ident 3: 41 words, easy/middle/hard 11/11/19, theme difficulty 3, 4th-easiest band 2, gap -1.0
+  blank_wood: "___wood" pop 3 ident 3: 25 words, easy/middle/hard 6/4/15, theme difficulty 3, 4th-easiest band 2, gap -1.0 -> "___wood" pop 3 ident 3: 25 words, easy/middle/hard 7/3/15, theme difficulty 3, 4th-easiest band 2, gap -1.0
+First synonym aliases harder than root familiarity + 1: 30 -> 30: valley 1900 f1 / dale 1901 f3, Big Ben 2314 f1 / Elizabeth Tower 2315 f4, Union Jack 2531 f1 / Union Flag 2532 f3, license plate 2581 f1 / tag 2584 f4, railroad crossing 2879 f2 / grade crossing 2878 f4, garbage truck 3113 f1 / dustcart 3115 f4, notebook 4504 f1 / jotter 4506 f4, dress 4869 f1 / frock 4870 f3, handbag 4957 f1 / pocketbook 4959 f4, peanut 17350 f1 / monkey nut 17369 f3, powdered sugar 18198 f2 / confectioners' sugar 18200 f4, jasmine rice 62895 f1 / Thai jasmine 18688 f3, sub 63368 f1 / hoagie 19023 f4, joust 20904 f2 / tilting 20914 f4, toilet paper 23138 f1 / loo roll 23144 f3, sunrise 25416 f1 / sunup 25424 f3, bricklayer 32956 f2 / bricky 32969 f4, PhD 34934 f2 / DPhil 34952 f5, speed bump 38427 f1 / sleeping policeman 38429 f4, cell membrane 68617 f2 / plasma membrane 40904 f4, fire engine 62692 f1 / fire tender 49032 f3, horn 46600 f1 / hooter 49208 f3, alley 38309 f1 / ginnel 60595 f5, bad breath 68964 f1 / halitosis 62959 f3, egg white 64688 f1 / albumen 63421 f4, whole wheat flour 62548 f2 / wholemeal 64810 f4, vault 33919 f2 / strongroom 66239 f4, checkerboard 38905 f2 / draughtboard 66326 f4, sandpaper 4802 f1 / glass paper 66609 f3, backdrop 12279 f2 / backcloth 66709 f4
+Entries left in no theme (kept in the library, not exported) 1: Lutine Bell 66558
+Entries added 4: phone book 70330, laundry room 70331, timeline 70332, grindstone 70333
+Entries deleted 0: none
+library changes 117; entries changed 67; status set to rev 43; themes deleted 0; entries merged 0
+Checks: changed kinds: info:nameOk-unneeded 0 -> 1, info:offensive-unlisted 130 -> 133, info:orphan 8 -> 9
+Checks after (errors and warnings): head-word-mix 42, rating-vs-zipf 166, region-root-equiv 17
+Export contract (game export, Word Safari slim): contract-root-region 1443 -> 1441; after: contract-dup-root 169, contract-root-region 1441
+Committed family export equals the in-memory export of the library before the changes: yes
+Theme rows 3351 -> 3351; gone none; new none; theme indexes shift: none
+Theme rows whose fields changed (parent compared by id): 19: blank_ball (index 2859 -> 2859: counts [8,11,15,6,0] -> [8,12,16,6,0]); blank_house (index 2861 -> 2861: counts [6,9,15,7,5] -> [6,13,16,7,5]); blank_board (index 2862 -> 2862: counts [9,16,21,6,2] -> [9,17,24,6,2]); blank_light (index 2863 -> 2863: counts [9,11,8,7,5] -> [10,12,8,7,5]); blank_cake (index 2864 -> 2864: counts [7,9,15,7,3] -> [7,10,16,7,3]); blank_man (index 2865 -> 2865: counts [7,22,13,7,2] -> [7,23,14,7,2]); blank_box (index 2866 -> 2866: counts [5,15,24,5,4] -> [5,20,24,5,4]); blank_book (index 2867 -> 2867: counts [7,13,7,7,1] -> [7,14,8,7,1]); blank_fish (index 2869 -> 2869: counts [4,6,10,17,5] -> [4,6,12,17,5]); blank_room (index 2871 -> 2871: counts [6,17,25,15,4] -> [7,18,26,15,4]); blank_line (index 2873 -> 2873: counts [8,16,21,12,4] -> [9,18,22,12,4]); blank_wood (index 2874 -> 2874: counts [1,5,4,8,7] -> [2,5,3,8,7]); blank_stone (index 2875 -> 2875: counts [0,13,10,13,7] -> [0,14,11,13,7]); blank_ship (index 2876 -> 2876: counts [6,10,14,7,3] -> [6,10,15,8,3]); blank_bag (index 2878 -> 2878: counts [6,13,15,15,7] -> [6,14,15,15,7]); blank_bell (index 2879 -> 2879: counts [2,9,5,5,6] -> [2,10,5,5,5]); blank_pot (index 2880 -> 2880: counts [2,3,6,5,3] -> [2,4,5,5,3]); blank_fall (index 2883 -> 2883: counts [1,5,6,2,0] -> [1,5,7,2,0]); blank_market (index 2884 -> 2884: counts [2,4,7,2,0] -> [2,4,8,2,0])
+Entry rows 60879 -> 60863; first row whose entry changed: 5408 (rock paper scissors 5711, was jackpot 5704); rows that moved: 55451; added phone book 70330 (row 60859), laundry room 70331 (row 60860), timeline 70332 (row 60861), grindstone 70333 (row 60862); removed 5704 (row 5408), 15451 (row 14508), 21234 (row 19504), 21489 (row 19622), 45259 (row 40706), 45350 (row 40708), 61493 (row 55492), 65890 (row 57490), 66216 (row 57540), 66248 (row 57572), 66316 (row 57639), 66375 (row 57698), 66396 (row 57719), 66442 (row 57765), 66459 (row 57782), 66546 (row 57865), 66557 (row 57875), 66558 (row 57876), 66573 (row 57890), 66593 (row 57910)
+root -> alias rows 0: none; alias -> root rows 0: none
+Rows whose flags changed: 0
+Links 102207 -> 102226; rows whose link count changed: 40
+Link-index shifts: from row 1282 (moray eel 1320) on, link positions move
+Rows whose text changed: none
+New characters in the export (list them in the notice: the game font needs them): none
+Root links by theme + shown text + row: gone 23, new 42, rating changed 3
+  gone (other than the deleted themes): blank_pot: "jack" (5704), blank_paper: "rolling" (15451), blank_ship: "war" (21234), water_vehicles: "warship" (21234), blank_ball: "cannon" (21241), blank_line: "Maginot" (21489), blank_ship: "battle" (34574), blank_house: "full" (45259), things_with_lids: "snuffbox" (61493), blank_box: "snuff" (61493), blank_shop: "betting" (65890), blank_room: "war" (66216), blank_time: "war" (66248), blank_house: "slaughter" (66316), blank_man: "hit" (66375), blank_box: "cigar" (66396), blank_fish: "devil" (66442), blank_line: "battle" (66459), blank_bag: "dime" (66546), blank_bell: "passing" (66557), blank_bell: "Lutine" (66558), blank_shop: "chop" (66573), blank_shop: "gun" (66593)
+  new: blank_fish: "angler" (1319), blank_ship: "steam" (2787), blank_ship: "Battle" (5725), blank_ship: "penman" (7661), blank_fish: "sail" (8975), blank_box: "boom" (10986), blank_book: "guest" (12160), blank_board: "story" (12636), blank_fall: "prat" (12705), blank_house: "gingerbread" (13629), blank_man: "strong" (13696), blank_house: "haunted" (13834), blank_line: "jaw" (14200), blank_cake: "Black Forest" (18112), blank_cake: "ice cream" (18133), blank_box: "juice" (19918), blank_stone: "philosopher's" (22385), blank_bell: "Tinker" (22490), blank_bag: "gift" (25206), blank_light: "Christmas" (25764), blank_man: "door" (33009), blank_room: "music" (35017), blank_light: "street" (38357), blank_ball: "bowling" (39045), blank_box: "litter" (39715), blank_line: "on" (42409), blank_box: "in" (42428), blank_board: "circuit" (42625), blank_ball: "rugby" (42650), blank_ball: "cannon" (43323), blank_line: "zip" (46079), blank_room: "family" (48362), blank_house: "beach" (48387), blank_house: "school" (55227), blank_house: "court" (57666), blank_board: "leader" (61794), blank_box: "pizza" (68046), blank_market: "free" (69426), blank_book: "phone" (70330), blank_room: "laundry" (70331), blank_line: "time" (70332), blank_stone: "grind" (70333)
+  rating: blank_room: "class" (4477) 1.7/2 -> 1/1, blank_wood: "holly" (28731) 2.4/3 -> 1/1, blank_pot: "melting" (66566) 2.7/3 -> 2/2
+new issues: none
+
+How the branch was reviewed (Language & Wordplay, 2026-12-06): all 27 themes read word by word; every word checked for its sense and its fit, and the words a player would name first looked up.
+  - Two new links existed earlier in another sense: cannonball [dive] and Battleship [board game] replace the cannonball [ammunition] and battleship [warship] links (sense swaps of this batch) (all 351 library versions and 458 batch notices and reviews checked).
+  - Spread (LIBRARY-RULES 3.7): see the list above. At most about 8 additions a theme; themes made short and easy on purpose are left as they are or get easy words only.
+
+Considered and left out:
+  - the other themes of the branch stay as they are
+
+For Simon:
+  1. Left in no theme (kept in the library, not exported) 1: Lutine Bell 66558
+  2. Flagged adult: full house (___house, also leaves poker terms and poker hands), slaughterhouse (___house), hitman (___man), cigar box (___box), snuffbox (___box, also leaves things with lids), wartime (___time), battle line (___line), Maginot Line (___line, also leaves World War II terms), warship (___ship, also leaves military vehicles and water vehicles), passing bell (___bell), jackpot (___pot, also leaves games of chance, casino words and lottery words), bookies (___shop, also leaves betting words), gun shop (___shop), chop shop (___shop) and rolling paper (___paper, also leaves smoking words).
+  3. Flagged offensive: devilfish (___fish), war room (___room) and dime bag (___bag). Harmless senses that contain a word some players object to are flagged offensive, not adult, as murder [crows] and war dance (Simon, 2026-12-04). Drug words are flagged offensive, as heroin and cocaine.
+  4. Out of the theme, as misfits: ___ball: cannonball (the cannon sense: siege weapons is an adult theme (cannonball [dive] is the same word)). ___ship: battleship (the warship sense: warships is an adult theme (Battleship [board game] is the same word)). ___bell: Lutine Bell (too obscure (fam5)).
+  5. Linked as well-known members (new entries marked *): ___ball: cannonball, bowling ball and rugby ball. ___house: haunted house, gingerbread house, courthouse, beach house and schoolhouse. ___board: circuit board, storyboard and leaderboard. ___light: streetlight and Christmas lights. ___cake: ice cream cake and Black Forest cake. ___man: doorman and strongman. ___box: inbox, boombox, litter box, juice box and pizza box. ___book: phone book* and guest book. ___fish: sailfish and anglerfish. ___room: family room, laundry room* and music room. ___line: online, timeline*, zip line and jawline. ___stone: philosopher's stone and grindstone*. ___ship: Battleship, steamship and penmanship. ___bag: gift bag. ___bell: Tinker Bell. ___fall: pratfall. ___market: free market.
+  6. Grouped as one answer: bicycle bell = bike bell (___bell).
+  7. Rated easier, as first answers: classroom 2 -> 1 (___room), Hollywood 3 -> 1 (___wood) and melting pot 3 -> 2 (___pot).
+  8. Not held at level 31 although they are alcohol words (Simon: alcohol is never adult, it gets firstLevel 31): highball, barfly, taproom and barroom (___ball, ___fly and ___room). Left as they are: the batch tools cannot set firstLevel.
+
+=== Notice to _WS_ for v614 (send when Simon says) ===
+GAME NOTICE (DRAFT, not sent: only on Simon's word)
+Library v614 (Language & Wordplay, words before branch): 0 new themes, 42 new links, 3 links out, 4 new entries (phone book, laundry room, timeline, grindstone).
+Theme rows 3351 -> 3351; gone none; new none; theme indexes shift: none
+Entry rows 60879 -> 60863. Removed: 5704 (row 5408), 15451 (row 14508), 21234 (row 19504), 21489 (row 19622), 45259 (row 40706), 45350 (row 40708), 61493 (row 55492), 65890 (row 57490), 66216 (row 57540), 66248 (row 57572), 66316 (row 57639), 66375 (row 57698), 66396 (row 57719), 66442 (row 57765), 66459 (row 57782), 66546 (row 57865), 66557 (row 57875), 66558 (row 57876), 66573 (row 57890), 66593 (row 57910).
+Link-index shifts: from row 1282 (moray eel 1320) on, link positions move
+Line breaks: 2 new (time-line, grind-stone).
+New characters: none.
