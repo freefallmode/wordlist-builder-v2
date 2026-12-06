@@ -1,0 +1,308 @@
+Library batch v618 (for Simon's review): Language & Wordplay, letter play branch: well-known starts-with and ends-with words linked, wrong senses swapped, stab, crypt, knell, violent, guerrilla flagged adult, dumb flagged offensive
+1. palindromes
+  out of palindromes: gag 16996 [retch]: an unpleasant sense: gag [joke] is the same word (stays in body_noises)
+  linked: gag 13753 [joke] in palindromes (typicality 3): well known here; it was not linked
+  linked: bib 3567 in palindromes (typicality 2): well known here; it was not linked
+  linked: gig 10882 [music] in palindromes (typicality 2): well known here; it was not linked
+2. reversible words
+  stab 28436: adult false -> true: a knife attack (violence) (flag, do not remove; it leaves the game)
+  linked: saw 318 [tool] in reversible_words (typicality 2): well known here; it was not linked
+  linked: top 39791 [toy] in reversible_words (typicality 2): well known here; it was not linked
+  linked: wolf 995 [animal] in reversible_words (typicality 2): well known here; it was not linked
+  linked: pool 32114 [water] in reversible_words (typicality 2): well known here; it was not linked
+  linked: dessert 20083 [sweet course] in reversible_words (typicality 2, shown "desserts"): well known here; it was not linked
+3. double letters
+  linked: classroom 4477 in double_letters (typicality 2): well known here; it was not linked
+  linked: tattoo 28898 in double_letters (typicality 2): well known here; it was not linked
+  linked: doorbell 23248 in double_letters (typicality 2): well known here; it was not linked
+4. no vowels
+  crypt 14002: adult false -> true: a burial vault: tombs and burials is an adult theme (flag, do not remove; it leaves the game)
+  typicality: fly 1344 in no_vowels 2 -> 1: well known: one of the first answers
+  typicality: sky 28022 in no_vowels 2 -> 1: well known: one of the first answers
+  sky 28022: fam 2 -> 1: a well-known word: easier than its rating
+5. all five vowels
+  linked: cauliflower 397 in all_five_vowels (typicality 2): well known here; it was not linked
+6. acronyms
+  linked: JPEG 42486 in acronyms (typicality 2): well known here; it was not linked
+7. silent k words
+  knell 56046: adult false -> true: the bell rung for a death, a death word: death words are adult, as autopsy, coffin and funeral (flagged) (flag, do not remove; it leaves the game)
+  linked: knew 26604 [past tense] in silent_k_words (typicality 2): well known here; it was not linked
+8. silent b words
+  dumb 28277: offensive false -> true: an insult (stupid), and a dated, hurtful word for people who cannot speak (flag, do not remove; it leaves the game)
+9. starts with a color
+  out of starts_with_a_color: BlackBerry 350 [phone]: the phone brand: blackberry [fruit] is the same word (stays in gadgets, handheld_gadgets)
+  linked: blackberry 49261 [fruit] in starts_with_a_color (typicality 1): well known here; it was not linked
+  linked: blueberry 348 [fruit] in starts_with_a_color (typicality 1): well known here; it was not linked
+  linked: blackbird 1091 in starts_with_a_color (typicality 2): well known here; it was not linked
+  linked: blacksmith 6666 in starts_with_a_color (typicality 2): well known here; it was not linked
+  linked: Greenland 32063 [Arctic island] in starts_with_a_color (typicality 2): well known here; it was not linked
+10. starts with a number
+  linked: tentacle 8933 in starts_with_a_number (typicality 2): well known here; it was not linked
+11. starts with an animal
+  out of starts_with_a_pet: pigtails 14281: named after the animal: the theme wants words that have nothing to do with it (stays in hair, hairstyles)
+  out of starts_with_a_pet: pigheaded 67061: named after the animal: the theme wants words that have nothing to do with it (stays in words_for_stubborn)
+  out of starts_with_a_pet: dogged 67057: named after the animal: the theme wants words that have nothing to do with it (now in no theme: not exported)
+  out of starts_with_a_pet: dogsbody 67058: named after the animal: the theme wants words that have nothing to do with it (now in no theme: not exported)
+  linked: mother 28012 in starts_with_a_pet (typicality 2): well known here; it was not linked
+  linked: battery 49768 [component] in starts_with_a_pet (typicality 2): well known here; it was not linked
+  linked: carpet 23501 [floor covering] in starts_with_a_pet (typicality 2): well known here; it was not linked
+  linked: Antarctica 32062 [continent] in starts_with_a_pet (typicality 2): well known here; it was not linked
+12. starts with cat
+  linked: cattle 1475 in starts_with_cat (typicality 2): well known here; it was not linked
+13. starts with transport
+  linked: carrot 391 [vegetable] in starts_with_public_transport (typicality 2): well known here; it was not linked
+14. starts with bus
+  out of starts_with_bus: business 10255 [ferrets]: the collective noun sense (a business of ferrets): business [company] is the same word (stays in collective_nouns)
+  linked: business 28058 [company] in starts_with_bus (typicality 1): well known here; it was not linked
+15. starts with cab
+  out of starts_with_cab: cable 4596 [telegram]: an old sense (fam5): cable [wire] is the same word (stays in media_and_communication, old_ways_to_communicate, media_slang)
+  linked: cable 28704 [wire] in starts_with_cab (typicality 1): well known here; it was not linked
+16. starts with a bird
+  linked: crowd 35500 [people] in starts_with_a_bird (typicality 1): well known here; it was not linked
+  linked: crown 21212 [royal] in starts_with_a_bird (typicality 2): well known here; it was not linked
+17. starts with clothing
+  linked: hatch 9184 [emerge] in starts_with_a_piece_of_clothing (typicality 2): well known here; it was not linked
+18. starts with a drink
+  linked: popcorn 6418 in starts_with_a_drink (typicality 2): well known here; it was not linked
+19. starts with tea
+  linked: tear 14872 [eye] in starts_with_tea (typicality 2): well known here; it was not linked
+20. starts with gin
+  typicality: ginger 718 in starts_with_gin 2 -> 1: well known: one of the first answers
+21. starts with a relative
+  linked: moment 25354 [time unit] in starts_with_a_family_member (typicality 2): well known here; it was not linked
+22. starts with bro
+  linked: brown 7667 [color] in starts_with_bro (typicality 1): well known here; it was not linked
+23. starts with an instrument
+  violent 67083: adult false -> true: the word means violence itself (flag, do not remove; it leaves the game)
+  linked: organic 3836 [food] in starts_with_a_musical_instrument (typicality 2): well known here; it was not linked
+  linked: belly 167 [stomach] in starts_with_a_musical_instrument (typicality 2): well known here; it was not linked
+24. starts with bell
+  linked: belly button 173 in starts_with_bell (typicality 2): well known here; it was not linked
+25. starts with disc
+  linked: discipline 67116 in starts_with_disc (typicality 2): well known here; it was not linked
+26. starts with a tree
+  linked: fire 27944 [flame] in starts_with_a_tree (typicality 1): well known here; it was not linked
+27. starts with fir
+  linked: fireplace 23106 in starts_with_fir (typicality 2): well known here; it was not linked
+  linked: firefighter 4083 in starts_with_fir (typicality 2): well known here; it was not linked
+28. starts with weather
+  linked: Mister 32586 in starts_with_a_weather_word (typicality 2): well known here; it was not linked
+29. ends with a bird
+  linked: bowl 20138 [dish] in ends_with_a_bird (typicality 2): well known here; it was not linked
+30. ends with owl
+  linked: bowl 20138 [dish] in ends_with_owl (typicality 1): well known here; it was not linked
+31. ends with a body part
+  linked: chair 332 [furniture] in ends_with_a_body_part (typicality 1): well known here; it was not linked
+  linked: ship 2778 in ends_with_a_body_part (typicality 1): well known here; it was not linked
+  linked: wheel 7387 [part] in ends_with_a_body_part (typicality 2): well known here; it was not linked
+32. ends with lip
+  linked: flip 43564 [skating] in ends_with_lip (typicality 2): well known here; it was not linked
+33. ends with ear
+  wear 28396: fam 3 -> 1: a well-known word: easier than its rating
+  linked: near 67373 in ends_with_ear (typicality 1): well known here; it was not linked
+  linked: bear 994 [animal] in ends_with_ear (typicality 1): well known here; it was not linked
+  linked: wear 28396 in ends_with_ear (typicality 2): well known here; it was not linked
+  linked: dear 32457 [endearment] in ends_with_ear (typicality 2): well known here; it was not linked
+34. ends with clothing
+  linked: that 28921 in ends_with_a_piece_of_clothing (typicality 1): well known here; it was not linked
+  linked: landscape 6292 in ends_with_a_piece_of_clothing (typicality 2): well known here; it was not linked
+35. ends with a color
+  linked: trust 4001 [confidence] in ends_with_a_color (typicality 1): well known here; it was not linked
+  linked: crust 28647 in ends_with_a_color (typicality 2): well known here; it was not linked
+  linked: slime 28640 in ends_with_a_color (typicality 2): well known here; it was not linked
+36. ends with rum
+  linked: drum 10595 [instrument] in ends_with_rum (typicality 1): well known here; it was not linked
+37. ends with ale
+  sale 28171: fam 3 -> 1: a well-known word: easier than its rating
+  linked: sale 28171 [discount] in ends_with_ale (typicality 1): well known here; it was not linked
+  linked: tale 28759 in ends_with_ale (typicality 2): well known here; it was not linked
+  linked: gale 1992 in ends_with_ale (typicality 2): well known here; it was not linked
+38. ends with port
+  linked: airport 2715 in ends_with_port (typicality 1): well known here; it was not linked
+39. ends with a relative
+  linked: person 35477 in ends_with_a_family_member (typicality 1): well known here; it was not linked
+  linked: skin 3189 [body part] in ends_with_a_family_member (typicality 2): well known here; it was not linked
+40. ends with ma
+  out of ends_with_ma: comma 9029 [butterfly]: the butterfly sense: comma [punctuation] is the same word (stays in butterflies_and_moths)
+  linked: comma 26090 [punctuation] in ends_with_ma (typicality 2): well known here; it was not linked
+  linked: Panama 35750 [country] in ends_with_ma (typicality 2): well known here; it was not linked
+41. ends with a number
+  linked: weight 7198 [measure] in ends_with_a_number (typicality 1): well known here; it was not linked
+  linked: height 7196 in ends_with_a_number (typicality 1): well known here; it was not linked
+42. ends with one
+  linked: xylophone 6014 in ends_with_one (typicality 2): well known here; it was not linked
+  linked: microphone 4563 in ends_with_one (typicality 2): well known here; it was not linked
+  linked: tone 10997 [music] in ends_with_one (typicality 2): well known here; it was not linked
+43. ends with an animal
+  linked: million 41487 in ends_with_a_pet (typicality 1): well known here; it was not linked
+  linked: plant 28291 [garden] in ends_with_a_pet (typicality 1): well known here; it was not linked
+  linked: giant 39239 [very big] in ends_with_a_pet (typicality 1): well known here; it was not linked
+  linked: kayak 2782 in ends_with_a_pet (typicality 2): well known here; it was not linked
+  linked: box 25473 [container] in ends_with_a_pet (typicality 2): well known here; it was not linked
+44. ends with a shape
+  out of ends_with_a_shape: string 10270 [ponies]: the collective noun sense (a string of ponies): string [cord] is the same word (stays in collective_nouns, ends_with_ring)
+  linked: string 23267 [cord] in ends_with_a_shape (typicality 1): well known here; it was not linked
+  linked: march 16911 [walk] in ends_with_a_shape (typicality 1): well known here; it was not linked
+  linked: spring 7393 [coil] in ends_with_a_shape (typicality 2): well known here; it was not linked
+  linked: bring 28866 in ends_with_a_shape (typicality 2): well known here; it was not linked
+45. ends with ring
+  out of ends_with_ring: string 10270 [ponies]: the collective noun sense (a string of ponies): string [cord] is the same word (stays in collective_nouns)
+  linked: string 23267 [cord] in ends_with_ring (typicality 1): well known here; it was not linked
+46. ends with transport
+  linked: scar 14329 in ends_with_public_transport (typicality 2): well known here; it was not linked
+  linked: Oscar 12746 [award] in ends_with_public_transport (typicality 2): well known here; it was not linked
+  linked: championship 66517 in ends_with_public_transport (typicality 2): well known here; it was not linked
+47. ends with a tree
+  linked: cash 23285 in ends_with_a_tree (typicality 1): well known here; it was not linked
+  linked: wash 23856 [cleaning] in ends_with_a_tree (typicality 1): well known here; it was not linked
+48. ends with ash
+  linked: wash 23856 [cleaning] in ends_with_ash (typicality 1): well known here; it was not linked
+  linked: dash 39763 [move] in ends_with_ash (typicality 2): well known here; it was not linked
+  linked: eyelash 14196 in ends_with_ash (typicality 2): well known here; it was not linked
+49. ends with a weather word
+  linked: train 39524 [vehicle] in ends_with_a_weather_word (typicality 1): well known here; it was not linked
+  linked: rice 653 [grain] in ends_with_a_weather_word (typicality 1): well known here; it was not linked
+50. ends with ice
+  linked: mice 26641 [plural] in ends_with_ice (typicality 1): well known here; it was not linked
+  linked: dice 44583 [chop] in ends_with_ice (typicality 2): well known here; it was not linked
+51. ends with rain
+  linked: brain 3242 in ends_with_rain (typicality 1): well known here; it was not linked
+52. ends with ology
+  typicality: technology 70013 in ends_with_ology 2 -> 1: well known: one of the first answers
+  linked: archaeology 69470 in ends_with_ology (typicality 2): well known here; it was not linked
+  linked: sociology 34741 in ends_with_ology (typicality 2): well known here; it was not linked
+53. homophones of animals
+  guerrilla 29301: adult false -> true: an irregular soldier (also in words from Spanish), a war word, the real thing: war [conflict] is flagged and warships and military vehicles are adult themes (flag, do not remove; it leaves the game)
+  linked: you 26411 [pronoun] in homophones_of_animals (typicality 1): well known here; it was not linked
+  linked: wail 17013 in homophones_of_animals (typicality 2): well known here; it was not linked
+  linked: aunt 32396 in homophones_of_animals (typicality 2): well known here; it was not linked
+54. homophones of body parts
+  typicality: waste 28321 in homophones_of_body_parts 2 -> 1: well known: one of the first answers
+  linked: I 50428 [pronoun] in homophones_of_body_parts (typicality 1): well known here; it was not linked
+55. numbers, first letter changed
+  out of numbers_with_the_first_letter_changed: pen 50686 [female swan]: an obscure sense: pen [writing] is the same word (stays in female_animals)
+  typicality: hen 165 in numbers_with_the_first_letter_changed 2 -> 1: well known: one of the first answers
+  typicality: mix 19986 in numbers_with_the_first_letter_changed 2 -> 1: well known: one of the first answers
+  linked: pen 34758 [writing] in numbers_with_the_first_letter_changed (typicality 1): well known here; it was not linked
+  linked: line 41555 [geometry] in numbers_with_the_first_letter_changed (typicality 2): well known here; it was not linked
+  linked: fine 39327 [good] in numbers_with_the_first_letter_changed (typicality 2): well known here; it was not linked
+  linked: hour 25339 in numbers_with_the_first_letter_changed (typicality 2): well known here; it was not linked
+  linked: sour 39200 [taste] in numbers_with_the_first_letter_changed (typicality 2): well known here; it was not linked
+  linked: your 50429 [pronoun] in numbers_with_the_first_letter_changed (typicality 2): well known here; it was not linked
+  linked: live 28783 in numbers_with_the_first_letter_changed (typicality 2): well known here; it was not linked
+  linked: den 10148 [lair] in numbers_with_the_first_letter_changed (typicality 2): well known here; it was not linked
+  linked: men 26646 [plural] in numbers_with_the_first_letter_changed (typicality 2): well known here; it was not linked
+56. animals plus a letter
+  linked: coat 4872 [clothing] in animals_plus_a_letter (typicality 2): well known here; it was not linked
+  linked: boat 2779 [vessel] in animals_plus_a_letter (typicality 2): well known here; it was not linked
+  linked: tape 23263 [sticky] in animals_plus_a_letter (typicality 2): well known here; it was not linked
+  linked: beef 459 in animals_plus_a_letter (typicality 2): well known here; it was not linked
+57. starts with a metal
+  linked: leader 35526 [person] in starts_with_a_metal (typicality 2): well known here; it was not linked
+58. starts with tin
+  linked: tint 12164 in starts_with_tin (typicality 2): well known here; it was not linked
+Difficulty spread and gap of the themes touched (usable words; band 1-2 easy, 3 middle, 4-5 hard; gap = 4th-easiest band - theme difficulty), before -> after:
+  acronyms: "acronyms" pop 2 ident 3: 30 words, easy/middle/hard 9/11/10, theme difficulty 2.5, 4th-easiest band 2, gap -0.5 -> "acronyms" pop 2 ident 3: 31 words, easy/middle/hard 10/11/10, theme difficulty 2.5, 4th-easiest band 2, gap -0.5
+  all_five_vowels: "all five vowels" pop 3 ident 4: 30 words, easy/middle/hard 1/17/12, theme difficulty 4, 4th-easiest band 3, gap -1.0 -> "all five vowels" pop 3 ident 4: 31 words, easy/middle/hard 2/17/12, theme difficulty 4, 4th-easiest band 3, gap -1.0
+  animals_plus_a_letter: "animals plus a letter" pop 3 ident 4: 14 words, easy/middle/hard 4/6/4, theme difficulty 4, 4th-easiest band 2, gap -2.0 -> "animals plus a letter" pop 3 ident 4: 18 words, easy/middle/hard 8/6/4, theme difficulty 4, 4th-easiest band 2, gap -2.0
+  double_letters: "double letters" pop 3 ident 3: 34 words, easy/middle/hard 8/16/10, theme difficulty 3, 4th-easiest band 2, gap -1.0 -> "double letters" pop 3 ident 3: 37 words, easy/middle/hard 11/16/10, theme difficulty 3, 4th-easiest band 2, gap -1.0
+  ends_with_a_bird: "ends with a bird" pop 3 ident 4: 11 words, easy/middle/hard 7/0/4, theme difficulty 4, 4th-easiest band 1, gap -3.0 -> "ends with a bird" pop 3 ident 4: 12 words, easy/middle/hard 8/0/4, theme difficulty 4, 4th-easiest band 1, gap -3.0
+  ends_with_a_body_part: "ends with a body part" pop 3 ident 4: 13 words, easy/middle/hard 6/6/1, theme difficulty 4, 4th-easiest band 2, gap -2.0 -> "ends with a body part" pop 3 ident 4: 16 words, easy/middle/hard 9/6/1, theme difficulty 4, 4th-easiest band 1, gap -3.0
+  ends_with_a_color: "ends with a color" pop 3 ident 4: 11 words, easy/middle/hard 5/4/2, theme difficulty 4, 4th-easiest band 2, gap -2.0 -> "ends with a color" pop 3 ident 4: 14 words, easy/middle/hard 8/4/2, theme difficulty 4, 4th-easiest band 2, gap -2.0
+  ends_with_a_family_member: "ends with a relative" pop 3 ident 5: 9 words, easy/middle/hard 7/2/0, theme difficulty 5, 4th-easiest band 1, gap -4.0 -> "ends with a relative" pop 3 ident 5: 11 words, easy/middle/hard 9/2/0, theme difficulty 5, 4th-easiest band 1, gap -4.0
+  ends_with_a_number: "ends with a number" pop 3 ident 5: 16 words, easy/middle/hard 9/5/2, theme difficulty 5, 4th-easiest band 1, gap -4.0 -> "ends with a number" pop 3 ident 5: 18 words, easy/middle/hard 11/5/2, theme difficulty 5, 4th-easiest band 1, gap -4.0
+  ends_with_a_pet: "ends with an animal" pop 3 ident 5: 11 words, easy/middle/hard 9/0/2, theme difficulty 5, 4th-easiest band 1, gap -4.0 -> "ends with an animal" pop 3 ident 5: 16 words, easy/middle/hard 14/0/2, theme difficulty 5, 4th-easiest band 1, gap -4.0
+  ends_with_a_piece_of_clothing: "ends with clothing" pop 3 ident 5: 8 words, easy/middle/hard 7/1/0, theme difficulty 5, 4th-easiest band 2, gap -3.0 -> "ends with clothing" pop 3 ident 5: 10 words, easy/middle/hard 9/1/0, theme difficulty 5, 4th-easiest band 2, gap -3.0
+  ends_with_a_shape: "ends with a shape" pop 3 ident 5: 7 words, easy/middle/hard 4/2/1, theme difficulty 5, 4th-easiest band 2, gap -3.0 -> "ends with a shape" pop 3 ident 5: 10 words, easy/middle/hard 8/2/0, theme difficulty 5, 4th-easiest band 2, gap -3.0
+  ends_with_a_tree: "ends with a tree" pop 3 ident 5: 9 words, easy/middle/hard 7/2/0, theme difficulty 5, 4th-easiest band 2, gap -3.0 -> "ends with a tree" pop 3 ident 5: 11 words, easy/middle/hard 9/2/0, theme difficulty 5, 4th-easiest band 1, gap -4.0
+  ends_with_a_weather_word: "ends with a weather word" pop 3 ident 5: 9 words, easy/middle/hard 9/0/0, theme difficulty 5, 4th-easiest band 1, gap -4.0 -> "ends with a weather word" pop 3 ident 5: 11 words, easy/middle/hard 11/0/0, theme difficulty 5, 4th-easiest band 1, gap -4.0
+  ends_with_ale: "ends with ale" pop 3 ident 4: 10 words, easy/middle/hard 7/3/0, theme difficulty 4, 4th-easiest band 2, gap -2.0 -> "ends with ale" pop 3 ident 4: 13 words, easy/middle/hard 10/3/0, theme difficulty 4, 4th-easiest band 2, gap -2.0
+  ends_with_ash: "ends with ash" pop 3 ident 4: 9 words, easy/middle/hard 8/1/0, theme difficulty 4, 4th-easiest band 1, gap -3.0 -> "ends with ash" pop 3 ident 4: 12 words, easy/middle/hard 11/1/0, theme difficulty 4, 4th-easiest band 1, gap -3.0
+  ends_with_ear: "ends with ear" pop 3 ident 3: 10 words, easy/middle/hard 7/1/2, theme difficulty 3, 4th-easiest band 1, gap -2.0 -> "ends with ear" pop 3 ident 3: 14 words, easy/middle/hard 11/1/2, theme difficulty 3, 4th-easiest band 1, gap -2.0
+  ends_with_ice: "ends with ice" pop 3 ident 4: 9 words, easy/middle/hard 9/0/0, theme difficulty 4, 4th-easiest band 1, gap -3.0 -> "ends with ice" pop 3 ident 4: 11 words, easy/middle/hard 11/0/0, theme difficulty 4, 4th-easiest band 1, gap -3.0
+  ends_with_lip: "ends with lip" pop 3 ident 4: 8 words, easy/middle/hard 4/3/1, theme difficulty 4, 4th-easiest band 2, gap -2.0 -> "ends with lip" pop 3 ident 4: 9 words, easy/middle/hard 5/3/1, theme difficulty 4, 4th-easiest band 2, gap -2.0
+  ends_with_ma: "ends with ma" pop 3 ident 4: 8 words, easy/middle/hard 6/2/0, theme difficulty 4, 4th-easiest band 2, gap -2.0 -> "ends with ma" pop 3 ident 4: 9 words, easy/middle/hard 8/1/0, theme difficulty 4, 4th-easiest band 2, gap -2.0
+  ends_with_ology: "ends with ology" pop 3 ident 3: 12 words, easy/middle/hard 8/3/1, theme difficulty 3, 4th-easiest band 2, gap -1.0 -> "ends with ology" pop 3 ident 3: 14 words, easy/middle/hard 9/4/1, theme difficulty 3, 4th-easiest band 2, gap -1.0
+  ends_with_one: "ends with one" pop 3 ident 4: 10 words, easy/middle/hard 10/0/0, theme difficulty 4, 4th-easiest band 1, gap -3.0 -> "ends with one" pop 3 ident 4: 13 words, easy/middle/hard 13/0/0, theme difficulty 4, 4th-easiest band 1, gap -3.0
+  ends_with_owl: "ends with owl" pop 3 ident 3: 8 words, easy/middle/hard 5/3/0, theme difficulty 3, 4th-easiest band 2, gap -1.0 -> "ends with owl" pop 3 ident 3: 9 words, easy/middle/hard 6/3/0, theme difficulty 3, 4th-easiest band 2, gap -1.0
+  ends_with_port: "ends with port" pop 3 ident 3: 9 words, easy/middle/hard 7/1/1, theme difficulty 3, 4th-easiest band 2, gap -1.0 -> "ends with port" pop 3 ident 3: 10 words, easy/middle/hard 8/1/1, theme difficulty 3, 4th-easiest band 1, gap -2.0
+  ends_with_public_transport: "ends with transport" pop 3 ident 5: 15 words, easy/middle/hard 6/4/5, theme difficulty 5, 4th-easiest band 2, gap -3.0 -> "ends with transport" pop 3 ident 5: 18 words, easy/middle/hard 9/4/5, theme difficulty 5, 4th-easiest band 2, gap -3.0
+  ends_with_rain: "ends with rain" pop 3 ident 4: 9 words, easy/middle/hard 4/4/1, theme difficulty 4, 4th-easiest band 2, gap -2.0 -> "ends with rain" pop 3 ident 4: 10 words, easy/middle/hard 5/4/1, theme difficulty 4, 4th-easiest band 2, gap -2.0
+  ends_with_ring: "ends with ring" pop 3 ident 4: 8 words, easy/middle/hard 6/1/1, theme difficulty 4, 4th-easiest band 2, gap -2.0 -> "ends with ring" pop 3 ident 4: 8 words, easy/middle/hard 7/1/0, theme difficulty 4, 4th-easiest band 1, gap -3.0
+  ends_with_rum: "ends with rum" pop 3 ident 4: 9 words, easy/middle/hard 4/3/2, theme difficulty 4, 4th-easiest band 2, gap -2.0 -> "ends with rum" pop 3 ident 4: 10 words, easy/middle/hard 5/3/2, theme difficulty 4, 4th-easiest band 2, gap -2.0
+  homophones_of_animals: "homophones of animals" pop 3 ident 4: 15 words, easy/middle/hard 4/7/4, theme difficulty 4, 4th-easiest band 2, gap -2.0 -> "homophones of animals" pop 3 ident 4: 17 words, easy/middle/hard 7/7/3, theme difficulty 4, 4th-easiest band 2, gap -2.0
+  homophones_of_body_parts: "homophones of body parts" pop 3 ident 4: 10 words, easy/middle/hard 6/3/1, theme difficulty 4, 4th-easiest band 2, gap -2.0 -> "homophones of body parts" pop 3 ident 4: 11 words, easy/middle/hard 7/3/1, theme difficulty 4, 4th-easiest band 2, gap -2.0
+  no_vowels: "no vowels" pop 3 ident 3: 39 words, easy/middle/hard 9/14/16, theme difficulty 3, 4th-easiest band 2, gap -1.0 -> "no vowels" pop 3 ident 3: 38 words, easy/middle/hard 9/13/16, theme difficulty 3, 4th-easiest band 1, gap -2.0
+  numbers_with_the_first_letter_changed: "numbers, first letter changed" pop 3 ident 4: 11 words, easy/middle/hard 7/3/1, theme difficulty 4, 4th-easiest band 2, gap -2.0 -> "numbers, first letter changed" pop 3 ident 4: 19 words, easy/middle/hard 16/3/0, theme difficulty 4, 4th-easiest band 2, gap -2.0
+  palindromes: "palindromes" pop 2 ident 3: 42 words, easy/middle/hard 9/15/18, theme difficulty 2.5, 4th-easiest band 2, gap -0.5 -> "palindromes" pop 2 ident 3: 44 words, easy/middle/hard 11/16/17, theme difficulty 2.5, 4th-easiest band 2, gap -0.5
+  reversible_words: "reversible words" pop 3 ident 3: 40 words, easy/middle/hard 15/13/12, theme difficulty 3, 4th-easiest band 1, gap -2.0 -> "reversible words" pop 3 ident 3: 44 words, easy/middle/hard 20/12/12, theme difficulty 3, 4th-easiest band 1, gap -2.0
+  silent_k_words: "silent k words" pop 3 ident 3: 22 words, easy/middle/hard 10/6/6, theme difficulty 3, 4th-easiest band 1, gap -2.0 -> "silent k words" pop 3 ident 3: 22 words, easy/middle/hard 11/6/5, theme difficulty 3, 4th-easiest band 1, gap -2.0
+  starts_with_a_bird: "starts with a bird" pop 3 ident 4: 13 words, easy/middle/hard 3/6/4, theme difficulty 4, 4th-easiest band 3, gap -1.0 -> "starts with a bird" pop 3 ident 4: 15 words, easy/middle/hard 5/6/4, theme difficulty 4, 4th-easiest band 2, gap -2.0
+  starts_with_a_color: "starts with a color" pop 3 ident 4: 42 words, easy/middle/hard 14/13/15, theme difficulty 4, 4th-easiest band 1, gap -3.0 -> "starts with a color" pop 3 ident 4: 46 words, easy/middle/hard 18/13/15, theme difficulty 4, 4th-easiest band 1, gap -3.0
+  starts_with_a_drink: "starts with a drink" pop 3 ident 4: 8 words, easy/middle/hard 7/0/1, theme difficulty 4, 4th-easiest band 2, gap -2.0 -> "starts with a drink" pop 3 ident 4: 9 words, easy/middle/hard 8/0/1, theme difficulty 4, 4th-easiest band 2, gap -2.0
+  starts_with_a_family_member: "starts with a relative" pop 3 ident 5: 10 words, easy/middle/hard 8/2/0, theme difficulty 5, 4th-easiest band 1, gap -4.0 -> "starts with a relative" pop 3 ident 5: 11 words, easy/middle/hard 9/2/0, theme difficulty 5, 4th-easiest band 1, gap -4.0
+  starts_with_a_metal: "starts with a metal" pop 3 ident 4: 8 words, easy/middle/hard 5/2/1, theme difficulty 4, 4th-easiest band 2, gap -2.0 -> "starts with a metal" pop 3 ident 4: 9 words, easy/middle/hard 6/2/1, theme difficulty 4, 4th-easiest band 2, gap -2.0
+  starts_with_a_musical_instrument: "starts with an instrument" pop 3 ident 5: 16 words, easy/middle/hard 5/4/7, theme difficulty 5, 4th-easiest band 2, gap -3.0 -> "starts with an instrument" pop 3 ident 5: 17 words, easy/middle/hard 6/4/7, theme difficulty 5, 4th-easiest band 2, gap -3.0
+  starts_with_a_number: "starts with a number" pop 3 ident 4: 32 words, easy/middle/hard 11/8/13, theme difficulty 4, 4th-easiest band 2, gap -2.0 -> "starts with a number" pop 3 ident 4: 33 words, easy/middle/hard 12/8/13, theme difficulty 4, 4th-easiest band 2, gap -2.0
+  starts_with_a_pet: "starts with an animal" pop 3 ident 5: 28 words, easy/middle/hard 7/12/9, theme difficulty 5, 4th-easiest band 2, gap -3.0 -> "starts with an animal" pop 3 ident 5: 28 words, easy/middle/hard 11/11/6, theme difficulty 5, 4th-easiest band 2, gap -3.0
+  starts_with_a_piece_of_clothing: "starts with clothing" pop 3 ident 4: 10 words, easy/middle/hard 5/3/2, theme difficulty 4, 4th-easiest band 2, gap -2.0 -> "starts with clothing" pop 3 ident 4: 11 words, easy/middle/hard 6/3/2, theme difficulty 4, 4th-easiest band 2, gap -2.0
+  starts_with_a_tree: "starts with a tree" pop 3 ident 4: 16 words, easy/middle/hard 6/4/6, theme difficulty 4, 4th-easiest band 2, gap -2.0 -> "starts with a tree" pop 3 ident 4: 17 words, easy/middle/hard 7/4/6, theme difficulty 4, 4th-easiest band 1, gap -3.0
+  starts_with_a_weather_word: "starts with weather" pop 3 ident 5: 9 words, easy/middle/hard 6/1/2, theme difficulty 5, 4th-easiest band 2, gap -3.0 -> "starts with weather" pop 3 ident 5: 10 words, easy/middle/hard 7/1/2, theme difficulty 5, 4th-easiest band 2, gap -3.0
+  starts_with_bell: "starts with bell" pop 3 ident 4: 8 words, easy/middle/hard 1/6/1, theme difficulty 4, 4th-easiest band 3, gap -1.0 -> "starts with bell" pop 3 ident 4: 9 words, easy/middle/hard 2/6/1, theme difficulty 4, 4th-easiest band 3, gap -1.0
+  starts_with_bro: "starts with bro" pop 3 ident 4: 9 words, easy/middle/hard 8/1/0, theme difficulty 4, 4th-easiest band 2, gap -2.0 -> "starts with bro" pop 3 ident 4: 10 words, easy/middle/hard 9/1/0, theme difficulty 4, 4th-easiest band 1, gap -3.0
+  starts_with_bus: "starts with bus" pop 3 ident 3: 8 words, easy/middle/hard 3/4/1, theme difficulty 3, 4th-easiest band 3, gap 0.0 -> "starts with bus" pop 3 ident 3: 8 words, easy/middle/hard 4/4/0, theme difficulty 3, 4th-easiest band 2, gap -1.0
+  starts_with_cab: "starts with cab" pop 3 ident 3: 8 words, easy/middle/hard 3/3/2, theme difficulty 3, 4th-easiest band 3, gap 0.0 -> "starts with cab" pop 3 ident 3: 8 words, easy/middle/hard 4/3/1, theme difficulty 3, 4th-easiest band 2, gap -1.0
+  starts_with_cat: "starts with cat" pop 3 ident 3: 9 words, easy/middle/hard 4/5/0, theme difficulty 3, 4th-easiest band 2, gap -1.0 -> "starts with cat" pop 3 ident 3: 10 words, easy/middle/hard 5/5/0, theme difficulty 3, 4th-easiest band 2, gap -1.0
+  starts_with_disc: "starts with disc" pop 3 ident 4: 10 words, easy/middle/hard 6/2/2, theme difficulty 4, 4th-easiest band 2, gap -2.0 -> "starts with disc" pop 3 ident 4: 11 words, easy/middle/hard 7/2/2, theme difficulty 4, 4th-easiest band 2, gap -2.0
+  starts_with_fir: "starts with fir" pop 3 ident 4: 7 words, easy/middle/hard 3/1/3, theme difficulty 4, 4th-easiest band 3, gap -1.0 -> "starts with fir" pop 3 ident 4: 9 words, easy/middle/hard 5/1/3, theme difficulty 4, 4th-easiest band 2, gap -2.0
+  starts_with_gin: "starts with gin" pop 3 ident 4: 8 words, easy/middle/hard 4/2/2, theme difficulty 4, 4th-easiest band 2, gap -2.0 -> "starts with gin" pop 3 ident 4: 8 words, easy/middle/hard 4/2/2, theme difficulty 4, 4th-easiest band 2, gap -2.0
+  starts_with_public_transport: "starts with transport" pop 3 ident 5: 9 words, easy/middle/hard 8/1/0, theme difficulty 5, 4th-easiest band 2, gap -3.0 -> "starts with transport" pop 3 ident 5: 10 words, easy/middle/hard 9/1/0, theme difficulty 5, 4th-easiest band 2, gap -3.0
+  starts_with_tea: "starts with tea" pop 3 ident 3: 9 words, easy/middle/hard 3/3/3, theme difficulty 3, 4th-easiest band 3, gap 0.0 -> "starts with tea" pop 3 ident 3: 10 words, easy/middle/hard 4/3/3, theme difficulty 3, 4th-easiest band 2, gap -1.0
+  starts_with_tin: "starts with tin" pop 3 ident 3: 9 words, easy/middle/hard 3/6/0, theme difficulty 3, 4th-easiest band 3, gap 0.0 -> "starts with tin" pop 3 ident 3: 10 words, easy/middle/hard 3/7/0, theme difficulty 3, 4th-easiest band 3, gap 0.0
+First synonym aliases harder than root familiarity + 1: 30 -> 30: valley 1900 f1 / dale 1901 f3, Big Ben 2314 f1 / Elizabeth Tower 2315 f4, Union Jack 2531 f1 / Union Flag 2532 f3, license plate 2581 f1 / tag 2584 f4, railroad crossing 2879 f2 / grade crossing 2878 f4, garbage truck 3113 f1 / dustcart 3115 f4, notebook 4504 f1 / jotter 4506 f4, dress 4869 f1 / frock 4870 f3, handbag 4957 f1 / pocketbook 4959 f4, peanut 17350 f1 / monkey nut 17369 f3, powdered sugar 18198 f2 / confectioners' sugar 18200 f4, jasmine rice 62895 f1 / Thai jasmine 18688 f3, sub 63368 f1 / hoagie 19023 f4, joust 20904 f2 / tilting 20914 f4, toilet paper 23138 f1 / loo roll 23144 f3, sunrise 25416 f1 / sunup 25424 f3, bricklayer 32956 f2 / bricky 32969 f4, PhD 34934 f2 / DPhil 34952 f5, speed bump 38427 f1 / sleeping policeman 38429 f4, cell membrane 68617 f2 / plasma membrane 40904 f4, fire engine 62692 f1 / fire tender 49032 f3, horn 46600 f1 / hooter 49208 f3, alley 38309 f1 / ginnel 60595 f5, bad breath 68964 f1 / halitosis 62959 f3, egg white 64688 f1 / albumen 63421 f4, whole wheat flour 62548 f2 / wholemeal 64810 f4, vault 33919 f2 / strongroom 66239 f4, checkerboard 38905 f2 / draughtboard 66326 f4, sandpaper 4802 f1 / glass paper 66609 f3, backdrop 12279 f2 / backcloth 66709 f4
+Entries left in no theme (kept in the library, not exported) 2: dogged 67057, dogsbody 67058
+Entries added 0: none
+Entries deleted 0: none
+library changes 210; entries changed 137; status set to rev 66; themes deleted 0; entries merged 0
+Checks: changed kinds: info:offensive-unlisted 137 -> 138, info:orphan 17 -> 19, info:overlap 4767 -> 4768, info:sense-twin 5 -> 7, info:wordplay-thin 9 -> 7
+Checks after (errors and warnings): head-word-mix 42, rating-vs-zipf 166, region-root-equiv 17
+Export contract (game export, Word Safari slim): no change; after: contract-dup-root 169, contract-root-region 1441
+Committed family export equals the in-memory export of the library before the changes: yes
+Theme rows 3351 -> 3351; gone none; new none; theme indexes shift: none
+Theme rows whose fields changed (parent compared by id): 62: shopping_mall (index 939 -> 939: counts [2,9,13,5,1] -> [2,10,12,5,1]); shopping_words (index 1445 -> 1445: counts [5,22,8,4,1] -> [6,22,7,4,1]); homophones (index 2928 -> 2928: counts [12,21,24,9,2] -> [12,22,23,9,2]); rhymes_with_bear (index 2931 -> 2931: counts [3,15,17,6,5] -> [3,16,16,6,5]); palindromes (index 2939 -> 2939: counts [2,7,15,10,8] -> [2,9,16,9,8]); reversible_words (index 2940 -> 2940: counts [6,10,13,11,1] -> [6,15,14,11,1]); double_letters (index 2941 -> 2941: counts [2,6,16,12,0] -> [2,9,16,12,0]); no_vowels (index 2942 -> 2942: counts [3,8,15,11,5] -> [5,6,15,11,5], range [2,5] -> [1,5]); all_five_vowels (index 2943 -> 2943: counts [1,0,17,10,2] -> [1,1,17,10,2]); acronyms (index 2947 -> 2947: counts [3,6,11,8,2] -> [3,7,11,8,2]); silent_k_words (index 2949 -> 2949: counts [5,5,8,4,2] -> [5,6,8,4,2]); starts_with_a_color (index 2954 -> 2954: counts [5,10,15,15,2] -> [7,13,15,15,2]); starts_with_a_number (index 2955 -> 2955: counts [2,9,10,13,0] -> [2,10,10,13,0]); starts_with_a_pet (index 2956 -> 2956: counts [1,6,12,6,3] -> [1,10,11,3,3]); starts_with_cat (index 2957 -> 2957: counts [2,2,5,0,0] -> [2,3,5,0,0]); starts_with_public_transport (index 2959 -> 2959: counts [3,5,2,0,0] -> [3,6,2,0,0]); starts_with_bus (index 2960 -> 2960: counts [2,1,4,1,0] -> [3,1,4,0,0], range [3,3] -> [2,3]); starts_with_cab (index 2961 -> 2961: counts [1,2,3,2,1] -> [2,2,4,2,0], range [3,3] -> [2,3]); starts_with_a_bird (index 2963 -> 2963: counts [1,2,7,4,0] -> [2,3,7,4,0], range [3,4] -> [2,4]); starts_with_a_piece_of_clothing (index 2964 -> 2964: counts [3,2,3,2,0] -> [3,3,3,2,0]); starts_with_a_drink (index 2968 -> 2968: counts [3,4,0,0,1] -> [3,5,0,0,1]); starts_with_tea (index 2969 -> 2969: counts [2,1,3,3,0] -> [2,2,3,3,0], range [3,3] -> [2,3]); starts_with_gin (index 2970 -> 2970: counts [0,4,2,2,0] -> [1,3,2,2,0]); starts_with_a_family_member (index 2974 -> 2974: counts [5,4,2,0,0] -> [5,5,2,0,0]); starts_with_bro (index 2977 -> 2977: counts [3,5,1,0,0] -> [4,5,1,0,0], range [2,2] -> [1,2]); starts_with_a_musical_instrument (index 2980 -> 2980: counts [1,4,4,4,3] -> [1,6,4,4,3]); starts_with_bell (index 2981 -> 2981: counts [1,0,6,0,1] -> [1,1,6,0,1]); starts_with_disc (index 2983 -> 2983: counts [3,3,2,2,0] -> [3,4,2,2,0]); starts_with_a_tree (index 2986 -> 2986: counts [3,3,4,4,2] -> [4,3,4,4,2], range [2,4] -> [1,4]); starts_with_fir (index 2987 -> 2987: counts [3,0,1,1,2] -> [3,2,1,1,2], range [3,3] -> [2,3]); starts_with_a_weather_word (index 2988 -> 2988: counts [3,4,1,2,0] -> [3,5,1,2,0]); ends_with_a_bird (index 2991 -> 2991: counts [4,4,0,5,0] -> [4,5,0,5,0]); ends_with_owl (index 2992 -> 2992: counts [2,3,3,0,0] -> [3,3,3,0,0]); ends_with_a_body_part (index 2994 -> 2994: counts [3,3,6,1,0] -> [5,4,6,1,0], range [2,3] -> [1,3]); ends_with_lip (index 2996 -> 2996: counts [2,2,3,0,1] -> [2,3,3,0,1]); ends_with_ear (index 2997 -> 2997: counts [5,3,1,2,0] -> [7,5,1,2,0]); ends_with_a_piece_of_clothing (index 3000 -> 3000: counts [2,5,1,0,0] -> [3,6,1,0,0]); ends_with_a_color (index 3002 -> 3002: counts [1,4,4,1,1] -> [2,6,4,1,1]); ends_with_rum (index 3006 -> 3006: counts [1,3,3,2,0] -> [2,3,3,2,0]); ends_with_ale (index 3007 -> 3007: counts [2,5,3,0,0] -> [3,7,3,0,0]); ends_with_port (index 3008 -> 3008: counts [3,4,1,0,1] -> [4,4,1,0,1], range [2,2] -> [1,2]); ends_with_a_family_member (index 3009 -> 3009: counts [4,4,2,0,0] -> [5,5,2,0,0]); ends_with_ma (index 3013 -> 3013: counts [1,5,2,0,0] -> [1,7,1,0,0]); ends_with_a_number (index 3015 -> 3015: counts [4,5,5,2,0] -> [6,5,5,2,0]); ends_with_one (index 3016 -> 3016: counts [4,6,0,0,0] -> [4,9,0,0,0]); ends_with_a_pet (index 3017 -> 3017: counts [6,3,0,2,0] -> [9,5,0,2,0]); ends_with_a_shape (index 3020 -> 3020: counts [1,3,2,1,0] -> [3,5,2,0,0]); ends_with_ring (index 3022 -> 3022: counts [3,3,1,1,0] -> [4,3,1,0,0], range [2,2] -> [1,2]); ends_with_public_transport (index 3023 -> 3023: counts [3,3,4,5,0] -> [3,6,4,5,0]); ends_with_a_tree (index 3024 -> 3024: counts [3,4,2,0,0] -> [5,4,2,0,0], range [2,2] -> [1,2]); ends_with_ash (index 3025 -> 3025: counts [5,4,1,0,0] -> [6,6,1,0,0]); ends_with_a_weather_word (index 3027 -> 3027: counts [4,5,1,0,0] -> [6,5,1,0,0]); ends_with_ice (index 3028 -> 3028: counts [5,4,0,0,0] -> [6,5,0,0,0]); ends_with_rain (index 3029 -> 3029: counts [2,2,5,1,0] -> [3,2,5,1,0]); ends_with_ology (index 3030 -> 3030: counts [2,6,3,1,0] -> [3,6,4,1,0]); homophones_of_animals (index 3031 -> 3031: counts [1,3,7,3,1] -> [2,5,7,3,1]); homophones_of_body_parts (index 3032 -> 3032: counts [0,6,3,1,0] -> [2,5,3,1,0]); numbers_with_the_first_letter_changed (index 3033 -> 3033: counts [0,7,3,1,0] -> [3,13,3,0,0], range [2,3] -> [2,2]); animals_plus_a_letter (index 3034 -> 3034: counts [0,4,6,4,0] -> [0,8,6,4,0]); starts_with_a_metal (index 3035 -> 3035: counts [1,4,2,1,0] -> [1,5,2,1,0]); starts_with_tin (index 3036 -> 3036: counts [1,2,6,0,0] -> [1,2,7,0,0]); blue_things (index 3289 -> 3289: counts [5,6,17,11,4] -> [6,5,17,11,4])
+Entry rows 60834 -> 60826; first row whose entry changed: 13198 (vestry 14003, was crypt 14002); rows that moved: 47628; added none; removed 14002 (row 13198), 28277 (row 25627), 28436 (row 25669), 29301 (row 26251), 56046 (row 50329), 67057 (row 58313), 67058 (row 58314), 67083 (row 58339)
+root -> alias rows 0: none; alias -> root rows 0: none
+Rows whose flags changed: 0
+Links 102240 -> 102335; rows whose link count changed: 122
+Link-index shifts: from row 164 (back 168) on, link positions move
+Rows whose text changed: none
+New characters in the export (list them in the notice: the game font needs them): none
+Root links by theme + shown text + row: gone 21, new 116, rating changed 12
+  gone (other than the deleted themes): starts_with_a_color: "BlackBerry" (350), starts_with_cab: "cable" (4596), ends_with_ma: "comma" (9029), starts_with_bus: "business" (10255), ends_with_a_shape: "string" (10270), ends_with_ring: "string" (10270), church_parts: "crypt" (14002), halloween: "crypt" (14002), no_vowels: "crypt" (14002), starts_with_a_pet: "pigtails" (14281), palindromes: "gag" (16996), silent_b_words: "dumb" (28277), reversible_words: "stab" (28436), words_from_spanish: "guerrilla" (29301), homophones_of_animals: "guerrilla" (29301), numbers_with_the_first_letter_changed: "pen" (50686), silent_k_words: "knell" (56046), starts_with_a_pet: "dogged" (67057), starts_with_a_pet: "dogsbody" (67058), starts_with_a_pet: "pigheaded" (67061), starts_with_a_musical_instrument: "violent" (67083)
+  new: starts_with_a_musical_instrument: "belly" (167), starts_with_bell: "belly button" (173), reversible_words: "saw" (318), ends_with_a_body_part: "chair" (332), starts_with_a_color: "blueberry" (348), starts_with_public_transport: "carrot" (391), all_five_vowels: "cauliflower" (397), animals_plus_a_letter: "beef" (459), ends_with_a_weather_word: "rice" (653), ends_with_ear: "bear" (994), reversible_words: "wolf" (995), starts_with_a_color: "blackbird" (1091), starts_with_cat: "cattle" (1475), ends_with_ale: "gale" (1992), ends_with_port: "airport" (2715), ends_with_a_body_part: "ship" (2778), animals_plus_a_letter: "boat" (2779), ends_with_a_pet: "kayak" (2782), ends_with_a_family_member: "skin" (3189), ends_with_rain: "brain" (3242), palindromes: "bib" (3567), starts_with_a_musical_instrument: "organic" (3836), ends_with_a_color: "trust" (4001), starts_with_fir: "firefighter" (4083), double_letters: "classroom" (4477), ends_with_one: "microphone" (4563), animals_plus_a_letter: "coat" (4872), ends_with_one: "xylophone" (6014), ends_with_a_piece_of_clothing: "landscape" (6292), starts_with_a_drink: "popcorn" (6418), starts_with_a_color: "blacksmith" (6666), ends_with_a_number: "height" (7196), ends_with_a_number: "weight" (7198), ends_with_a_body_part: "wheel" (7387), ends_with_a_shape: "spring" (7393), starts_with_bro: "brown" (7667), starts_with_a_number: "tentacle" (8933), starts_with_a_piece_of_clothing: "hatch" (9184), numbers_with_the_first_letter_changed: "den" (10148), ends_with_rum: "drum" (10595), palindromes: "gig" (10882), ends_with_one: "tone" (10997), starts_with_tin: "tint" (12164), ends_with_public_transport: "Oscar" (12746), palindromes: "gag" (13753), ends_with_ash: "eyelash" (14196), ends_with_public_transport: "scar" (14329), starts_with_tea: "tear" (14872), ends_with_a_shape: "march" (16911), homophones_of_animals: "wail" (17013), reversible_words: "desserts" (20083), ends_with_a_bird: "bowl" (20138), ends_with_owl: "bowl" (20138), starts_with_a_bird: "crown" (21212), starts_with_fir: "fireplace" (23106), double_letters: "doorbell" (23248), animals_plus_a_letter: "tape" (23263), ends_with_a_shape: "string" (23267), ends_with_ring: "string" (23267), ends_with_a_tree: "cash" (23285), starts_with_a_pet: "carpet" (23501), ends_with_a_tree: "wash" (23856), ends_with_ash: "wash" (23856), numbers_with_the_first_letter_changed: "hour" (25339), starts_with_a_family_member: "moment" (25354), ends_with_a_pet: "box" (25473), ends_with_ma: "comma" (26090), homophones_of_animals: "you" (26411), silent_k_words: "knew" (26604), ends_with_ice: "mice" (26641), numbers_with_the_first_letter_changed: "men" (26646), starts_with_a_tree: "fire" (27944), starts_with_a_pet: "mother" (28012), starts_with_bus: "business" (28058), ends_with_ale: "sale" (28171), ends_with_a_pet: "plant" (28291), ends_with_ear: "wear" (28396), ends_with_a_color: "slime" (28640), ends_with_a_color: "crust" (28647), starts_with_cab: "cable" (28704), ends_with_ale: "tale" (28759), numbers_with_the_first_letter_changed: "live" (28783), ends_with_a_shape: "bring" (28866), double_letters: "tattoo" (28898), ends_with_a_piece_of_clothing: "that" (28921), starts_with_a_pet: "Antarctica" (32062), starts_with_a_color: "Greenland" (32063), reversible_words: "pool" (32114), homophones_of_animals: "aunt" (32396), ends_with_ear: "dear" (32457), starts_with_a_weather_word: "Mister" (32586), ends_with_ology: "sociology" (34741), numbers_with_the_first_letter_changed: "pen" (34758), ends_with_a_family_member: "person" (35477), starts_with_a_bird: "crowd" (35500), starts_with_a_metal: "leader" (35526), ends_with_ma: "Panama" (35750), numbers_with_the_first_letter_changed: "sour" (39200), ends_with_a_pet: "giant" (39239), numbers_with_the_first_letter_changed: "fine" (39327), ends_with_a_weather_word: "train" (39524), ends_with_ash: "dash" (39763), reversible_words: "top" (39791), ends_with_a_pet: "million" (41487), numbers_with_the_first_letter_changed: "line" (41555), acronyms: "JPEG" (42486), ends_with_lip: "flip" (43564), ends_with_ice: "dice" (44583), starts_with_a_color: "blackberry" (49261), starts_with_a_pet: "battery" (49768), homophones_of_body_parts: "I" (50428), numbers_with_the_first_letter_changed: "your" (50429), ends_with_public_transport: "championship" (66517), starts_with_disc: "discipline" (67116), ends_with_ear: "near" (67373), ends_with_ology: "archaeology" (69470)
+  rating: numbers_with_the_first_letter_changed: "hen" (165) 1.7/2 -> 1/1, starts_with_gin: "ginger" (718) 1.7/2 -> 1/1, no_vowels: "fly" (1344) 1.7/2 -> 1/1, numbers_with_the_first_letter_changed: "mix" (19986) 1.7/2 -> 1/1, no_vowels: "sky" (28022) 2/2 -> 1/1, blue_things: "sky" (28022) 1.7/1 -> 1/1, homophones: "sale" (28171) 2.7/2 -> 1.7/2, shopping_words: "sale" (28171) 2.4/1 -> 1/1, shopping_mall: "sale" (28171) 2.7/2 -> 1.7/2, homophones_of_body_parts: "waste" (28321) 1.7/2 -> 1/1, rhymes_with_bear: "wear" (28396) 2.7/2 -> 1.7/2, ends_with_ology: "technology" (70013) 1.7/2 -> 1/1
+new issues: none
+
+How the branch was reviewed (Language & Wordplay, 2026-12-06): all 97 themes read word by word; every word checked for its sense and its fit, and the words a player would name first looked up.
+  - gag, blackberry, business, cable, comma, string (twice) and pen replace other senses of the same words (sense swaps). dessert comes back in reversible words shown as desserts: it was taken out in v541 because dessert reads tressed, and desserts/stressed is the classic pair (all 351 library versions and 458 batch notices and reviews checked).
+  - Spread (LIBRARY-RULES 3.7): see the list above. At most about 8 additions a theme; themes made short and easy on purpose are left as they are or get easy words only.
+
+Considered and left out:
+  - the other themes of the branch stay as they are
+
+For Simon:
+  1. Left in no theme (kept in the library, not exported) 2: dogged 67057, dogsbody 67058
+  2. Flagged adult: stab (reversible words), crypt (no vowels, also leaves church parts, tombs and burials and Halloween), knell (silent k words), violent (starts with an instrument) and guerrilla (homophones of animals, also leaves words from Spanish).
+  3. Flagged offensive: dumb (silent b words). Harmless senses that contain a word some players object to are flagged offensive, not adult, as murder [crows] and war dance (Simon, 2026-12-04). Drug words are flagged offensive, as heroin and cocaine.
+  4. Out of the theme, as misfits: palindromes: gag (an unpleasant sense: gag [joke] is the same word). starts with a color: BlackBerry (the phone brand: blackberry [fruit] is the same word). starts with an animal: pigtails, pigheaded, dogged and dogsbody (named after the animal: the theme wants words that have nothing to do with it). starts with bus: business (the collective noun sense (a business of ferrets): business [company] is the same word). starts with cab: cable (an old sense (fam5): cable [wire] is the same word). ends with ma: comma (the butterfly sense: comma [punctuation] is the same word). ends with a shape: string (the collective noun sense (a string of ponies): string [cord] is the same word). ends with ring: string (the collective noun sense (a string of ponies): string [cord] is the same word). numbers, first letter changed: pen (an obscure sense: pen [writing] is the same word).
+  5. Linked as well-known members (new entries marked *): palindromes: gag, bib and gig. reversible words: dessert (shown as desserts), saw, top, wolf and pool. double letters: classroom, tattoo and doorbell. all five vowels: cauliflower. acronyms: JPEG. silent k words: knew. starts with a color: blackberry, blueberry, blackbird, blacksmith and Greenland. starts with a number: tentacle. starts with an animal: mother, battery, carpet and Antarctica. starts with cat: cattle. starts with transport: carrot. starts with bus: business. starts with cab: cable. starts with a bird: crowd and crown. starts with clothing: hatch. starts with a drink: popcorn. starts with tea: tear. starts with a relative: moment. starts with bro: brown. starts with an instrument: organic and belly. starts with bell: belly button. starts with disc: discipline. starts with a tree: fire. starts with fir: fireplace and firefighter. starts with weather: Mister. ends with a bird: bowl. ends with owl: bowl. ends with a body part: chair, ship and wheel. ends with lip: flip. ends with ear: near, bear, wear and dear. ends with clothing: that and landscape. ends with a color: trust, crust and slime. ends with rum: drum. ends with ale: sale, tale and gale. ends with port: airport. ends with a relative: person and skin. ends with ma: comma and Panama. ends with a number: weight and height. ends with one: xylophone, microphone and tone. ends with an animal: million, plant, giant, kayak and box. ends with a shape: string, march, spring and bring. ends with ring: string. ends with transport: scar, Oscar and championship. ends with a tree: cash and wash. ends with ash: wash, dash and eyelash. ends with a weather word: train and rice. ends with ice: mice and dice. ends with rain: brain. ends with ology: archaeology and sociology. homophones of animals: you, wail and aunt. homophones of body parts: I. numbers, first letter changed: pen, line, fine, hour, sour, your, live, den and men. animals plus a letter: coat, boat, tape and beef. starts with a metal: leader. starts with tin: tint.
+  6. Rated easier, as first answers: fly 2 -> 1 (no vowels), sky 2 -> 1 (no vowels), sky fam 2 -> 1, ginger 2 -> 1 (starts with gin), wear fam 3 -> 1, sale fam 3 -> 1, technology 2 -> 1 (ends with ology), waste 2 -> 1 (homophones of body parts), hen 2 -> 1 (numbers, first letter changed) and mix 2 -> 1 (numbers, first letter changed).
+
+=== Notice to _WS_ for v618 (send when Simon says) ===
+GAME NOTICE (DRAFT, not sent: only on Simon's word)
+Library v618 (Language & Wordplay, letter play branch): 0 new themes, 116 new links, 12 links out, 0 new entries.
+Theme rows 3351 -> 3351; gone none; new none; theme indexes shift: none
+Entry rows 60834 -> 60826. Removed: 14002 (row 13198), 28277 (row 25627), 28436 (row 25669), 29301 (row 26251), 56046 (row 50329), 67057 (row 58313), 67058 (row 58314), 67083 (row 58339).
+Link-index shifts: from row 164 (back 168) on, link positions move
+Line breaks: none.
+New characters: none.
