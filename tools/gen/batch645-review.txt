@@ -1,0 +1,79 @@
+Library batch v645 (for Simon's review): Home & Everyday, fabrics and sewing branch: crochet and crochet hook out of sewing and knitting themes, belt out of fastenings; denim, leather and canvas rated easier
+1. fabrics and sewing
+  out of fabrics_and_sewing: crochet hook 5093: a crochet tool, not a sewing one (stays in knitting_words, sewing_tools)
+2. fabrics
+  typicality: nylon 24840 in fabrics 3 -> 2: well known: one of the first answers
+  typicality: leather 24841 in fabrics 3 -> 2: well known: one of the first answers
+  typicality: canvas 48497 in fabrics 5 -> 3: well known: one of the first answers
+  denim 71: fam 3 -> 2: a well-known word: easier than its rating
+3. fabrics from animals
+  typicality: leather 24841 in fabrics_from_animals 3 -> 1: well known: one of the first answers
+4. tough fabrics
+  typicality: denim 71 in tough_fabrics 2 -> 1: well known: one of the first answers
+  typicality: canvas 48497 in tough_fabrics 5 -> 2: well known: one of the first answers
+  typicality: leather 24841 in tough_fabrics 3 -> 2: well known: one of the first answers
+  group in tough_fabrics: jute 24866 = burlap 24868: the same answer, or a word and its more specific form
+5. sewing kit
+  typicality: safety pin 15394 in sewing_kit 3 -> 2: well known: one of the first answers
+6. stitch types
+  linked: basting 5077 in stitch_types (typicality 3): well known here; it was not linked
+  linked: topstitch 5087 in stitch_types (typicality 3): well known here; it was not linked
+  linked: zigzag stitch 5066 in stitch_types (typicality 2, shown "zigzag"): well known here; it was not linked
+7. knitting words
+  out of knitting_words: crochet 5848: a different craft, not a knitting word (stays in hobbies_and_crafts, crafts, yarn_and_thread_crafts, rainy_day_fun)
+  out of knitting_words: crochet hook 5093: the crochet tool, not a knitting one (stays in sewing_tools)
+8. clothing parts
+  typicality: zipper 5023 in clothing_parts 5 -> 2: well known: one of the first answers
+9. fastenings
+  out of fastenings: belt 4943 [clothing]: a garment (its buckle, which is here, is the fastening) (stays in accessories, things_with_holes, things_made_of_leather, wardrobe, airport_security)
+10. sewing tools
+  out of sewing_tools: crochet hook 5093: a crochet tool, not a sewing one (now in no theme: not exported)
+Difficulty spread and gap of the themes touched (usable words; band 1-2 easy, 3 middle, 4-5 hard; gap = 4th-easiest band - theme difficulty), before -> after:
+  clothing_parts: "clothing parts" pop 1 ident 2: 35 words, easy/middle/hard 8/10/17, theme difficulty 1, 4th-easiest band 1, gap 0.0 -> "clothing parts" pop 1 ident 2: 35 words, easy/middle/hard 9/10/16, theme difficulty 1, 4th-easiest band 1, gap 0.0
+  fabrics: "fabrics" pop 2 ident 1: 50 words, easy/middle/hard 10/18/22, theme difficulty 1, 4th-easiest band 2, gap 1.0 -> "fabrics" pop 2 ident 1: 50 words, easy/middle/hard 13/16/21, theme difficulty 1, 4th-easiest band 2, gap 1.0
+  fabrics_and_sewing: "fabrics and sewing" pop 2 ident 3: 84 words, easy/middle/hard 21/27/36, theme difficulty 2.5, 4th-easiest band 1, gap -1.5 -> "fabrics and sewing" pop 2 ident 3: 83 words, easy/middle/hard 22/26/35, theme difficulty 2.5, 4th-easiest band 1, gap -1.5
+  fabrics_from_animals: "fabrics from animals" pop 3 ident 3: 9 words, easy/middle/hard 3/3/3, theme difficulty 3, 4th-easiest band 3, gap 0.0 -> "fabrics from animals" pop 3 ident 3: 9 words, easy/middle/hard 4/2/3, theme difficulty 3, 4th-easiest band 2, gap -1.0
+  fastenings: "fastenings" pop 2 ident 2: 31 words, easy/middle/hard 5/10/16, theme difficulty 1.5, 4th-easiest band 2, gap 0.5 -> "fastenings" pop 2 ident 2: 30 words, easy/middle/hard 5/9/16, theme difficulty 1.5, 4th-easiest band 2, gap 0.5
+  knitting_words: "knitting words" pop 3 ident 2: 32 words, easy/middle/hard 3/3/26, theme difficulty 2, 4th-easiest band 3, gap 1.0 -> "knitting words" pop 3 ident 2: 30 words, easy/middle/hard 3/3/24, theme difficulty 2, 4th-easiest band 3, gap 1.0
+  sewing_kit: "sewing kit" pop 2 ident 2: 33 words, easy/middle/hard 9/9/15, theme difficulty 1.5, 4th-easiest band 1, gap -0.5 -> "sewing kit" pop 2 ident 2: 33 words, easy/middle/hard 10/8/15, theme difficulty 1.5, 4th-easiest band 1, gap -0.5
+  sewing_tools: "sewing tools" pop 2 ident 2: 19 words, easy/middle/hard 5/4/10, theme difficulty 1.5, 4th-easiest band 2, gap 0.5 -> "sewing tools" pop 2 ident 2: 18 words, easy/middle/hard 5/4/9, theme difficulty 1.5, 4th-easiest band 2, gap 0.5
+  stitch_types: "stitch types" pop 3 ident 3: 7 words, easy/middle/hard 0/2/5, theme difficulty 3, 4th-easiest band 4, gap 1.0 -> "stitch types" pop 3 ident 3: 10 words, easy/middle/hard 0/3/7, theme difficulty 3, 4th-easiest band 4, gap 1.0
+  tough_fabrics: "tough fabrics" pop 3 ident 4: 9 words, easy/middle/hard 1/4/4, theme difficulty 4, 4th-easiest band 3, gap -1.0 -> "tough fabrics" pop 3 ident 4: 9 words, easy/middle/hard 4/2/3, theme difficulty 4, 4th-easiest band 2, gap -2.0
+First synonym aliases harder than root familiarity + 1: 30 -> 30: valley 1900 f1 / dale 1901 f3, Big Ben 2314 f1 / Elizabeth Tower 2315 f4, Union Jack 2531 f1 / Union Flag 2532 f3, license plate 2581 f1 / tag 2584 f4, railroad crossing 2879 f2 / grade crossing 2878 f4, garbage truck 3113 f1 / dustcart 3115 f4, notebook 4504 f1 / jotter 4506 f4, dress 4869 f1 / frock 4870 f3, handbag 4957 f1 / pocketbook 4959 f4, peanut 17350 f1 / monkey nut 17369 f3, powdered sugar 18198 f2 / confectioners' sugar 18200 f4, jasmine rice 62895 f1 / Thai jasmine 18688 f3, sub 63368 f1 / hoagie 19023 f4, joust 20904 f2 / tilting 20914 f4, toilet paper 23138 f1 / loo roll 23144 f3, sunrise 25416 f1 / sunup 25424 f3, bricklayer 32956 f2 / bricky 32969 f4, PhD 34934 f2 / DPhil 34952 f5, speed bump 38427 f1 / sleeping policeman 38429 f4, cell membrane 68617 f2 / plasma membrane 40904 f4, fire engine 62692 f1 / fire tender 49032 f3, horn 46600 f1 / hooter 49208 f3, alley 38309 f1 / ginnel 60595 f5, bad breath 68964 f1 / halitosis 62959 f3, egg white 64688 f1 / albumen 63421 f4, whole wheat flour 62548 f2 / wholemeal 64810 f4, vault 33919 f2 / strongroom 66239 f4, checkerboard 38905 f2 / draughtboard 66326 f4, sandpaper 4802 f1 / glass paper 66609 f3, backdrop 12279 f2 / backcloth 66709 f4
+Entries left in no theme (kept in the library, not exported) 1: crochet hook 5093
+Entries added 0: none
+Entries deleted 0: none
+library changes 22; entries changed 12; status set to rev 3; themes deleted 0; entries merged 0
+Checks: changed kinds: info:orphan 65 -> 66, info:overlap 4811 -> 4810, info:theme-twin 1 -> 2
+Checks after (errors and warnings): head-word-mix 42, rating-vs-zipf 166, region-root-equiv 17
+Export contract (game export, Word Safari slim): no change; after: contract-dup-root 168, contract-root-region 1433
+Committed family export equals the in-memory export of the library before the changes: yes
+Theme rows 3353 -> 3353; gone none; new none; theme indexes shift: none
+Theme rows whose fields changed (parent compared by id): 13: fabrics_and_sewing (index 1678 -> 1678: counts [7,14,29,24,12] -> [7,15,28,23,12]); fabrics (index 1679 -> 1679: counts [3,7,18,19,4] -> [3,10,16,19,3], range [2,5] -> [2,4]); cotton_fabrics (index 1680 -> 1680: counts [0,2,8,10,12] -> [0,3,7,10,12]); fabrics_from_animals (index 1682 -> 1682: counts [2,1,3,3,0] -> [3,1,2,3,0], range [3,3] -> [2,3]); tough_fabrics (index 1683 -> 1683: counts [0,1,4,3,1] -> [0,4,2,3,0], range [3,4] -> [2,3]); sewing_kit (index 1685 -> 1685: counts [4,5,10,8,7] -> [4,6,9,8,7]); stitch_types (index 1686 -> 1686: counts [0,0,2,3,2] -> [0,0,3,5,2]); knitting_words (index 1687 -> 1687: counts [2,1,4,19,7] -> [2,1,4,17,7]); clothing_parts (index 1689 -> 1689: counts [5,3,11,12,5] -> [5,4,11,12,4]); fastenings (index 1691 -> 1691: counts [2,3,11,11,5] -> [2,3,10,11,5]); sewing_tools (index 1692 -> 1692: counts [3,2,5,7,3] -> [3,2,5,6,3]); words_named_after_places (index 3065 -> 3065: counts [4,13,25,16,2] -> [4,14,24,16,2]); blue_things (index 3291 -> 3291: counts [6,5,17,11,4] -> [6,6,16,11,4])
+Entry rows 60789 -> 60788; first row whose entry changed: 4887 (fat quarter 5094, was crochet hook 5093); rows that moved: 55901; added none; removed 5093 (row 4887)
+root -> alias rows 0: none; alias -> root rows 0: none
+Rows whose flags changed: 0
+Links 102652 -> 102650; rows whose link count changed: 5
+Link-index shifts: from row 4746 (hat 4944) on, link positions move
+Rows whose text changed: none
+New characters in the export (list them in the notice: the game font needs them): none
+Root links by theme + shown text + row: gone 5, new 3, rating changed 14
+  gone (other than the deleted themes): fastenings: "belt" (4943), fabrics_and_sewing: "crochet hook" (5093), knitting_words: "crochet hook" (5093), sewing_tools: "crochet hook" (5093), knitting_words: "crochet" (5848)
+  new: stitch_types: "zigzag" (5066), stitch_types: "basting" (5077), stitch_types: "topstitch" (5087)
+  rating: fabrics_and_sewing: "denim" (71) 2.7/2 -> 2/2, fabrics: "denim" (71) 2.7/2 -> 2/2, words_named_after_places: "denim" (71) 2.7/2 -> 2/2, blue_things: "denim" (71) 2.7/2 -> 2/2, cotton_fabrics: "denim" (71) 2.4/1 -> 1.7/1, tough_fabrics: "denim" (71) 2.7/2 -> 1.7/1, clothing_parts: "zipper" (5023) 3.8/5 -> 1.7/2, sewing_kit: "safety pin" (15394) 2.4/3 -> 1.7/2, fabrics: "nylon" (24840) 2.7/3 -> 2/2, fabrics: "leather" (24841) 2.4/3 -> 1.7/2, fabrics_from_animals: "leather" (24841) 2.4/3 -> 1/1, tough_fabrics: "leather" (24841) 2.4/3 -> 1.7/2, fabrics: "canvas" (48497) 4.1/5 -> 2.7/3, tough_fabrics: "canvas" (48497) 4.1/5 -> 2/2
+new issues: none
+
+How the branch was reviewed (Home & Everyday, 2026-12-06): all 15 themes read word by word; every word checked for its sense and its fit, and the words a player would name first looked up.
+  - None of the 3 new links existed earlier and was removed (all 378 library versions and 512 batch notices and reviews checked).
+  - Spread (LIBRARY-RULES 3.7): see the list above. At most about 8 additions a theme; themes made short and easy on purpose are left as they are or get easy words only.
+
+Considered and left out:
+  - the other themes of the branch stay as they are
+
+For Simon:
+  1. Left in no theme (kept in the library, not exported) 1: crochet hook 5093
+  2. Out of the theme, as misfits: fabrics and sewing: crochet hook (a crochet tool, not a sewing one). knitting words: crochet (a different craft, not a knitting word). knitting words: crochet hook (the crochet tool, not a knitting one). fastenings: belt (a garment (its buckle, which is here, is the fastening)). sewing tools: crochet hook (a crochet tool, not a sewing one).
+  3. Linked as well-known members (new entries marked *): stitch types: zigzag stitch (shown as zigzag), basting and topstitch.
+  4. Grouped as one answer: jute = burlap (tough fabrics).
+  5. Rated easier, as first answers: nylon 3 -> 2 (fabrics), leather 3 -> 2 (fabrics), canvas 5 -> 3 (fabrics), denim fam 3 -> 2, leather 3 -> 1 (fabrics from animals), denim 2 -> 1 (tough fabrics), canvas 5 -> 2 (tough fabrics), leather 3 -> 2 (tough fabrics), safety pin 3 -> 2 (sewing kit) and zipper 5 -> 2 (clothing parts).
+  6. Info theme-twin after this batch: sewing tools shares 15 of its 18 words with sewing kit (crochet hook left both). Merge them or list the pair in js/theme-twin-allow.js, your call.
