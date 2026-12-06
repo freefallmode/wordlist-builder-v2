@@ -1,0 +1,98 @@
+Library batch v613 (for Simon's review): Language & Wordplay, slang and sayings branch: durry, cark it, gunslinger, hanky-panky flagged adult, misfits out of Canadian slang, cowboy slang, baby talk and words for toilet, same-answer groups
+1. Australian slang
+  durry 27519: adult false -> true: a cigarette, a tobacco word: smoking words is an adult theme and smoking [habit] is flagged (flag, do not remove; it leaves the game)
+  cark it 27524: adult false -> true: to die, a death word: death words are adult, as autopsy, coffin and funeral (flagged) (flag, do not remove; it leaves the game)
+  linked: mate 3930 [friend] in australian_slang (typicality 1): well known here; it was not linked
+2. Canadian slang
+  out of canadian_slang: Nanaimo bar 19459: a food or a product name, not slang (each is in Canadian food) (stays in north_american_food, canadian_food)
+  out of canadian_slang: ketchup chips 27560: a food or a product name, not slang (each is in Canadian food) (stays in canadian_food)
+  out of canadian_slang: beavertail 27553: a food or a product name, not slang (each is in Canadian food) (stays in canadian_food)
+  out of canadian_slang: Kraft Dinner 27558: a food or a product name, not slang (each is in Canadian food) (stays in canadian_food)
+  linked: chesterfield 336 [sofa] in canadian_slang (typicality 3): well known here; it was not linked
+3. cowboy slang
+  gunslinger 22993: adult false -> true: a gunfighter, a gun word, the real thing: rifle [gun] and pistol shooting are flagged (flag, do not remove; it leaves the game)
+  out of cowboy_slang: spurs 9569 [horse tack]: a plain name for a piece of gear or a farm animal, not slang (spurs is in cowboy gear, heifer in farm animals) (stays in horse_tack, horse_riding_words, rodeo_words, wild_west, cowboy_gear, western_wear, things_that_come_in_pairs)
+  out of cowboy_slang: heifer 1461: a plain name for a piece of gear or a farm animal, not slang (spurs is in cowboy gear, heifer in farm animals) (stays in domestic_animals, farm_animals, female_animals)
+  group in cowboy_slang: buckaroo 27578 = buckeroo 27611: the same answer, or a word and its more specific form
+4. baby talk
+  out of baby_talk: hungry-wungry 27650: too obscure (fam5): not a fixed baby word (now in no theme: not exported)
+  out of baby_talk: bawbaw 27652: too obscure (fam5): not a fixed baby word (now in no theme: not exported)
+  typicality: kitty 1442 in baby_talk 3 -> 2: well known: one of the first answers
+  typicality: bunny 1444 in baby_talk 3 -> 2: well known: one of the first answers
+  typicality: potty 15799 in baby_talk 3 -> 2: well known: one of the first answers
+5. polite swears
+  group in polite_swears: jeez 27721 = geez 27722: the same answer, or a word and its more specific form
+  group in polite_swears: good gracious 27749 = goodness gracious 27748: the same answer, or a word and its more specific form
+6. American exclamations
+  typicality: holy cow 27733 in american_exclamations 3 -> 2: well known: one of the first answers
+  linked: gee 26560 [interjection] in american_exclamations (typicality 2): well known here; it was not linked
+  group in american_exclamations: jeez 27721 = geez 27722: the same answer, or a word and its more specific form
+7. words meaning nonsense
+  out of words_meaning_nonsense: nonsense 27753: the theme's own word (now in no theme: not exported)
+  group in words_meaning_nonsense: bunk 27308 = bunkum 27766: the same answer, or a word and its more specific form
+8. silly-sounding words
+  hanky-panky 27822: adult false -> true: it mostly means sexual goings-on (also in rhyming pairs), a sex word, kept out of the game (flag, do not remove; it leaves the game)
+  hanky panky 28933: adult false -> true: an alias of a word flagged adult: the same flags
+  out of silly_sounding_words: oompa-loompa 27839: the name of made-up people from one book, not a general word (stays in rhyming_pairs)
+9. old-fashioned words
+  out of old_fashioned_english_words: ewer 27881: too obscure (fam5): the name of a jug, not an old word for something (stays in things_with_necks)
+  thou 26444: fam 3 -> 2: a well-known word: easier than its rating
+  thee 26445: fam 3 -> 2: a well-known word: easier than its rating
+10. words for toilet
+  out of words_for_toilet: toilet 23134 [bathroom]: the theme's own word (stays in bathroom, bathroom_fixtures, plumbing_words, things_with_lids)
+  out of words_for_toilet: squat toilet 27931: a kind of toilet or a fixture, not another word for toilet (now in no theme: not exported)
+  out of words_for_toilet: urinal 23624: a kind of toilet or a fixture, not another word for toilet (stays in bathroom_fixtures)
+  out of words_for_toilet: bedpan 15300: a kind of toilet or a fixture, not another word for toilet (stays in hospital)
+  group in words_for_toilet: WC 27911 = water closet 27912: the same answer, or a word and its more specific form
+  group in words_for_toilet: lav 27922 = lavatory 47325: the same answer, or a word and its more specific form
+  group in words_for_toilet: porta-potty 27929 = Portaloo 27928: the same answer, or a word and its more specific form
+Difficulty spread and gap of the themes touched (usable words; band 1-2 easy, 3 middle, 4-5 hard; gap = 4th-easiest band - theme difficulty), before -> after:
+  american_exclamations: "American exclamations" pop 2 ident 3: 17 words, easy/middle/hard 5/9/3, theme difficulty 2.5, 4th-easiest band 2, gap -0.5 -> "American exclamations" pop 2 ident 3: 18 words, easy/middle/hard 7/8/3, theme difficulty 2.5, 4th-easiest band 2, gap -0.5
+  australian_slang: "Australian slang" pop 3 ident 2: 55 words, easy/middle/hard 2/16/37, theme difficulty 2, 4th-easiest band 3, gap 1.0 -> "Australian slang" pop 3 ident 2: 54 words, easy/middle/hard 3/16/35, theme difficulty 2, 4th-easiest band 3, gap 1.0
+  baby_talk: "baby talk" pop 2 ident 2: 47 words, easy/middle/hard 12/20/15, theme difficulty 1.5, 4th-easiest band 1, gap -0.5 -> "baby talk" pop 2 ident 2: 45 words, easy/middle/hard 15/17/13, theme difficulty 1.5, 4th-easiest band 1, gap -0.5
+  canadian_slang: "Canadian slang" pop 3 ident 3: 38 words, easy/middle/hard 2/5/31, theme difficulty 3, 4th-easiest band 3, gap 0.0 -> "Canadian slang" pop 3 ident 3: 35 words, easy/middle/hard 2/4/29, theme difficulty 3, 4th-easiest band 3, gap 0.0
+  cowboy_slang: "cowboy slang" pop 3 ident 2: 49 words, easy/middle/hard 4/24/21, theme difficulty 2, 4th-easiest band 2, gap 0.0 -> "cowboy slang" pop 3 ident 2: 46 words, easy/middle/hard 3/23/20, theme difficulty 2, 4th-easiest band 3, gap 1.0
+  old_fashioned_english_words: "old-fashioned words" pop 4 ident 2: 65 words, easy/middle/hard 3/25/37, theme difficulty 2.5, 4th-easiest band 3, gap 0.5 -> "old-fashioned words" pop 4 ident 2: 64 words, easy/middle/hard 5/23/36, theme difficulty 2.5, 4th-easiest band 2, gap -0.5
+  polite_swears: "polite swears" pop 2 ident 3: 48 words, easy/middle/hard 8/21/19, theme difficulty 2.5, 4th-easiest band 2, gap -0.5 -> "polite swears" pop 2 ident 3: 48 words, easy/middle/hard 8/21/19, theme difficulty 2.5, 4th-easiest band 2, gap -0.5
+  silly_sounding_words: "silly-sounding words" pop 2 ident 3: 66 words, easy/middle/hard 0/30/36, theme difficulty 2.5, 4th-easiest band 3, gap 0.5 -> "silly-sounding words" pop 2 ident 3: 64 words, easy/middle/hard 0/29/35, theme difficulty 2.5, 4th-easiest band 3, gap 0.5
+  words_for_toilet: "words for toilet" pop 3 ident 2: 40 words, easy/middle/hard 8/16/16, theme difficulty 2, 4th-easiest band 2, gap 0.0 -> "words for toilet" pop 3 ident 2: 36 words, easy/middle/hard 7/16/13, theme difficulty 2, 4th-easiest band 2, gap 0.0
+  words_meaning_nonsense: "words meaning nonsense" pop 2 ident 2: 45 words, easy/middle/hard 6/17/22, theme difficulty 1.5, 4th-easiest band 2, gap 0.5 -> "words meaning nonsense" pop 2 ident 2: 44 words, easy/middle/hard 5/17/22, theme difficulty 1.5, 4th-easiest band 2, gap 0.5
+First synonym aliases harder than root familiarity + 1: 30 -> 30: valley 1900 f1 / dale 1901 f3, Big Ben 2314 f1 / Elizabeth Tower 2315 f4, Union Jack 2531 f1 / Union Flag 2532 f3, license plate 2581 f1 / tag 2584 f4, railroad crossing 2879 f2 / grade crossing 2878 f4, garbage truck 3113 f1 / dustcart 3115 f4, notebook 4504 f1 / jotter 4506 f4, dress 4869 f1 / frock 4870 f3, handbag 4957 f1 / pocketbook 4959 f4, peanut 17350 f1 / monkey nut 17369 f3, powdered sugar 18198 f2 / confectioners' sugar 18200 f4, jasmine rice 62895 f1 / Thai jasmine 18688 f3, sub 63368 f1 / hoagie 19023 f4, joust 20904 f2 / tilting 20914 f4, toilet paper 23138 f1 / loo roll 23144 f3, sunrise 25416 f1 / sunup 25424 f3, bricklayer 32956 f2 / bricky 32969 f4, PhD 34934 f2 / DPhil 34952 f5, speed bump 38427 f1 / sleeping policeman 38429 f4, cell membrane 68617 f2 / plasma membrane 40904 f4, fire engine 62692 f1 / fire tender 49032 f3, horn 46600 f1 / hooter 49208 f3, alley 38309 f1 / ginnel 60595 f5, bad breath 68964 f1 / halitosis 62959 f3, egg white 64688 f1 / albumen 63421 f4, whole wheat flour 62548 f2 / wholemeal 64810 f4, vault 33919 f2 / strongroom 66239 f4, checkerboard 38905 f2 / draughtboard 66326 f4, sandpaper 4802 f1 / glass paper 66609 f3, backdrop 12279 f2 / backcloth 66709 f4
+Entries left in no theme (kept in the library, not exported) 4: hungry-wungry 27650, bawbaw 27652, nonsense 27753, squat toilet 27931
+Entries added 0: none
+Entries deleted 0: none
+library changes 50; entries changed 29; status set to rev 13; themes deleted 0; entries merged 0
+Checks: changed kinds: info:name-word-link 177 -> 175, info:orphan 4 -> 8, info:overlap 4768 -> 4767
+Checks after (errors and warnings): head-word-mix 42, rating-vs-zipf 166, region-root-equiv 17
+Export contract (game export, Word Safari slim): no change; after: contract-dup-root 169, contract-root-region 1443
+Committed family export equals the in-memory export of the library before the changes: yes
+Theme rows 3351 -> 3351; gone none; new none; theme indexes shift: none
+Theme rows whose fields changed (parent compared by id): 10: australian_slang (index 2844 -> 2844: counts [1,1,16,34,8] -> [1,2,16,34,8]); canadian_slang (index 2845 -> 2845: counts [1,1,5,23,12] -> [1,1,4,21,12]); cowboy_slang (index 2846 -> 2846: counts [1,3,24,19,4] -> [1,3,23,18,4]); baby_talk (index 2847 -> 2847: counts [6,7,20,13,3] -> [6,10,17,13,1]); american_exclamations (index 2850 -> 2850: counts [3,2,9,2,1] -> [3,4,8,2,1]); words_meaning_nonsense (index 2851 -> 2851: counts [1,5,17,18,4] -> [0,5,17,18,4]); silly_sounding_words (index 2852 -> 2852: counts [0,0,31,26,10] -> [0,0,31,25,10]); old_fashioned_english_words (index 2853 -> 2853: counts [0,3,26,25,12] -> [0,5,24,25,11], range [3,5] -> [2,5]); archaic_pronouns_and_verb_forms (index 2854 -> 2854: counts [0,2,7,2,1] -> [0,4,5,2,1], range [3,3] -> [2,3]); words_for_toilet (index 2857 -> 2857: counts [3,7,17,7,9] -> [2,7,17,6,7])
+Entry rows 60887 -> 60879; first row whose entry changed: 20949 (revolver 22994, was gunslinger 22993); rows that moved: 39930; added none; removed 22993 (row 20949), 27519 (row 25211), 27524 (row 25216), 27650 (row 25329), 27652 (row 25331), 27753 (row 25383), 27822 (row 25449), 27931 (row 25547)
+root -> alias rows 0: none; alias -> root rows 0: none
+Rows whose flags changed: 0
+Links 102226 -> 102207; rows whose link count changed: 14
+Link-index shifts: from row 329 (armchair 337) on, link positions move
+Rows whose text changed: none
+New characters in the export (list them in the notice: the game font needs them): none
+Root links by theme + shown text + row: gone 22, new 3, rating changed 10
+  gone (other than the deleted themes): cowboy_slang: "heifer" (1461), cowboy_slang: "spurs" (9569), words_for_toilet: "bedpan" (15300), canadian_slang: "Nanaimo bar" (19459), wild_west: "gunslinger" (22993), cowboy_slang: "gunslinger" (22993), bad_guys_of_the_west: "gunslinger" (22993), words_for_toilet: "toilet" (23134), words_for_toilet: "urinal" (23624), australian_slang: "durry" (27519), australian_slang: "cark it" (27524), canadian_slang: "beavertail" (27553), canadian_slang: "Kraft Dinner" (27558), canadian_slang: "ketchup chips" (27560), baby_talk: "hungry-wungry" (27650), baby_talk: "bawbaw" (27652), words_meaning_nonsense: "nonsense" (27753), silly_sounding_words: "hanky-panky" (27822), rhyming_pairs: "hanky-panky" (27822), silly_sounding_words: "oompa-loompa" (27839), old_fashioned_english_words: "ewer" (27881), words_for_toilet: "squat toilet" (27931)
+  new: canadian_slang: "chesterfield" (336), australian_slang: "mate" (3930), american_exclamations: "gee" (26560)
+  rating: baby_talk: "kitty" (1442) 2.4/3 -> 1.7/2, baby_talk: "bunny" (1444) 2.4/3 -> 1.7/2, baby_talk: "potty" (15799) 2.4/3 -> 1.7/2, pronouns: "thou" (26444) 3.7/4 -> 3.4/4, old_fashioned_english_words: "thou" (26444) 2.4/1 -> 1.7/1, archaic_pronouns_and_verb_forms: "thou" (26444) 2.4/1 -> 1.7/1, pronouns: "thee" (26445) 3.7/4 -> 3.4/4, old_fashioned_english_words: "thee" (26445) 2.4/1 -> 1.7/1, archaic_pronouns_and_verb_forms: "thee" (26445) 2.4/1 -> 1.7/1, american_exclamations: "holy cow" (27733) 2.7/3 -> 2/2
+new issues: none
+
+How the branch was reviewed (Language & Wordplay, 2026-12-06): all 22 themes read word by word; every word checked for its sense and its fit, and the words a player would name first looked up.
+  - None of the 3 new links existed earlier and was removed (all 351 library versions and 458 batch notices and reviews checked).
+  - Spread (LIBRARY-RULES 3.7): see the list above. At most about 8 additions a theme; themes made short and easy on purpose are left as they are or get easy words only.
+
+Considered and left out:
+  - the other themes of the branch stay as they are
+
+For Simon:
+  1. Left in no theme (kept in the library, not exported) 4: hungry-wungry 27650, bawbaw 27652, nonsense 27753, squat toilet 27931
+  2. Flagged adult: durry (Australian slang), cark it (Australian slang), gunslinger (cowboy slang, also leaves Wild West and bad guys of the West) and hanky-panky (silly-sounding words, also leaves rhyming pairs).
+  3. Out of the theme, as misfits: Canadian slang: Nanaimo bar, ketchup chips, beavertail and Kraft Dinner (a food or a product name, not slang (each is in Canadian food)). cowboy slang: spurs and heifer (a plain name for a piece of gear or a farm animal, not slang (spurs is in cowboy gear, heifer in farm animals)). baby talk: hungry-wungry and bawbaw (too obscure (fam5): not a fixed baby word). words meaning nonsense: nonsense (the theme's own word). silly-sounding words: oompa-loompa (the name of made-up people from one book, not a general word). old-fashioned words: ewer (too obscure (fam5): the name of a jug, not an old word for something). words for toilet: toilet (the theme's own word). words for toilet: squat toilet, urinal and bedpan (a kind of toilet or a fixture, not another word for toilet).
+  4. Linked as well-known members (new entries marked *): Australian slang: mate. Canadian slang: chesterfield. American exclamations: gee.
+  5. Grouped as one answer: buckaroo = buckeroo (cowboy slang), jeez = geez (polite swears), good gracious = goodness gracious (polite swears), jeez = geez (American exclamations), bunk = bunkum (words meaning nonsense), WC = water closet (words for toilet), lav = lavatory (words for toilet) and porta-potty = Portaloo (words for toilet).
+  6. Rated easier, as first answers: kitty 3 -> 2 (baby talk), bunny 3 -> 2 (baby talk), potty 3 -> 2 (baby talk), holy cow 3 -> 2 (American exclamations), thou fam 3 -> 2 and thee fam 3 -> 2.
+  7. Not held at level 31 although they are alcohol words (Simon: alcohol is never adult, it gets firstLevel 31): stubby [beer], bottle-o, tinnie, two-four and Molson muscle (Australian slang and Canadian slang). Left as they are: the batch tools cannot set firstLevel.
