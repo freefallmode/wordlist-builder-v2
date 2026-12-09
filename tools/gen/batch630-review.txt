@@ -1,0 +1,237 @@
+Library batch v630 (for Simon's review): Food & Drink, cuisines branch: first answers for national cuisines, curries and takeaway orders, misfits out, drunken noodles, drunken chicken, puto and mate de coca flagged offensive, palm wine, tej and fernet con coca held to level 31
+1. Italian food
+  typicality: pesto 746 in italian_food 3 -> 2: well known: one of the first answers
+  linked: pasta 652 in italian_food (typicality 1): well known here; it was not linked
+  linked: mozzarella 239 in italian_food (typicality 2): well known here; it was not linked
+  linked: parmesan 241 in italian_food (typicality 2): well known here; it was not linked
+2. French food
+  linked: brie 240 in french_food (typicality 2): well known here; it was not linked
+  linked: camembert 244 in french_food (typicality 2): well known here; it was not linked
+  linked: macaron 642 in french_food (typicality 2): well known here; it was not linked
+  linked: éclair 18073 in french_food (typicality 2): well known here; it was not linked
+  linked: pain au chocolat 18082 in french_food (typicality 3): well known here; it was not linked
+3. Spanish food
+  typicality: flan 18410 in spanish_food 3 -> 2: well known: one of the first answers
+  paella 823: fam 2 -> 1: a well-known word: easier than its rating
+4. British food
+  typicality: sausage roll 18091 in british_food 3 -> 2: well known: one of the first answers
+  linked: beans on toast 48562 in british_food (typicality 2): well known here; it was not linked
+  linked: plum pudding 64742 [plum duff] in british_food (typicality 2): well known here; it was not linked
+  linked: mince pie 18178 in british_food (typicality 3): well known here; it was not linked
+  linked: Victoria sponge 18109 [sponge cake] in british_food (typicality 3): well known here; it was not linked
+  linked: treacle tart 18179 in british_food (typicality 3): well known here; it was not linked
+5. British sweet treats
+  out of sweet_treats: clotted cream 541: a cream served with scones, not a treat on its own (it stays in British food) (stays in dairy_and_eggs, toppings, british_food, creamy_foods)
+  linked: shortbread 18143 in sweet_treats (typicality 2): well known here; it was not linked
+  linked: Victoria sponge 18109 [sponge cake] in sweet_treats (typicality 2): well known here; it was not linked
+  linked: plum pudding 64742 [plum duff] in sweet_treats (typicality 2): well known here; it was not linked
+  linked: mince pie 18178 in sweet_treats (typicality 2): well known here; it was not linked
+  linked: apple crumble 48560 in sweet_treats (typicality 2): well known here; it was not linked
+  linked: treacle tart 18179 in sweet_treats (typicality 3): well known here; it was not linked
+  linked: rock cake 66353 in sweet_treats (typicality 3): well known here; it was not linked
+6. Scottish dishes
+  typicality: haggis 846 in scottish_dishes 3 -> 1: well known: one of the first answers
+  linked: Scotch broth 18937 in scottish_dishes (typicality 2): well known here; it was not linked
+  linked: porridge 48569 [oat dish] in scottish_dishes (typicality 2): well known here; it was not linked
+  linked: shortbread 18143 in scottish_dishes (typicality 2): well known here; it was not linked
+  linked: Scotch pie 19193 in scottish_dishes (typicality 3): well known here; it was not linked
+  linked: Dundee cake 66363 in scottish_dishes (typicality 3): well known here; it was not linked
+  linked: oatcake 20825 in scottish_dishes (typicality 3): well known here; it was not linked
+  new entry: neeps and tatties 70382 noun, common, familiarity 3: a common word that was not in the library
+  linked: neeps and tatties 70382 in scottish_dishes (typicality 2): a common word that was not in the library
+7. Greek food
+  linked: olive 360 [fruit] in greek_food (typicality 2): well known here; it was not linked
+  linked: pita 578 in greek_food (typicality 2): well known here; it was not linked
+8. German food
+  typicality: frankfurter 29351 in german_food 3 -> 2: well known: one of the first answers
+  linked: Berliner 69522 [doughnut] in german_food (typicality 3): well known here; it was not linked
+9. Eastern European food
+  group in eastern_european_food: sarma 19305 = sarmale 59678 = golabki 53349: the same answer, or a word and its more specific form
+10. Turkish breakfast
+  linked: tomato 110 [fruit] in turkish_breakfast (typicality 2): well known here; it was not linked
+  linked: cucumber 400 in turkish_breakfast (typicality 2): well known here; it was not linked
+  linked: boiled egg 64701 in turkish_breakfast (typicality 2): well known here; it was not linked
+  linked: cheese 515 [dairy food] in turkish_breakfast (typicality 2): well known here; it was not linked
+11. kebab types
+  out of kebab_types: kuşbaşı 53396: diced meat for pide and stews, not a kind of kebab (now in no theme: not exported)
+12. meze
+  group in meze: dolma 19297 = stuffed vine leaves 53398 = warak enab 53405 = yalancı dolma 59709: the same answer, or a word and its more specific form
+13. Persian food
+  linked: kebab 813 in persian_food (typicality 2): well known here; it was not linked
+  linked: saffron 761 [spice] in persian_food (typicality 2): well known here; it was not linked
+14. West African food
+  palm wine 53473: firstLevel null -> [31,31,31]: an alcoholic drink: alcohol is never adult, it plays from level 31 (Simon, 2026-12-04), as beer, wine and vodka (LIBRARY-RULES 4)
+  group in west_african_food: bofrot 59742 = puff-puff 53455: the same answer, or a word and its more specific form
+  group in west_african_food: groundnut stew 19349 = peanut stew 53462 = mafe 53464 = domoda 59739: the same answer, or a word and its more specific form
+15. East African food
+  tej 53491: firstLevel null -> [31,31,31]: an alcoholic drink: alcohol is never adult, it plays from level 31 (Simon, 2026-12-04), as beer, wine and vodka (LIBRARY-RULES 4)
+16. Asian food
+  typicality: tofu 19371 in asian_food 3 -> 2: well known: one of the first answers
+  typicality: stir-fry 822 in asian_food 3 -> 2: well known: one of the first answers
+  linked: noodle 29337 [pasta] in asian_food (typicality 1): well known here; it was not linked
+17. Indian food
+  typicality: chutney 749 in indian_food 3 -> 2: well known: one of the first answers
+18. curries
+  linked: phaal 57865 in curries (typicality 3): well known here; it was not linked
+  linked: green curry 53592 in curries (typicality 2, shown "green"): well known here; it was not linked
+  linked: red curry 53593 in curries (typicality 2, shown "red"): well known here; it was not linked
+  linked: massaman curry 53595 in curries (typicality 3, shown "massaman"): well known here; it was not linked
+  linked: katsu curry 53536 in curries (typicality 3, shown "katsu"): well known here; it was not linked
+  new entry: chicken curry 70383 noun, common, familiarity 2: a common word that was not in the library
+  linked: chicken curry 70383 in curries (typicality 1, shown "chicken"): a common word that was not in the library
+19. Indian street snacks
+  linked: chaat 19135 in street_snacks (typicality 2): well known here; it was not linked
+  linked: jalebi 39149 in street_snacks (typicality 3): well known here; it was not linked
+  linked: momo 18649 in street_snacks (typicality 3): well known here; it was not linked
+20. South Indian dishes
+  dosa 19136: fam 4 -> 3: a well-known word: easier than its rating
+  linked: dosa 19136 in south_indian_dishes (typicality 1): well known here; it was not linked
+  linked: vada 20232 in south_indian_dishes (typicality 2): well known here; it was not linked
+  linked: upma 59623 in south_indian_dishes (typicality 3): well known here; it was not linked
+  linked: appam 19272 in south_indian_dishes (typicality 3): well known here; it was not linked
+  linked: payasam 53174 in south_indian_dishes (typicality 3): well known here; it was not linked
+21. Chinese food
+  drunken chicken 59781: offensive false -> true: a harmless sense that contains drunken, a word some players object to: offensive, not adult, as murder [crows] and war dance (flagged offensive), as drunken boxing (flag, do not remove; it leaves the game)
+22. yum cha dishes
+  linked: chicken feet 59783 in yum_cha_dishes (typicality 3): well known here; it was not linked
+  linked: congee 18572 [rice porridge] in yum_cha_dishes (typicality 3): well known here; it was not linked
+  new entry: egg tart 70384 noun, common, familiarity 2: a common word that was not in the library
+  linked: egg tart 70384 in yum_cha_dishes (typicality 2): a common word that was not in the library
+23. Chinese takeaway orders
+  typicality: fortune cookie 18147 in takeaway_orders 3 -> 2: well known: one of the first answers
+  linked: spring roll 19118 in takeaway_orders (typicality 1): well known here; it was not linked
+  linked: dumplings 810 in takeaway_orders (typicality 2): well known here; it was not linked
+  linked: wonton soup 68150 in takeaway_orders (typicality 3): well known here; it was not linked
+  linked: spare ribs 17693 in takeaway_orders (typicality 3): well known here; it was not linked
+24. Japanese food
+  typicality: wasabi 750 in japanese_food 3 -> 2: well known: one of the first answers
+  typicality: teriyaki 29452 in japanese_food 3 -> 2: well known: one of the first answers
+25. Japanese sweets
+  out of japanese_sweets: wagashi 53545: the Japanese word for the theme itself (traditional Japanese sweets) (stays in japanese_souvenirs)
+  mochi 641: fam 3 -> 2: a well-known word: easier than its rating
+  linked: mochi ice cream 18323 in japanese_sweets (typicality 3): well known here; it was not linked
+26. Korean food
+  kimchi 845: fam 3 -> 2: a well-known word: easier than its rating
+27. Thai food
+  drunken noodles 53188: offensive false -> true: a harmless sense that contains drunken, a word some players object to: offensive, not adult, as murder [crows] and war dance (flagged offensive), as drunken boxing (flag, do not remove; it leaves the game)
+28. Vietnamese food
+  pho 844: fam 3 -> 2: a well-known word: easier than its rating
+29. Filipino food
+  puto 53629: offensive false -> true: a rice cake, but the same text is a Spanish swear word: offensive, a harmless sense of a word some players object to (flag, do not remove; it leaves the game)
+30. Australian food
+  linked: macadamia 17357 in australian_food (typicality 3): well known here; it was not linked
+  linked: dim sim 19397 in australian_food (typicality 3): well known here; it was not linked
+31. bush tucker
+  out of bush_tucker: billy tea 53663: ordinary tea boiled in a billy can, not a native bush food (now in no theme: not exported)
+  typicality: macadamia 17357 in bush_tucker 5 -> 2: well known: one of the first answers
+  linked: goanna 8561 in bush_tucker (typicality 2): well known here; it was not linked
+32. Pacific Islands food
+  linked: coconut 351 [fruit] in pacific_islands_food (typicality 1): well known here; it was not linked
+  group in pacific_islands_food: kokoda 19408 = oka 53668: the same answer, or a word and its more specific form
+33. Peruvian food
+  out of peruvian_food: chifa 53681: a cooking style (Chinese-Peruvian cuisine), not a dish (now in no theme: not exported)
+  linked: potato 392 [vegetable] in peruvian_food (typicality 2): well known here; it was not linked
+34. Brazilian food
+  out of brazilian_food: rodízio 53692: a way of serving (an all-you-can-eat grill), not a food (now in no theme: not exported)
+35. Argentinian food
+  fernet con coca 53710: firstLevel null -> [31,31,31]: an alcoholic drink: alcohol is never adult, it plays from level 31 (Simon, 2026-12-04), as beer, wine and vodka (LIBRARY-RULES 4)
+  linked: steak 465 in argentinian_food (typicality 1): well known here; it was not linked
+36. South American drinks
+  mate de coca 53727: offensive false -> true: a coca leaf tea (coca is flagged adult), a drug word, like heroin and cocaine (flagged offensive) (flag, do not remove; it leaves the game)
+  out of south_american_drinks: mazamorra morada 53724: a purple corn pudding eaten with a spoon, not a drink (it stays in South American sweets) (stays in south_american_sweets)
+  linked: yerba mate 907 in south_american_drinks (typicality 3): well known here; it was not linked
+  group in south_american_drinks: mate 19416 = yerba mate 907: the same answer, or a word and its more specific form
+37. North American food
+  linked: cheesecake 606 in north_american_food (typicality 2): well known here; it was not linked
+  linked: corn dog 19055 in north_american_food (typicality 2): well known here; it was not linked
+  linked: PB&J 19015 in north_american_food (typicality 2): well known here; it was not linked
+  linked: grilled cheese 18010 in north_american_food (typicality 2): well known here; it was not linked
+  linked: chocolate chip cookie 58245 in north_american_food (typicality 2): well known here; it was not linked
+  linked: chili con carne 18953 in north_american_food (typicality 2): well known here; it was not linked
+  linked: Philly cheesesteak 19030 in north_american_food (typicality 3): well known here; it was not linked
+38. Southern food
+  linked: pulled pork 17866 in southern_food (typicality 2): well known here; it was not linked
+  linked: mac and cheese 815 in southern_food (typicality 2): well known here; it was not linked
+  linked: sweet potato pie 18187 in southern_food (typicality 2): well known here; it was not linked
+  linked: barbecue 19767 [grilled meat] in southern_food (typicality 2): well known here; it was not linked
+  linked: key lime pie 18174 in southern_food (typicality 3): well known here; it was not linked
+39. Canadian food
+  poutine 840: fam 3 -> 2: a well-known word: easier than its rating
+40. Caribbean food
+  jerk chicken 17878: fam 3 -> 2: a well-known word: easier than its rating
+  linked: callaloo 17484 in caribbean_food (typicality 3): well known here; it was not linked
+Difficulty spread and gap of the themes touched (usable words; band 1-2 easy, 3 middle, 4-5 hard; gap = 4th-easiest band - theme difficulty), before -> after:
+  argentinian_food: "Argentinian food" pop 4 ident 3: 26 words, easy/middle/hard 0/4/22, theme difficulty 3.5, 4th-easiest band 3, gap -0.5 -> "Argentinian food" pop 4 ident 3: 27 words, easy/middle/hard 1/4/22, theme difficulty 3.5, 4th-easiest band 3, gap -0.5
+  asian_food: "Asian food" pop 2 ident 2: 53 words, easy/middle/hard 14/25/14, theme difficulty 1.5, 4th-easiest band 1, gap -0.5 -> "Asian food" pop 2 ident 2: 54 words, easy/middle/hard 18/22/14, theme difficulty 1.5, 4th-easiest band 1, gap -0.5
+  australian_food: "Australian food" pop 3 ident 3: 24 words, easy/middle/hard 3/3/18, theme difficulty 3, 4th-easiest band 3, gap 0.0 -> "Australian food" pop 3 ident 3: 26 words, easy/middle/hard 3/4/19, theme difficulty 3, 4th-easiest band 3, gap 0.0
+  brazilian_food: "Brazilian food" pop 3 ident 3: 34 words, easy/middle/hard 0/4/30, theme difficulty 3, 4th-easiest band 3, gap 0.0 -> "Brazilian food" pop 3 ident 3: 33 words, easy/middle/hard 0/4/29, theme difficulty 3, 4th-easiest band 3, gap 0.0
+  british_food: "British food" pop 2 ident 2: 53 words, easy/middle/hard 7/15/31, theme difficulty 1.5, 4th-easiest band 2, gap 0.5 -> "British food" pop 2 ident 2: 58 words, easy/middle/hard 9/18/31, theme difficulty 1.5, 4th-easiest band 2, gap 0.5
+  bush_tucker: "bush tucker" pop 3 ident 3: 25 words, easy/middle/hard 3/1/21, theme difficulty 3, 4th-easiest band 3, gap 0.0 -> "bush tucker" pop 3 ident 3: 25 words, easy/middle/hard 4/1/20, theme difficulty 3, 4th-easiest band 2, gap -1.0
+  caribbean_food: "Caribbean food" pop 3 ident 2: 15 words, easy/middle/hard 0/8/7, theme difficulty 2, 4th-easiest band 3, gap 1.0 -> "Caribbean food" pop 3 ident 2: 16 words, easy/middle/hard 1/7/8, theme difficulty 2, 4th-easiest band 3, gap 1.0
+  curries: "curries" pop 2 ident 2: 11 words, easy/middle/hard 4/7/0, theme difficulty 1.5, 4th-easiest band 2, gap 0.5 -> "curries" pop 2 ident 2: 17 words, easy/middle/hard 7/9/1, theme difficulty 1.5, 4th-easiest band 2, gap 0.5
+  eastern_european_food: "Eastern European food" pop 4 ident 3: 47 words, easy/middle/hard 0/8/39, theme difficulty 3.5, 4th-easiest band 3, gap -0.5 -> "Eastern European food" pop 4 ident 3: 47 words, easy/middle/hard 0/8/39, theme difficulty 3.5, 4th-easiest band 3, gap -0.5
+  french_food: "French food" pop 2 ident 2: 49 words, easy/middle/hard 6/13/30, theme difficulty 1.5, 4th-easiest band 2, gap 0.5 -> "French food" pop 2 ident 2: 54 words, easy/middle/hard 8/16/30, theme difficulty 1.5, 4th-easiest band 2, gap 0.5
+  german_food: "German food" pop 3 ident 2: 47 words, easy/middle/hard 5/4/38, theme difficulty 2, 4th-easiest band 2, gap 0.0 -> "German food" pop 3 ident 2: 48 words, easy/middle/hard 6/3/39, theme difficulty 2, 4th-easiest band 2, gap 0.0
+  greek_food: "Greek food" pop 3 ident 2: 44 words, easy/middle/hard 3/9/32, theme difficulty 2, 4th-easiest band 3, gap 1.0 -> "Greek food" pop 3 ident 2: 46 words, easy/middle/hard 5/9/32, theme difficulty 2, 4th-easiest band 2, gap 0.0
+  indian_food: "Indian food" pop 2 ident 2: 57 words, easy/middle/hard 5/23/29, theme difficulty 1.5, 4th-easiest band 2, gap 0.5 -> "Indian food" pop 2 ident 2: 57 words, easy/middle/hard 6/22/29, theme difficulty 1.5, 4th-easiest band 2, gap 0.5
+  italian_food: "Italian food" pop 2 ident 2: 51 words, easy/middle/hard 9/16/26, theme difficulty 1.5, 4th-easiest band 2, gap 0.5 -> "Italian food" pop 2 ident 2: 54 words, easy/middle/hard 13/15/26, theme difficulty 1.5, 4th-easiest band 1, gap -0.5
+  japanese_food: "Japanese food" pop 2 ident 1: 32 words, easy/middle/hard 5/10/17, theme difficulty 1, 4th-easiest band 2, gap 1.0 -> "Japanese food" pop 2 ident 1: 32 words, easy/middle/hard 7/8/17, theme difficulty 1, 4th-easiest band 2, gap 1.0
+  japanese_sweets: "Japanese sweets" pop 3 ident 2: 22 words, easy/middle/hard 1/3/18, theme difficulty 2, 4th-easiest band 3, gap 1.0 -> "Japanese sweets" pop 3 ident 2: 22 words, easy/middle/hard 2/3/17, theme difficulty 2, 4th-easiest band 3, gap 1.0
+  kebab_types: "kebab types" pop 5 ident 3: 33 words, easy/middle/hard 0/8/25, theme difficulty 4, 4th-easiest band 3, gap -1.0 -> "kebab types" pop 5 ident 3: 32 words, easy/middle/hard 0/8/24, theme difficulty 4, 4th-easiest band 3, gap -1.0
+  meze: "meze" pop 4 ident 3: 36 words, easy/middle/hard 3/6/27, theme difficulty 3.5, 4th-easiest band 3, gap -0.5 -> "meze" pop 4 ident 3: 36 words, easy/middle/hard 3/6/27, theme difficulty 3.5, 4th-easiest band 3, gap -0.5
+  north_american_food: "North American food" pop 2 ident 3: 49 words, easy/middle/hard 22/14/13, theme difficulty 2.5, 4th-easiest band 1, gap -1.5 -> "North American food" pop 2 ident 3: 56 words, easy/middle/hard 29/14/13, theme difficulty 2.5, 4th-easiest band 1, gap -1.5
+  pacific_islands_food: "Pacific Islands food" pop 4 ident 4: 27 words, easy/middle/hard 2/5/20, theme difficulty 4.5, 4th-easiest band 3, gap -1.5 -> "Pacific Islands food" pop 4 ident 4: 28 words, easy/middle/hard 3/5/20, theme difficulty 4.5, 4th-easiest band 3, gap -1.5
+  persian_food: "Persian food" pop 5 ident 3: 42 words, easy/middle/hard 0/1/41, theme difficulty 4, 4th-easiest band 5, gap 1.0 -> "Persian food" pop 5 ident 3: 44 words, easy/middle/hard 1/2/41, theme difficulty 4, 4th-easiest band 4, gap 0.0
+  peruvian_food: "Peruvian food" pop 3 ident 3: 25 words, easy/middle/hard 1/3/21, theme difficulty 3, 4th-easiest band 3, gap 0.0 -> "Peruvian food" pop 3 ident 3: 25 words, easy/middle/hard 2/3/20, theme difficulty 3, 4th-easiest band 3, gap 0.0
+  scottish_dishes: "Scottish dishes" pop 4 ident 4: 8 words, easy/middle/hard 0/1/7, theme difficulty 4.5, 4th-easiest band 5, gap 0.5 -> "Scottish dishes" pop 4 ident 4: 15 words, easy/middle/hard 3/2/10, theme difficulty 4.5, 4th-easiest band 3, gap -1.5
+  south_american_drinks: "South American drinks" pop 5 ident 4: 19 words, easy/middle/hard 0/2/17, theme difficulty 5, 4th-easiest band 4, gap -1.0 -> "South American drinks" pop 5 ident 4: 18 words, easy/middle/hard 0/2/16, theme difficulty 5, 4th-easiest band 4, gap -1.0
+  south_indian_dishes: "South Indian dishes" pop 4 ident 4: 9 words, easy/middle/hard 0/1/8, theme difficulty 4.5, 4th-easiest band 4, gap -0.5 -> "South Indian dishes" pop 4 ident 4: 14 words, easy/middle/hard 0/2/12, theme difficulty 4.5, 4th-easiest band 4, gap -0.5
+  southern_food: "Southern food" pop 3 ident 3: 43 words, easy/middle/hard 8/13/22, theme difficulty 3, 4th-easiest band 2, gap -1.0 -> "Southern food" pop 3 ident 3: 48 words, easy/middle/hard 12/14/22, theme difficulty 3, 4th-easiest band 2, gap -1.0
+  spanish_food: "Spanish food" pop 3 ident 2: 44 words, easy/middle/hard 4/10/30, theme difficulty 2, 4th-easiest band 2, gap 0.0 -> "Spanish food" pop 3 ident 2: 44 words, easy/middle/hard 5/9/30, theme difficulty 2, 4th-easiest band 2, gap 0.0
+  street_snacks: "Indian street snacks" pop 3 ident 3: 9 words, easy/middle/hard 0/3/6, theme difficulty 3, 4th-easiest band 4, gap 1.0 -> "Indian street snacks" pop 3 ident 3: 12 words, easy/middle/hard 0/3/9, theme difficulty 3, 4th-easiest band 4, gap 1.0
+  sweet_treats: "British sweet treats" pop 3 ident 3: 14 words, easy/middle/hard 1/4/9, theme difficulty 3, 4th-easiest band 3, gap 0.0 -> "British sweet treats" pop 3 ident 3: 20 words, easy/middle/hard 3/8/9, theme difficulty 3, 4th-easiest band 3, gap 0.0
+  takeaway_orders: "Chinese takeaway orders" pop 2 ident 2: 15 words, easy/middle/hard 6/7/2, theme difficulty 1.5, 4th-easiest band 2, gap 0.5 -> "Chinese takeaway orders" pop 2 ident 2: 19 words, easy/middle/hard 9/8/2, theme difficulty 1.5, 4th-easiest band 2, gap 0.5
+  turkish_breakfast: "Turkish breakfast" pop 5 ident 3: 33 words, easy/middle/hard 1/2/30, theme difficulty 4, 4th-easiest band 4, gap 0.0 -> "Turkish breakfast" pop 5 ident 3: 37 words, easy/middle/hard 5/2/30, theme difficulty 4, 4th-easiest band 2, gap -2.0
+  west_african_food: "West African food" pop 5 ident 3: 43 words, easy/middle/hard 0/3/40, theme difficulty 4, 4th-easiest band 4, gap 0.0 -> "West African food" pop 5 ident 3: 43 words, easy/middle/hard 0/3/40, theme difficulty 4, 4th-easiest band 4, gap 0.0
+  yum_cha_dishes: "yum cha dishes" pop 3 ident 3: 10 words, easy/middle/hard 2/4/4, theme difficulty 3, 4th-easiest band 3, gap 0.0 -> "yum cha dishes" pop 3 ident 3: 13 words, easy/middle/hard 3/6/4, theme difficulty 3, 4th-easiest band 3, gap 0.0
+First synonym aliases harder than root familiarity + 1: 30 -> 30: valley 1900 f1 / dale 1901 f3, Big Ben 2314 f1 / Elizabeth Tower 2315 f4, Union Jack 2531 f1 / Union Flag 2532 f3, license plate 2581 f1 / tag 2584 f4, railroad crossing 2879 f2 / grade crossing 2878 f4, garbage truck 3113 f1 / dustcart 3115 f4, notebook 4504 f1 / jotter 4506 f4, dress 4869 f1 / frock 4870 f3, handbag 4957 f1 / pocketbook 4959 f4, peanut 17350 f1 / monkey nut 17369 f3, powdered sugar 18198 f2 / confectioners' sugar 18200 f4, jasmine rice 62895 f1 / Thai jasmine 18688 f3, sub 63368 f1 / hoagie 19023 f4, joust 20904 f2 / tilting 20914 f4, toilet paper 23138 f1 / loo roll 23144 f3, sunrise 25416 f1 / sunup 25424 f3, bricklayer 32956 f2 / bricky 32969 f4, PhD 34934 f2 / DPhil 34952 f5, speed bump 38427 f1 / sleeping policeman 38429 f4, cell membrane 68617 f2 / plasma membrane 40904 f4, fire engine 62692 f1 / fire tender 49032 f3, horn 46600 f1 / hooter 49208 f3, alley 38309 f1 / ginnel 60595 f5, bad breath 68964 f1 / halitosis 62959 f3, egg white 64688 f1 / albumen 63421 f4, whole wheat flour 62548 f2 / wholemeal 64810 f4, vault 33919 f2 / strongroom 66239 f4, checkerboard 38905 f2 / draughtboard 66326 f4, sandpaper 4802 f1 / glass paper 66609 f3, backdrop 12279 f2 / backcloth 66709 f4
+Entries left in no theme (kept in the library, not exported) 4: kuşbaşı 53396, billy tea 53663, chifa 53681, rodízio 53692
+Entries added 3: neeps and tatties 70382, chicken curry 70383, egg tart 70384
+Entries deleted 0: none
+library changes 181; entries changed 105; status set to rev 60; themes deleted 0; entries merged 0
+Checks: changed kinds: info:offensive-unlisted 146 -> 150, info:orphan 34 -> 38, info:overlap 4777 -> 4782, info:rating-vs-zipf 1721 -> 1725
+Checks after (errors and warnings): head-word-mix 42, rating-vs-zipf 166, region-root-equiv 17
+Export contract (game export, Word Safari slim): contract-root-region 1439 -> 1438; after: contract-dup-root 168, contract-root-region 1438
+Committed family export equals the in-memory export of the library before the changes: yes
+Theme rows 3351 -> 3351; gone none; new none; theme indexes shift: none
+Theme rows whose fields changed (parent compared by id): 43: noodle_dishes (index 87 -> 87: counts [0,5,6,14,15] -> [0,6,5,14,15]); rice_dishes (index 88 -> 88: counts [2,5,10,16,18] -> [3,4,10,16,18]); indian_dishes (index 90 -> 90: counts [0,0,1,6,2] -> [0,0,2,5,2]); pancakes_of_the_world (index 124 -> 124: counts [1,1,8,10,18] -> [1,1,9,9,18]); italian_food (index 131 -> 131: counts [3,6,16,8,18] -> [4,9,15,8,18], range [2,5] -> [1,5]); french_food (index 132 -> 132: counts [2,4,13,10,20] -> [2,6,16,10,20]); spanish_food (index 133 -> 133: counts [0,4,10,10,20] -> [1,4,9,10,20]); british_food (index 134 -> 134: counts [1,6,15,17,15] -> [1,8,18,17,15]); sweet_treats (index 135 -> 135: counts [0,1,4,5,4] -> [0,3,8,5,4]); scottish_dishes (index 136 -> 136: counts [0,0,1,1,6] -> [0,3,2,4,6], range [5,5] -> [3,5]); greek_food (index 137 -> 137: counts [2,1,9,8,25] -> [2,3,9,8,25], range [3,5] -> [2,5]); german_food (index 138 -> 138: counts [2,4,4,16,22] -> [2,5,3,17,22]); turkish_breakfast (index 141 -> 141: counts [0,1,2,8,22] -> [0,5,2,8,22], range [4,5] -> [2,5]); kebab_types (index 142 -> 142: counts [0,0,8,4,21] -> [0,0,8,4,20]); persian_food (index 145 -> 145: counts [0,0,1,1,40] -> [0,1,3,1,40], range [5,5] -> [4,5]); asian_food (index 151 -> 151: counts [4,10,25,10,4] -> [5,13,22,10,4]); indian_food (index 152 -> 152: counts [1,4,23,16,14] -> [1,5,22,16,14]); curries (index 153 -> 153: counts [0,4,7,0,0] -> [0,7,9,1,0]); street_snacks (index 154 -> 154: counts [0,0,3,5,1] -> [0,0,3,8,1]); south_indian_dishes (index 155 -> 155: counts [0,0,1,3,5] -> [0,0,2,4,8]); yum_cha_dishes (index 157 -> 157: counts [1,1,4,3,1] -> [1,2,6,3,1]); takeaway_orders (index 158 -> 158: counts [2,4,7,2,0] -> [2,7,8,2,0]); japanese_food (index 159 -> 159: counts [1,4,10,12,5] -> [1,6,8,12,5]); japanese_sweets (index 160 -> 160: counts [0,1,3,5,13] -> [0,2,3,5,12]); korean_food (index 162 -> 162: counts [0,0,4,9,15] -> [0,1,3,9,15]); vietnamese_food (index 164 -> 164: counts [0,0,3,8,20] -> [0,1,2,8,20]); australian_food (index 167 -> 167: counts [1,2,3,16,2] -> [1,2,4,17,2]); bush_tucker (index 168 -> 168: counts [3,1,2,9,14] -> [3,2,2,9,13], range [3,5] -> [2,5]); pacific_islands_food (index 169 -> 169: counts [0,2,5,8,13] -> [1,2,5,8,13]); peruvian_food (index 171 -> 171: counts [0,1,3,4,17] -> [0,2,3,4,16]); brazilian_food (index 172 -> 172: counts [0,0,4,12,18] -> [0,0,4,11,18]); argentinian_food (index 173 -> 173: counts [0,1,4,7,15] -> [1,1,4,7,15]); south_american_drinks (index 174 -> 174: counts [0,0,2,4,13] -> [0,0,2,5,12]); north_american_food (index 175 -> 175: counts [9,14,15,12,1] -> [9,21,16,12,1]); southern_food (index 177 -> 177: counts [1,7,14,13,10] -> [1,11,15,13,10]); canadian_food (index 178 -> 178: counts [1,0,4,15,9] -> [1,1,3,15,9]); caribbean_food (index 179 -> 179: counts [0,0,8,7,0] -> [0,1,7,8,0]); fermented_foods (index 228 -> 228: counts [1,4,9,12,9] -> [1,5,8,12,9]); national_dishes (index 989 -> 989: counts [2,7,17,14,3] -> [3,8,15,14,3]); canadian_slang (index 2845 -> 2845: counts [1,1,4,21,12] -> [1,2,3,21,12]); chewy_foods (index 3187 -> 3187: counts [3,10,21,8,1] -> [3,11,20,8,1]); spicy_dishes_of_asia (index 3193 -> 3193: counts [0,4,9,12,8] -> [0,5,8,12,8]); pungent_foods (index 3246 -> 3246: counts [2,9,16,15,5] -> [2,10,15,15,5])
+Entry rows 60824 -> 60819; first row whose entry changed: 47776 (zha jiang mian 53189, was drunken noodles 53188); rows that moved: 13040; added neeps and tatties 70382 (row 60816), chicken curry 70383 (row 60817), egg tart 70384 (row 60818); removed 53188 (row 47776), 53396 (row 47964), 53629 (row 48194), 53663 (row 48227), 53681 (row 48245), 53692 (row 48255), 53727 (row 48290), 59781 (row 53848)
+root -> alias rows 0: none; alias -> root rows 0: none
+Rows whose flags changed: 0
+Links 102461 -> 102529; rows whose link count changed: 74
+Link-index shifts: from row 110 (avocado 111) on, link positions move
+Rows whose text changed: none
+New characters in the export (list them in the notice: the game font needs them): none
+Root links by theme + shown text + row: gone 11, new 79, rating changed 59
+  gone (other than the deleted themes): sweet_treats: "clotted cream" (541), thai_food: "drunken noodles" (53188), kebab_types: "kuşbaşı" (53396), japanese_sweets: "wagashi" (53545), filipino_food: "puto" (53629), bush_tucker: "billy tea" (53663), peruvian_food: "chifa" (53681), brazilian_food: "rodízio" (53692), south_american_drinks: "mazamorra morada" (53724), south_american_drinks: "mate de coca" (53727), chinese_food: "drunken chicken" (59781)
+  new: turkish_breakfast: "tomato" (110), italian_food: "mozzarella" (239), french_food: "brie" (240), italian_food: "parmesan" (241), french_food: "camembert" (244), pacific_islands_food: "coconut" (351), greek_food: "olive" (360), peruvian_food: "potato" (392), turkish_breakfast: "cucumber" (400), argentinian_food: "steak" (465), turkish_breakfast: "cheese" (515), greek_food: "pita" (578), north_american_food: "cheesecake" (606), french_food: "macaron" (642), italian_food: "pasta" (652), persian_food: "saffron" (761), takeaway_orders: "dumplings" (810), persian_food: "kebab" (813), southern_food: "mac and cheese" (815), south_american_drinks: "yerba mate" (907), bush_tucker: "goanna" (8561), australian_food: "macadamia" (17357), caribbean_food: "callaloo" (17484), takeaway_orders: "spare ribs" (17693), southern_food: "pulled pork" (17866), north_american_food: "grilled cheese" (18010), french_food: "éclair" (18073), french_food: "pain au chocolat" (18082), british_food: "Victoria sponge" (18109), sweet_treats: "Victoria sponge" (18109), sweet_treats: "shortbread" (18143), scottish_dishes: "shortbread" (18143), southern_food: "key lime pie" (18174), british_food: "mince pie" (18178), sweet_treats: "mince pie" (18178), british_food: "treacle tart" (18179), sweet_treats: "treacle tart" (18179), southern_food: "sweet potato pie" (18187), japanese_sweets: "mochi ice cream" (18323), yum_cha_dishes: "congee" (18572), street_snacks: "momo" (18649), scottish_dishes: "Scotch broth" (18937), north_american_food: "chili con carne" (18953), north_american_food: "PB&J" (19015), north_american_food: "Philly cheesesteak" (19030), north_american_food: "corn dog" (19055), takeaway_orders: "spring roll" (19118), street_snacks: "chaat" (19135), south_indian_dishes: "dosa" (19136), scottish_dishes: "Scotch pie" (19193), south_indian_dishes: "appam" (19272), australian_food: "dim sim" (19397), southern_food: "barbecue" (19767), south_indian_dishes: "vada" (20232), scottish_dishes: "oatcake" (20825), asian_food: "noodle" (29337), street_snacks: "jalebi" (39149), sweet_treats: "apple crumble" (48560), british_food: "beans on toast" (48562), scottish_dishes: "porridge" (48569), south_indian_dishes: "payasam" (53174), curries: "katsu" (53536), curries: "green" (53592), curries: "red" (53593), curries: "massaman" (53595), curries: "phaal" (57865), north_american_food: "chocolate chip cookie" (58245), south_indian_dishes: "upma" (59623), yum_cha_dishes: "chicken feet" (59783), turkish_breakfast: "boiled egg" (64701), british_food: "plum pudding" (64742), sweet_treats: "plum pudding" (64742), sweet_treats: "rock cake" (66353), scottish_dishes: "Dundee cake" (66363), takeaway_orders: "wonton soup" (68150), german_food: "Berliner" (69522), scottish_dishes: "neeps and tatties" (70382), curries: "chicken" (70383), yum_cha_dishes: "egg tart" (70384)
+  rating: desserts_and_sweets: "mochi" (641) 3.7/4 -> 3.4/4, desserts_of_the_world: "mochi" (641) 3/3 -> 2.7/3, sweet_foods: "mochi" (641) 3.7/4 -> 3.4/4, japanese_sweets: "mochi" (641) 2.4/1 -> 1.7/1, chewy_foods: "mochi" (641) 2.7/2 -> 2/2, japanese_souvenirs: "mochi" (641) 3/3 -> 2.7/3, stretchy_things: "mochi" (641) 3.7/4 -> 3.4/4, italian_food: "pesto" (746) 2.7/3 -> 2/2, indian_food: "chutney" (749) 2.7/3 -> 2/2, japanese_food: "wasabi" (750) 2.7/3 -> 2/2, asian_food: "stir-fry" (822) 2.7/3 -> 2/2, dishes: "paella" (823) 2.7/3 -> 2.4/3, seafood_dishes: "paella" (823) 2/2 -> 1.7/2, rice_dishes: "paella" (823) 1.7/1 -> 1/1, national_dishes: "paella" (823) 1.7/1 -> 1/1, spanish_food: "paella" (823) 1.7/1 -> 1/1, european_dishes: "paella" (823) 2.7/3 -> 2.4/3, dinner_foods: "paella" (823) 2.7/3 -> 2.4/3, dishes: "poutine" (840) 3.7/4 -> 3.4/4, cheese_dishes: "poutine" (840) 3/3 -> 2.7/3, potato_dishes: "poutine" (840) 3/3 -> 2.7/3, north_american_food: "poutine" (840) 2.7/2 -> 2/2, canadian_slang: "poutine" (840) 2.4/1 -> 1.7/1, national_dishes: "poutine" (840) 2.7/2 -> 2/2, canadian_food: "poutine" (840) 2.4/1 -> 1.7/1, dishes: "pho" (844) 3.7/4 -> 3.4/4, noodles: "pho" (844) 3/3 -> 2.7/3, soups: "pho" (844) 3.7/4 -> 3.4/4, asian_food: "pho" (844) 2.7/2 -> 2/2, national_dishes: "pho" (844) 3/3 -> 2.7/3, noodle_dishes: "pho" (844) 2.4/1 -> 1.7/1, vietnamese_food: "pho" (844) 2.4/1 -> 1.7/1, dishes: "kimchi" (845) 3.7/4 -> 3.4/4, pickles_and_preserves: "kimchi" (845) 3.7/4 -> 3.4/4, asian_food: "kimchi" (845) 3/3 -> 2.7/3, fermented_foods: "kimchi" (845) 2.4/1 -> 1.7/1, in_the_fridge: "kimchi" (845) 3.7/4 -> 3.4/4, national_dishes: "kimchi" (845) 2.7/2 -> 2/2, sour_foods: "kimchi" (845) 3/3 -> 2.7/3, spicy_foods: "kimchi" (845) 3/3 -> 2.7/3, pungent_foods: "kimchi" (845) 2.7/2 -> 2/2, korean_food: "kimchi" (845) 2.4/1 -> 1.7/1, spicy_dishes_of_asia: "kimchi" (845) 2.4/1 -> 1.7/1, chip_flavors: "kimchi" (845) 4.4/5 -> 4.1/5, scottish_dishes: "haggis" (846) 2.7/3 -> 1.7/1, bush_tucker: "macadamia" (17357) 4.1/5 -> 2/2, barbecue_foods: "jerk chicken" (17878) 3/3 -> 2.7/3, spicy_foods: "jerk chicken" (17878) 3/3 -> 2.7/3, caribbean_food: "jerk chicken" (17878) 2.4/1 -> 1.7/1, british_food: "sausage roll" (18091) 2.7/3 -> 2/2, takeaway_orders: "fortune cookie" (18147) 2.4/3 -> 1.7/2, spanish_food: "flan" (18410) 2.7/3 -> 2/2, street_food: "dosa" (19136) 4/4 -> 3.7/4, pancakes_of_the_world: "dosa" (19136) 3.4/2 -> 2.7/2, fermented_foods: "dosa" (19136) 4/4 -> 3.7/4, indian_dishes: "dosa" (19136) 3.7/3 -> 3/3, asian_food: "tofu" (19371) 2.4/3 -> 1.7/2, german_food: "frankfurter" (29351) 2.7/3 -> 2/2, japanese_food: "teriyaki" (29452) 2.7/3 -> 2/2
+new issues: none
+
+How the branch was reviewed (Food & Drink, 2026-12-06): all 49 themes read word by word; every word checked for its sense and its fit, and the words a player would name first looked up.
+  - None of the 79 new links existed earlier and was removed (all 364 library versions and 484 batch notices and reviews checked).
+  - Spread (LIBRARY-RULES 3.7): see the list above. At most about 8 additions a theme; themes made short and easy on purpose are left as they are or get easy words only.
+
+Considered and left out:
+  - crumpet stays in Australian food (an everyday food there)
+  - sashimi stays in sushi types, as the theme note names it
+  - the other themes of the branch stay as they are
+
+For Simon:
+  1. Left in no theme (kept in the library, not exported) 4: kuşbaşı 53396, billy tea 53663, chifa 53681, rodízio 53692
+  2. Flagged offensive: drunken chicken (Chinese food), drunken noodles (Thai food), puto (Filipino food) and mate de coca (South American drinks). Harmless senses that contain a word some players object to are flagged offensive, not adult, as murder [crows] and war dance (Simon, 2026-12-04). Drug words are flagged offensive, as heroin and cocaine.
+  3. Held to level 31 (entry firstLevel [31, 31, 31]): palm wine (played early in West African food), tej (played early in East African food) and fernet con coca (played early in Argentinian food). Alcohol is never adult: it plays from level 31 (Simon, 2026-12-04, LIBRARY-RULES 4). Only drinks are held: foods made with alcohol (tiramisu, trifle, coq au vin) and bar or wine-trade words (pub, vineyard, cellar, corkscrew) are held nowhere.
+  4. Out of the theme, as misfits: British sweet treats: clotted cream (a cream served with scones, not a treat on its own (it stays in British food)). kebab types: kuşbaşı (diced meat for pide and stews, not a kind of kebab). Japanese sweets: wagashi (the Japanese word for the theme itself (traditional Japanese sweets)). bush tucker: billy tea (ordinary tea boiled in a billy can, not a native bush food). Peruvian food: chifa (a cooking style (Chinese-Peruvian cuisine), not a dish). Brazilian food: rodízio (a way of serving (an all-you-can-eat grill), not a food). South American drinks: mazamorra morada (a purple corn pudding eaten with a spoon, not a drink (it stays in South American sweets)).
+  5. Linked as well-known members (new entries marked *): Italian food: pasta, mozzarella and parmesan. French food: brie, camembert, macaron, éclair and pain au chocolat. British food: beans on toast, plum pudding, mince pie, Victoria sponge and treacle tart. British sweet treats: shortbread, Victoria sponge, plum pudding, mince pie, apple crumble, treacle tart and rock cake. Scottish dishes: Scotch broth, porridge, shortbread, Scotch pie, Dundee cake, oatcake and neeps and tatties*. Greek food: olive and pita. German food: Berliner. Turkish breakfast: tomato, cucumber, boiled egg and cheese. Persian food: kebab and saffron. Asian food: noodle. curries: chicken curry* (shown as chicken), green curry (shown as green), red curry (shown as red), massaman curry (shown as massaman), katsu curry (shown as katsu) and phaal. Indian street snacks: chaat, jalebi and momo. South Indian dishes: dosa, vada, upma, appam and payasam. yum cha dishes: egg tart*, chicken feet and congee. Chinese takeaway orders: spring roll, dumplings, wonton soup and spare ribs. Japanese sweets: mochi ice cream. Australian food: macadamia and dim sim. bush tucker: goanna. Pacific Islands food: coconut. Peruvian food: potato. Argentinian food: steak. South American drinks: yerba mate. North American food: cheesecake, corn dog, PB&J, grilled cheese, chocolate chip cookie, chili con carne and Philly cheesesteak. Southern food: pulled pork, mac and cheese, sweet potato pie, barbecue and key lime pie. Caribbean food: callaloo.
+  6. Grouped as one answer: golabki = sarma (Eastern European food), yalancı dolma = dolma (meze), bofrot = puff-puff (West African food), domoda = groundnut stew (West African food), kokoda = oka (Pacific Islands food) and mate = yerba mate (South American drinks).
+  7. Rated easier, as first answers: pesto 3 -> 2 (Italian food), flan 3 -> 2 (Spanish food), paella fam 2 -> 1, sausage roll 3 -> 2 (British food), haggis 3 -> 1 (Scottish dishes), frankfurter 3 -> 2 (German food), tofu 3 -> 2 (Asian food), stir-fry 3 -> 2 (Asian food), chutney 3 -> 2 (Indian food), dosa fam 4 -> 3, fortune cookie 3 -> 2 (Chinese takeaway orders), wasabi 3 -> 2 (Japanese food), teriyaki 3 -> 2 (Japanese food), mochi fam 3 -> 2, kimchi fam 3 -> 2, pho fam 3 -> 2, macadamia 5 -> 2 (bush tucker), poutine fam 3 -> 2 and jerk chicken fam 3 -> 2.

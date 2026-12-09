@@ -1,0 +1,93 @@
+Library batch v649 (for Simon's review): Home & Everyday, household properties branch: sword, crank, panic button, duffel coat, waistband, canopic jar and teacup out; first answers in push-button devices and things with handles
+1. cozy things
+  out of cozy_things: snug 25753: the adjective that means cozy, not a cozy thing (now in no theme: not exported)
+  out of cozy_things: hygge 25754: the word for coziness itself, not a cozy thing (now in no theme: not exported)
+  linked: hoodie 4878 [garment] in cozy_things (typicality 2): well known here; it was not linked
+2. things you plug in
+  linked: air conditioner 4737 in things_you_plug_in (typicality 2): well known here; it was not linked
+3. things with handles
+  out of things_with_handles: sword 20683 [weapon]: a weapon, not a household thing (it stays in sharp things and things that cut) (stays in knights, medieval_weapons, pirate_weapons, historic_weapons, shiny_things, things_that_cut, sharp_things, things_made_of_metal)
+  out of things_with_handles: crank 25768 [machine]: itself a handle, not a thing that has one (stays in simple_machines, machine_parts)
+  linked: saw 318 [tool] in things_with_handles (typicality 2): well known here; it was not linked
+  linked: rolling pin 596 in things_with_handles (typicality 2): well known here; it was not linked
+  linked: hairbrush 3754 in things_with_handles (typicality 2): well known here; it was not linked
+  linked: tennis racket 40241 in things_with_handles (typicality 2): well known here; it was not linked
+  linked: teacup 20144 [cup] in things_with_handles (typicality 2): well known here; it was not linked
+4. things with buttons
+  out of things_with_buttons: panic button 24300: a button itself, not a thing with buttons (stays in home_safety)
+  out of things_with_buttons: duffel coat 24375: it fastens with toggles, not buttons (stays in winter_clothes, coats_and_jackets, things_you_wear)
+  out of things_with_buttons: waistband 24953: a part of trousers and skirts, which are in (stays in clothing_parts, things_you_wear)
+5. buttoned clothing
+  out of things_you_wear: duffel coat 24375: it fastens with toggles, not buttons (stays in winter_clothes, coats_and_jackets)
+  out of things_you_wear: waistband 24953: a part of trousers and skirts, which are in (stays in clothing_parts)
+6. push-button devices
+  linked: remote 6390 [tv] in things_you_switch_on (typicality 1): well known here; it was not linked
+  linked: calculator 7337 in things_you_switch_on (typicality 1): well known here; it was not linked
+  linked: keyboard 7254 [computer] in things_you_switch_on (typicality 2): well known here; it was not linked
+  linked: game controller 25778 in things_you_switch_on (typicality 2): well known here; it was not linked
+  linked: telephone 40165 [device] in things_you_switch_on (typicality 2): well known here; it was not linked
+  linked: stopwatch 7219 in things_you_switch_on (typicality 3): well known here; it was not linked
+7. things with lids
+  out of things_with_lids: canopic jar 20351: a burial jar for a mummy's organs, loosely linked (stays in ancient_egypt, artifacts, tombs_and_burials, egyptian_afterlife)
+  out of things_with_lids: teacup 20144 [cup]: a cup with no lid (takeaway cup stays) (stays in table_setting, crockery, drinking_vessels, fragile_things, cup_types, things_with_handles)
+  out of things_with_lids: coffee cup 25789: a cup with no lid (takeaway cup stays) (stays in crockery, cup_types)
+  out of things_with_lids: pepper pot 25799: a shaker with a pierced top, not a lid (stays in blank_pot)
+  linked: shoebox 66400 in things_with_lids (typicality 2): well known here; it was not linked
+8. things with legs
+  linked: chest of drawers 4668 in things_with_legs (typicality 2): well known here; it was not linked
+  linked: side table 23418 in things_with_legs (typicality 2): well known here; it was not linked
+  linked: picnic table 3055 in things_with_legs (typicality 2): well known here; it was not linked
+Difficulty spread and gap of the themes touched (usable words; band 1-2 easy, 3 middle, 4-5 hard; gap = 4th-easiest band - theme difficulty), before -> after:
+  cozy_things: "cozy things" pop 2 ident 3: 49 words, easy/middle/hard 21/26/2, theme difficulty 2.5, 4th-easiest band 1, gap -1.5 -> "cozy things" pop 2 ident 3: 48 words, easy/middle/hard 22/25/1, theme difficulty 2.5, 4th-easiest band 1, gap -1.5
+  things_with_buttons: "things with buttons" pop 2 ident 3: 51 words, easy/middle/hard 17/17/17, theme difficulty 2.5, 4th-easiest band 1, gap -1.5 -> "things with buttons" pop 2 ident 3: 48 words, easy/middle/hard 17/15/16, theme difficulty 2.5, 4th-easiest band 1, gap -1.5
+  things_with_handles: "things with handles" pop 2 ident 3: 63 words, easy/middle/hard 27/17/19, theme difficulty 2.5, 4th-easiest band 1, gap -1.5 -> "things with handles" pop 2 ident 3: 66 words, easy/middle/hard 32/17/17, theme difficulty 2.5, 4th-easiest band 1, gap -1.5
+  things_with_legs: "things with legs" pop 2 ident 3: 58 words, easy/middle/hard 12/17/29, theme difficulty 2.5, 4th-easiest band 1, gap -1.5 -> "things with legs" pop 2 ident 3: 61 words, easy/middle/hard 15/17/29, theme difficulty 2.5, 4th-easiest band 1, gap -1.5
+  things_with_lids: "things with lids" pop 2 ident 3: 58 words, easy/middle/hard 21/23/14, theme difficulty 2.5, 4th-easiest band 1, gap -1.5 -> "things with lids" pop 2 ident 3: 55 words, easy/middle/hard 22/21/12, theme difficulty 2.5, 4th-easiest band 1, gap -1.5
+  things_you_plug_in: "things you plug in" pop 2 ident 3: 66 words, easy/middle/hard 27/18/21, theme difficulty 2.5, 4th-easiest band 1, gap -1.5 -> "things you plug in" pop 2 ident 3: 67 words, easy/middle/hard 28/18/21, theme difficulty 2.5, 4th-easiest band 1, gap -1.5
+  things_you_switch_on: "push-button devices" pop 3 ident 4: 13 words, easy/middle/hard 3/7/3, theme difficulty 4, 4th-easiest band 3, gap -1.0 -> "push-button devices" pop 3 ident 4: 19 words, easy/middle/hard 8/8/3, theme difficulty 4, 4th-easiest band 2, gap -2.0
+  things_you_wear: "buttoned clothing" pop 2 ident 3: 18 words, easy/middle/hard 8/8/2, theme difficulty 2.5, 4th-easiest band 2, gap -0.5 -> "buttoned clothing" pop 2 ident 3: 16 words, easy/middle/hard 8/7/1, theme difficulty 2.5, 4th-easiest band 2, gap -0.5
+First synonym aliases harder than root familiarity + 1: 30 -> 30: valley 1900 f1 / dale 1901 f3, Big Ben 2314 f1 / Elizabeth Tower 2315 f4, Union Jack 2531 f1 / Union Flag 2532 f3, license plate 2581 f1 / tag 2584 f4, railroad crossing 2879 f2 / grade crossing 2878 f4, garbage truck 3113 f1 / dustcart 3115 f4, notebook 4504 f1 / jotter 4506 f4, dress 4869 f1 / frock 4870 f3, handbag 4957 f1 / pocketbook 4959 f4, peanut 17350 f1 / monkey nut 17369 f3, powdered sugar 18198 f2 / confectioners' sugar 18200 f4, jasmine rice 62895 f1 / Thai jasmine 18688 f3, sub 63368 f1 / hoagie 19023 f4, joust 20904 f2 / tilting 20914 f4, toilet paper 23138 f1 / loo roll 23144 f3, sunrise 25416 f1 / sunup 25424 f3, bricklayer 32956 f2 / bricky 32969 f4, PhD 34934 f2 / DPhil 34952 f5, speed bump 38427 f1 / sleeping policeman 38429 f4, cell membrane 68617 f2 / plasma membrane 40904 f4, fire engine 62692 f1 / fire tender 49032 f3, horn 46600 f1 / hooter 49208 f3, alley 38309 f1 / ginnel 60595 f5, bad breath 68964 f1 / halitosis 62959 f3, egg white 64688 f1 / albumen 63421 f4, whole wheat flour 62548 f2 / wholemeal 64810 f4, vault 33919 f2 / strongroom 66239 f4, checkerboard 38905 f2 / draughtboard 66326 f4, sandpaper 4802 f1 / glass paper 66609 f3, backdrop 12279 f2 / backcloth 66709 f4
+Entries left in no theme (kept in the library, not exported) 2: snug 25753, hygge 25754
+Entries added 0: none
+Entries deleted 0: none
+library changes 40; entries changed 27; status set to rev 10; themes deleted 0; entries merged 0
+Checks: changed kinds: info:orphan 87 -> 89, info:overlap 4830 -> 4828, info:theme-twin 2 -> 4
+Checks after (errors and warnings): head-word-mix 42, rating-vs-zipf 166, region-root-equiv 17
+Export contract (game export, Word Safari slim): no change; after: contract-dup-root 168, contract-root-region 1431
+Committed family export equals the in-memory export of the library before the changes: yes
+Theme rows 3353 -> 3353; gone none; new none; theme indexes shift: none
+Theme rows whose fields changed (parent compared by id): 8: cozy_things (index 1775 -> 1775: counts [7,14,27,3,0] -> [7,15,26,2,0]); things_you_plug_in (index 1776 -> 1776: counts [11,18,18,17,6] -> [11,19,19,17,6]); things_with_handles (index 1777 -> 1777: counts [8,19,17,14,6] -> [8,24,17,13,5]); things_with_buttons (index 1779 -> 1779: counts [6,11,17,12,6] -> [6,11,15,12,5]); things_you_wear (index 1780 -> 1780: counts [1,7,8,1,1] -> [1,7,7,1,0]); things_you_switch_on (index 1781 -> 1781: counts [1,2,7,3,0] -> [3,5,8,4,0], range [3,3] -> [2,3]); things_with_lids (index 1782 -> 1782: counts [5,17,24,14,5] -> [5,18,23,13,4], range [1,5] -> [1,4]); things_with_legs (index 1783 -> 1783: counts [8,5,17,15,15] -> [8,8,17,15,15])
+Entry rows 60765 -> 60763; first row whose entry changed: 23450 (reading nook 25755, was snug 25753); rows that moved: 37313; added none; removed 25753 (row 23450), 25754 (row 23451)
+root -> alias rows 0: none; alias -> root rows 0: none
+Rows whose flags changed: 0
+Links 102658 -> 102662; rows whose link count changed: 24
+Link-index shifts: from row 311 (wrench 319) on, link positions move
+Rows whose text changed: none
+New characters in the export (list them in the notice: the game font needs them): none
+Root links by theme + shown text + row: gone 13, new 17, rating changed 0
+  gone (other than the deleted themes): things_with_lids: "teacup" (20144), things_with_lids: "canopic jar" (20351), things_with_handles: "sword" (20683), things_with_buttons: "panic button" (24300), things_with_buttons: "duffel coat" (24375), things_you_wear: "duffel coat" (24375), things_with_buttons: "waistband" (24953), things_you_wear: "waistband" (24953), cozy_things: "snug" (25753), cozy_things: "hygge" (25754), things_with_handles: "crank" (25768), things_with_lids: "coffee cup" (25789), things_with_lids: "pepper pot" (25799)
+  new: things_with_handles: "saw" (318), things_with_handles: "rolling pin" (596), things_with_legs: "picnic table" (3055), things_with_handles: "hairbrush" (3754), things_with_legs: "chest of drawers" (4668), things_you_plug_in: "air conditioner" (4737), cozy_things: "hoodie" (4878), things_you_switch_on: "remote" (6390), things_you_switch_on: "stopwatch" (7219), things_you_switch_on: "keyboard" (7254), things_you_switch_on: "calculator" (7337), things_with_handles: "teacup" (20144), things_with_legs: "side table" (23418), things_you_switch_on: "game controller" (25778), things_you_switch_on: "telephone" (40165), things_with_handles: "tennis racket" (40241), things_with_lids: "shoebox" (66400)
+  rating: none
+new issues: none
+
+How the branch was reviewed (Home & Everyday, 2026-12-06): all 9 themes read word by word; every word checked for its sense and its fit, and the words a player would name first looked up.
+  - None of the 17 new links existed earlier and was removed (all 378 library versions and 512 batch notices and reviews checked).
+  - Spread (LIBRARY-RULES 3.7): see the list above. At most about 8 additions a theme; themes made short and easy on purpose are left as they are or get easy words only.
+
+Considered and left out:
+  - the other themes of the branch stay as they are
+
+For Simon:
+  1. Left in no theme (kept in the library, not exported) 2: snug 25753, hygge 25754
+  2. Out of the theme, as misfits: cozy things: snug (the adjective that means cozy, not a cozy thing). cozy things: hygge (the word for coziness itself, not a cozy thing). things with handles: sword (a weapon, not a household thing (it stays in sharp things and things that cut)). things with handles: crank (itself a handle, not a thing that has one). things with buttons: panic button (a button itself, not a thing with buttons). things with buttons: duffel coat (it fastens with toggles, not buttons). things with buttons: waistband (a part of trousers and skirts, which are in). buttoned clothing: duffel coat (it fastens with toggles, not buttons). buttoned clothing: waistband (a part of trousers and skirts, which are in). things with lids: canopic jar (a burial jar for a mummy's organs, loosely linked). things with lids: teacup and coffee cup (a cup with no lid (takeaway cup stays)). things with lids: pepper pot (a shaker with a pierced top, not a lid).
+  3. Linked as well-known members (new entries marked *): cozy things: hoodie. things you plug in: air conditioner. things with handles: saw, rolling pin, hairbrush, tennis racket and teacup. push-button devices: remote, calculator, keyboard, game controller, telephone and stopwatch. things with lids: shoebox. things with legs: chest of drawers, side table and picnic table.
+  4. Info theme-twin after this batch: household gadgets shares 8 of its 10 words with things you plug in, now that air conditioner joins things you plug in. Your call.
+
+=== Notice to _WS_ for v649 (send when Simon says) ===
+GAME NOTICE (DRAFT, not sent: only on Simon's word)
+Library v649 (Home & Everyday, household properties branch): 0 new themes, 17 new links, 13 links out, 0 new entries.
+Theme rows 3353 -> 3353; gone none; new none; theme indexes shift: none
+Entry rows 60765 -> 60763. Removed: 25753 (row 23450), 25754 (row 23451).
+Link-index shifts: from row 311 (wrench 319) on, link positions move
+Line breaks: none.
+New characters: none.

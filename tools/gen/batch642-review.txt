@@ -1,0 +1,88 @@
+Library batch v642 (for Simon's review): Home & Everyday, house and building branch: dining room in parts of a house, back door (new sense) in doors; staircase and bill misfits out; hardcore [rubble] flagged offensive
+1. building materials
+  hardcore 24062: offensive false -> true: a harmless sense that contains hardcore, which also has a sexual sense, a word some players object to: offensive, not adult, as murder [crows] and war dance (flagged offensive) (flag, do not remove; it leaves the game)
+  out of building_materials: clinker 24057: familiarity 5, too obscure for the game (LIBRARY-RULES: too obscure) (now in no theme: not exported)
+  linked: marble 2057 [stone] in building_materials (typicality 2): well known here; it was not linked
+2. flooring
+  linked: stone 2050 [rock] in flooring (typicality 2): well known here; it was not linked
+  linked: rubber 30101 [material] in flooring (typicality 3): well known here; it was not linked
+3. parts of a house
+  linked: dining room 66232 in parts_of_a_house (typicality 1): well known here; it was not linked
+  linked: laundry room 70331 in parts_of_a_house (typicality 2): well known here; it was not linked
+4. staircase parts
+  out of staircase_parts: spiral staircase 38979: a kind of staircase, not a part of one (stays in curves_and_spirals, simple_machines)
+  out of staircase_parts: baby gate 15788: a safety gate put on the stairs, not a part (it stays in home safety) (stays in baby_gear, home_safety)
+  out of staircase_parts: stair lift 55327: a mobility aid fitted to the stairs, not a part (it stays in mobility aids) (stays in mobility_aids)
+  out of staircase_parts: top step 55328: a loose phrase, not a named part (now in no theme: not exported)
+  linked: balustrade 14157 in staircase_parts (typicality 3): well known here; it was not linked
+5. doors
+  linked: patio doors 24110 in doors (typicality 2, shown "patio"): well known here; it was not linked
+  new entry: back door 70388 [house] noun, common, familiarity 1: a common word that was not in the library
+  linked: back door 70388 [house] in doors (typicality 2, shown "back"): a common word that was not in the library
+  group in doors: French doors 24109 = patio doors 24110: the same answer, or a word and its more specific form
+6. DIY words
+  out of diy_words: tradesman 24145: a paid professional, the opposite of doing it yourself (it stays in trades) (stays in trades)
+  linked: hammer 316 [tool] in diy_words (typicality 1): well known here; it was not linked
+  linked: paint 12008 [pigment] in diy_words (typicality 1): well known here; it was not linked
+  linked: hardware store 142 in diy_words (typicality 2): well known here; it was not linked
+7. house styles
+  linked: mobile home 124 in house_styles (typicality 2): well known here; it was not linked
+8. household bills
+  out of household_bills: meter reading 24241: a reading of the meter, not a bill (now in no theme: not exported)
+  out of household_bills: late fee 24240: a charge added to a bill, not a household bill (now in no theme: not exported)
+  out of household_bills: standing charge 24230: a fixed part of a utility bill, not a bill (now in no theme: not exported)
+  group in household_bills: HOA fees 24229 = condo fees 24234: the same answer, or a word and its more specific form
+9. home safety
+  out of home_safety: exit sign 12823: a sign in public buildings, not in homes (stays in movie_theater)
+  out of home_safety: medicine cabinet 23615: a bathroom cabinet, not a safety item (it stays in bathroom) (stays in bathroom_fixtures, bathroom)
+  linked: security camera 49464 in home_safety (typicality 2): well known here; it was not linked
+  group in home_safety: security camera 49464 = CCTV 4229: the same answer, or a word and its more specific form
+Difficulty spread and gap of the themes touched (usable words; band 1-2 easy, 3 middle, 4-5 hard; gap = 4th-easiest band - theme difficulty), before -> after:
+  building_materials: "building materials" pop 2 ident 2: 37 words, easy/middle/hard 11/8/18, theme difficulty 1.5, 4th-easiest band 1, gap -0.5 -> "building materials" pop 2 ident 2: 36 words, easy/middle/hard 12/8/16, theme difficulty 1.5, 4th-easiest band 1, gap -0.5
+  diy_words: "DIY words" pop 3 ident 3: 33 words, easy/middle/hard 7/12/14, theme difficulty 3, 4th-easiest band 2, gap -1.0 -> "DIY words" pop 3 ident 3: 35 words, easy/middle/hard 10/11/14, theme difficulty 3, 4th-easiest band 2, gap -1.0
+  doors: "doors" pop 3 ident 2: 18 words, easy/middle/hard 7/8/3, theme difficulty 2, 4th-easiest band 2, gap 0.0 -> "doors" pop 3 ident 2: 20 words, easy/middle/hard 9/8/3, theme difficulty 2, 4th-easiest band 2, gap 0.0
+  flooring: "flooring" pop 3 ident 2: 17 words, easy/middle/hard 5/6/6, theme difficulty 2, 4th-easiest band 2, gap 0.0 -> "flooring" pop 3 ident 2: 19 words, easy/middle/hard 6/7/6, theme difficulty 2, 4th-easiest band 2, gap 0.0
+  home_safety: "home safety" pop 2 ident 2: 38 words, easy/middle/hard 6/16/16, theme difficulty 1.5, 4th-easiest band 2, gap 0.5 -> "home safety" pop 2 ident 2: 37 words, easy/middle/hard 7/15/15, theme difficulty 1.5, 4th-easiest band 2, gap 0.5
+  house_styles: "house styles" pop 2 ident 2: 40 words, easy/middle/hard 10/13/17, theme difficulty 1.5, 4th-easiest band 2, gap 0.5 -> "house styles" pop 2 ident 2: 41 words, easy/middle/hard 11/13/17, theme difficulty 1.5, 4th-easiest band 2, gap 0.5
+  household_bills: "household bills" pop 2 ident 2: 31 words, easy/middle/hard 10/8/13, theme difficulty 1.5, 4th-easiest band 1, gap -0.5 -> "household bills" pop 2 ident 2: 28 words, easy/middle/hard 10/8/10, theme difficulty 1.5, 4th-easiest band 1, gap -0.5
+  parts_of_a_house: "parts of a house" pop 1 ident 1: 47 words, easy/middle/hard 19/14/14, theme difficulty 1, 4th-easiest band 1, gap 0.0 -> "parts of a house" pop 1 ident 1: 49 words, easy/middle/hard 21/14/14, theme difficulty 1, 4th-easiest band 1, gap 0.0
+  staircase_parts: "staircase parts" pop 3 ident 2: 29 words, easy/middle/hard 3/9/17, theme difficulty 2, 4th-easiest band 3, gap 1.0 -> "staircase parts" pop 3 ident 2: 26 words, easy/middle/hard 3/7/16, theme difficulty 2, 4th-easiest band 3, gap 1.0
+First synonym aliases harder than root familiarity + 1: 30 -> 30: valley 1900 f1 / dale 1901 f3, Big Ben 2314 f1 / Elizabeth Tower 2315 f4, Union Jack 2531 f1 / Union Flag 2532 f3, license plate 2581 f1 / tag 2584 f4, railroad crossing 2879 f2 / grade crossing 2878 f4, garbage truck 3113 f1 / dustcart 3115 f4, notebook 4504 f1 / jotter 4506 f4, dress 4869 f1 / frock 4870 f3, handbag 4957 f1 / pocketbook 4959 f4, peanut 17350 f1 / monkey nut 17369 f3, powdered sugar 18198 f2 / confectioners' sugar 18200 f4, jasmine rice 62895 f1 / Thai jasmine 18688 f3, sub 63368 f1 / hoagie 19023 f4, joust 20904 f2 / tilting 20914 f4, toilet paper 23138 f1 / loo roll 23144 f3, sunrise 25416 f1 / sunup 25424 f3, bricklayer 32956 f2 / bricky 32969 f4, PhD 34934 f2 / DPhil 34952 f5, speed bump 38427 f1 / sleeping policeman 38429 f4, cell membrane 68617 f2 / plasma membrane 40904 f4, fire engine 62692 f1 / fire tender 49032 f3, horn 46600 f1 / hooter 49208 f3, alley 38309 f1 / ginnel 60595 f5, bad breath 68964 f1 / halitosis 62959 f3, egg white 64688 f1 / albumen 63421 f4, whole wheat flour 62548 f2 / wholemeal 64810 f4, vault 33919 f2 / strongroom 66239 f4, checkerboard 38905 f2 / draughtboard 66326 f4, sandpaper 4802 f1 / glass paper 66609 f3, backdrop 12279 f2 / backcloth 66709 f4
+Entries left in no theme (kept in the library, not exported) 5: clinker 24057, top step 55328, meter reading 24241, late fee 24240, standing charge 24230
+Entries added 1: back door 70388
+Entries deleted 0: none
+library changes 42; entries changed 25; status set to rev 13; themes deleted 0; entries merged 0
+Checks: changed kinds: info:offensive-unlisted 150 -> 151, info:orphan 49 -> 54, info:overlap 4807 -> 4806
+Checks after (errors and warnings): head-word-mix 42, rating-vs-zipf 166, region-root-equiv 17
+Export contract (game export, Word Safari slim): contract-root-region 1436 -> 1434; after: contract-dup-root 168, contract-root-region 1434
+Committed family export equals the in-memory export of the library before the changes: yes
+Theme rows 3353 -> 3353; gone none; new none; theme indexes shift: none
+Theme rows whose fields changed (parent compared by id): 9: building_materials (index 1620 -> 1620: counts [5,6,8,11,7] -> [5,7,8,11,6]); flooring (index 1621 -> 1621: counts [2,4,6,6,0] -> [2,5,7,6,0]); parts_of_a_house (index 1622 -> 1622: counts [13,8,14,10,4] -> [14,9,14,10,4]); staircase_parts (index 1623 -> 1623: counts [2,2,9,9,8] -> [2,2,7,9,7]); doors (index 1627 -> 1627: counts [2,5,8,3,0] -> [2,7,8,3,0]); diy_words (index 1628 -> 1628: counts [1,6,12,10,4] -> [3,7,11,10,4]); house_styles (index 1629 -> 1629: counts [1,9,13,10,7] -> [1,10,13,10,7]); household_bills (index 1631 -> 1631: counts [6,4,8,8,5] -> [6,4,8,6,4]); home_safety (index 1633 -> 1633: counts [3,3,17,13,3] -> [3,4,16,12,3])
+Entry rows 60808 -> 60803; first row whose entry changed: 21903 (OSB 24058, was clinker 24057); rows that moved: 38899; added back door 70388 (row 60802); removed 24057 (row 21903), 24062 (row 21908), 24230 (row 22063), 24240 (row 22071), 24241 (row 22072), 55328 (row 49594)
+root -> alias rows 0: none; alias -> root rows 0: none
+Rows whose flags changed: 0
+Links 102667 -> 102668; rows whose link count changed: 18
+Link-index shifts: from row 124 (terraced house 125) on, link positions move
+Rows whose text changed: none
+New characters in the export (list them in the notice: the game font needs them): none
+Root links by theme + shown text + row: gone 12, new 13, rating changed 0
+  gone (other than the deleted themes): home_safety: "exit sign" (12823), staircase_parts: "baby gate" (15788), home_safety: "medicine cabinet" (23615), building_materials: "clinker" (24057), building_materials: "hardcore" (24062), diy_words: "tradesman" (24145), household_bills: "standing charge" (24230), household_bills: "late fee" (24240), household_bills: "meter reading" (24241), staircase_parts: "spiral" (38979), staircase_parts: "stair lift" (55327), staircase_parts: "top step" (55328)
+  new: house_styles: "mobile home" (124), diy_words: "hardware store" (142), diy_words: "hammer" (316), flooring: "stone" (2050), building_materials: "marble" (2057), diy_words: "paint" (12008), staircase_parts: "balustrade" (14157), doors: "patio" (24110), flooring: "rubber" (30101), home_safety: "security camera" (49464), parts_of_a_house: "dining room" (66232), parts_of_a_house: "laundry room" (70331), doors: "back" (70388)
+  rating: none
+new issues: none
+
+How the branch was reviewed (Home & Everyday, 2026-12-06): all 14 themes read word by word; every word checked for its sense and its fit, and the words a player would name first looked up.
+  - None of the 13 new links existed earlier and was removed (all 378 library versions and 512 batch notices and reviews checked).
+  - Spread (LIBRARY-RULES 3.7): see the list above. At most about 8 additions a theme; themes made short and easy on purpose are left as they are or get easy words only.
+
+Considered and left out:
+  - trapdoor [stage] stays in windows and doors: the doors theme links the same entry as a door
+  - deadbolt and dead latch are not flagged: harmless lock names, as dead end
+  - the other themes of the branch stay as they are
+
+For Simon:
+  1. Left in no theme (kept in the library, not exported) 5: clinker 24057, top step 55328, meter reading 24241, late fee 24240, standing charge 24230
+  2. Flagged offensive: hardcore (building materials). Harmless senses that contain a word some players object to are flagged offensive, not adult, as murder [crows] and war dance (Simon, 2026-12-04).
+  3. Out of the theme, as misfits: building materials: clinker (familiarity 5, too obscure for the game (LIBRARY-RULES: too obscure)). staircase parts: spiral staircase (a kind of staircase, not a part of one). staircase parts: baby gate (a safety gate put on the stairs, not a part (it stays in home safety)). staircase parts: stair lift (a mobility aid fitted to the stairs, not a part (it stays in mobility aids)). staircase parts: top step (a loose phrase, not a named part). DIY words: tradesman (a paid professional, the opposite of doing it yourself (it stays in trades)). household bills: meter reading (a reading of the meter, not a bill). household bills: late fee (a charge added to a bill, not a household bill). household bills: standing charge (a fixed part of a utility bill, not a bill). home safety: exit sign (a sign in public buildings, not in homes). home safety: medicine cabinet (a bathroom cabinet, not a safety item (it stays in bathroom)).
+  4. Linked as well-known members (new entries marked *): building materials: marble. flooring: stone and rubber. parts of a house: dining room and laundry room. staircase parts: balustrade. doors: back door* (shown as back) and patio doors (shown as patio). DIY words: hammer, paint and hardware store. house styles: mobile home. home safety: security camera.
+  5. Grouped as one answer: French doors = patio doors (doors), HOA fees = condo fees (household bills) and security camera = CCTV (home safety).

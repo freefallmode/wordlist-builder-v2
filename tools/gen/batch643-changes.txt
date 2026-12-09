@@ -1,0 +1,131 @@
+Library batch v643 (for Simon's review): Home & Everyday, clothes branch: socks, swimsuit and jacket in; misfits and familiarity-5 words out; lingerie flagged adult (thong, teddy, bustier, stocking suspenders, garter, hold-ups)
+1. clothes
+  linked: socks 24409 in clothes (typicality 1): well known here; it was not linked
+  linked: swimsuit 24469 in clothes (typicality 2): well known here; it was not linked
+  linked: underwear 48764 in clothes (typicality 2): well known here; it was not linked
+2. tops
+  out of tops: peplum 24975: familiarity 5, too obscure for the game (LIBRARY-RULES: too obscure) (stays in clothing_parts, ends_with_a_color)
+  typicality: tank top 4896 in tops 4 -> 2: well known: one of the first answers
+  linked: dress shirt 25787 in tops (typicality 2): well known here; it was not linked
+  linked: Hawaiian shirt 55422 in tops (typicality 3): well known here; it was not linked
+3. pants and shorts
+  out of pants_and_shorts: stirrup pants 24340: familiarity 5, too obscure for the game (LIBRARY-RULES: too obscure) (now in no theme: not exported)
+4. dresses and skirts
+  out of dresses_and_skirts: bustle 22968 [dress]: a pad worn under the back of a skirt, not a dress or skirt (stays in victorian_era, starts_with_bus, starts_with_public_transport)
+  out of dresses_and_skirts: farthingale 24367: familiarity 5, too obscure for the game (LIBRARY-RULES: too obscure) (now in no theme: not exported)
+  group in dresses_and_skirts: hoop skirt 24354 = crinoline 22969: the same answer, or a word and its more specific form
+5. coats and jackets
+  out of coats_and_jackets: tuxedo 4885 [suit]: a suit, not a coat or jacket (stays in clothes, words_named_after_places, black_things, things_with_tails)
+  linked: jacket 4871 [coat] in coats_and_jackets (typicality 1): well known here; it was not linked
+6. underwear
+  thong 24410: adult false -> true: lingerie: sexual content is adult, as negligee (flagged adult) (flag, do not remove; it leaves the game)
+  teddy 24420: adult false -> true: lingerie: sexual content is adult, as negligee (flagged adult) (flag, do not remove; it leaves the game)
+  bustier 24421: adult false -> true: lingerie: sexual content is adult, as negligee (flagged adult) (flag, do not remove; it leaves the game)
+  stocking suspenders 24419: adult false -> true: lingerie: sexual content is adult, as negligee (flagged adult) (flag, do not remove; it leaves the game)
+  garter 5015: adult false -> true: lingerie: sexual content is adult, as negligee (flagged adult) (flag, do not remove; it leaves the game)
+  out of underwear: socks 24409: hosiery, not underwear (it stays in socks and hosiery and clothes) (stays in socks_and_hosiery, things_that_come_in_pairs, things_to_pack, hiking_gear, pairs_you_wear, things_with_holes, stretchy_things, striped_things, clothes)
+  out of underwear: underclothes 24400: a synonym of the theme name, not one garment (now in no theme: not exported)
+7. traditional clothes
+  kimono 16065: fam 2 -> 1: a well-known word: easier than its rating
+  linked: sombrero 24681 [hat] in traditional_clothes (typicality 2): well known here; it was not linked
+8. Ottoman clothing
+  out of ottoman_clothing: sultan robe 55353: a loose phrase, not a garment name (now in no theme: not exported)
+  out of ottoman_clothing: pestemal 16567: familiarity 5, too obscure for the game (LIBRARY-RULES: too obscure) (stays in turkish_bath, turkish_souvenirs)
+9. Indian clothing
+  out of indian_clothing: pallu 55412: familiarity 5, too obscure for the game (LIBRARY-RULES: too obscure) (now in no theme: not exported)
+10. western wear
+  out of western_wear: cattleman crease 55460: familiarity 5, too obscure for the game (LIBRARY-RULES: too obscure) (now in no theme: not exported)
+  out of western_wear: yoke 24957 [clothing]: a part of a shirt, not a garment (stays in clothing_parts)
+11. European folk costume
+  out of european_folk_costume: sgian dubh 55465: familiarity 5, too obscure for the game (LIBRARY-RULES: too obscure) (now in no theme: not exported)
+12. work clothes
+  out of work_clothes: name badge 24467: worn at work but not clothing (now in no theme: not exported)
+  out of work_clothes: hearing protection 57995: a loose term for ear defenders, not clothing (stays in lab_safety_gear)
+  linked: suit 4884 [clothing] in work_clothes (typicality 2): well known here; it was not linked
+  linked: work boots 24660 in work_clothes (typicality 2, shown "boots"): well known here; it was not linked
+13. one-piece outfits
+  group in one_piece_outfits: jumpsuit 4907 = coveralls 4893: the same answer, or a word and its more specific form
+14. knitwear
+  out of knitwear: tea cosy 24501: knitted but not worn (it stays in kitchen linens) (stays in kitchen_linens)
+  out of knitwear: argyle 24494 [knit pattern]: a pattern, not a garment (stays in fabric_prints, patterns)
+  out of knitwear: Fair Isle 24493: a pattern, not a garment (stays in knitting_words, patterns)
+15. fashion styles
+  out of fashion_styles: ready-to-wear 24524: a sector of the fashion trade, not a look (now in no theme: not exported)
+  out of fashion_styles: haute couture 24523: a sector of the fashion trade, not a look (stays in french_phrases_in_english)
+16. socks and hosiery
+  hold-ups 24570: adult false -> true: lingerie: sexual content is adult, as negligee (flagged adult) (flag, do not remove; it leaves the game)
+  out of socks_and_hosiery: hosiery 24579: the theme's own word, the whole class beside its kinds (now in no theme: not exported)
+17. rain gear
+  out of rain_gear: rainwear 24605: a synonym of the theme name (stays in rain_blank)
+  out of rain_gear: rain cover 24601: a cover for bags and prams, not worn (now in no theme: not exported)
+18. winter clothes
+  linked: sweater 4873 in winter_clothes (typicality 1): well known here; it was not linked
+  group in winter_clothes: sheepskin coat 24615 = shearling 24618: the same answer, or a word and its more specific form
+Difficulty spread and gap of the themes touched (usable words; band 1-2 easy, 3 middle, 4-5 hard; gap = 4th-easiest band - theme difficulty), before -> after:
+  clothes: "clothes" pop 1 ident 1: 62 words, easy/middle/hard 18/16/28, theme difficulty 1, 4th-easiest band 1, gap 0.0 -> "clothes" pop 1 ident 1: 65 words, easy/middle/hard 21/16/28, theme difficulty 1, 4th-easiest band 1, gap 0.0
+  coats_and_jackets: "coats and jackets" pop 2 ident 2: 35 words, easy/middle/hard 8/10/17, theme difficulty 1.5, 4th-easiest band 2, gap 0.5 -> "coats and jackets" pop 2 ident 2: 35 words, easy/middle/hard 9/10/16, theme difficulty 1.5, 4th-easiest band 2, gap 0.5
+  dresses_and_skirts: "dresses and skirts" pop 2 ident 2: 39 words, easy/middle/hard 10/9/20, theme difficulty 1.5, 4th-easiest band 2, gap 0.5 -> "dresses and skirts" pop 2 ident 2: 37 words, easy/middle/hard 10/9/18, theme difficulty 1.5, 4th-easiest band 2, gap 0.5
+  european_folk_costume: "European folk costume" pop 3 ident 3: 29 words, easy/middle/hard 2/6/21, theme difficulty 3, 4th-easiest band 3, gap 0.0 -> "European folk costume" pop 3 ident 3: 28 words, easy/middle/hard 2/6/20, theme difficulty 3, 4th-easiest band 3, gap 0.0
+  fashion_styles: "fashion styles" pop 2 ident 3: 32 words, easy/middle/hard 7/13/12, theme difficulty 2.5, 4th-easiest band 2, gap -0.5 -> "fashion styles" pop 2 ident 3: 30 words, easy/middle/hard 7/12/11, theme difficulty 2.5, 4th-easiest band 2, gap -0.5
+  indian_clothing: "Indian clothing" pop 3 ident 3: 29 words, easy/middle/hard 0/2/27, theme difficulty 3, 4th-easiest band 4, gap 1.0 -> "Indian clothing" pop 3 ident 3: 28 words, easy/middle/hard 0/2/26, theme difficulty 3, 4th-easiest band 4, gap 1.0
+  knitwear: "knitwear" pop 2 ident 2: 25 words, easy/middle/hard 6/6/13, theme difficulty 1.5, 4th-easiest band 2, gap 0.5 -> "knitwear" pop 2 ident 2: 22 words, easy/middle/hard 6/6/10, theme difficulty 1.5, 4th-easiest band 2, gap 0.5
+  one_piece_outfits: "one-piece outfits" pop 3 ident 3: 17 words, easy/middle/hard 7/7/3, theme difficulty 3, 4th-easiest band 2, gap -1.0 -> "one-piece outfits" pop 3 ident 3: 17 words, easy/middle/hard 7/7/3, theme difficulty 3, 4th-easiest band 2, gap -1.0
+  ottoman_clothing: "Ottoman clothing" pop 4 ident 4: 24 words, easy/middle/hard 2/2/20, theme difficulty 4.5, 4th-easiest band 3, gap -1.5 -> "Ottoman clothing" pop 4 ident 4: 22 words, easy/middle/hard 2/2/18, theme difficulty 4.5, 4th-easiest band 3, gap -1.5
+  pants_and_shorts: "pants and shorts" pop 2 ident 2: 33 words, easy/middle/hard 6/7/20, theme difficulty 1.5, 4th-easiest band 2, gap 0.5 -> "pants and shorts" pop 2 ident 2: 32 words, easy/middle/hard 6/7/19, theme difficulty 1.5, 4th-easiest band 2, gap 0.5
+  rain_gear: "rain gear" pop 2 ident 2: 22 words, easy/middle/hard 5/6/11, theme difficulty 1.5, 4th-easiest band 2, gap 0.5 -> "rain gear" pop 2 ident 2: 20 words, easy/middle/hard 4/6/10, theme difficulty 1.5, 4th-easiest band 2, gap 0.5
+  socks_and_hosiery: "socks and hosiery" pop 1 ident 2: 26 words, easy/middle/hard 5/10/11, theme difficulty 1, 4th-easiest band 2, gap 1.0 -> "socks and hosiery" pop 1 ident 2: 23 words, easy/middle/hard 5/8/10, theme difficulty 1, 4th-easiest band 2, gap 1.0
+  tops: "tops" pop 2 ident 2: 33 words, easy/middle/hard 10/6/17, theme difficulty 1.5, 4th-easiest band 1, gap -0.5 -> "tops" pop 2 ident 2: 34 words, easy/middle/hard 12/7/15, theme difficulty 1.5, 4th-easiest band 1, gap -0.5
+  traditional_clothes: "traditional clothes" pop 3 ident 3: 30 words, easy/middle/hard 2/6/22, theme difficulty 3, 4th-easiest band 3, gap 0.0 -> "traditional clothes" pop 3 ident 3: 31 words, easy/middle/hard 3/6/22, theme difficulty 3, 4th-easiest band 3, gap 0.0
+  underwear: "underwear" pop 1 ident 1: 35 words, easy/middle/hard 9/8/18, theme difficulty 1, 4th-easiest band 1, gap 0.0 -> "underwear" pop 1 ident 1: 28 words, easy/middle/hard 7/8/13, theme difficulty 1, 4th-easiest band 1, gap 0.0
+  western_wear: "western wear" pop 2 ident 2: 26 words, easy/middle/hard 6/7/13, theme difficulty 1.5, 4th-easiest band 2, gap 0.5 -> "western wear" pop 2 ident 2: 24 words, easy/middle/hard 6/7/11, theme difficulty 1.5, 4th-easiest band 2, gap 0.5
+  winter_clothes: "winter clothes" pop 1 ident 1: 29 words, easy/middle/hard 9/11/9, theme difficulty 1, 4th-easiest band 1, gap 0.0 -> "winter clothes" pop 1 ident 1: 30 words, easy/middle/hard 10/11/9, theme difficulty 1, 4th-easiest band 1, gap 0.0
+  work_clothes: "work clothes" pop 2 ident 2: 26 words, easy/middle/hard 8/9/9, theme difficulty 1.5, 4th-easiest band 2, gap 0.5 -> "work clothes" pop 2 ident 2: 26 words, easy/middle/hard 10/9/7, theme difficulty 1.5, 4th-easiest band 2, gap 0.5
+First synonym aliases harder than root familiarity + 1: 30 -> 30: valley 1900 f1 / dale 1901 f3, Big Ben 2314 f1 / Elizabeth Tower 2315 f4, Union Jack 2531 f1 / Union Flag 2532 f3, license plate 2581 f1 / tag 2584 f4, railroad crossing 2879 f2 / grade crossing 2878 f4, garbage truck 3113 f1 / dustcart 3115 f4, notebook 4504 f1 / jotter 4506 f4, dress 4869 f1 / frock 4870 f3, handbag 4957 f1 / pocketbook 4959 f4, peanut 17350 f1 / monkey nut 17369 f3, powdered sugar 18198 f2 / confectioners' sugar 18200 f4, jasmine rice 62895 f1 / Thai jasmine 18688 f3, sub 63368 f1 / hoagie 19023 f4, joust 20904 f2 / tilting 20914 f4, toilet paper 23138 f1 / loo roll 23144 f3, sunrise 25416 f1 / sunup 25424 f3, bricklayer 32956 f2 / bricky 32969 f4, PhD 34934 f2 / DPhil 34952 f5, speed bump 38427 f1 / sleeping policeman 38429 f4, cell membrane 68617 f2 / plasma membrane 40904 f4, fire engine 62692 f1 / fire tender 49032 f3, horn 46600 f1 / hooter 49208 f3, alley 38309 f1 / ginnel 60595 f5, bad breath 68964 f1 / halitosis 62959 f3, egg white 64688 f1 / albumen 63421 f4, whole wheat flour 62548 f2 / wholemeal 64810 f4, vault 33919 f2 / strongroom 66239 f4, checkerboard 38905 f2 / draughtboard 66326 f4, sandpaper 4802 f1 / glass paper 66609 f3, backdrop 12279 f2 / backcloth 66709 f4
+Entries left in no theme (kept in the library, not exported) 11: stirrup pants 24340, farthingale 24367, underclothes 24400, sultan robe 55353, pallu 55412, cattleman crease 55460, sgian dubh 55465, name badge 24467, ready-to-wear 24524, hosiery 24579, rain cover 24601
+Entries added 0: none
+Entries deleted 0: none
+library changes 70; entries changed 40; status set to rev 26; themes deleted 0; entries merged 0
+Checks: changed kinds: info:nameOk-stale 0 -> 1, info:orphan 54 -> 65, info:overlap 4806 -> 4811, info:sense-twin 7 -> 6
+Checks after (errors and warnings): head-word-mix 42, rating-vs-zipf 166, region-root-equiv 17
+Export contract (game export, Word Safari slim): contract-root-region 1434 -> 1433; after: contract-dup-root 168, contract-root-region 1433
+Committed family export equals the in-memory export of the library before the changes: yes
+Theme rows 3353 -> 3353; gone none; new none; theme indexes shift: none
+Theme rows whose fields changed (parent compared by id): 19: national_costumes (index 991 -> 991: counts [0,4,7,20,12] -> [1,3,7,20,12]); clothes (index 1634 -> 1634: counts [13,7,19,19,11] -> [14,9,20,20,11]); tops (index 1635 -> 1635: counts [5,7,7,13,5] -> [5,9,9,12,4]); pants_and_shorts (index 1636 -> 1636: counts [3,3,9,14,8] -> [3,3,9,14,7]); dresses_and_skirts (index 1637 -> 1637: counts [3,7,10,15,5] -> [3,7,10,14,4]); coats_and_jackets (index 1638 -> 1638: counts [2,6,10,13,5] -> [3,6,10,12,5]); underwear (index 1639 -> 1639: counts [6,4,8,13,5] -> [6,3,8,13,4]); traditional_clothes (index 1640 -> 1640: counts [0,2,6,16,6] -> [1,2,6,16,6]); ottoman_clothing (index 1641 -> 1641: counts [0,2,2,6,14] -> [0,2,2,5,13]); japanese_clothing (index 1644 -> 1644: counts [0,1,1,9,15] -> [1,0,1,9,15]); indian_clothing (index 1645 -> 1645: counts [0,0,2,12,16] -> [0,0,2,12,15]); western_wear (index 1648 -> 1648: counts [2,4,7,9,4] -> [2,4,7,9,2], range [2,5] -> [2,4]); european_folk_costume (index 1649 -> 1649: counts [0,2,6,7,14] -> [0,2,6,7,13]); work_clothes (index 1650 -> 1650: counts [2,6,10,8,1] -> [2,8,10,6,1]); knitwear (index 1653 -> 1653: counts [2,5,7,11,3] -> [2,5,7,9,2]); fashion_styles (index 1654 -> 1654: counts [2,5,13,10,2] -> [2,5,12,10,1]); socks_and_hosiery (index 1658 -> 1658: counts [2,4,11,7,4] -> [2,4,10,7,4]); rain_gear (index 1659 -> 1659: counts [2,3,8,10,1] -> [2,2,7,10,0]); winter_clothes (index 1660 -> 1660: counts [6,4,11,8,1] -> [7,5,12,9,1])
+Entry rows 60803 -> 60786; first row whose entry changed: 4812 (pince-nez 5016, was garter 5015); rows that moved: 55974; added none; removed 5015 (row 4812), 24340 (row 22153), 24367 (row 22180), 24400 (row 22207), 24410 (row 22215), 24419 (row 22224), 24420 (row 22225), 24421 (row 22226), 24467 (row 22271), 24524 (row 22325), 24570 (row 22370), 24579 (row 22378), 24601 (row 22399), 55353 (row 49612), 55412 (row 49668), 55460 (row 49713), 55465 (row 49717)
+root -> alias rows 0: none; alias -> root rows 0: none
+Rows whose flags changed: 0
+Links 102668 -> 102645; rows whose link count changed: 20
+Link-index shifts: from row 4674 (coat 4872) on, link positions move
+Rows whose text changed: none
+New characters in the export (list them in the notice: the game font needs them): none
+Root links by theme + shown text + row: gone 33, new 10, rating changed 8
+  gone (other than the deleted themes): coats_and_jackets: "tuxedo" (4885), accessories: "garter" (5015), underwear: "garter" (5015), socks_and_hosiery: "garter" (5015), weddings: "garter" (5015), what_the_couple_wears_and_carries: "garter" (5015), ottoman_clothing: "pestemal" (16567), dresses_and_skirts: "bustle" (22968), pants_and_shorts: "stirrup pants" (24340), dresses_and_skirts: "farthingale" (24367), underwear: "underclothes" (24400), underwear: "socks" (24409), underwear: "thong" (24410), underwear: "stocking suspenders" (24419), underwear: "teddy" (24420), underwear: "bustier" (24421), work_clothes: "name badge" (24467), knitwear: "Fair Isle" (24493), knitwear: "argyle" (24494), knitwear: "tea cosy" (24501), fashion_styles: "haute couture" (24523), fashion_styles: "ready-to-wear" (24524), socks_and_hosiery: "hold-ups" (24570), socks_and_hosiery: "hosiery" (24579), rain_gear: "rain cover" (24601), rain_gear: "rainwear" (24605), western_wear: "yoke" (24957), tops: "peplum" (24975), ottoman_clothing: "sultan robe" (55353), indian_clothing: "pallu" (55412), western_wear: "cattleman crease" (55460), european_folk_costume: "sgian dubh" (55465), work_clothes: "hearing protection" (57995)
+  new: coats_and_jackets: "jacket" (4871), winter_clothes: "sweater" (4873), work_clothes: "suit" (4884), clothes: "socks" (24409), clothes: "swimsuit" (24469), work_clothes: "boots" (24660), traditional_clothes: "sombrero" (24681), tops: "dress shirt" (25787), clothes: "underwear" (48764), tops: "Hawaiian shirt" (55422)
+  rating: tops: "tank" (4896) 3.4/4 -> 2/2, nightwear: "kimono" (16065) 4.1/5 -> 3.8/5, feudal_japan: "kimono" (16065) 3.4/4 -> 3.1/4, traditional_clothes: "kimono" (16065) 1.7/1 -> 1/1, words_from_japanese: "kimono" (16065) 2/2 -> 1.7/2, national_costumes: "kimono" (16065) 1.7/1 -> 1/1, japanese_clothing: "kimono" (16065) 1.7/1 -> 1/1, japanese_souvenirs: "kimono" (16065) 2/2 -> 1.7/2
+new issues: none
+
+How the branch was reviewed (Home & Everyday, 2026-12-06): all 27 themes read word by word; every word checked for its sense and its fit, and the words a player would name first looked up.
+  - None of the 10 new links existed earlier and was removed (all 378 library versions and 512 batch notices and reviews checked).
+  - Spread (LIBRARY-RULES 3.7): see the list above. At most about 8 additions a theme; themes made short and easy on purpose are left as they are or get easy words only.
+
+Considered and left out:
+  - the other themes of the branch stay as they are
+
+For Simon:
+  1. Left in no theme (kept in the library, not exported) 11: stirrup pants 24340, farthingale 24367, underclothes 24400, sultan robe 55353, pallu 55412, cattleman crease 55460, sgian dubh 55465, name badge 24467, ready-to-wear 24524, hosiery 24579, rain cover 24601
+  2. Flagged adult: thong (underwear), teddy (underwear), bustier (underwear), stocking suspenders (underwear), garter (underwear, also leaves accessories, socks and hosiery and weddings) and hold-ups (socks and hosiery).
+  3. Out of the theme, as misfits: tops: peplum (familiarity 5, too obscure for the game (LIBRARY-RULES: too obscure)). pants and shorts: stirrup pants (familiarity 5, too obscure for the game (LIBRARY-RULES: too obscure)). dresses and skirts: bustle (a pad worn under the back of a skirt, not a dress or skirt). dresses and skirts: farthingale (familiarity 5, too obscure for the game (LIBRARY-RULES: too obscure)). coats and jackets: tuxedo (a suit, not a coat or jacket). underwear: socks (hosiery, not underwear (it stays in socks and hosiery and clothes)). underwear: underclothes (a synonym of the theme name, not one garment). Ottoman clothing: sultan robe (a loose phrase, not a garment name). Ottoman clothing: pestemal (familiarity 5, too obscure for the game (LIBRARY-RULES: too obscure)). Indian clothing: pallu (familiarity 5, too obscure for the game (LIBRARY-RULES: too obscure)). western wear: cattleman crease (familiarity 5, too obscure for the game (LIBRARY-RULES: too obscure)). western wear: yoke (a part of a shirt, not a garment). European folk costume: sgian dubh (familiarity 5, too obscure for the game (LIBRARY-RULES: too obscure)). work clothes: name badge (worn at work but not clothing). work clothes: hearing protection (a loose term for ear defenders, not clothing). knitwear: tea cosy (knitted but not worn (it stays in kitchen linens)). knitwear: argyle and Fair Isle (a pattern, not a garment). fashion styles: ready-to-wear and haute couture (a sector of the fashion trade, not a look). socks and hosiery: hosiery (the theme's own word, the whole class beside its kinds). rain gear: rainwear (a synonym of the theme name). rain gear: rain cover (a cover for bags and prams, not worn).
+  4. Linked as well-known members (new entries marked *): clothes: socks, swimsuit and underwear. tops: dress shirt and Hawaiian shirt. coats and jackets: jacket. traditional clothes: sombrero. work clothes: suit and work boots (shown as boots). winter clothes: sweater.
+  5. Grouped as one answer: hoop skirt = crinoline (dresses and skirts), jumpsuit = coveralls (one-piece outfits) and sheepskin coat = shearling (winter clothes).
+  6. Rated easier, as first answers: tank top 4 -> 2 (tops) and kimono fam 2 -> 1.
+  7. The lingerie words (thong, teddy, bustier, stocking suspenders, garter, hold-ups) are flagged adult as sexual content, as negligee is. garter also leaves accessories, weddings and what the couple wears.
+  8. Info theme-twin after this batch: buttoned clothing now shares 13 of its 16 words with clothes (under the gated threshold). It is a sub-theme of things with buttons, so it is left as it is.
+
+=== Notice to _WS_ for v643 (send when Simon says) ===
+GAME NOTICE (DRAFT, not sent: only on Simon's word)
+Library v643 (Home & Everyday, clothes branch): 0 new themes, 10 new links, 23 links out, 0 new entries.
+Theme rows 3353 -> 3353; gone none; new none; theme indexes shift: none
+Entry rows 60803 -> 60786. Removed: 5015 (row 4812), 24340 (row 22153), 24367 (row 22180), 24400 (row 22207), 24410 (row 22215), 24419 (row 22224), 24420 (row 22225), 24421 (row 22226), 24467 (row 22271), 24524 (row 22325), 24570 (row 22370), 24579 (row 22378), 24601 (row 22399), 55353 (row 49612), 55412 (row 49668), 55460 (row 49713), 55465 (row 49717).
+Link-index shifts: from row 4674 (coat 4872) on, link positions move
+Line breaks: none.
+New characters: none.

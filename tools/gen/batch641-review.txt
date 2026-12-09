@@ -1,0 +1,57 @@
+Library batch v641 (for Simon's review): Home & Everyday, cleaning branch: pipe cleaner, mop, wash bag, housework and trash day out; bleach in laundry words
+1. cleaning items
+  out of cleaning_items: pipe cleaner 15475: cleans tobacco pipes or is a craft stem, not a household cleaning item (stays in smoking_words, art_materials)
+  linked: paper towel 25549 in cleaning_items (typicality 2): well known here; it was not linked
+2. brooms and brushes
+  out of brooms_and_brushes: mop 23834 [cleaning tool]: neither a broom nor a brush (it stays in cleaning items) (stays in cleaning_items, things_with_handles)
+  group in brooms_and_brushes: hand brush 55300 = dustpan brush 55296: the same answer, or a word and its more specific form
+3. laundry words
+  out of laundry_words: wash bag 23905: a toiletry bag in the UK, its other theme, not a laundry word (stays in toiletries, blank_bag)
+  linked: bleach 23909 [cleaner] in laundry_words (typicality 2): well known here; it was not linked
+4. cleaning products
+  linked: ammonia 39721 in cleaning_products (typicality 3): well known here; it was not linked
+5. chores
+  out of chores: housework 23965: the name for all the chores, not one chore (now in no theme: not exported)
+  out of chores: trash day 67133: a collection day, not a chore (taking out the trash is the chore) (now in no theme: not exported)
+Difficulty spread and gap of the themes touched (usable words; band 1-2 easy, 3 middle, 4-5 hard; gap = 4th-easiest band - theme difficulty), before -> after:
+  brooms_and_brushes: "brooms and brushes" pop 2 ident 3: 26 words, easy/middle/hard 5/7/14, theme difficulty 2.5, 4th-easiest band 2, gap -0.5 -> "brooms and brushes" pop 2 ident 3: 25 words, easy/middle/hard 4/7/14, theme difficulty 2.5, 4th-easiest band 2, gap -0.5
+  chores: "chores" pop 1 ident 1: 36 words, easy/middle/hard 16/15/5, theme difficulty 1, 4th-easiest band 1, gap 0.0 -> "chores" pop 1 ident 1: 34 words, easy/middle/hard 15/14/5, theme difficulty 1, 4th-easiest band 1, gap 0.0
+  cleaning_items: "cleaning items" pop 1 ident 1: 34 words, easy/middle/hard 15/7/12, theme difficulty 1, 4th-easiest band 1, gap 0.0 -> "cleaning items" pop 1 ident 1: 34 words, easy/middle/hard 16/7/11, theme difficulty 1, 4th-easiest band 1, gap 0.0
+  cleaning_products: "cleaning products" pop 1 ident 2: 34 words, easy/middle/hard 10/13/11, theme difficulty 1, 4th-easiest band 1, gap 0.0 -> "cleaning products" pop 1 ident 2: 35 words, easy/middle/hard 10/14/11, theme difficulty 1, 4th-easiest band 1, gap 0.0
+  laundry_words: "laundry words" pop 1 ident 2: 30 words, easy/middle/hard 13/8/9, theme difficulty 1, 4th-easiest band 1, gap 0.0 -> "laundry words" pop 1 ident 2: 30 words, easy/middle/hard 14/8/8, theme difficulty 1, 4th-easiest band 1, gap 0.0
+First synonym aliases harder than root familiarity + 1: 30 -> 30: valley 1900 f1 / dale 1901 f3, Big Ben 2314 f1 / Elizabeth Tower 2315 f4, Union Jack 2531 f1 / Union Flag 2532 f3, license plate 2581 f1 / tag 2584 f4, railroad crossing 2879 f2 / grade crossing 2878 f4, garbage truck 3113 f1 / dustcart 3115 f4, notebook 4504 f1 / jotter 4506 f4, dress 4869 f1 / frock 4870 f3, handbag 4957 f1 / pocketbook 4959 f4, peanut 17350 f1 / monkey nut 17369 f3, powdered sugar 18198 f2 / confectioners' sugar 18200 f4, jasmine rice 62895 f1 / Thai jasmine 18688 f3, sub 63368 f1 / hoagie 19023 f4, joust 20904 f2 / tilting 20914 f4, toilet paper 23138 f1 / loo roll 23144 f3, sunrise 25416 f1 / sunup 25424 f3, bricklayer 32956 f2 / bricky 32969 f4, PhD 34934 f2 / DPhil 34952 f5, speed bump 38427 f1 / sleeping policeman 38429 f4, cell membrane 68617 f2 / plasma membrane 40904 f4, fire engine 62692 f1 / fire tender 49032 f3, horn 46600 f1 / hooter 49208 f3, alley 38309 f1 / ginnel 60595 f5, bad breath 68964 f1 / halitosis 62959 f3, egg white 64688 f1 / albumen 63421 f4, whole wheat flour 62548 f2 / wholemeal 64810 f4, vault 33919 f2 / strongroom 66239 f4, checkerboard 38905 f2 / draughtboard 66326 f4, sandpaper 4802 f1 / glass paper 66609 f3, backdrop 12279 f2 / backcloth 66709 f4
+Entries left in no theme (kept in the library, not exported) 2: housework 23965, trash day 67133
+Entries added 0: none
+Entries deleted 0: none
+library changes 14; entries changed 8; status set to rev 5; themes deleted 0; entries merged 0
+Checks: changed kinds: info:orphan 47 -> 49
+Checks after (errors and warnings): head-word-mix 42, rating-vs-zipf 166, region-root-equiv 17
+Export contract (game export, Word Safari slim): no change; after: contract-dup-root 168, contract-root-region 1436
+Committed family export equals the in-memory export of the library before the changes: yes
+Theme rows 3353 -> 3353; gone none; new none; theme indexes shift: none
+Theme rows whose fields changed (parent compared by id): 5: cleaning_items (index 1610 -> 1610: counts [6,9,7,9,3] -> [6,10,7,9,2]); brooms_and_brushes (index 1611 -> 1611: counts [1,4,7,10,4] -> [1,3,7,10,4]); laundry_words (index 1613 -> 1613: counts [6,11,9,5,4] -> [6,12,9,4,4]); cleaning_products (index 1614 -> 1614: counts [4,7,13,9,3] -> [4,7,14,9,3]); chores (index 1615 -> 1615: counts [7,9,15,4,1] -> [6,9,14,4,1])
+Entry rows 60811 -> 60808; first row whose entry changed: 21817 (errands 23964, was bin day 23963); rows that moved: 38991; added none; removed 23963 (row 21817), 23965 (row 21819), 67133 (row 58315)
+root -> alias rows 0: none; alias -> root rows 0: none
+Rows whose flags changed: 0
+Links 102669 -> 102667; rows whose link count changed: 6
+Link-index shifts: from row 14500 (bath salts 15510) on, link positions move
+Rows whose text changed: none
+New characters in the export (list them in the notice: the game font needs them): none
+Root links by theme + shown text + row: gone 5, new 3, rating changed 0
+  gone (other than the deleted themes): cleaning_items: "pipe cleaner" (15475), brooms_and_brushes: "mop" (23834), laundry_words: "wash bag" (23905), chores: "housework" (23965), chores: "trash day" (67133)
+  new: laundry_words: "bleach" (23909), cleaning_items: "paper towel" (25549), cleaning_products: "ammonia" (39721)
+  rating: none
+new issues: none
+
+How the branch was reviewed (Home & Everyday, 2026-12-06): all 9 themes read word by word; every word checked for its sense and its fit, and the words a player would name first looked up.
+  - None of the 3 new links existed earlier and was removed (all 378 library versions and 512 batch notices and reviews checked).
+  - Spread (LIBRARY-RULES 3.7): see the list above. At most about 8 additions a theme; themes made short and easy on purpose are left as they are or get easy words only.
+
+Considered and left out:
+  - the other themes of the branch stay as they are
+
+For Simon:
+  1. Left in no theme (kept in the library, not exported) 2: housework 23965, trash day 67133
+  2. Out of the theme, as misfits: cleaning items: pipe cleaner (cleans tobacco pipes or is a craft stem, not a household cleaning item). brooms and brushes: mop (neither a broom nor a brush (it stays in cleaning items)). laundry words: wash bag (a toiletry bag in the UK, its other theme, not a laundry word). chores: housework (the name for all the chores, not one chore). chores: trash day (a collection day, not a chore (taking out the trash is the chore)).
+  3. Linked as well-known members (new entries marked *): cleaning items: paper towel. laundry words: bleach. cleaning products: ammonia.
+  4. Grouped as one answer: hand brush = dustpan brush (brooms and brushes).

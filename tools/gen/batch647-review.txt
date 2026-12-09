@@ -1,0 +1,72 @@
+Library batch v647 (for Simon's review): Home & Everyday, time branch: Boxing Day, score [twenty], generation, Roman numeral, breakfast and vespers out; grandfather clock in; happy hour held to level 31
+1. days and weeks
+  out of days_and_weeks: Boxing Day 5130: a holiday, not a day or week word (it stays in christmas and holidays) (stays in holidays_and_celebrations, christmas)
+  typicality: today 25291 in days_and_weeks 4 -> 2: well known: one of the first answers
+  typicality: tomorrow 25292 in days_and_weeks 4 -> 2: well known: one of the first answers
+  typicality: yesterday 25290 in days_and_weeks 4 -> 2: well known: one of the first answers
+2. season words
+  out of season_words: seasonal 25333: the adjective of the theme word, not a season word of its own (now in no theme: not exported)
+3. time units
+  out of time_units: score 41489 [twenty]: the number twenty, not a unit of time (stays in numbers)
+  out of time_units: generation 3949 [age group]: the group of people of one age, not a span of time (stays in family_and_friends)
+4. clocks and calendars
+  out of clocks_and_calendars: Roman numeral 41493: an association (the numbers on some clock faces), as Simon took it out of other themes in v511 (now in no theme: not exported)
+  linked: wall clock 25377 in clocks_and_calendars (typicality 1, shown "wall"): well known here; it was not linked
+  linked: grandfather clock 23524 in clocks_and_calendars (typicality 2, shown "grandfather"): well known here; it was not linked
+5. clock types
+  linked: grandfather clock 23524 in clock_types (typicality 1, shown "grandfather"): well known here; it was not linked
+  linked: water clock 25392 in clock_types (typicality 4, shown "water"): well known here; it was not linked
+  group in clock_types: clepsydra 65853 = water clock 25392: the same answer, or a word and its more specific form
+6. times of day
+  happy hour 13895: firstLevel null -> [31,31,31]: cheap drinks at a bar: a word about alcohol plays from level 31 (Simon, 2026-12-04), as beer (LIBRARY-RULES 4)
+  out of times_of_day: breakfast 20109: a meal, not a time of day (it stays in meals of the day) (stays in meals_of_the_day)
+  out of times_of_day: vespers 20858: a church service, not a time of day (stays in monastery)
+7. morning routine
+  linked: shave 67345 [hair removal] in morning_routine (typicality 2): well known here; it was not linked
+  linked: floss 3731 [dental] in morning_routine (typicality 3): well known here; it was not linked
+Difficulty spread and gap of the themes touched (usable words; band 1-2 easy, 3 middle, 4-5 hard; gap = 4th-easiest band - theme difficulty), before -> after:
+  clock_types: "clock types" pop 2 ident 2: 30 words, easy/middle/hard 6/9/15, theme difficulty 1.5, 4th-easiest band 2, gap 0.5 -> "clock types" pop 2 ident 2: 32 words, easy/middle/hard 7/9/16, theme difficulty 1.5, 4th-easiest band 2, gap 0.5
+  clocks_and_calendars: "clocks and calendars" pop 2 ident 3: 48 words, easy/middle/hard 14/15/19, theme difficulty 2.5, 4th-easiest band 1, gap -1.5 -> "clocks and calendars" pop 2 ident 3: 49 words, easy/middle/hard 16/15/18, theme difficulty 2.5, 4th-easiest band 1, gap -1.5
+  days_and_weeks: "days and weeks" pop 2 ident 2: 26 words, easy/middle/hard 11/6/9, theme difficulty 1.5, 4th-easiest band 1, gap -0.5 -> "days and weeks" pop 2 ident 2: 25 words, easy/middle/hard 14/6/5, theme difficulty 1.5, 4th-easiest band 1, gap -0.5
+  morning_routine: "morning routine" pop 1 ident 2: 10 words, easy/middle/hard 8/2/0, theme difficulty 1, 4th-easiest band 1, gap 0.0 -> "morning routine" pop 1 ident 2: 12 words, easy/middle/hard 9/3/0, theme difficulty 1, 4th-easiest band 1, gap 0.0
+  season_words: "season words" pop 2 ident 3: 39 words, easy/middle/hard 8/14/17, theme difficulty 2.5, 4th-easiest band 1, gap -1.5 -> "season words" pop 2 ident 3: 38 words, easy/middle/hard 8/14/16, theme difficulty 2.5, 4th-easiest band 1, gap -1.5
+  time_units: "time units" pop 2 ident 1: 34 words, easy/middle/hard 11/8/15, theme difficulty 1, 4th-easiest band 1, gap 0.0 -> "time units" pop 2 ident 1: 32 words, easy/middle/hard 11/8/13, theme difficulty 1, 4th-easiest band 1, gap 0.0
+  times_of_day: "times of day" pop 2 ident 2: 46 words, easy/middle/hard 19/11/16, theme difficulty 1.5, 4th-easiest band 1, gap -0.5 -> "times of day" pop 2 ident 2: 44 words, easy/middle/hard 19/11/14, theme difficulty 1.5, 4th-easiest band 1, gap -0.5
+First synonym aliases harder than root familiarity + 1: 30 -> 30: valley 1900 f1 / dale 1901 f3, Big Ben 2314 f1 / Elizabeth Tower 2315 f4, Union Jack 2531 f1 / Union Flag 2532 f3, license plate 2581 f1 / tag 2584 f4, railroad crossing 2879 f2 / grade crossing 2878 f4, garbage truck 3113 f1 / dustcart 3115 f4, notebook 4504 f1 / jotter 4506 f4, dress 4869 f1 / frock 4870 f3, handbag 4957 f1 / pocketbook 4959 f4, peanut 17350 f1 / monkey nut 17369 f3, powdered sugar 18198 f2 / confectioners' sugar 18200 f4, jasmine rice 62895 f1 / Thai jasmine 18688 f3, sub 63368 f1 / hoagie 19023 f4, joust 20904 f2 / tilting 20914 f4, toilet paper 23138 f1 / loo roll 23144 f3, sunrise 25416 f1 / sunup 25424 f3, bricklayer 32956 f2 / bricky 32969 f4, PhD 34934 f2 / DPhil 34952 f5, speed bump 38427 f1 / sleeping policeman 38429 f4, cell membrane 68617 f2 / plasma membrane 40904 f4, fire engine 62692 f1 / fire tender 49032 f3, horn 46600 f1 / hooter 49208 f3, alley 38309 f1 / ginnel 60595 f5, bad breath 68964 f1 / halitosis 62959 f3, egg white 64688 f1 / albumen 63421 f4, whole wheat flour 62548 f2 / wholemeal 64810 f4, vault 33919 f2 / strongroom 66239 f4, checkerboard 38905 f2 / draughtboard 66326 f4, sandpaper 4802 f1 / glass paper 66609 f3, backdrop 12279 f2 / backcloth 66709 f4
+Entries left in no theme (kept in the library, not exported) 2: seasonal 25333, Roman numeral 41493
+Entries added 0: none
+Entries deleted 0: none
+library changes 27; entries changed 16; status set to rev 9; themes deleted 0; entries merged 0
+Checks: changed kinds: info:orphan 84 -> 86, info:overlap 4824 -> 4825
+Checks after (errors and warnings): head-word-mix 42, rating-vs-zipf 166, region-root-equiv 17
+Export contract (game export, Word Safari slim): no change; after: contract-dup-root 168, contract-root-region 1431
+Committed family export equals the in-memory export of the library before the changes: yes
+Theme rows 3353 -> 3353; gone none; new none; theme indexes shift: none
+Theme rows whose fields changed (parent compared by id): 7: days_and_weeks (index 1730 -> 1730: counts [8,3,6,8,1] -> [8,6,6,4,1]); season_words (index 1731 -> 1731: counts [4,4,15,12,5] -> [4,4,15,11,5]); time_units (index 1733 -> 1733: counts [7,4,8,10,5] -> [7,4,8,8,5]); clocks_and_calendars (index 1734 -> 1734: counts [4,10,15,13,6] -> [5,11,15,12,6]); clock_types (index 1736 -> 1736: counts [2,4,9,8,7] -> [2,5,9,9,7]); times_of_day (index 1737 -> 1737: counts [9,10,12,10,6] -> [9,10,12,9,5]); morning_routine (index 1742 -> 1742: counts [8,0,2,0,0] -> [8,1,3,0,0], range [1,1] -> [1,2])
+Entry rows 60770 -> 60767; first row whose entry changed: 23065 (hurricane season 25334, was seasonal 25333); rows that moved: 37702; added none; removed 25333 (row 23065), 25403 (row 23130), 41493 (row 37173)
+root -> alias rows 0: none; alias -> root rows 0: none
+Rows whose flags changed: 0
+Links 102620 -> 102619; rows whose link count changed: 10
+Link-index shifts: from row 3576 (mouthwash 3732) on, link positions move
+Rows whose text changed: none
+New characters in the export (list them in the notice: the game font needs them): none
+Root links by theme + shown text + row: gone 7, new 6, rating changed 3
+  gone (other than the deleted themes): time_units: "generation" (3949), days_and_weeks: "Boxing Day" (5130), times_of_day: "breakfast" (20109), times_of_day: "vespers" (20858), season_words: "seasonal" (25333), time_units: "score" (41489), clocks_and_calendars: "Roman numerals" (41493)
+  new: morning_routine: "floss" (3731), clocks_and_calendars: "grandfather" (23524), clock_types: "grandfather" (23524), clocks_and_calendars: "wall" (25377), clock_types: "water" (25392), morning_routine: "shave" (67345)
+  rating: days_and_weeks: "yesterday" (25290) 3.1/4 -> 1.7/2, days_and_weeks: "today" (25291) 3.1/4 -> 1.7/2, days_and_weeks: "tomorrow" (25292) 3.1/4 -> 1.7/2
+new issues: none
+
+How the branch was reviewed (Home & Everyday, 2026-12-06): all 16 themes read word by word; every word checked for its sense and its fit, and the words a player would name first looked up.
+  - None of the 6 new links existed earlier and was removed (all 378 library versions and 512 batch notices and reviews checked).
+  - Spread (LIBRARY-RULES 3.7): see the list above. At most about 8 additions a theme; themes made short and easy on purpose are left as they are or get easy words only.
+
+Considered and left out:
+  - the other themes of the branch stay as they are
+
+For Simon:
+  1. Left in no theme (kept in the library, not exported) 2: seasonal 25333, Roman numeral 41493
+  2. Held to level 31 (entry firstLevel [31, 31, 31]): happy hour (played early in times of day). Alcohol is never adult: it plays from level 31 (Simon, 2026-12-04, LIBRARY-RULES 4), as beer, brew and champagne already do in Home & Everyday.
+  3. Out of the theme, as misfits: days and weeks: Boxing Day (a holiday, not a day or week word (it stays in christmas and holidays)). season words: seasonal (the adjective of the theme word, not a season word of its own). time units: score (the number twenty, not a unit of time). time units: generation (the group of people of one age, not a span of time). clocks and calendars: Roman numeral (an association (the numbers on some clock faces), as Simon took it out of other themes in v511). times of day: breakfast (a meal, not a time of day (it stays in meals of the day)). times of day: vespers (a church service, not a time of day).
+  4. Linked as well-known members (new entries marked *): clocks and calendars: wall clock (shown as wall) and grandfather clock (shown as grandfather). clock types: grandfather clock (shown as grandfather) and water clock (shown as water). morning routine: shave and floss.
+  5. Grouped as one answer: clepsydra = water clock (clock types).
+  6. Rated easier, as first answers: today 4 -> 2 (days and weeks), tomorrow 4 -> 2 (days and weeks) and yesterday 4 -> 2 (days and weeks).
