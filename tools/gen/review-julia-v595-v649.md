@@ -20,7 +20,7 @@ Simon: "Review the branch". 55 batches, one per branch of the theme tree: Sports
 - **Clear fixes:** "agreed".
 - **The smaller questions:** see below (v652).
 - **The smaller questions** (put to Simon as items 1-23; his answers, 2026-12-09), applied in v652 (tools/gen/batch652.mjs): 1 tarot suits "adult"; 2 fighting and beat em up "adult" (kept); 3 Black Death "adult" (kept; not waiting for I42); 4 hanky-panky "adult" (kept); 5 taxidermy unflagged; 6 violent "offensive"; 7 full house "no flag"; 8 para shooting adult; 9-11 Spartan, genie, crochet hook linked; 12 holiday places "leave out"; 13-15 canopic jar back, unmentionables and Goliath out; 16-19 odds [chance], stilettos, mailbox [house], one countdown; 20 spelling groups accepted (merge coulibiac/kulebyaka later); 21 wines named for places under wines; 22 raffle and bingo keep playing; 23 "merge": sewing tools into sewing kit, household gadgets into things you plug in.
-- **Still open:** D6 (groups in synonym and slang themes; the answer "adult" was unclear).
+- **D6:** "Keep the groups" (2026-12-09): the rule in LIBRARY-RULES 5 now allows groups of near-duplicate forms in synonym and slang themes. Nothing in the review is open now.
 - **Applied in v650** (tools/gen/batch650.mjs): D2, kill streak, D3 for the three drunken names, the clear fixes; the four allow-list keys removed. Still to do: the library-wide passes for tobacco, drunkenness, lingerie and kill (lists for Simon first), D6, the smaller questions, and the unquoted sense fixes (odds [chance], stilettos, para shooting, unmentionables).
 
 ## Summary
