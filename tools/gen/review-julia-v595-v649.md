@@ -19,6 +19,7 @@ Simon: "Review the branch". 55 batches, one per branch of the theme tree: Sports
 - **D6 groups in synonym themes:** answered "adult": meaning unclear, asked again.
 - **Clear fixes:** "agreed".
 - **The smaller questions:** not answered yet; Julia's changes stand.
+- **Applied in v650** (tools/gen/batch650.mjs): D2, kill streak, D3 for the three drunken names, the clear fixes; the four allow-list keys removed. Still to do: the library-wide passes for tobacco, drunkenness, lingerie and kill (lists for Simon first), D6, the smaller questions, and the unquoted sense fixes (odds [chance], stilettos, para shooting, unmentionables).
 
 ## Summary
 

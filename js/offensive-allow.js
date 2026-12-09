@@ -25,7 +25,6 @@ export const OFFENSIVE_OK = new Set([
   41100,   // adjustment knob: harmless phrase, microscope part (batch 432)
   41372,   // beaver moon: names a full moon (batch 432)
   45199,   // craps table: casino table; craps not read as crap (batch 432)
-  46544,   // devil among the tailors: names a pub game (batch 432)
   46860,   // mud flaps: harmless phrase, car part (batch 432)
   47882,   // spoke nipple: bicycle part; nipple not anatomical (batch 432)
   48517,   // pegging loop: tent part; pegging means tent peg (batch 432)
@@ -38,7 +37,6 @@ export const OFFENSIVE_OK = new Set([
   40581,   // meths: methylated spirits; read as the plural of meth (batch 432)
   // dead and death: dead means stopped, exact or worn out, or a living thing named for death (Simon, 2026-11-28, v530: "flag the death sense only")
   46731,   // dead end
-  44865,   // dead heat
   47475,   // dead calm
   47609,   // dead ahead
   39523,   // dead weight
@@ -61,8 +59,6 @@ export const OFFENSIVE_OK = new Set([
   42883,   // dead ball
   42921,   // dead ball line
   44262,   // sudden death
-  61739,   // group of death
-  43580,   // death spiral
   8525,   // death adder: names a snake
   30322,   // death cap: names a fungus
   9005,   // death watch beetle: names a beetle
