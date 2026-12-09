@@ -1,5 +1,7 @@
 # The new rules of 2026-12-09: what else they flag (library v650)
 
+**Applied in v651 (Simon, 2026-12-09: "Take recommendations"):** T1, T2, R1, L1, L2 (adult for slip, shapewear and panties; stockings, corset, chemise and camisole keep playing), K1, K2. T3, R2, L3 and K3: no flag. Still open: D6 and the smaller questions.
+
 Simon, review of Julia's v595-v649: "tabacco-related/cigarette adult", "drunken-related words adult", "lingerie words adult", "'kill' and variants: flag offensive". Julia's flags already follow these rules, and v650 applied them to the words in her batches. This list covers the rest of the library: every root whose text or gloss matches the rule's words (scripted, then read by hand). Words already flagged are left out. "Plays in" lists the themes that are not adult.
 
 Answer per block: T1-T3, R1-R2, L1-L3, K1-K3. "Take recommendations" works.
