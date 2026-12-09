@@ -1,0 +1,71 @@
+Library batch v652 (Simon): the smaller questions of the review of Julia's v595-v649: tarot suits adult, violent offensive, taxidermy and full house unflagged, para shooting adult, five links back, odds [chance] and mailbox [house] new, one countdown, twin themes merged
+1. tarot suits: adult (Simon: "adult")
+  theme tarot_suits: adult false -> true: occult: adult in place of offensive (Simon v652, review of Julia v595-v649, 1)
+  theme tarot_suits: offensive true -> false: adult in its place (Simon v652, review of Julia v595-v649, 1)
+5-8. flags
+  taxidermy 28710: adult true -> false: a craft and museum word (Simon v652, review of Julia v595-v649, 5: "agreed")
+  violent 67083: adult true -> false: an ordinary adjective (Simon v652, review of Julia v595-v649, 6)
+  violent 67083: offensive false -> true: offensive in place of adult (Simon v652, review of Julia v595-v649, 6: "offensive")
+  full house 45259: adult true -> false: no flag (Simon v652, review of Julia v595-v649, 7: "no flag")
+  para shooting 44119: adult false -> true: a gun sport, like shooting and pistol shooting (Simon v652, review of Julia v595-v649, 8)
+9-15. links
+  linked: Spartan 21385 [warrior] in words_named_after_places (typicality 3): named after Sparta; back as before v619 (9) (Simon v652, review of Julia v595-v649)
+  linked: genie 12542 in words_from_arabic (typicality 3): from jinni through French; most players give it (10) (Simon v652, review of Julia v595-v649)
+  linked: crochet hook 5093 in fabrics_and_sewing (typicality 3): a yarn-craft tool; it was in no theme (11) (Simon v652, review of Julia v595-v649)
+  linked: canopic jar 20351 in things_with_lids (typicality 5): known for its lid; back as before v649 (13) (Simon v652, review of Julia v595-v649)
+  out of underwear: unmentionables 24431: a word for underwear, like underclothes (14) (Simon v652, review of Julia v595-v649) (now in no theme: not exported)
+  out of biblical_names: Goliath 55019 [biblical giant]: a figure, not a given name (15) (Simon v652, review of Julia v595-v649) (stays in giants_of_legend)
+16-19. senses
+  new entry: odds 70396 [chance] noun, common, familiarity 2: the probability sense; odds [betting] is adult (Simon v652, review of Julia v595-v649, 16)
+  linked: odds 70396 [chance] in statistics_words (typicality 5): the probability sense (Simon v652, review of Julia v595-v649, 16)
+  out of statistics_words: odds 44847 [betting]: wrong sense: odds 70396 [chance] takes the link (stays in horse_racing_terms, casino_words, betting_words, money_terms_in_gambling)
+  kin: odds 70396 [chance] <-> odd 27937 [strange]: odds is the plural of odd used as a noun: one family (Simon v652, review of Julia v595-v649, 16)
+  linked: stilettos 24628 in words_from_italian (typicality 3): the shoes; the dagger is adult (Simon v652, review of Julia v595-v649, 17)
+  out of words_from_italian: stiletto 34657 [knife]: wrong sense: stilettos 24628 takes the link (stays in historic_weapons, pirate_weapons)
+  new entry: mailbox 70397 [house] noun, common, familiarity 1: the box at a house for its mail; mailbox [postbox] is the street box (Simon v652, review of Julia v595-v649, 18)
+  linked: mailbox 70397 [house] in outside_the_house (typicality 2): a first thing outside a US house (Simon v652, review of Julia v595-v649, 18)
+  countdown 70394 [New Year] merged into countdown 7153 [space] and deleted (same text); links move: new_year:1: one sense: counting down to zero before an event (Simon v652, review of Julia v595-v649, 19)
+  countdown 7153: gloss "space" -> "count to zero": one entry for the launch and New Year (Simon v652, review of Julia v595-v649, 19)
+21. wines named for places under wines
+  theme wines_named_for_places "wines named for places" moves from red_wines to wines: it holds champagne, sherry and port, not only red wines (Simon v652, review of Julia v595-v649, 21)
+23. twin themes merged (Simon: "23 merge")
+  deleted theme: sewing_tools "sewing tools" (18 words, all still in other themes): merged into sewing_kit: 15 of its 18 words are in sewing kit; the machines go to fabrics and sewing (Simon v652, review of Julia v595-v649, 23)
+  linked: record player 11307 in things_you_plug_in (typicality 3): from household_gadgets: 8 of its 10 words are in things you plug in; light bulb is not plugged in (Simon v652, review of Julia v595-v649, 23)
+  deleted theme: household_gadgets "household gadgets" (10 words, all still in other themes): merged into things_you_plug_in: 8 of its 10 words are in things you plug in; light bulb is not plugged in (Simon v652, review of Julia v595-v649, 23)
+  skipped 0: none
+Difficulty spread and gap of the themes touched (usable words; band 1-2 easy, 3 middle, 4-5 hard; gap = 4th-easiest band - theme difficulty), before -> after:
+  biblical_names: "Biblical names" pop 2 ident 2: 56 words, easy/middle/hard 29/18/9, theme difficulty 1.5, 4th-easiest band 1, gap -0.5 -> "Biblical names" pop 2 ident 2: 55 words, easy/middle/hard 28/18/9, theme difficulty 1.5, 4th-easiest band 1, gap -0.5
+  fabrics_and_sewing: "fabrics and sewing" pop 2 ident 3: 83 words, easy/middle/hard 22/26/35, theme difficulty 2.5, 4th-easiest band 1, gap -1.5 -> "fabrics and sewing" pop 2 ident 3: 84 words, easy/middle/hard 22/27/35, theme difficulty 2.5, 4th-easiest band 1, gap -1.5
+  new_year: "New Year" pop 1 ident 1: 30 words, easy/middle/hard 12/8/10, theme difficulty 1, 4th-easiest band 1, gap 0.0 -> "New Year" pop 1 ident 1: 30 words, easy/middle/hard 12/8/10, theme difficulty 1, 4th-easiest band 1, gap 0.0
+  outside_the_house: "outside the house" pop 2 ident 3: 36 words, easy/middle/hard 18/9/9, theme difficulty 2.5, 4th-easiest band 1, gap -1.5 -> "outside the house" pop 2 ident 3: 37 words, easy/middle/hard 19/9/9, theme difficulty 2.5, 4th-easiest band 1, gap -1.5
+  statistics_words: "statistics words" pop 3 ident 3: 51 words, easy/middle/hard 8/18/25, theme difficulty 3, 4th-easiest band 2, gap -1.0 -> "statistics words" pop 3 ident 3: 52 words, easy/middle/hard 8/18/26, theme difficulty 3, 4th-easiest band 2, gap -1.0
+  tarot_suits: "tarot suits" pop 3 ident 3: 10 words, easy/middle/hard 2/2/6, theme difficulty 3, 4th-easiest band 3, gap 0.0 -> "tarot suits" pop 3 ident 3: 10 words, easy/middle/hard 2/2/6, theme difficulty 3, 4th-easiest band 3, gap 0.0
+  things_with_lids: "things with lids" pop 2 ident 3: 56 words, easy/middle/hard 22/21/13, theme difficulty 2.5, 4th-easiest band 1, gap -1.5 -> "things with lids" pop 2 ident 3: 57 words, easy/middle/hard 22/21/14, theme difficulty 2.5, 4th-easiest band 1, gap -1.5
+  things_you_plug_in: "things you plug in" pop 2 ident 3: 67 words, easy/middle/hard 28/18/21, theme difficulty 2.5, 4th-easiest band 1, gap -1.5 -> "things you plug in" pop 2 ident 3: 68 words, easy/middle/hard 28/19/21, theme difficulty 2.5, 4th-easiest band 1, gap -1.5
+  underwear: "underwear" pop 1 ident 1: 25 words, easy/middle/hard 7/7/11, theme difficulty 1, 4th-easiest band 1, gap 0.0 -> "underwear" pop 1 ident 1: 24 words, easy/middle/hard 7/7/10, theme difficulty 1, 4th-easiest band 1, gap 0.0
+  words_from_arabic: "words from Arabic" pop 3 ident 4: 60 words, easy/middle/hard 7/32/21, theme difficulty 4, 4th-easiest band 2, gap -2.0 -> "words from Arabic" pop 3 ident 4: 61 words, easy/middle/hard 7/33/21, theme difficulty 4, 4th-easiest band 2, gap -2.0
+  words_from_italian: "words from Italian" pop 2 ident 3: 68 words, easy/middle/hard 20/28/20, theme difficulty 2.5, 4th-easiest band 1, gap -1.5 -> "words from Italian" pop 2 ident 3: 69 words, easy/middle/hard 20/29/20, theme difficulty 2.5, 4th-easiest band 1, gap -1.5
+  words_named_after_places: "words named after places" pop 3 ident 3: 59 words, easy/middle/hard 18/24/17, theme difficulty 3, 4th-easiest band 1, gap -2.0 -> "words named after places" pop 3 ident 3: 60 words, easy/middle/hard 18/25/17, theme difficulty 3, 4th-easiest band 1, gap -2.0
+First synonym aliases harder than root familiarity + 1: 30 -> 30: valley 1900 f1 / dale 1901 f3, Big Ben 2314 f1 / Elizabeth Tower 2315 f4, Union Jack 2531 f1 / Union Flag 2532 f3, license plate 2581 f1 / tag 2584 f4, railroad crossing 2879 f2 / grade crossing 2878 f4, garbage truck 3113 f1 / dustcart 3115 f4, notebook 4504 f1 / jotter 4506 f4, dress 4869 f1 / frock 4870 f3, handbag 4957 f1 / pocketbook 4959 f4, peanut 17350 f1 / monkey nut 17369 f3, powdered sugar 18198 f2 / confectioners' sugar 18200 f4, jasmine rice 62895 f1 / Thai jasmine 18688 f3, sub 63368 f1 / hoagie 19023 f4, joust 20904 f2 / tilting 20914 f4, toilet paper 23138 f1 / loo roll 23144 f3, sunrise 25416 f1 / sunup 25424 f3, bricklayer 32956 f2 / bricky 32969 f4, PhD 34934 f2 / DPhil 34952 f5, speed bump 38427 f1 / sleeping policeman 38429 f4, cell membrane 68617 f2 / plasma membrane 40904 f4, fire engine 62692 f1 / fire tender 49032 f3, horn 46600 f1 / hooter 49208 f3, alley 38309 f1 / ginnel 60595 f5, bad breath 68964 f1 / halitosis 62959 f3, egg white 64688 f1 / albumen 63421 f4, whole wheat flour 62548 f2 / wholemeal 64810 f4, vault 33919 f2 / strongroom 66239 f4, checkerboard 38905 f2 / draughtboard 66326 f4, sandpaper 4802 f1 / glass paper 66609 f3, backdrop 12279 f2 / backcloth 66709 f4
+Entries left in no theme (kept in the library, not exported) 1: unmentionables 24431
+Entries added 2: odds 70396, mailbox 70397
+Entries deleted 1: countdown 70394
+library changes 37; entries changed 44; status set to rev 10; themes deleted 2; entries merged 1
+Checks: changed kinds: info:offensive-unlisted 155 -> 156, info:theme-twin 4 -> 2
+Checks after (errors and warnings): head-word-mix 42, rating-vs-zipf 166, region-root-equiv 17
+Export contract (game export, Word Safari slim): contract-root-region 1430 -> 1431; after: contract-dup-root 168, contract-root-region 1431
+Committed family export equals the in-memory export of the library before the changes: yes
+Theme rows 3353 -> 3351; gone sewing_tools (index 1692), household_gadgets (index 2648); new none; theme indexes shift: from index 193 ("white_wines", was "wines_named_for_places") to the last index 3350
+Theme rows whose fields changed (parent compared by id): 9: wines_named_for_places (index 193 -> 197: parent "red_wines" -> "wines"); outside_the_house (index 1563 -> 1563: counts [8,10,9,7,2] -> [8,11,9,7,2]); underwear (index 1639 -> 1639: counts [6,3,8,13,4] -> [6,3,8,12,4]); fabrics_and_sewing (index 1678 -> 1678: counts [7,15,28,23,12] -> [7,15,29,23,12]); things_you_plug_in (index 1776 -> 1775: counts [11,19,19,17,6] -> [11,19,20,18,6]); things_with_lids (index 1782 -> 1781: counts [5,18,23,13,4] -> [5,18,23,13,5], range [1,4] -> [1,5]); words_from_arabic (index 3053 -> 3051: counts [1,7,35,17,7] -> [1,7,36,17,7]); words_named_after_places (index 3065 -> 3063: counts [4,14,24,16,2] -> [4,14,25,16,2]); biblical_names (index 3074 -> 3072: counts [11,18,18,5,4] -> [11,17,18,5,4])
+Entry rows 60740 -> 60742; first row whose entry changed: 4886 (crochet hook 5093, was fat quarter 5094); rows that moved: 51450; added crochet hook 5093 (row 4886), taxidermy 28710 (row 25683), full house 45259 (row 40574), odds 70396 (row 60740), mailbox 70397 (row 60741); removed 24431 (row 22215), 44119 (row 39640), 70394 (row 60738)
+root -> alias rows 0: none; alias -> root rows 0: none
+Rows whose flags changed: 0
+Links 102622 -> 102603; rows whose link count changed: 32
+Link-index shifts: from row 4384 (TV 4573) on, link positions move
+Rows whose text changed: none
+New characters in the export (list them in the notice: the game font needs them): none
+Root links by theme + shown text + row: gone 32, new 13, rating changed 0
+  gone (other than the deleted themes): underwear: "unmentionables" (24431), paralympic_sports: "para shooting" (44119), biblical_names: "Goliath" (55019), new_year: "countdown" (70394)
+  new: fabrics_and_sewing: "crochet hook" (5093), new_year: "countdown" (7153), things_you_plug_in: "record player" (11307), words_from_arabic: "genie" (12542), things_with_lids: "canopic jar" (20351), words_named_after_places: "Spartan" (21385), words_from_italian: "stilettos" (24628), hidden_vehicles: "taxidermy" (28710), museum: "taxidermy" (28710), starts_with_public_transport: "taxidermy" (28710), blank_house: "full" (45259), statistics_words: "odds" (70396), outside_the_house: "mailbox" (70397)
+  rating: none
+new issues: none
