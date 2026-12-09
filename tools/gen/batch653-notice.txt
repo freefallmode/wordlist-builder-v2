@@ -1,0 +1,9 @@
+GAME NOTICE (draft: send to `_WS_` only on Simon's word)
+Library v653 (Simon, 2026-12-09: "Take recommendations"): themes with fewer than 4 distinct words (your report on crocodilians, rainforest layers, voice performers, bats).
+- Theme rows 3351 -> 3350: elf_types (index 2464) is dropped (its words stay in fantasy races); theme indexes shift from 2464 to the end.
+- Entry rows 60742 -> 60741 (Regency is now an alias of Regency Era; first changed row 28690). Links 102603 -> 102606. Shown texts 5022 -> 5056.
+- Short shown texts without the shared word, so a level can hold 4 of them: Asian and European waters (Caspian, Baltic ...), named nebulae (Carina, Orion ...), periods named for rulers (Victorian, Regency ...), multi-sport events (Commonwealth, Winter ...), golf majors (PGA, British), tennis Grand Slams (Australian, French), Earth's layers (outer, inner), four humours (yellow, black), fundamental forces (strong, weak), wives of Henry VIII (Boleyn, Aragon ...), Led Zeppelin (Bonham), wedding rhyme (old, new, borrowed, blue), rainforest layers (emergent).
+- things used for wiping gets towel, cloth, sponge, rag, dishcloth, washcloth, handkerchief.
+- the Four Horsemen is adult (war, conquest and Death are adult).
+- Still under 4 distinct: tiger subspecies. Its words are all kin of tiger, so they share one clash id (logged, to decide).
+- New export-contract warning contract-distinct counts distinct words your way (one per clash id, no two shown texts sharing a word, none with a theme-name word); baseline 1.

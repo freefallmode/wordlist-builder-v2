@@ -186,6 +186,24 @@ export function checkContract(X) {
     const k = usable.get(t)?.size || 0;
     if (k < MIN_WORDS) add('warn', 'contract-thin', `${k} usable word${k === 1 ? '' : 's'} (shown roots: not adult or offensive); a theme needs at least ${MIN_WORDS}`, tName(t));
   }
+  // Distinct words (_WS_ report, Simon 2026-12-09): the game shows one member of a clash group per level, never two words whose shown texts share a word
+  // (lead singer / backup singer), and no shown text with a word of the theme name (unless the link is in nameWordLinks). A greedy count of the members
+  // left that are pairwise compatible; under MIN_WORDS the theme cannot fill a level. Fix with short shown texts, more members, or a flag.
+  const STOP = new Set(['and', 'the', 'of', 'in', 'on', 'for', 'with', 'to', 'de', 'la', 'le', 'el']);
+  const toks = str => String(str).toLowerCase().split(/[^a-z0-9\u00c0-\u024f]+/).filter(w => w.length >= 3 && !STOP.has(w)).map(w => w.replace(/ies$/, 'y').replace(/(?<=[^s])s$/, ''));
+  const nameOk = new Set(X.nameWordLinks || []), perTheme = new Map();
+  for (let l = 0; l < nL; l++) { const i = ownerOf[l]; if (!shownRoot[i]) continue; const t = links[4 * l], sh = links[4 * l + 3];
+    if (!perTheme.has(t)) perTheme.set(t, []); perTheme.get(t).push({ i, l, text: sh ? shown[sh - 1]?.[0] : ent.text[i] }); }
+  for (const [t, mem0] of perTheme) {
+    if (!linked[t] || (themes[t][cFlags] & (T_ADULT | T_GROUP)) || (usable.get(t)?.size || 0) < MIN_WORDS) continue;   // thin themes are contract-thin already
+    const nameT = new Set(toks(themes[t][cName]));
+    const mem = mem0.map(m => ({ ...m, tk: new Set(toks(m.text)) })).filter(m => nameOk.has(m.l) || ![...m.tk].some(w => nameT.has(w)));
+    const clashes = (a, b) => (ent.clash[a.i] && ent.clash[a.i] === ent.clash[b.i]) || [...a.tk].some(w => b.tk.has(w));
+    const deg = mem.map(a => mem.filter(b => b !== a && clashes(a, b)).length);
+    const order = mem.map((_, k) => k).sort((x, y) => deg[x] - deg[y]), taken = [];
+    for (const k of order) if (taken.every(j => !clashes(mem[j], mem[k]))) taken.push(k);
+    if (taken.length < MIN_WORDS) add('warn', 'contract-distinct', `${taken.length} distinct word${taken.length === 1 ? '' : 's'} of ${mem0.length} usable (one per clash group, no two shown texts sharing a word, none with a theme-name word); a level needs ${MIN_WORDS}`, tName(t));
+  }
   // Line breaks (DESIGN-entries.md 3.8): no break may leave an offensive piece on either side (cock|tail, Hitch|cock). Entry texts, shown texts and theme names
   // that are not offensive themselves; fix one by changing the word's split points in the library (breaks).
   const pieces = (text, brk, at) => { for (const b of Array.isArray(brk) ? brk : []) { const l = text.slice(0, b).match(/[\p{L}']+$/u)?.[0], r = text.slice(b).match(/^[\p{L}']+/u)?.[0], w = (l && offensivePiece(l)) || (r && offensivePiece(r)); if (w) { add('warn', 'contract-offensive-break', `the break ${text.slice(0, b)}-${text.slice(b)} leaves the offensive piece "${w}"`, at); return; } } };
