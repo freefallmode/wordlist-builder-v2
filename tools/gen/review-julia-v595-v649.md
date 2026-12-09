@@ -6,6 +6,20 @@ Simon: "Review the branch". 55 batches, one per branch of the theme tree: Sports
 
 **Content** was read by five Opus reviewers (v595-v608, v609-v621, v622-v635, v636-v642, v643-v649), each claim looked up in the library and against Simon's earlier decisions. Their full notes are below (sections 1-5); the summary comes first.
 
+## Simon's answers (2026-12-09)
+
+- **D1 tobacco:** "rule: tabacco-related/cigarette adult". Julia's tobacco flags stay; the rest of the library's tobacco words get the same (list first). Cigar [racehorse] keeps offensive (a harmless sense).
+- **D2:** "agreed": war and murder words offensive (war [card game], Man o' War and War Admiral, war room, blue murder, clams casino); the jargon unflagged (sniper [hockey], slashing, chokehold, chokeslam, stab pass, backstab, shotgun [formation], Bullets, cherry bomb, smoke bomb, casket [small box]).
+- **kill:** "'kill' and variants: flag offensive": kill [volleyball], killer [darts], kill streak (adult -> offensive), giant killing, killer sudoku, overkill offensive. Library-wide: list first.
+- **dead heat, death spiral, group of death, devil among the tailors, devilfish:** "flag all offensive": Julia's flags stay; the four leave js/offensive-allow.js.
+- **Bluebeard, cyanide, curare:** "adult": Julia's flags stay.
+- **D3:** "rule: drunken-related words adult": drunken boxing, drunken noodles, drunken chicken adult (not offensive). Library-wide: list first.
+- **D4:** "rule: lingerie words adult": Julia's flags stay. Library-wide: list first.
+- **D5 swords:** "to decide later" (I42).
+- **D6 groups in synonym themes:** answered "adult": meaning unclear, asked again.
+- **Clear fixes:** "agreed".
+- **The smaller questions:** not answered yet; Julia's changes stand.
+
 ## Summary
 
 Verdict: the data is sound and most of the work is good: first answers added across food, home, rooms and wordplay themes, misfits out, the wordplay links all pass their tests, alcohol held at firstLevel 31 as the rules say. 25 of the 55 batches can merge as they are. The problems are again in the flags: Julia read the 2026-12-04 answer ("those harmless words should be flagged offensive") as covering every harmless sense that contains kill, gun, bullet, death, war, choke, stab, bomb, drunk, devil, casino or casket, and she made tobacco adult without a rule. Some of these reverse Simon's explicit decisions.
