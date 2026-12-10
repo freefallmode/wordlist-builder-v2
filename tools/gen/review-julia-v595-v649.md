@@ -83,7 +83,7 @@ Verdict: the data is sound and most of the work is good: first answers added acr
 - 2 B10 genie: relink.
 - 1 B4 tarot suits: firstLevel 31 instead of offensive.
 - 1 B5 game genres: accept shooter, FPS, ammo, frag; ask about fighting and beat em up.
-- 3 B3 spelling groups: accept, merge coulibiac/kulebyaka later.
+- 3 B3 spelling groups: accept; coulibiac/kulebyaka merged in v655 (kulebyaka a spelling alias of coulibiac).
 - 3 B4 wines named for places: parent wines, not red wines.
 - 4 B1 mailbox: a new US [house] sense in outside the house.
 - 4 B2 raffle and bingo: keep playing; lottery ticket adult.
