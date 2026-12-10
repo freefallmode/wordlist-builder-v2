@@ -275,6 +275,18 @@ test('theme-name check: the collected thing alone is fine, longer text and other
   assert.equal(nameLeak(T('things that cut'), E('pizza cutter')), 'cut');
   assert.equal(nameLeak(T('baking'), E('bake sale')), 'baking');
   assert.equal(nameLeak(T('things that cut'), E('scissors')), null);
+  // plurals whose stem is not the singular's (ISSUES B42): -ies/-ie, -ses, -ves/-f(e), -oes, either side plural
+  assert.equal(nameLeak(T('cookies'), E('sugar cookie')), 'cookie');
+  assert.equal(nameLeak(T('gases'), E('tear gas')), 'gas');
+  assert.equal(nameLeak(T('viruses'), E('West Nile virus')), 'virus');
+  assert.equal(nameLeak(T('scarves and gloves'), E('silk scarf')), 'scarf');
+  assert.equal(nameLeak(T('knives'), E('bread knife')), 'knife');
+  assert.equal(nameLeak(T('potato dishes'), E('mashed potatoes')), 'potato');
+  assert.equal(nameLeak(T('quizzes'), E('pub quiz')), 'quiz');
+  assert.equal(nameLeak(T('scarves and gloves'), E('scarf')), null);   // the thing collected, as a single word
+  assert.equal(nameLeak(T('houses'), E('town house')), 'house');       // the plain stem still matches first
+  assert.equal(nameLeak(T('gases'), E('gasket')), null);
+  assert.equal(nameLeak(T('shoes'), E('horseshoe')), null);            // letters inside a word never count
 });
 
 test('validate warns when a US-tagged spelling alias sits under a non-US root', () => {

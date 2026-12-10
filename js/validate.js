@@ -16,20 +16,35 @@ const NAME_STOP = new Set(('a an and or the of in on at to for from with by as i
   'varieties variety styles style ways way terms term items item sorts sort different all some other about into over under more most not no blank').split(/\s+/));
 const nameStem = w => w.length > 4 && /ies$/.test(w) ? w.slice(0, -3) + 'y' : w.length > 4 && /(ches|shes|sses|xes)$/.test(w) ? w.slice(0, -2) : w.length > 3 && /[^s]s$/.test(w) ? w.slice(0, -1) : w;
 const nameToks = s => (s.toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '').match(/[a-z]+/g) || []);
-export const themeNameWords = t => [...new Set(nameToks(t.name).filter(w => w.length > 2 && !NAME_STOP.has(w)).map(nameStem))];
+// Plurals the stem gets wrong get their singular as a second key (ISSUES B42): cookies -> cooky, but also cookie; gases -> gase, but also gas (viruses: viru, the stem of virus);
+// scarves -> scarve, but also scarf (knives: knife); potatoes -> potatoe, but also potato; quizzes: quiz. A name word and a shown word are the same word when any of their keys
+// are equal. nameStem itself stays as it is: the gloss and sense checks use it too.
+const nameAlts = w => w.length <= 4 ? [] : /ies$/.test(w) ? [w.slice(0, -1)] : /zzes$/.test(w) ? [w.slice(0, -2), w.slice(0, -3)] : /[sz]es$/.test(w) ? [nameStem(w.slice(0, -2))]
+  : /ves$/.test(w) ? [w.slice(0, -3) + 'f', w.slice(0, -3) + 'fe'] : /oes$/.test(w) ? [w.slice(0, -2)] : [];
+const nameKeys = w => [nameStem(w), ...nameAlts(w)];   // the stem first
+const nameWordsRaw = t => [...new Set(nameToks(t.name).filter(w => w.length > 2 && !NAME_STOP.has(w)))];
+export const themeNameWords = t => [...new Set(nameWordsRaw(t).map(nameStem))];
+const themeNameKeys = t => nameWordsRaw(t).map(w => ({ w, k: nameKeys(w) }));   // per name word: the word and its keys
 // A single word that IS the thing the theme collects does not give it away: `pants` in pants and shorts, `bug` in garden bugs. The collected things are the last word of the name or of each part of "A and B" / "A, B" (not `police` in police words or `water` in water park). Longer text (cotton candy, tomato soup) still counts as a leak.
 // A part that names "things" collects things, not its last word: `underground` in things underground, `glow` in things that glow is a leak (ISSUES I37).
-const collected = t => new Set(t.name.toLowerCase().split(/\s+and\s+|\s*[,&/]\s*/).filter(p => !/\bthings?\b/.test(p)).map(p => nameToks(p).pop()).filter(w => w && w.length > 2 && !NAME_STOP.has(w)).map(nameStem));
+const collected = t => new Set(t.name.toLowerCase().split(/\s+and\s+|\s*[,&/]\s*/).filter(p => !/\bthings?\b/.test(p)).map(p => nameToks(p).pop()).filter(w => w && w.length > 2 && !NAME_STOP.has(w)).flatMap(nameKeys));
 // The same word in another verb form: `climbing` (climbing frame) for `climb` in things you climb, `baking` for bake, `running` for run (ISSUES I37).
 const formOf = (x, b) => b.length > 2 && ['ing', 'ed', 'er', 'ers'].some(s => x === b + s || x === b + b.at(-1) + s || (b.endsWith('e') && x === b.slice(0, -1) + s));
 const sameWord = (a, b) => a === b || formOf(a, b) || formOf(b, a);
 // True when the text shown in the theme is just a word of the theme name (or its singular/plural): `snake` in "snakes", `red` in "shades of red". The leak check lets some of these through (the thing the theme collects); the export flags them so the game can leave them out.
-export const isNameWord = (t, text) => { const ts = nameToks(text).map(nameStem); return ts.length === 1 && themeNameWords(t).includes(ts[0]); };
-export function nameLeak(t, e, words = themeNameWords(t)) {
+export const isNameWord = (t, text) => { const ts = nameToks(text); if (ts.length !== 1) return false; const ks = nameKeys(ts[0]); return themeNameKeys(t).some(n => n.k.some(k => ks.includes(k))); };
+// words: the theme's name words with their keys (themeNameKeys), passed in by a caller that asks about many texts of one theme.
+// Returns the word found: the stem of the name word, or for a plural matched by an extra key the singular of the two (cookie, scarf, potato).
+// The verb forms (formOf) are tried on the stems only; the extra plural keys match by equality.
+export function nameLeak(t, e, words = themeNameKeys(t)) {
   if (t.nameOk || !words.length || (e.nameOkIn || []).includes(t.id)) return null;
-  const ts = nameToks(e.text).map(nameStem);
-  if (ts.length === 1 && collected(t).has(ts[0])) return null;
-  return words.find(k => ts.some(w => sameWord(w, k))) || null;
+  const raw = nameToks(e.text), ts = raw.map(nameKeys);
+  if (ts.length === 1) { const c = collected(t); if (ts[0].some(k => c.has(k))) return null; }
+  for (const n of words) for (let i = 0; i < ts.length; i++) {
+    if (sameWord(ts[i][0], n.k[0])) return n.k[0];
+    if (ts[i].some(k => n.k.includes(k))) return raw[i].length < n.w.length ? raw[i] : n.w;
+  }
+  return null;
 }
 
 // ----- what the game shows for a link (the game, _WS_, 2026-11-30) -----
@@ -251,7 +266,7 @@ export function validate(P) {
     // text a short-shown link shows in levels 1-50 (accepted, I40); an alias the game never shows is not read. nameOkIn of the entry whose text it is.
     const shows = [];   // [entry, rows]
     for (const e of direct) if (e.enabled && e.typ[t.id] !== undefined) shows.push([e, linkDisplay(P, e, t)]);
-    if (!t.nameOk) { const ws = themeNameWords(t);
+    if (!t.nameOk) { const ws = themeNameKeys(t);
       for (const [e, rows] of shows) { const done = new Set();
         for (const d of rows) { if (d.full || done.has(d.src.id)) continue; const w = nameLeak(t, { text: d.text, nameOkIn: d.src.nameOkIn }, ws); if (!w) continue; done.add(d.src.id);
           add('warn', 'theme-name', d.src === e && d.text === e.text ? `"${e.text}" contains "${w}" from its theme name "${t.name}", which gives the theme away.`

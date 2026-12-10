@@ -1,0 +1,9 @@
+GAME NOTICE (draft: send to `_WS_` only on Simon's word)
+Library v656 (Simon, 2026-12-10: "Apply v656"): the library's theme-name check now matches a plural in a theme name to its singular (cookies/cookie, potato/potatoes, viruses/virus, scarves/scarf, gases/gas); the 25 members it found are fixed.
+- Theme rows unchanged (3350; no index shift). The cookies row (index 61) changes its counts [4,4,7,10,12] -> [4,3,7,10,12]. Entry rows unchanged (60740; no row moves, no text changes). Links unchanged in number (102605), but link positions move from row 14146 (Japanese encephalitis) on: Marburg virus (row 14145) gains the viruses link that Marburg loses, chocolate chip loses its cookies link and chocolate chip cookie gains one.
+- 16 links get a short shown text without the theme's word: cookies: sugar, peanut butter, fortune, black and white, spritz, Linzer (were "... cookie"); potato dishes: mashed, roast, scalloped, smashed, dauphinoise, hasselback, duchess, fondant (were "... potatoes"); viruses: West Nile, Epstein-Barr (were "... virus").
+- cookies: the link of chocolate chip (the ingredient) is gone; chocolate chip cookie is linked instead and shows "chocolate chip" as before.
+- viruses: Marburg is now a synonym alias row of Marburg virus (root -> alias, flags changed on that row); Marburg virus is linked in viruses and shows "Marburg".
+- nameWordLinks 172 -> 173: "scarf" in scarves and gloves is now listed (never picked), as "gloves" there already is.
+- 9 members keep their full name, which contains the theme's word in the singular, and are not listed in nameWordLinks: scarves and gloves: silk scarf, infinity scarf, football scarf, cashmere scarf; gases: laughing gas, natural gas, tear gas, marsh gas, mustard gas. Whether the game shows them depends on its own name test (scarf against scarves, gas against gases).
+- No new characters.

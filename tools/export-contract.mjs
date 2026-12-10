@@ -190,7 +190,10 @@ export function checkContract(X) {
   // (lead singer / backup singer), and no shown text with a word of the theme name (unless the link is in nameWordLinks). A greedy count of the members
   // left that are pairwise compatible; under MIN_WORDS the theme cannot fill a level. Fix with short shown texts, more members, or a flag.
   const STOP = new Set(['and', 'the', 'of', 'in', 'on', 'for', 'with', 'to', 'de', 'la', 'le', 'el']);
-  const toks = str => String(str).toLowerCase().split(/[^a-z0-9\u00c0-\u024f]+/).filter(w => w.length >= 3 && !STOP.has(w)).map(w => w.replace(/ies$/, 'y').replace(/(?<=[^s])s$/, ''));
+  // A plural the stem gets wrong also gives its singular (ISSUES B42, as nameAlts in js/validate.js): cookies -> cooky and cookie, gases -> gase and ga (the stem of gas), scarves -> scarf, potatoes -> potato.
+  const stem = w => w.replace(/ies$/, 'y').replace(/(?<=[^s])s$/, '');
+  const alts = w => /ies$/.test(w) ? [w.slice(0, -1)] : /zzes$/.test(w) ? [w.slice(0, -2), w.slice(0, -3)] : /[sz]es$/.test(w) ? [stem(w.slice(0, -2))] : /ves$/.test(w) ? [w.slice(0, -3) + 'f', w.slice(0, -3) + 'fe'] : /oes$/.test(w) ? [w.slice(0, -2)] : [];
+  const toks = str => String(str).toLowerCase().split(/[^a-z0-9\u00c0-\u024f]+/).filter(w => w.length >= 3 && !STOP.has(w)).flatMap(w => [stem(w), ...alts(w)]);
   const nameOk = new Set(X.nameWordLinks || []), perTheme = new Map();
   for (let l = 0; l < nL; l++) { const i = ownerOf[l]; if (!shownRoot[i]) continue; const t = links[4 * l], sh = links[4 * l + 3];
     if (!perTheme.has(t)) perTheme.set(t, []); perTheme.get(t).push({ i, l, text: sh ? shown[sh - 1]?.[0] : ent.text[i] }); }
