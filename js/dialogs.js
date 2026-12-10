@@ -375,7 +375,8 @@ export async function bulkAdd(tid) {
       const same = sameText(P, text), hit = same.find(x => (x.gloss || '').toLowerCase() === gloss.toLowerCase());
       if (hit) { const m = linkTarget(P, hit); if (m !== hit) viaRoot.push(text); if (!(tid in m.typ)) { m.typ[tid] = +typ || +d.typicality.value; touched.push(m); linked++; } continue; }   // an alias holds no links: its root is linked
       if (same.length && !gloss) { problems.push(text); continue; }
-      indexEntry(P, addEntry(P, text, { gloss, pos: d.pos.value, type: d.type.value, fam: +fam || +d.fam.value, typ: { [tid]: +typ || +d.typicality.value } })); added++;   // filed at once: a later line may repeat it
+      const en = addEntry(P, text, { gloss, pos: d.pos.value, type: d.type.value, fam: +fam || +d.fam.value, typ: { [tid]: +typ || +d.typicality.value } });
+      indexEntry(P, en); touched.push(en); added++;   // filed at once: a later line may repeat it; named in the touch so the theme is recounted (ISSUES B25)
     }
     A.changed({ entries: touched });
     toast(`${plural(added, 'word')} added, ${linked} linked` + (viaRoot.length ? `; ${viaRoot.join(', ')} ${viaRoot.length === 1 ? 'is an alias' : 'are aliases'}: the root was linked` : '') + (problems.length ? `; need a meaning/context: ${problems.join(', ')}` : ''), problems.length > 0);
@@ -429,14 +430,14 @@ export async function generate(tid) {
       } else {
         root = addEntry(P, text, { gloss, pos: x.pos, type: x.type, fam: clamp(x.familiarity), adult: x.adult, firstLevel: x.level31 ? [SENSITIVE_START, SENSITIVE_START, SENSITIVE_START] : null, tm: x.tm, offensive: x.offensive, region: x.region,
           status: 'gen', typ: { [tid]: clamp(x.typicality) } });
-        indexEntry(P, root); created++;
+        indexEntry(P, root); touched.push(root); created++;   // named in the touch so the theme is recounted (ISSUES B25)
       }
       for (const a of x.aliases) {
         const at = a.text.trim(); if (!at || at.toLowerCase() === text.toLowerCase()) continue;
         if (sameText(P, at).some(o => (o.gloss || '').toLowerCase() === (a.gloss || '').toLowerCase())) continue;
         const al = addEntry(P, at, { gloss: (a.gloss || '').trim(), pos: root.pos, type: root.type, fam: clamp(a.familiarity), aliasOf: root.id, aliasKind: a.kind, region: a.region, status: 'gen',
           adult: root.adult, tm: root.tm, offensive: root.offensive });
-        indexEntry(P, al); created++;   // the alias follows its root's links; a family has only one member linked in a theme
+        indexEntry(P, al); touched.push(al); created++;   // the alias follows its root's links; a family has only one member linked in a theme
       }
     }
     A.changed({ entries: touched });

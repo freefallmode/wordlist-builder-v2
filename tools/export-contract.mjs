@@ -238,7 +238,10 @@ export function contractReport(sum, ex = 3) {
 export const readContractBaseline = file => JSON.parse(fs.readFileSync(file, 'utf8')).contract || {};
 
 // ---------- CLI ----------
-if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+// Run as a script, not imported. Both paths are resolved through links first: Node gives the main module its real path but leaves argv[1] as typed, so behind a
+// symlink or junction (the gate's temp copy on macOS) a plain comparison never matched and the script printed nothing and exited 0 (ISSUES T36).
+const isMain = () => { try { return fs.realpathSync(path.resolve(process.argv[1])) === fs.realpathSync(fileURLToPath(import.meta.url)); } catch { return false; } };
+if (isMain()) {
   const HERE = fileURLToPath(new URL('..', import.meta.url)), argv = process.argv.slice(2);
   const usage = m => { console.error((m ? m + '\n' : '') + 'Usage: node tools/export-contract.mjs [export.json] [--baseline <file>] [--kind <k>] [--json]'); process.exit(2); };
   let file = null, base = path.join(HERE, 'tools/checks-baseline.json'), kind = null, json = false;

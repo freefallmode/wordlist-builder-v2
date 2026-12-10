@@ -93,6 +93,28 @@ test('same text needs a gloss; duplicates are errors', () => {
   assert.ok(kinds.includes('duplicate'));
 });
 
+test('two entries with one id are an error: the export would keep only one (ISSUES B41)', () => {
+  const P = project();
+  const a = addEntry(P, 'pear', { typ: { fruits: 1 } }), b = addEntry(P, 'lime', { typ: { citrus: 1 } });
+  reindex(P);
+  assert.ok(!validate(P).some(i => i.kind === 'entry-dup-id'));
+  b.id = a.id; reindex(P);
+  const hit = validate(P).filter(i => i.kind === 'entry-dup-id');
+  assert.equal(hit.length, 1); assert.equal(hit[0].sev, 'error'); assert.equal(hit[0].entryId, a.id);
+  assert.match(hit[0].msg, /"pear" and "lime"/);
+});
+
+test('the export-contract CLI runs when it is reached through a link (ISSUES T36: it printed nothing and exited 0)', async () => {
+  const { tmpdir } = await import('node:os'), { join } = await import('node:path'), { spawnSync } = await import('node:child_process'), { mkdtempSync, symlinkSync, unlinkSync, rmdirSync } = await import('node:fs');
+  const d = mkdtempSync(join(tmpdir(), 'wlb-link-')), link = join(d, 'repo');
+  symlinkSync(fileURLToPath(new URL('..', import.meta.url)), link, 'junction');   // a junction on Windows, a symlink elsewhere
+  try {
+    const r = spawnSync(process.execPath, [join(link, 'tools', 'export-contract.mjs')], { encoding: 'utf8' });
+    assert.match(r.stdout, /^export contract \(GAME-CONTRACT\.md\)/);
+    assert.equal(r.status, 0, r.stdout + r.stderr);
+  } finally { try { unlinkSync(link); } catch { rmdirSync(link); } rmdirSync(d); }   // the link only, never what it points to
+});
+
 test('project file round-trips and keeps defaults out', () => {
   const P = project();
   addEntry(P, 'lemon', { fam: 1, typ: { citrus: 1, fruits: 2 } });

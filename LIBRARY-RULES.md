@@ -85,7 +85,7 @@ Never hand-edit `data/*.json`. Split points are in the library (`breaks`, since 
 
 ### Entry fields (entry dialog: js/dialogs.js `editEntry`)
 
-- `id`: numeric, from `nextId`; identity is the id, never the text. Keep ids when merging or converting (an entry becomes an alias in place).
+- `id`: numeric, from `nextId`; identity is the id, never the text. Keep ids when merging or converting (an entry becomes an alias in place). [`entry-dup-id` (error)]
 - `text`: as normally written for this sense, US spelling, case and diacritics by section 5; no edge spaces; at most 4 words and 20 letters, no type exempt. [`empty-text` (error), `spaces`, `long`]
 - `gloss` (Meaning/context): a short label of one or two words naming the sense (`donkey`, `fruit`, `language`, `name`). Required on every entry whose text another entry shares (its own aliases do not count); text + gloss unique. Leave empty when the text has one meaning. [`needs-gloss`, `duplicate` (errors)]
 - `pos`: noun, verb, adjective, adverb, other (prepositions, numbers, interjections). Proper nouns are nouns. A form alias has its own; other aliases copy the root's. [`bad-pos` (error)]

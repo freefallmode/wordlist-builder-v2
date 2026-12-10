@@ -196,6 +196,10 @@ export function validate(P) {
     }
     if (cycle) return out; }
 
+  // ----- entry ids: unique. The indexes and the export hold one entry per id, so the other one would drop out without a word (ISSUES B41) -----
+  { const seen = new Map();
+    for (const e of P.entries) { const o = seen.get(e.id); if (o) add('error', 'entry-dup-id', `"${o.text}" and "${e.text}" have the same id ${e.id}: only one of them reaches the export.`, { entryId: e.id }); else seen.set(e.id, e); } }
+
   // ----- themes -----
   let unrated = 0;
   const aliasTexts = new Map();   // root id -> texts of its aliases (for the complete-set check)
