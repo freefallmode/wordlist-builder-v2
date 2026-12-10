@@ -5,9 +5,12 @@
 // Run: node tools/gate.mjs              the working tree (tracked and untracked, not ignored) against HEAD
 //      node tools/gate.mjs --staged     the index against HEAD (what the next commit would hold; the pre-commit hook)
 //      node tools/gate.mjs --base <ref> HEAD against <ref> (their merge base; CI and manual runs)
+//      node tools/gate.mjs --base <ref> --head <ref>   that commit instead of HEAD (the pre-push hook, tools/pre-push.mjs)
 //      --keep keeps the temporary checkout and prints its path.
 //
-// When no file under data/, no js/ file that validation or the export loads, and no gate file changed, it says so and exits 0.
+// When no file under data/, no js/ file that validation or the export loads, and no gate file changed: if a file the tests depend on changed
+// (tests/, js/, tools/*.mjs, serve.mjs, package.json, .gitattributes: TEST_FILE in tools/checks-core.mjs) it runs step a alone; else it says
+// "nothing to check" and exits 0.
 // Otherwise it checks out the target content into a temporary directory (so staged content that differs from the working tree is what is
 // checked, and nothing in the repository is written) and runs, in parallel:
 //   a. npm test passes.
@@ -35,6 +38,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawn, execFileSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { TEST_FILE } from './checks-core.mjs';
 
 const LIB = 'data/wordlist-en.project.json', EXPORT = 'data/export/wordlist-game-family.json', BASELINE = 'tools/checks-baseline.json';
 const CHECK_SCRIPTS = ['tools/gen/style-case.mjs', 'tools/gen/propword-exceptions.mjs'];
@@ -64,13 +68,15 @@ if (args[0] === '--checks-json') {
 }
 
 // ---------- arguments and git ----------
-const usage = () => { console.error('Usage: node tools/gate.mjs [--staged | --base <ref>] [--keep]'); process.exit(2); };
-let mode = 'worktree', baseArg = null; const KEEP = args.includes('--keep');
+const usage = () => { console.error('Usage: node tools/gate.mjs [--staged | --base <ref> [--head <ref>]] [--keep]'); process.exit(2); };
+let mode = 'worktree', baseArg = null, headArg = null; const KEEP = args.includes('--keep');
 for (let i = 0; i < args.length; i++) {
   if (args[i] === '--staged') mode = 'staged';
   else if (args[i] === '--base') { mode = 'base'; baseArg = args[++i]; if (!baseArg) usage(); }
+  else if (args[i] === '--head') { headArg = args[++i]; if (!headArg) usage(); }
   else if (args[i] !== '--keep') usage();
 }
+if (headArg && mode !== 'base') usage();
 const HERE = fileURLToPath(new URL('..', import.meta.url));
 const git = (a, opt = {}) => execFileSync('git', a, { cwd: REPO, encoding: opt.encoding ?? 'utf8', maxBuffer: 256 << 20, env: opt.env || process.env, stdio: ['ignore', 'pipe', opt.quiet ? 'ignore' : 'inherit'] });
 const tryGit = (a, opt = {}) => { try { return git(a, { ...opt, quiet: true }); } catch { return null; } };
@@ -80,16 +86,18 @@ const t0 = Date.now(), secs = ms => (ms / 1000).toFixed(1) + 's';
 
 const hasHead = tryGit(['rev-parse', '--verify', '-q', 'HEAD^{commit}']) !== null;
 let base;   // the commit (or empty tree) the target is compared with
+let TARGET = 'HEAD';   // base mode: the commit checked (--head, the pre-push hook's commit; default HEAD)
 if (mode === 'base') {
   const ref = tryGit(['rev-parse', '--verify', '-q', baseArg + '^{commit}']);
   if (!ref) { console.error(`gate: no commit ${baseArg}`); process.exit(2); }
-  base = (tryGit(['merge-base', ref.trim(), 'HEAD']) || ref).trim();
+  if (headArg) { const h = tryGit(['rev-parse', '--verify', '-q', headArg + '^{commit}']); if (!h) { console.error(`gate: no commit ${headArg}`); process.exit(2); } TARGET = h.trim(); }
+  base = (tryGit(['merge-base', ref.trim(), TARGET]) || ref).trim();
 } else base = hasHead ? git(['rev-parse', 'HEAD']).trim() : EMPTY_TREE;
 const lines = s => (s || '').split('\0').filter(Boolean);
 
 let changed;
 if (mode === 'staged') changed = lines(git(['diff', '--cached', '--name-only', '--no-renames', '-z', base]));
-else if (mode === 'base') changed = lines(git(['diff', '--name-only', '--no-renames', '-z', base, 'HEAD']));
+else if (mode === 'base') changed = lines(git(['diff', '--name-only', '--no-renames', '-z', base, TARGET]));
 else changed = [...new Set([...lines(git(['diff', '--name-only', '--no-renames', '-z', base])), ...lines(git(['ls-files', '-z', '--others', '--exclude-standard']))])];
 
 // js files that validation, the export, the case scripts or the gate load (their relative imports, followed from the working tree)
@@ -104,12 +112,16 @@ function closure(starts) {
 }
 const JS = closure(['js/validate.js', 'js/export.js', 'js/store.js', 'tools/export-game.mjs', ...CHECK_SCRIPTS]);
 const relevant = changed.filter(f => f.startsWith('data/') || GATE_FILES.includes(f) || BATCH.test(f) || (f.startsWith('js/') && JS.has(f)));
-const label = { worktree: 'working tree vs HEAD', staged: 'index vs HEAD', base: `HEAD vs ${baseArg}` }[mode] + (base === EMPTY_TREE ? ' (no commits yet)' : ` (base ${base.slice(0, 7)})`);
-if (!relevant.length) {
-  console.log(`gate: ${label}: ${changed.length} changed file${changed.length === 1 ? '' : 's'}, none under data/, no validation or export code; nothing to check.`);
+// A change to files only npm test depends on (TEST_FILE in tools/checks-core.mjs) runs step a alone (ISSUES T42).
+const short = r => /^[0-9a-f]{40}$/.test(r) ? r.slice(0, 7) : r;
+const FULL = relevant.length > 0, testFiles = FULL ? [] : changed.filter(TEST_FILE);
+const label = { worktree: 'working tree vs HEAD', staged: 'index vs HEAD', base: `${short(headArg || 'HEAD')} vs ${short(baseArg || '')}` }[mode] + (base === EMPTY_TREE ? ' (no commits yet)' : ` (base ${base.slice(0, 7)})`);
+if (!FULL && !testFiles.length) {
+  console.log(`gate: ${label}: ${changed.length} changed file${changed.length === 1 ? '' : 's'}, none under data/, no code or tests; nothing to check.`);
   process.exit(0);
 }
-console.log(`gate: ${label}: ${changed.length} changed files, ${relevant.length} relevant (${relevant.slice(0, 6).join(', ')}${relevant.length > 6 ? ', ..' : ''})`);
+if (FULL) console.log(`gate: ${label}: ${changed.length} changed files, ${relevant.length} relevant (${relevant.slice(0, 6).join(', ')}${relevant.length > 6 ? ', ..' : ''})`);
+else console.log(`gate: ${label}: ${changed.length} changed file${changed.length === 1 ? '' : 's'}, none under data/, no validation, export or gate code: the tests only (${testFiles.slice(0, 6).join(', ')}${testFiles.length > 6 ? ', ..' : ''})`);
 
 // ---------- the target tree, checked out into a temporary directory ----------
 const TMP = fs.mkdtempSync(path.join(os.tmpdir(), 'wlb-gate-')), T = path.join(TMP, 'tree'), OUTS = path.join(TMP, 'out');
@@ -122,7 +134,7 @@ try {
   if (mode === 'staged') git(['checkout-index', '-a', '-f', '--prefix=' + prefix]);   // honours GIT_INDEX_FILE (git commit <paths> uses a temporary index)
   else if (mode === 'base') {
     const env = { ...process.env, GIT_INDEX_FILE: path.join(TMP, 'index') };
-    git(['read-tree', 'HEAD'], { env }); git(['checkout-index', '-a', '-f', '--prefix=' + prefix], { env });
+    git(['read-tree', TARGET], { env }); git(['checkout-index', '-a', '-f', '--prefix=' + prefix], { env });
   } else {
     for (const f of lines(git(['ls-files', '-z', '--cached', '--others', '--exclude-standard']))) {
       const src = path.join(REPO, f); if (!fs.existsSync(src) || !fs.statSync(src).isFile()) continue;
@@ -159,10 +171,10 @@ try {
     r.code === 0 ? (r.out.match(/ℹ pass \d+/)?.[0]?.replace('ℹ ', '') || '') : 'npm test failed:\n' + tail(r.out, 25)));
 
   // b. Checks against the baseline
-  const baseBlobB = base === EMPTY_TREE ? null : tryGit(['rev-parse', '-q', '--verify', `${base}:${LIB}`])?.trim();
+  const baseBlobB = !FULL || base === EMPTY_TREE ? null : tryGit(['rev-parse', '-q', '--verify', `${base}:${LIB}`])?.trim();
   let baseLibFile = null;
   if (baseBlobB) { baseLibFile = path.join(OUTS, 'base-lib.json'); fs.writeFileSync(baseLibFile, git(['cat-file', 'blob', baseBlobB], { encoding: 'buffer' })); }
-  const stepB = node(fileURLToPath(import.meta.url), '--checks-json', T, ...(baseLibFile ? [baseLibFile] : [])).then(r => {
+  const stepB = FULL && node(fileURLToPath(import.meta.url), '--checks-json', T, ...(baseLibFile ? [baseLibFile] : [])).then(r => {
     const I = 'i', iName = 'changed entries have status rev; accented roots keep their plain alias (rule 8); new roots have kin judged and break lines';
     if (r.code !== 0) { result(I, iName, 'FAIL', r.ms, 'the Checks did not run (see b)'); return result('b', 'Checks', 'FAIL', r.ms, 'the Checks did not run:\n' + tail(r.out)); }
     const { counts, msgs, fresh, diff, baseErr } = JSON.parse(r.out), bad = [], below = [];
@@ -171,6 +183,8 @@ try {
     else if (!diff) result(I, iName, 'FAIL', r.ms, 'the base library could not be loaded: ' + baseErr);
     else result(I, iName, diff.length ? 'FAIL' : 'PASS', r.ms, diff.length ? diff.length + ' problem' + (diff.length === 1 ? '' : 's') + ':\n      - ' + diff.slice(0, 15).join('\n      - ') + (diff.length > 15 ? '\n      .. and ' + (diff.length - 15) + ' more' : '') + '\n      The batch sets status "rev" on every entry it adds or changes, keeps the plain spelling alias of an accented root, sets kin (or allow-lists the pair) for each new root\'s word family, and adds break lines for its long words.' : 'none');
     let bl; try { bl = JSON.parse(fs.readFileSync(path.join(T, BASELINE), 'utf8')).warn; } catch (e) { return result('b', 'Checks', 'FAIL', r.ms, `${BASELINE} missing or unreadable: ${e.message}`); }
+    { const notCount = !bl || typeof bl !== 'object' ? ['warn: not a map of kinds to counts'] : Object.entries(bl).filter(([, n]) => !Number.isInteger(n) || n < 0).map(([k, n]) => `warn.${k}: ${JSON.stringify(n)}`);   // a string would pass n > max by coercion (ISSUES T43)
+      if (notCount.length) return result('b', 'Checks', 'FAIL', r.ms, `${BASELINE}: a count must be a whole number, 0 or more: ${notCount.join(', ')}`); }
     const errs = Object.entries(counts).filter(([k]) => k.startsWith('error:'));
     for (const [k, n] of errs) bad.push(`error ${k.slice(6)}: ${n}\n${(msgs[k] || []).map(m => '        ' + m).join('\n')}`);
     const kinds = new Set([...Object.keys(bl), ...Object.keys(counts).filter(k => k.startsWith('warn:')).map(k => k.slice(5))]);
@@ -190,7 +204,7 @@ try {
 
   // c. strict export, then e. the committed export equals a fresh one
   const fresh = path.join(OUTS, 'family.json');
-  const stepCE = node('tools/export-game.mjs', 'game', fresh, '--strict').then(async r => {
+  const stepCE = FULL && node('tools/export-game.mjs', 'game', fresh, '--strict').then(async r => {
     result('c', 'strict export', r.code === 0 ? 'PASS' : 'FAIL', r.ms, r.code === 0 ? r.out.trim().split(/\r?\n/)[0].replace(fresh, 'tmp') : tail(r.out));
     let ms = 0;
     const H = 'export contract (GAME-CONTRACT.md: 0 errors, warnings within the "contract" baseline)';
@@ -208,7 +222,7 @@ try {
   });
 
   // d. the case scripts make no changes
-  const stepD = Promise.all(CHECK_SCRIPTS.map(f => node(f))).then(rs => {
+  const stepD = FULL && Promise.all(CHECK_SCRIPTS.map(f => node(f))).then(rs => {
     const parts = rs.map((r, i) => { const n = r.out.match(/(\d+) changes/); return { f: path.basename(CHECK_SCRIPTS[i]), ok: r.code === 0 && n && +n[1] === 0, n: n ? n[1] : '?', r }; });
     const ok = parts.every(p => p.ok);
     result('d', 'style-case and propword-exceptions: 0 changes', ok ? 'PASS' : 'FAIL', Math.max(...rs.map(r => r.ms)),
@@ -216,7 +230,7 @@ try {
   });
 
   // f. version bump when the library content changed
-  const stepF = (async () => {
+  const stepF = FULL && (async () => {
     const s = Date.now();
     const baseBlob = base === EMPTY_TREE ? null : tryGit(['rev-parse', '-q', '--verify', `${base}:${LIB}`])?.trim();
     const target = path.join(T, LIB), exists = fs.existsSync(target);
@@ -234,7 +248,7 @@ try {
   // g. changed batch scripts rerun as a dry run make 0 changes (WARN)
   const batches = relevant.filter(f => BATCH.test(f) && fs.existsSync(path.join(T, f)));
   const sG = Date.now();
-  const stepG = mapLimit(batches, BATCH_JOBS, f => node(f)).then(rs => {
+  const stepG = FULL && mapLimit(batches, BATCH_JOBS, f => node(f)).then(rs => {
     if (!batches.length) return result('g', 'changed batch scripts rerun to 0 changes', 'SKIP', 0, 'no batch script new or changed');
     const parts = rs.map((r, i) => { const m = [...r.out.matchAll(/(\d+) (?:library )?changes\b/g)].pop(); return { f: path.basename(batches[i]), n: m ? +m[1] : null, r }; });
     const ok = parts.every(p => p.r.code === 0 && p.n === 0);
@@ -243,7 +257,7 @@ try {
   });
 
   // j. approvals: a baseline count raised, an accepted issue or an allow-list key added against the base (WARN, for Simon to approve)
-  const stepJ = (async () => {
+  const stepJ = FULL && (async () => {
     const s = Date.now(), lines = [];
     const { baselineRaises, allowAdds, ALLOW_LISTS } = await import(pathToFileURL(path.join(T, 'tools/checks-core.mjs')).href);
     const atBase = f => base === EMPTY_TREE ? null : tryGit(['show', `${base}:${f}`]);
@@ -262,12 +276,12 @@ try {
       : 'none');
   })();
 
-  await Promise.all([stepA, stepB, stepCE, stepD, stepF, stepG, stepJ]);
+  await Promise.all([stepA, stepB, stepCE, stepD, stepF, stepG, stepJ]);   // a tests-only run (not FULL) has step a alone
   R.sort((p, q) => p.id.localeCompare(q.id));
   for (const r of R) console.log(`  [${r.status}] ${r.id}. ${r.name} (${secs(r.ms)})${r.detail ? '\n      ' + r.detail : ''}`);
   const fails = R.filter(r => r.status === 'FAIL'), warns = R.filter(r => r.status === 'WARN');
   console.log(`gate: ${fails.length ? 'FAIL' : 'PASS'}: ${R.filter(r => r.status === 'PASS').length} passed, ${fails.length} failed${fails.length ? ' (' + fails.map(r => r.id).join(', ') + ')' : ''}, ${warns.length} warning${warns.length === 1 ? '' : 's'}; ${secs(Date.now() - t0)} in all`);
-  if (fails.length) console.log('gate: library changes go through a tools/gen batch script; see CLAUDE.md and PROJECT_STATUS.md ("Library change workflow").');
+  if (fails.length && FULL) console.log('gate: library changes go through a tools/gen batch script; see CLAUDE.md and PROJECT_STATUS.md ("Library change workflow").');
   exitCode = fails.length ? 1 : 0;
 } catch (e) {
   console.error('gate: error: ' + (e.stack || e.message)); exitCode = 2;

@@ -1303,6 +1303,85 @@ test('gate identity, accept list and approvals: a swap within the count is new; 
   assert.deepEqual(allowAdds('f.js', 'X', undefined, new Set()), []);
 });
 
+test('a baseline count must be a whole number: a string is refused and never a quiet raise (ISSUES T43)', async () => {
+  const { countProblems, baselineRaises } = await import('../tools/checks-core.mjs'), { readContractBaseline } = await import('../tools/export-contract.mjs');
+  const { tmpdir } = await import('node:os'), { join } = await import('node:path'), { mkdtempSync, writeFileSync, rmSync } = await import('node:fs');
+  assert.deepEqual(countProblems({ long: 0, thin: 12 }, 'warn'), []);
+  assert.equal(countProblems({ long: '50', thin: 'Infinity', a: -1, b: 1.5, c: null }, 'warn').length, 5);
+  assert.match(countProblems({ long: '50' }, 'warn')[0], /warn\.long: "50" is not a count/);
+  assert.equal(countProblems(['x'], 'warn').length, 1);
+  assert.deepEqual(baselineRaises({ warn: { long: 5 } }, { warn: { long: '50' }, contract: { 'contract-thin': 'Infinity' } }).length, 2);
+  const d = mkdtempSync(join(tmpdir(), 'wlb-base-')), f = join(d, 'b.json');
+  try {
+    writeFileSync(f, JSON.stringify({ contract: { 'contract-thin': 0 } })); assert.deepEqual(readContractBaseline(f), { 'contract-thin': 0 });
+    writeFileSync(f, JSON.stringify({ contract: { 'contract-thin': '9' } })); assert.throws(() => readContractBaseline(f), /contract\.contract-thin: "9" is not a count/);
+  } finally { rmSync(d, { recursive: true, force: true }); }
+});
+
+test('the gate runs the tests for a change to code or tests alone (ISSUES T42)', async () => {
+  const { TEST_FILE } = await import('../tools/checks-core.mjs');
+  for (const f of ['tests/core.test.mjs', 'js/dom.js', 'js/app.js', 'js/dialogs.js', 'serve.mjs', 'package.json', '.gitattributes', 'tools/claude-guard.mjs', 'tools/pre-push.mjs']) assert.ok(TEST_FILE(f), f);
+  for (const f of ['README.md', 'ISSUES.md', 'style.css', 'index.html', 'tools/gen/find-word.mjs', 'research/x.mjs', '.githooks/pre-commit']) assert.ok(!TEST_FILE(f), f);
+});
+
+test('the commit guard reads a command line: hook skips, hooksPath changes, and no false alarms (ISSUES T37, T41)', async () => {
+  const { analyse } = await import('../tools/claude-guard.mjs');
+  const A = (c, alias) => analyse(c, alias);
+  for (const c of [
+    'git commit --no-verify -m x', 'git commit -n -m x', 'git commit -anm x', 'git -C sub commit -n',
+    'git commit --no-veri -m x', 'git commit --no-v',                                       // git accepts the abbreviation
+    'git commit -m x \\\n  --no-verify', 'git commit -m x `\n  --no-verify',                // a continued line (bash, PowerShell)
+    'sh -c "git commit -n -m x"', "bash -lc 'cd repo && git commit --no-verify -m x'", 'cmd /c "git commit -n -m x"', 'powershell -Command "git commit -n"',
+    'git -c core.hooksPath=/dev/null commit -m x', 'git -ccore.hookspath=x commit', 'git --config-env=core.hooksPath=NOPE commit -m x',
+    'GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=core.hooksPath GIT_CONFIG_VALUE_0=/x git commit -m x', '$env:GIT_CONFIG_PARAMETERS = "x"; git commit -m x',
+    'git -c alias.ci="commit --no-verify" ci -m x', 'git -c "alias.ci=!git commit -n" ci',
+    "git commit -m @'\nSimon's fix\n'@ --no-verify",                                        // a PowerShell here-string with an apostrophe
+    "git commit -F - <<'EOF'\nSimon's fix\nEOF\ngit commit -n -m second",                   // a here-document with an apostrophe, then a second commit
+    'git commit -m "Simon said \\"go\\"" -n',
+    "git commit -m 'never closed --no-verify",                                              // an open quote: judged on the look of it
+  ]) assert.ok(A(c).skipCommit, 'skips the commit hook: ' + c);
+  assert.ok(A('git ci -m x', n => n === 'ci' ? 'commit --no-verify' : null).skipCommit, 'a stored alias');
+  assert.ok(A('git ci -n', n => n === 'ci' ? 'commit' : null).skipCommit, 'a stored alias with the flag after it');
+  for (const c of [
+    'git commit -m x', 'git commit -am x', 'git commit -uno -m x', 'git commit -S1234ABCDn -m x', 'git commit --no-edit --amend', 'git commit --no-status -m x',
+    'git commit -m "-n is not a flag here"', 'git commit -m "about git commit --no-verify"', 'git commit -m x -- -n',
+    'git commit -m "$(cat <<\'EOF\'\nSimon\'s note: never use -n or --no-verify\nEOF\n)"',
+    'git -c core.hooksPath=.githooks commit -m x', 'git log -n 5', 'git status', 'echo "git commit -n"', 'git stash -u',
+  ]) { const r = A(c); assert.ok(!r.skipCommit && !r.skipOther && !r.hooksPath, 'no skip: ' + c); }
+  for (const c of ['git merge --no-verify topic', 'git pull --no-verify', 'git push --no-verify origin main', 'git push --no-v', 'git -c core.hooksPath=x push', 'sh -c "git push --no-verify"'])
+    assert.ok(A(c).skipOther, 'skips the merge or push hook: ' + c);
+  for (const c of ['git merge -n topic', 'git push -n', 'git merge --no-verify-signatures topic', 'git push origin main', 'git pull --rebase'])
+    assert.ok(!A(c).skipOther && !A(c).skipCommit, 'no skip: ' + c);
+  for (const c of ['git config core.hooksPath /tmp/x', 'git config --unset core.hooksPath', 'git config unset core.hooksPath', 'git config --global core.hooksPath ""', 'git config set core.hooksPath hooks', 'git config core.hooksPath /x; git commit -m x'])
+    assert.ok(A(c).hooksPath, 'changes core.hooksPath: ' + c);
+  for (const c of ['git config core.hooksPath .githooks', 'git config core.hooksPath ./.githooks/', 'git config --get core.hooksPath', 'git config core.hooksPath', 'git config get core.hooksPath', 'git config user.name x'])
+    assert.ok(!A(c).hooksPath, 'leaves core.hooksPath alone: ' + c);
+  assert.ok(A('git add . && git commit -m x').commits); assert.ok(!A('git status').commits);
+});
+
+test('the guard as a hook: blocks a hand edit of the library, a push that skips its hook and a hooksPath change; lets the rest through', async () => {
+  const { spawnSync } = await import('node:child_process');
+  const guard = fileURLToPath(new URL('../tools/claude-guard.mjs', import.meta.url)), cwd = fileURLToPath(new URL('..', import.meta.url));
+  const run = h => spawnSync(process.execPath, [guard], { input: JSON.stringify({ cwd, ...h }), encoding: 'utf8' });
+  const bash = command => run({ tool_name: 'Bash', tool_input: { command } });
+  assert.equal(run({ tool_name: 'Edit', tool_input: { file_path: 'data/wordlist-en.project.json' } }).status, 2);
+  assert.equal(run({ tool_name: 'Write', tool_input: { file_path: 'README.md' } }).status, 0);
+  { const r = bash('git push --no-verify origin main'); assert.equal(r.status, 2); assert.match(r.stderr, /skips the library gate/); }
+  { const r = bash('git config core.hooksPath /tmp/none'); assert.equal(r.status, 2); assert.match(r.stderr, /core\.hooksPath/); }
+  assert.equal(bash('git status').status, 0);
+  assert.equal(bash('ls').status, 0);
+  assert.equal(spawnSync(process.execPath, [guard], { input: 'not json', encoding: 'utf8' }).status, 0);
+});
+
+test('pre-push: the base is what the remote has, else the remote main (ISSUES T41)', async () => {
+  const { baseFor } = await import('../tools/pre-push.mjs');
+  const Z = '0'.repeat(40), ref = r => r === 'refs/remotes/origin/main' ? 'mainsha' : null;
+  assert.deepEqual(baseFor('abc', 'origin', () => true, ref), { base: 'abc', how: 'what origin has' });
+  assert.deepEqual(baseFor(Z, 'origin', () => true, ref), { base: 'mainsha', how: 'origin/main' });          // a new branch
+  assert.deepEqual(baseFor('abc', 'origin', () => false, ref), { base: 'mainsha', how: 'origin/main' });     // a remote commit not fetched
+  assert.equal(baseFor(Z, 'fork', () => true, ref), null);
+});
+
 test('theme tree: a missing parent, a cycle and a duplicate id are errors; a cycle stops the other checks', () => {
   const P = contractProject();
   P.themes.find(t => t.id === 'pals').parent = 'nowhere';

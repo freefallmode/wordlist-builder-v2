@@ -1,0 +1,4 @@
+#!/bin/sh
+# Library gate before a merge commit that git merge makes by itself (no conflicts): the same check as pre-commit, the merged index against HEAD.
+# A merge with conflicts is finished with git commit, which runs pre-commit. A fast-forward makes no commit: the pre-push hook and CI check it.
+exec "$(dirname "$0")/pre-commit"

@@ -238,7 +238,13 @@ export function contractReport(sum, ex = 3) {
   return L;
 }
 
-export const readContractBaseline = file => JSON.parse(fs.readFileSync(file, 'utf8')).contract || {};
+// A count must be a whole number: a string would pass `n > max` by coercion (ISSUES T43; the same rule as countProblems in tools/checks-core.mjs).
+export const readContractBaseline = file => {
+  const m = JSON.parse(fs.readFileSync(file, 'utf8')).contract || {};
+  const bad = typeof m !== 'object' || Array.isArray(m) ? ['contract: not a map of kinds to counts'] : Object.entries(m).filter(([, n]) => !Number.isInteger(n) || n < 0).map(([k, n]) => `contract.${k}: ${JSON.stringify(n)} is not a count (a whole number, 0 or more)`);
+  if (bad.length) throw new Error(`${file}: ${bad.join('; ')}`);
+  return m;
+};
 
 // ---------- CLI ----------
 // Run as a script, not imported. Both paths are resolved through links first: Node gives the main module its real path but leaves argv[1] as typed, so behind a
@@ -258,7 +264,8 @@ if (isMain()) {
   }
   file = path.resolve(file || path.join(HERE, 'data/export/wordlist-game-family.json'));
   let X; try { X = JSON.parse(fs.readFileSync(file, 'utf8')); } catch (e) { usage(`Cannot read ${file}: ${e.message}`); }
-  const issues = checkContract(X), sum = contractSummary(issues, readContractBaseline(base)), ok = !sum.errors.length && !sum.over.length;
+  let bl; try { bl = readContractBaseline(base); } catch (e) { usage('Baseline: ' + e.message); }
+  const issues = checkContract(X), sum = contractSummary(issues, bl), ok = !sum.errors.length && !sum.over.length;
   if (json) console.log(JSON.stringify({ file, version: X?.lib?.version, ok, errors: sum.errors.length, warnings: sum.warn, info: sum.info, issues: kind ? issues.filter(i => i.kind === kind) : issues.slice(0, 200) }, null, 1));
   else {
     console.log(`export contract (GAME-CONTRACT.md): ${file}, lib v${X?.lib?.version}`);

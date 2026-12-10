@@ -16,7 +16,15 @@ export async function loadAndCheck(file, root = HERE) {
   return { P, version: P.lib.version, issues: validate(P) };
 }
 
-export const readBaseline = (root = HERE) => JSON.parse(fs.readFileSync(path.join(root, BASELINE), 'utf8')).warn;
+// Files only npm test depends on (the tests, the other app and tool code they load or start, how files are checked out): for a change to these alone
+// the gate runs step a, so a change that breaks the tests cannot pass as "nothing to check" (ISSUES T42).
+export const TEST_FILE = f => f.startsWith('tests/') || f.startsWith('js/') || /^tools\/[^/]+\.mjs$/.test(f) || ['serve.mjs', 'package.json', 'package-lock.json', '.gitattributes'].includes(f);
+// A baseline section maps kinds to counts. A count must be a whole number: a string ("50", "Infinity") would pass every `n > max` test by coercion
+// and would not show as a raise (ISSUES T43). Returns the problems as text lines.
+export const countProblems = (m, sec) => !m || typeof m !== 'object' || Array.isArray(m) ? [`${BASELINE} ${sec}: not a map of kinds to counts`]
+  : Object.entries(m).filter(([, n]) => !Number.isInteger(n) || n < 0).map(([k, n]) => `${BASELINE} ${sec}.${k}: ${JSON.stringify(n)} is not a count (a whole number, 0 or more)`);
+export const COUNT_SECTIONS = ['warn', 'contract'];
+export const readBaseline = (root = HERE) => { const m = JSON.parse(fs.readFileSync(path.join(root, BASELINE), 'utf8')).warn, bad = countProblems(m, 'warn'); if (bad.length) throw new Error(bad.join('; ')); return m; };
 // Issue keys (issueKey) Simon approved to appear new against the base: the gate does not fail on them. Adding one shows as "needs Simon's approval".
 export const readAccept = (root = HERE) => new Set(JSON.parse(fs.readFileSync(path.join(root, BASELINE), 'utf8')).accept || []);
 
@@ -96,6 +104,7 @@ export function baselineRaises(oldB, newB) {
   for (const [sec, m] of Object.entries(newB || {})) {
     if (Array.isArray(m)) { const was = new Set(oldB?.[sec] || []), add = m.filter(k => !was.has(k)); if (add.length) out.push(`${BASELINE} ${sec}: ${add.length} key${add.length === 1 ? '' : 's'} added (${add.slice(0, 3).join(', ')}${add.length > 3 ? ', ..' : ''})`); continue; }
     if (!m || typeof m !== 'object') continue;
+    if (COUNT_SECTIONS.includes(sec)) out.push(...countProblems(m, sec));   // a count that is not a number is never a quiet raise (ISSUES T43)
     for (const [k, n] of Object.entries(m)) { const was = oldB?.[sec]?.[k] ?? 0; if (typeof n === 'number' && n > was) out.push(`${BASELINE} ${sec}.${k}: ${was} -> ${n}`); }
   }
   return out;

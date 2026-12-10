@@ -19,7 +19,7 @@ Library: `data/wordlist-en.project.json` (8 MB, one theme or entry per line). Ga
 2. Changes go only through a script `tools/gen/batchNNN.mjs` (the next number; copy the shape of the latest one): dry run first, then `--apply`, then rerun to 0 changes. Check the `--out` draft with `npm run check -- <file> --diff data/wordlist-en.project.json` before `--apply`.
 3. Every entry the batch touches gets status `"rev"`. The version is bumped (`stampSave`, as `--apply` does).
 4. Regenerate the export: `node tools/export-game.mjs`.
-5. `npm run gate` must pass before the commit. The pre-commit hook runs it again (`--staged`) and CI runs it on main.
+5. `npm run gate` must pass before the commit. The pre-commit hook runs it again (`--staged`), the pre-merge-commit hook does the same for a merge commit, the pre-push hook checks what is pushed (`--base`), and CI runs it on main.
 6. Write the notice `tools/gen/batchNNN-changes.txt` (what changed, index shifts). Sending it to the game session, and any pin, happen only on Simon's word.
 
 Raising a warning count in `tools/checks-baseline.json` is an explicit edit that Simon approves. Lower it when a batch removes warnings.
@@ -29,7 +29,7 @@ Raising a warning count in `tools/checks-baseline.json` is an explicit edit that
 - Hand-edit `data/*.json` (a hook blocks it). Use a batch script.
 - Read the library whole: grep it, or load it in a script with `parseProject` and `reindex`.
 - Use port 8100 (Simon's stored library in the browser). Use 8141, launch config `wordlist-builder-v2-test`.
-- Commit with `--no-verify` or `-n` (a hook blocks it while `data/` has changes).
+- Commit with `--no-verify` or `-n` (a hook blocks it while `data/` has changes), merge, pull or push with `--no-verify`, or change `core.hooksPath` (a hook blocks both).
 - Push unless Simon says so.
 
 ## Handy
