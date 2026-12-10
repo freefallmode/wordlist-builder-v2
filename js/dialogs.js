@@ -58,7 +58,8 @@ function firstLevelBoxes(fl) {
 // Split points (editable since v537, Simon 2026-11-29): where the game may split a word into two halves or wrap it in a balloon. They belong to the
 // word, not the entry: the library's table P.breaks maps each long word (8+ letters, lowercase) to its hyphenated form (dis-cov-er; the word itself
 // keeps it whole). One box per long word of the text, following the text as it is typed; a change applies to every entry and theme name with that word.
-// Returns { node, apply }: apply() checks the boxes and writes the changes into P.breaks (throws on a form that does not spell its word).
+// Returns { node, check }: check() checks the boxes (throws on a form that does not spell its word) and returns the function that writes the changes
+// into P.breaks. The dialog calls that one only when nothing else can refuse the save, so a refused save changes nothing (ISSUES B30).
 function splitsField(P, input, hint) {
   const view = h('div.splits'), edits = new Map();
   const uses = w => { const re = new RegExp(`(^|[^\\p{L}'])${w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}([^\\p{L}']|$)`, 'iu'); let n = 0; for (const e of P.entries) if (re.test(e.text)) n++; for (const t of P.themes) if (re.test(t.name)) n++; return n; };
@@ -75,18 +76,18 @@ function splitsField(P, input, hint) {
       }));
   };
   input.addEventListener('input', draw); draw();
-  const apply = () => {
-    let changed = 0;
+  const check = () => {
+    const todo = [];
     for (const w of longWords(input.value.trim())) {
       if (!edits.has(w)) continue;
       const v = edits.get(w);
       if (!v) { if (breakOf(w) !== undefined) throw Error(`Split points of "${w}": write the word itself to keep it whole, or its hyphenated form.`); continue; }
       if (!validBreak(w, v)) throw Error(`Split points of "${w}": "${v}" does not spell the word (put hyphens between its letters, nothing else).`);
-      if (P.breaks?.[w] !== v) { P.breaks ||= {}; P.breaks[w] = v; setBreaks(P.breaks); changed++; }
+      if (P.breaks?.[w] !== v) todo.push([w, v]);
     }
-    return changed;
+    return () => { for (const [w, v] of todo) { P.breaks ||= {}; P.breaks[w] = v; } if (todo.length) setBreaks(P.breaks); return todo.length; };
   };
-  return { node: field('Split points', view, `${hint}. Hyphens where the word may split (dis-cov-er); the word itself keeps it whole. A change applies to every entry and theme name with that word.`), apply };
+  return { node: field('Split points', view, `${hint}. Hyphens where the word may split (dis-cov-er); the word itself keeps it whole. A change applies to every entry and theme name with that word.`), check };
 }
 
 export async function editTheme(t, isNew = false) {
@@ -139,7 +140,7 @@ export async function editTheme(t, isNew = false) {
       if (!name) throw Error('A theme needs a name.');
       if (themeNameChars(name)) throw Error(`A theme name cannot have ${themeNameChars(name)} (the outline format uses it).`);
       if (P.themes.some(x => x !== t && x.name.toLowerCase() === name.toLowerCase())) throw Error('Another theme already has this name.');
-      splits.apply();   // split points of the name's long words (P.breaks): checked first, so a bad form stops the save
+      const writeSplits = splits.check();   // split points of the name's long words (P.breaks): checked here, so a bad form stops the save; written below, once nothing can refuse it
       const pname = parentPick.input.value.trim(), parent = pname ? parentPick.get() : null;
       if (pname && !parent) throw Error('Parent theme not found.');
       if (parent && (parent === t.id || (!isNew && isAncestor(P, t.id, parent)))) throw Error('A theme cannot be inside itself.');
@@ -157,6 +158,7 @@ export async function editTheme(t, isNew = false) {
         if (ml.some(l => l.length)) w.mustLevels = ml; else delete w.mustLevels; }
       w.region = mergeRegions(t.region, regionBoxes.filter(b => b.querySelector('input').checked).map(b => b.querySelector('input').dataset.c));
       const oldParent = t.parent;
+      writeSplits();
       Object.assign(t, w, { parent: oldParent });
       if (!w.tkind) delete t.tkind;
       if (!w.rule) delete t.rule;
@@ -335,17 +337,20 @@ export async function editEntry(e, { isNew = false, themeId = null } = {}) {
     if (aliasOf && aliasOf === e.id) throw Error('An entry cannot be an alias of itself.');
     if (aliasOf && Object.keys(w.typ).length) throw Error('An alias holds no links of its own: unlink it from its themes (✕) and link the root instead.');
     if (aliasOf && e.id && P.entries.some(a => a.aliasOf === e.id)) throw Error('This entry has aliases of its own; move them first.');
-    splits.apply();   // split points of the text's long words (P.breaks): checked before the entry changes, so a bad form stops the save
+    const writeSplits = splits.check();   // split points of the text's long words (P.breaks): checked before the entry changes, so a bad form stops the save
+    const fl = aliasOf ? null : flBoxes.read();   // the last thing that can refuse the save: nothing is written before it
+    writeSplits();
     Object.assign(w, { text, gloss, pos: f.pos.value, type: f.type.value, fam: +f.fam.value, status: f.status.value, note: f.note.value.trim(), aliasOf,
       aliasKind: aliasOf ? (f.kind.value || 'synonym') : '' });
     for (const k of Object.keys(flags)) w[k] = boxes[k].querySelector('input').checked;
-    { const fl = aliasOf ? null : flBoxes.read(); w.firstLevel = fl && fl.some(v => v != null) ? fl : null; }   // firstLevel lives on roots; an entry that becomes an alias drops it
+    w.firstLevel = fl && fl.some(v => v != null) ? fl : null;   // firstLevel lives on roots; an entry that becomes an alias drops it
     w.region = mergeRegions(e.region, regionBoxes.filter(b => b.querySelector('input').checked).map(b => b.querySelector('input').dataset.c));
     const unlinked = isNew ? [] : Object.keys(e.typ).filter(tid => !(tid in w.typ));
     const kinOld = e.kin || [];
     delete w.kin;
     Object.assign(e, w);
-    for (const tid of unlinked) unlinkEntry(P, e, tid);   // also drops its form used, name allowance and synonym groups there
+    for (const tid of unlinked) unlinkEntry(P, e, tid);   // also drops its form used, name allowance and synonym groups there; made an alias of a root of that theme, the root takes its place in the groups
+    if (e.aliasOf && Object.keys(e.use || {}).length) e.use = {};   // an alias uses no form (alias-links)
     if (isNew) { e.id = P.nextId++; e.kin = []; P.entries.push(e); }
     const kinTouched = [...new Set([...kinOld, ...kin])].map(id => P.ix.entry.get(id)).filter(Boolean);
     for (const k of kinTouched) setKin(P, e, k, kin.includes(k.id));

@@ -353,6 +353,16 @@ test('B12: deleting a theme or an entry, or unlinking, leaves no stale reference
   // unlinking drops the form used, the name allowance and the synonym group place; an untouched group stays as it was
   unlinkEntry(P, rain, 'fruits'); reindex(P);
   assert.deepEqual([rain.use, rain.nameOkIn, fr.groups], [{}, [], [[fall.id, fig.id], [7, 8]]]);
+  // a word made an alias of a root of the same theme (the entry editor: aliasOf set, then unlinked): the root takes its place in the groups, a pair with
+  // the root itself goes, the form used goes, the name allowance stays (ISSUES B29)
+  { const sofa = addEntry(P, 'sofa', { typ: { fruits: 1 } }), couch = addEntry(P, 'couch', { typ: { fruits: 2 }, nameOkIn: ['fruits'], use: { fruits: 99 } }), settee = addEntry(P, 'settee', { typ: { fruits: 3 } }), divan = addEntry(P, 'divan', { typ: { fruits: 3 } });
+    fr.groups = [[couch.id, settee.id], [sofa.id, divan.id], [7, 8]]; reindex(P);
+    couch.aliasOf = sofa.id; couch.aliasKind = 'synonym'; unlinkEntry(P, couch, 'fruits'); reindex(P);
+    assert.deepEqual([couch.typ, couch.use, couch.nameOkIn, fr.groups], [{}, {}, ['fruits'], [[7, 8], [sofa.id, settee.id, divan.id]]]);
+    assert.deepEqual(validate(P).filter(i => i.kind === 'group-member' && i.msg.includes(String(couch.id))), []);
+    fr.groups = [[sofa.id, settee.id]]; settee.aliasOf = sofa.id; settee.aliasKind = 'synonym'; unlinkEntry(P, settee, 'fruits');
+    assert.equal(fr.groups, undefined);
+    for (const x of [couch, settee, divan, sofa]) deleteEntry(P, x); fr.groups = [[7, 8]]; reindex(P); }
   // deleting an entry takes it out of the groups (a group left with one member goes) and out of other entries' use
   rain.typ.fruits = 1; rain.use = { fruits: rainy.id }; fr.groups = [[rain.id, fall.id], [7, 8]]; reindex(P);
   deleteEntry(P, rainy); deleteEntry(P, fall); reindex(P);

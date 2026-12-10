@@ -318,6 +318,9 @@ function entryTable(t) {
   if (t.group && !sub) return h('div.etable', {}, tools);
   const formsOf = { get: id => (P.ix.aliases.get(id) || []).filter(a => a.aliasKind === 'form') };   // a word's forms (rainy for rain) are not rows of their own: the row shows the form this theme uses, with the root after an arrow
   const shown = e => { const u = !e.aliasOf && P.ix.entry.get(e.use?.[t.id]); return u?.enabled ? u : e; };   // the form only when it is enabled: the export falls back to the root text otherwise (shownFor in model.js)
+  // What a word holds for one theme (its synonym group, the form it uses) is edited only where the word is linked to the theme on screen: with
+  // "sub-themes" on, a word of a theme below has none of that here, and writing it put groups and forms on the wrong theme (ISSUES B28).
+  const inT = e => !sub || e.typ[t.id] !== undefined;
   const own = e => e.typ[t.id] !== undefined;   // an alias linked in this theme on its own is a word of the theme like any other (public house in ___ house); otherwise it only sits under its root
   const locked = themeLocked(P, t);   // a locked theme never swaps in an alias it does not link itself, so such aliases are not listed under their root
   const dm = e => locked ? e : dialectMember(P, e);   // a locked theme shows exactly the linked word, whatever the library's dialect
@@ -346,7 +349,7 @@ function entryTable(t) {
   livePool = pool;
   // A row is written once for two builders (H, F): h and familiaritySel build it, sig and famSig give its signature, so a row whose signature, entries and control values are unchanged is not built again (rowFor).
   const synCell = (H, t, e) => [...mateIds(t, e).map(id => H('span.chip', {}, groupName(t, id), H('a.x', { href: '#', title: 'Not a synonym', onclick: ev => { ev.preventDefault(); leaveGroup(t, id); } }, '✕'))),
-    H('input.synadd', { placeholder: '+', autocomplete: 'off', title: 'Type to find a word of this theme', ...lookup(() => livePool.filter(x => !x.aliasOf && x.id !== e.id && !mateIds(t, e).includes(x.id) && (x.enabled || A.showOff)).map(x => [x.id, label0(x)]), id => joinSynonyms(t, e.id, id)) })];
+    H('input.synadd', { placeholder: '+', autocomplete: 'off', title: 'Type to find a word of this theme', ...lookup(() => livePool.filter(x => !x.aliasOf && x.typ[t.id] !== undefined && x.id !== e.id && !mateIds(t, e).includes(x.id) && (x.enabled || A.showOff)).map(x => [x.id, label0(x)]), id => joinSynonyms(t, e.id, id)) })];
   // another name of a word (an alias, or the root when the row shows a dialect variant) sits under its row with its own part of speech, type, familiarity, flags and status
   const subRow = (H, F, a, note) => H('tr.alias', { class: a.enabled ? '' : 'off' }, H('td.on', {}, H('div.onwrap', {}, H('span.expander.none'), H('input', { type: 'checkbox', checked: a.enabled, title: 'enabled', onchange: ev => { a.enabled = ev.target.checked; A.changed({ entries: [a] }); } }))),
     H('td.word', { onclick: () => editEntry(a) }, a.show?.[t.id] || a.text, a.show?.[t.id] && H('span.root', {}, ' ← ', H('span.rootname', {}, a.text)), a.gloss && H('span.gloss', ` (${a.gloss})`), note && H('span.hint', ' ' + note)), H('td'), H('td.dim', a.pos), H('td.dim', a.type), H('td', {}, F(a.fam, ev => { a.fam = +ev.target.value; A.changed({ entries: [a] }); })), H('td'), H('td'),
@@ -357,10 +360,13 @@ function entryTable(t) {
         H('td.word', { onclick: () => editEntry(s !== e ? e : v) },
           s !== e ? H('span.shownform', { title: 'Open this form', onclick: ev => { ev.stopPropagation(); editEntry(s); } }, label(e)) : label(e),
           label(e) !== e.text && H('span.root', { title: 'Open the entry behind it' }, ' ← ', H('span.rootname', {}, e.text)), e.gloss && needLabel(e) && H('span.gloss', ` (${e.gloss})`),
-          forms.length > 0 && H('a.useform', { href: '#', title: 'Choose the form this theme shows', onclick: ev => { ev.preventDefault(); ev.stopPropagation(); formMenu(ev.currentTarget, [[0, e.text], ...forms.map(a => [a.id, a.text])], s === e ? 0 : s.id, v => { if (v) e.use = { ...e.use, [t.id]: v }; else { delete e.use[t.id]; if (!Object.keys(e.use).length) e.use = {}; } A.changed({ entries: [e] }); }); } }, '▾'), e.aliasKind && H('span.hint', ` (${e.aliasKind} alias${e.aliasOf && !inList.has(e.aliasOf) ? ' of ' + (P.ix.entry.get(e.aliasOf)?.text || '?') : ''})`)),
-        H('td.dim.syn', { title: 'Words of this theme that mean the same: only one of them appears in a level' }, e.aliasOf ? '' : synCell(H, t, e)),
+          forms.length > 0 && inT(e) && H('a.useform', { href: '#', title: 'Choose the form this theme shows', onclick: ev => { ev.preventDefault(); ev.stopPropagation(); formMenu(ev.currentTarget, [[0, e.text], ...forms.map(a => [a.id, a.text])], s === e ? 0 : s.id, v => { if (v) e.use = { ...e.use, [t.id]: v }; else { delete e.use[t.id]; if (!Object.keys(e.use).length) e.use = {}; } A.changed({ entries: [e] }); }); } }, '▾'), e.aliasKind && H('span.hint', ` (${e.aliasKind} alias${e.aliasOf && !inList.has(e.aliasOf) ? ' of ' + (P.ix.entry.get(e.aliasOf)?.text || '?') : ''})`)),
+        H('td.dim.syn', { title: 'Words of this theme that mean the same: only one of them appears in a level' }, e.aliasOf || !inT(e) ? '' : synCell(H, t, e)),
         H('td.dim', v.pos), H('td.dim', v.type), H('td', {}, F(v.fam, ev => { v.fam = +ev.target.value; A.changed({ entries: [v] }); })),
-        sub ? H('td.dim', where(e)) : H('td', {}, F(e.typ[t.id] || 0, ev => { e.typ[t.id] = +ev.target.value; A.changed({ entries: [e] }); }, true)),
+        sub ? H('td.dim', where(e))
+          // an alias holds no link of its own (alias-links): a row that shows one, because its root is filtered out, shows the root's rating and cannot change it (ISSUES B27)
+          : e.aliasOf ? H('td.dim', { title: 'An alias takes its typicality from its root: open the root to change it' }, typicality(P, e, t.id) || '–')
+          : H('td', {}, F(e.typ[t.id] || 0, ev => { e.typ[t.id] = +ev.target.value; A.changed({ entries: [e] }); }, true)),
         H('td', {}, sub ? '' : H('span.diffcell.' + RECCLASS[difficultyBand(P, e, t.id)], { title: 'Difficulty: the harder of familiarity and typicality (worked out, not editable)' }, difficultyBand(P, e, t.id) || '–')),
         H('td', flagsOf(H, v)), H('td', H('span.dot.' + v.status, { title: v.status }, v.status === 'rev' ? '✓' : v.status === 'gen' ? 'g' : '·')));
   const K = [P, t, sub], rc = rowCache.k?.every((x, i) => x === K[i]) ? rowCache.rows : new Map(), nc = new Map();
@@ -519,18 +525,48 @@ async function offerStarterUpdate() {
   try { declined = +localStorage.getItem('wlb2-starter-declined') || 0; } catch {}
   if (declined >= S.lib.version) return;
   const words = S.entries.filter(e => !e.aliasOf).length.toLocaleString();
-  if (confirm(`A newer starter library is available: v${S.lib.version} (${S.themes.length.toLocaleString()} themes, ${words} words). Yours is v${P.lib.version}${P.settings.basedOn && P.settings.basedOn !== P.lib.version ? ` (from starter v${P.settings.basedOn})` : ''}.
+  const news = `A newer starter library is available: v${S.lib.version} (${S.themes.length.toLocaleString()} themes, ${words} words). Yours is v${P.lib.version}${P.settings.basedOn && P.settings.basedOn !== P.lib.version ? ` (from starter v${P.settings.basedOn})` : ''}.`;
+  const open = () => { S.settings.basedOn = S.lib.version; reindex(S); A.P = S; A.sel = null; A.view = null; A.dirty = false; autosave(); A.render(); toast('Opened starter library v' + S.lib.version); };
+  const decline = () => { try { localStorage.setItem('wlb2-starter-declined', String(S.lib.version)); } catch {} };
+  if (A.dirty) {   // edits that are in no project file: one OK must not be enough to lose them (ISSUES B26). Closing the window with Esc asks again at the next load.
+    const c = await dialog('Newer starter library', h('div', {}, h('p', news),
+      h('p', {}, h('b', 'Your library has changes that are not saved to a project file.'), ' Opening the starter replaces your library, in this browser too, and the changes cannot be brought back.'),
+      h('p.hint', 'Keep mine: you will not be asked again for this version.')), [
+      { label: 'Keep mine', action: () => 'keep' },
+      { label: 'Open without saving', action: () => 'open' },
+      { label: 'Save my project file, then open', primary: true, action: () => 'save' },
+    ]);
+    if (c === 'keep') decline();
+    else if (c === 'save' || c === 'open') { if (c === 'save') saveFile(); open(); }
+    return;
+  }
+  if (confirm(`${news}
 
-OK opens it and REPLACES your current library. Save your project to a file first (File menu) if you want to keep it.
-Cancel keeps yours; you will not be asked again for this version.`)) {
-    S.settings.basedOn = S.lib.version; reindex(S); A.P = S; A.sel = null; A.view = null; A.dirty = false; autosave(); A.render(); toast('Opened starter library v' + S.lib.version);
-  } else { try { localStorage.setItem('wlb2-starter-declined', String(S.lib.version)); } catch {} }
+OK opens it and REPLACES your current library (yours has no changes since its last save to a project file).
+Cancel keeps yours; you will not be asked again for this version.`)) open(); else decline();
 }
 
-// Throws on a file that is not a project; the caller shows the message.
-function openProject(f) {
+// Replacing the library on screen loses the edits that are in no project file (A.dirty), and autosave then overwrites the browser copy: ask first
+// (ISSUES B26). Resolves true to go on (after saving the project file, when that was chosen), false to keep the library.
+async function okToReplace(what) {
+  if (!A.dirty) return true;
+  const c = await dialog('Unsaved changes', h('div', {},
+    h('p', {}, h('b', 'The library has changes that are not saved to a project file.')),
+    h('p', `${what} replaces the library, in this browser too. The changes cannot be brought back.`)), [
+    { label: 'Cancel', action: () => 'cancel' },
+    { label: 'Replace without saving', action: () => 'replace' },
+    { label: 'Save project file, then replace', primary: true, action: () => 'save' },
+  ]);
+  if (c === 'save') saveFile();
+  return c === 'save' || c === 'replace';
+}
+
+// Throws on a file that is not a project (before anything is asked or replaced); the caller shows the message. Resolves false when the user kept the library.
+async function openProject(f) {
   const P = parseProject(f.text);
+  if (!await okToReplace(`Opening ${f.name}`)) return false;
   A.P = P; reindex(P); A.sel = null; A.dirty = false; held = null; autosave(); render(); toast('Opened ' + f.name);
+  return true;
 }
 
 // The browser holds a library that could not be read (DESIGN.md section 7: nothing replaces it unless the user chooses). Autosave stays off until
@@ -543,7 +579,7 @@ function unreadable() {
     raw ? h('p', `The stored text (${raw.length.toLocaleString()} characters) can be downloaded so it can be repaired or kept.`) : h('p', 'Reloading the page tries to read it again.')), [
     raw && { label: 'Download stored text', action: () => { download('wordlist-browser-copy.project.json', raw); return false; } },
     { label: 'Keep autosave off', primary: true },
-    { label: 'Open project file…', action: async () => { const f = await pickFile('.json'); if (!f) return false; openProject(f); } },
+    { label: 'Open project file…', action: async () => { const f = await pickFile('.json'); if (!f) return false; if (!await openProject(f)) return false; } },
     { label: 'Use the starter library', action: () => {
       if (!confirm('Replace the library stored in this browser with the one on screen? The stored copy is lost; this cannot be undone.')) return false;
       held = null; autosave(); render(); toast('Autosave is on again.');
@@ -593,7 +629,7 @@ async function boot() {
     menuItem('Save project file', () => { if (!A.dirty) return toast('No changes since the last file save.'); saveFile(); }),
     menuItem('Open project file…', async () => {
       const f = await pickFile('.json'); if (!f) return;
-      try { openProject(f); } catch (e) { toast(e.message, true); }
+      try { await openProject(f); } catch (e) { toast(e.message, true); }
     }),
     menuItem('Import theme outline…', async () => {
       const f = await pickFile('.txt'); if (!f) return;

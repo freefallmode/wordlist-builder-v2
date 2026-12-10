@@ -22,7 +22,7 @@ Never hand-edit `data/*.json`. Split points are in the library (`breaks`, since 
 **Updating:** change fields in place; keep ids. Re-check every rule below for what the edit touches (a retyped word can trip the case lint; a new flag can make a theme thin for the game).
 
 **Deleting:**
-- A link: `unlinkEntry(P, e, tid)`. It also drops the shown text, `use` form, `nameOkIn` key and group places for that theme (a group left with one member is dissolved).
+- A link: `unlinkEntry(P, e, tid)`. It also drops the shown text, `use` form, `nameOkIn` key and group places for that theme (a group left with one member is dissolved). For an alias whose root is in the theme, the root takes its place in the groups and the `nameOkIn` key stays.
 - A theme: `deleteTheme(P, tid)`. Refused while another theme's rule names it (`starts:@id`, `ends:@id`, `hidden:@id`): change that rule first. Its children move to its parent; every link, `show`, `use` and `nameOkIn` for it goes; its groups go with it. To merge two themes, first move the links the survivor lacks (keep the better typicality), its groups and note items, then delete.
 - An entry: `deleteEntry(P, e)`. A root with aliases promotes one (the first spelling, else the first non-form, else the first), which takes the links, groups, kin, adult, firstLevel and (if it has none) region; other spellings and abbreviations of a different promoted word become `synonym`. Check the promoted alias's flags, type and case afterwards.
 - Entries left with no theme stay (`orphan` (info)); delete one only when it is wrong in itself or a stub made only for the removed theme.
