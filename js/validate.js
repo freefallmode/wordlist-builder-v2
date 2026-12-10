@@ -206,7 +206,7 @@ export function validate(P) {
   { const ids = new Set(); let cycle = false;
     for (const t of P.themes) {
       if (ids.has(t.id)) add('error', 'theme-dup-id', `Two themes have the id ${t.id}.`, { themeId: t.id }); ids.add(t.id);
-      if (t.parent && !ix.theme.get(t.parent)) add('error', 'theme-parent', `"${t.name}" has the parent ${t.parent}, which does not exist (the theme and its words drop out of the export).`, { themeId: t.id });
+      if (t.parent && !ix.theme.get(t.parent)) add('error', 'theme-parent', `"${t.name}" has the parent ${t.parent}, which does not exist (the app's tree does not show it; the export writes it at the top level).`, { themeId: t.id });
       for (let p = t.parent, n = 0; p; p = ix.theme.get(p)?.parent, n++) if (p === t.id || n > P.themes.length) { add('error', 'theme-parent', `"${t.name}" has a parent chain that loops (a theme inside itself).`, { themeId: t.id }); cycle = true; break; }
     }
     if (cycle) return out; }

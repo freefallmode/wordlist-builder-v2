@@ -3,7 +3,7 @@ import { h, select, check, field, dialog, toast, plural, fmtBytes } from './dom.
 import { A } from './state.js';
 import { newTheme, slug } from './outline.js';
 import { POS, TYPES, TYPE_HELP, REGIONS, mergeRegions, FAMILIARITY_HELP, TYPICALITY_HELP, IDENT_HELP, ALIAS_KINDS, STATUS, STATUS_HELP, addEntry, entryDefaults, reindex, reindexThemes, indexEntry,
-  FLAG_HELP, MODES, SENSITIVE_START, hasFirstLevel, hasMustLevels, pathOf, setKin, moveKin, deleteEntry, deleteTheme, unlinkEntry, linkTarget, moveTheme, isAncestor, uniqueThemeId, sameText, themeStats, dialectOf } from './model.js';
+  FLAG_HELP, MODES, SENSITIVE_START, hasFirstLevel, hasMustLevels, pathOf, setKin, moveKin, deleteEntry, deleteTheme, unlinkEntry, linkTarget, moveTheme, isAncestor, ancestors, uniqueThemeId, sameText, themeStats, dialectOf } from './model.js';
 import { zipf, freqLoaded, loadFreq } from './freq.js';
 import { breakPoints, breaksLoaded, breakOf, validBreak, longWords, setBreaks } from './breaks.js';
 import { validate, SEV_ORDER, themeNameChars } from './validate.js';
@@ -94,7 +94,7 @@ export async function editTheme(t, isNew = false) {
   const P = A.P;
   const w = { ...t, region: [...t.region] };
   const parentPick = themePicker('(top level)');
-  parentPick.input.value = t.parent ? P.ix.theme.get(t.parent).name : '';
+  parentPick.input.value = (t.parent && P.ix.theme.get(t.parent)?.name) || '';   // a parent that does not exist shows as none (it threw here); Save then puts the theme at the top level
   const f = {
     name: h('input', { value: w.name }),
     note: h('textarea', { rows: 3 }, w.note),
@@ -483,8 +483,7 @@ export async function showValidation() {
 }
 
 export function openPath(tid) {
-  let t = A.P.ix.theme.get(tid);
-  while (t && t.parent) { A.open.add(t.parent); t = A.P.ix.theme.get(t.parent); }
+  for (const t of ancestors(A.P, tid)) A.open.add(t.id);   // never loops, and stops at a missing parent (ISSUES B37)
 }
 
 // ---------- export ----------

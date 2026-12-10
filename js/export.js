@@ -6,7 +6,7 @@
 // Offensive words and themes are left out unless the options include them (DESIGN-entries.md 3.8: the toggle is off by default).
 // Each filter is 'include' (ignore the flag) or 'exclude' (drop flagged links); 'only' still works in the code but the screen no longer offers it.
 // Entries longer than `maxEntryWords` words are dropped (0 = no limit). Entries left with no link are dropped; themes left with fewer than `minWords` distinct words are dropped; the report says how many.
-import { eff, difficultyBand, typicality, blendRatings, themeDifficulty, themeProfile, dialectOf, themeLocked, linkIds, shownFor, ukText, hasFirstLevel, hasMustLevels, lateLevels, entryFirstLevel, POS, TYPES, REGIONS } from './model.js';
+import { eff, parentOf, ancestors, difficultyBand, typicality, blendRatings, themeDifficulty, themeProfile, dialectOf, themeLocked, linkIds, shownFor, ukText, hasFirstLevel, hasMustLevels, lateLevels, entryFirstLevel, POS, TYPES, REGIONS } from './model.js';
 import { zipf } from './freq.js';
 import { isNameWord } from './validate.js';
 import { breakPoints } from './breaks.js';
@@ -69,6 +69,9 @@ export function buildExport(P, opt0 = {}) {
   o.region = fixRegion(o.region);
   const report = { themesIn: 0, themesOut: 0, entriesIn: 0, entriesOut: 0, droppedThin: [], notes: [] };
   const ix = P.ix;
+  // The entry an alias follows: its root, or the alias itself when the root does not exist (Checks: alias-missing). Such an alias is read as a
+  // word of its own, as model.js reads it (linkIds, typicality, entryFirstLevel); reading its missing root threw here (ISSUES B38).
+  const rootOf = e => (e.aliasOf && ix.entry.get(e.aliasOf)) || e;
 
   // 1. Links that pass the filters.
   const keep = new Map();                            // entry id -> [[themeId, difficulty, typicality]]
@@ -82,7 +85,7 @@ export function buildExport(P, opt0 = {}) {
   for (const e of candidates) {
     if (e.aliasOf && !(['synonym', 'regional', 'abbreviation', 'translation'].includes(e.aliasKind) ? o.synonyms : o.spellings)) continue;   // spellings and forms (skis for ski) go together; other names for the thing follow the synonyms option
     if (o.maxEntryWords > 0 && e.text.trim().split(/\s+/).length > o.maxEntryWords) continue;
-    if (!regionPass(o.region, ix.entry.get(e.aliasOf || e.id).region)) continue;   // region is judged on the root only: an alias follows its root, never its own tag
+    if (!regionPass(o.region, rootOf(e).region)) continue;   // region is judged on the root only: an alias follows its root, never its own tag
     const links = [];
     for (const tid of linkIds(P, e)) {
       if (!okTheme.get(tid)) continue;
@@ -134,10 +137,14 @@ export function buildExport(P, opt0 = {}) {
   // 2. Drop themes that fall below the minimum, then entries left with no theme; repeat until stable.
   let dropped = new Set();
   for (let pass_ = 0; pass_ < 6; pass_++) {
-    const roots = new Map();
+    // Only a root row writes links (step 4): a root, or the first kept alias of a root that is left out, which stands in for it. The links of the
+    // other alias rows are not written, so they do not count here either: counted, they kept a theme that was then written with fewer links than
+    // the minimum (ISSUES B40).
+    const roots = new Map(), stand = new Map();     // stand: a root left out -> the alias that stands in for it (the first in entry order, as `promoted` below)
     for (const [id, links] of keep) {
-      const e = ix.entry.get(id), rid = e.aliasOf || e.id;
-      for (const [tid] of links) { if (!roots.has(tid)) roots.set(tid, new Set()); roots.get(tid).add(rid); }
+      const e = ix.entry.get(id);
+      if (e.aliasOf) { if (keep.has(e.aliasOf)) continue; if (!stand.has(e.aliasOf)) stand.set(e.aliasOf, id); if (stand.get(e.aliasOf) !== id) continue; }
+      for (const [tid] of links) { if (!roots.has(tid)) roots.set(tid, new Set()); roots.get(tid).add(id); }
     }
     const thin = [...okTheme].filter(([tid, ok]) => ok && !dropped.has(tid) && (roots.get(tid) || new Set()).size < o.minWords).map(([tid]) => tid);
     if (!thin.length) break;
@@ -153,7 +160,7 @@ export function buildExport(P, opt0 = {}) {
   const used = new Set();
   for (const links of keep.values()) for (const [tid] of links) used.add(tid);
   const wanted = new Set(used);
-  for (const tid of used) { let t = ix.theme.get(tid); while (t && t.parent) { wanted.add(t.parent); t = ix.theme.get(t.parent); } }
+  for (const tid of used) for (const a of ancestors(P, tid)) wanted.add(a.id);   // never loops; ends at a missing parent (ISSUES B37)
   const themes = P.themes.filter(t => wanted.has(t.id));
   const tIndex = new Map(themes.map((t, i) => [t.id, i]));
   report.themesIn = P.themes.filter(t => !t.group && eff(P, t.id).enabled).length;
@@ -225,7 +232,7 @@ export function buildExport(P, opt0 = {}) {
     cols.familiarity.push(slimAlias && !showable ? 0 : e.fam);
     { const [lo, hi] = rMask(e.region); cols.regions.push(lo); cols.regionsHi.push(hi); }
     cols.root.push(rootIndex(id));
-    cols.clash.push(slimAlias ? 0 : clash.id(ix.entry.get(e.aliasOf || e.id).id));
+    cols.clash.push(slimAlias ? 0 : clash.id(rootOf(e).id));
     // An alias row carries no links (the game never reads them): `keep` still holds them so the filters and drops above decide which alias rows exist, but they are not written.
     const written = rootIndex(id) ? [] : links;   // a promoted alias (its root left out) is a root row and keeps its links
     cols.linkCount.push(written.length);
@@ -248,6 +255,7 @@ export function buildExport(P, opt0 = {}) {
   report.entriesOut = ids.length;
   report.notes.push(`${shown.length} texts are shown in place of an entry's own text in some themes; ${clash.clashId.size} groups of words stand for one another.`);
 
+  const badParent = [];
   const themeRows = themes.map(t => {
     const f = eff(P, t.id);
     // Theme bit 2 (sensitive) is no longer written (library v519): the game reads firstLevel since generator g28.
@@ -257,13 +265,19 @@ export function buildExport(P, opt0 = {}) {
       | (t.group || !used.has(t.id) ? THEME_BITS.group : 0);      // an ancestor kept only for the tree is written as a group
     const pr = used.has(t.id) ? themeProfile(P, t.id) : null;   // worked out from every usable word of the theme (not only the ones that pass the filters)
     const [rlo, rhi] = rMask(f.region);
-    const row = [t.id, t.name, t.parent ? tIndex.get(t.parent) : -1, bits, rlo, t.pop || 0, pr ? pr.counts.slice(1) : [0, 0, 0, 0, 0], pr ? [pr.lo, pr.hi] : [0, 0], rhi, Math.max(0, THEME_KINDS.indexOf(t.tkind || 'category')), t.rule || '', t.ident || 0, themeDifficulty(t), o.slimBreaks ? [] : bp(t.name)];   // slimBreaks: the game never breaks a theme name
+    // parent: the index of the theme above, -1 for none. A parent that does not exist, or a chain that loops, is written as none (Checks: theme-parent);
+    // it was written as null, which the game reads as theme 0 (ISSUES B39).
+    const par = parentOf(P, t);
+    if (t.parent && !par) badParent.push(t.name);
+    const row = [t.id, t.name, par ? tIndex.get(par.id) : -1, bits, rlo, t.pop || 0, pr ? pr.counts.slice(1) : [0, 0, 0, 0, 0], pr ? [pr.lo, pr.hi] : [0, 0], rhi, Math.max(0, THEME_KINDS.indexOf(t.tkind || 'category')), t.rule || '', t.ident || 0, themeDifficulty(t), o.slimBreaks ? [] : bp(t.name)];   // slimBreaks: the game never breaks a theme name
     // Level fields (2026-11-27; the game reads the theme fields: firstLevel since g28, mustLevels since g29): firstLevel [easy, medium, hard] (null = anywhere) and mustLevels [[easy], [medium], [hard]], each null when the theme has none; null on group rows.
     const play = !t.group && used.has(t.id);
     row.push(play && hasFirstLevel(t) ? t.firstLevel.map(v => v ?? null) : null, play && hasMustLevels(t) ? t.mustLevels.map(l => [...l]) : null);
     if (o.notes) row.push(t.note);
     return row;
   });
+
+  if (badParent.length) report.notes.push(`${badParent.length} theme${badParent.length === 1 ? '' : 's'} with a missing or looping parent written at the top level (${capLines(badParent, 5).join(', ')}); Checks lists them as theme-parent.`);
 
   const file = {
     v: 4, lang: P.lang, lib: { version: P.lib.version, modified: P.lib.modified }, generated: /^\d{4}-\d\d-\d\d \d\d:\d\d$/.test(P.lib.modified || '') ? P.lib.modified.replace(' ', 'T') + ':00' : new Date().toISOString(),   // the library's last save time (E5): the same library always gives the same file

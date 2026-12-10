@@ -101,7 +101,7 @@ export function parseOutline(text) {
 
 export function formatOutline(themes) {
   const byId = new Map(themes.map(t => [t.id, t]));
-  const depth = t => { let d = 0; while (t.parent && byId.has(t.parent)) { d++; t = byId.get(t.parent); } return d; };
+  const depth = t => { let d = 0; for (const seen = new Set([t.id]); t.parent && byId.has(t.parent) && !seen.has(t.parent); d++) { seen.add(t.parent); t = byId.get(t.parent); } return d; };   // seen: a parent loop ends the count (it never ended, ISSUES B37)
   return themes.map(t => {
     const tags = [];
     if (t.region.length) tags.push('region:' + t.region.join(','));

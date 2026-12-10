@@ -7,7 +7,7 @@ import { loadLocal, saveLocal, serializeProject, parseProject, download, pickFil
 import { themeNameChars } from './validate.js';
 import { loadFreq } from './freq.js';
 import { editTheme, addTheme, editEntry, bulkAdd, generate, showValidation, showExport, showSettings, openPath } from './dialogs.js';
-import { isAncestor } from './model.js';
+import { isAncestor, ancestors } from './model.js';
 import { allWordsView } from './allwords.js';
 import { allThemesView } from './allthemes.js';
 
@@ -288,7 +288,7 @@ function themeView(t) {
   return parts;
 }
 
-function pathIds(id) { const out = []; let t = A.P.ix.theme.get(id); while (t) { out.unshift(t.id); t = t.parent && A.P.ix.theme.get(t.parent); } return out; }
+function pathIds(id) { return A.P.ix.theme.has(id) ? [...ancestors(A.P, id).map(t => t.id).reverse(), id] : []; }   // ancestors never loops (ISSUES B37)
 
 const SUB_CAP = 500;
 // The word column's width is adjustable (drag the edge of its heading, double-click to reset); the synonyms column takes whatever space is left. The width is remembered in the browser.

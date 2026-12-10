@@ -195,13 +195,26 @@ export function eff(P, tid) {
 }
 
 export function pathOf(P, tid) {
-  const out = []; let t = P.ix.theme.get(tid), n = 0;
-  while (t && n++ < 50) { out.unshift(t.name); t = t.parent && P.ix.theme.get(t.parent); }
+  const t = P.ix.theme.get(tid);
+  return t ? [...ancestors(P, tid).map(x => x.name).reverse(), t.name] : [];   // a parent loop gave the same names 50 times over
+}
+
+// The parent of theme t in a sound tree: null when it has none, when the parent does not exist, or when its parent chain comes back to t (a loop).
+// Checks reports the last two as theme-parent errors; the tree walks and the export read the tree through this, so neither hangs nor writes a
+// parent that is not there (ISSUES B37, B39).
+export function parentOf(P, t) {
+  const p = t?.parent ? P.ix.theme.get(t.parent) : null; if (!p) return null;
+  for (let x = p, seen = new Set(); x && !seen.has(x); x = x.parent && P.ix.theme.get(x.parent)) { if (x === t) return null; seen.add(x); }
+  return p;
+}
+// The themes above a theme, nearest first. Ends at the top level, at a missing parent or at a theme of a loop.
+export function ancestors(P, tid) {
+  const out = []; for (let t = parentOf(P, P.ix.theme.get(tid)); t; t = parentOf(P, t)) out.push(t);
   return out;
 }
 
 export function descendants(P, tid) {
-  const out = []; const walk = id => { for (const k of P.ix.kids.get(id) || []) { out.push(k); walk(k.id); } };
+  const out = [], seen = new Set([tid]); const walk = id => { for (const k of P.ix.kids.get(id) || []) { if (seen.has(k.id)) continue; seen.add(k.id); out.push(k); walk(k.id); } };   // seen: a parent loop ends the walk
   walk(tid);
   return out;
 }
@@ -454,7 +467,7 @@ export function moveTheme(P, tid, parent) {
   if (parent) { const p = P.themes.find(x => x.id === parent); const last = [p, ...descendantsIn(P.themes, parent)].pop(); at = P.themes.indexOf(last) + 1; }
   P.themes.splice(at, 0, ...block);
 }
-function descendantsIn(list, id) { const out = []; const walk = i => { for (const k of list) if (k.parent === i) { out.push(k); walk(k.id); } }; walk(id); return out; }
+function descendantsIn(list, id) { const out = [], seen = new Set([id]); const walk = i => { for (const k of list) if (k.parent === i && !seen.has(k.id)) { seen.add(k.id); out.push(k); walk(k.id); } }; walk(id); return out; }
 
 export function uniqueThemeId(P, base) {
   let id = base, n = 2;

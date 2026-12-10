@@ -1791,3 +1791,86 @@ test('fullShows: the entry starts or ends with the shown text (ignoring case), i
   assert.ok(linkDisplay(P, e, soups).some(d => d.full && d.text === 'tomato soup'));
   assert.ok(!linkDisplay(P, e, other).some(d => d.full));
 });
+
+// ---------- a broken library must not hang or crash the export (ISSUES B37-B40) ----------
+
+const fourFruits = P => ['apple', 'pear', 'plum', 'fig'].map(w => addEntry(P, w, { fam: 1, typ: { fruits: 1 } }));
+
+test('B37: a parent loop ends every tree walk; the export writes the looping themes at the top level', async () => {
+  const { parentOf, ancestors, isAncestor, pathOf } = await import('../js/model.js');
+  const P = project(); reindex(P);
+  const fr = P.ix.theme.get('fruits'), ci = P.ix.theme.get('citrus'), food = P.ix.theme.get(fr.parent);
+  fourFruits(P); for (const w of ['lime', 'lemon', 'pomelo', 'yuzu']) addEntry(P, w, { fam: 1, typ: { citrus: 1 } });
+  reindex(P);
+  assert.deepEqual(ancestors(P, 'citrus').map(t => t.id), ['fruits', food.id]);
+  fr.parent = 'citrus'; reindex(P);   // fruits <-> citrus
+  assert.equal(parentOf(P, fr), null); assert.equal(parentOf(P, ci), null);
+  assert.deepEqual(ancestors(P, 'citrus'), []);
+  assert.ok(descendants(P, 'fruits').length <= P.themes.length);
+  assert.deepEqual(pathOf(P, 'citrus'), [ci.name]); assert.equal(typeof isAncestor(P, 'x', 'citrus'), 'boolean');
+  assert.ok(formatOutline(P.themes).length > 0);
+  assert.ok(validate(P).some(i => i.kind === 'theme-parent'));
+  const { file, report } = buildExport(P);
+  const row = id => file.themes.find(r => r[0] === id);
+  assert.equal(row('fruits')[2], -1); assert.equal(row('citrus')[2], -1);
+  assert.match(report.notes.join('\n'), /2 themes with a missing or looping parent written at the top level/);
+  assert.deepEqual(checkContract(file).filter(i => i.kind === 'contract-parent'), []);
+  // a theme below a loop keeps its parent: only the themes of the loop lose theirs
+  P.themes.push({ id: 'limes', name: 'limes', parent: 'citrus', group: false, enabled: true, region: [] }); reindex(P);
+  assert.equal(parentOf(P, P.ix.theme.get('limes')), ci);
+  assert.deepEqual(ancestors(P, 'limes').map(t => t.id), ['citrus']);
+});
+
+test('B39: a theme whose parent does not exist is written with parent -1, not null', () => {
+  const P = project(); reindex(P);
+  fourFruits(P); P.ix.theme.get('fruits').parent = 'nowhere'; reindex(P);
+  const { file, report } = buildExport(P), row = file.themes.find(r => r[0] === 'fruits');
+  assert.equal(row[2], -1);
+  assert.match(report.notes.join('\n'), /1 theme with a missing or looping parent written at the top level \(fruits\)/);
+  assert.deepEqual(checkContract(file).filter(i => i.kind === 'contract-parent'), []);
+  // a sound tree: the parent's index, and no note
+  const Q = project(); reindex(Q); fourFruits(Q); reindex(Q);
+  const q = buildExport(Q), qr = q.file.themes.find(r => r[0] === 'fruits');
+  assert.equal(q.file.themes[qr[2]][0], Q.ix.theme.get('fruits').parent);
+  assert.ok(!/missing or looping parent/.test(q.report.notes.join('\n')));
+});
+
+test('B38: an enabled alias whose root does not exist does not crash the export', () => {
+  for (const opts of [{}, { slimBreaks: true, slimAliases: true, slimColumns: true }, { region: { mode: 'exclude', codes: ['AU'], v: 2 } }]) {
+    const P = project(); reindex(P);
+    fourFruits(P);
+    addEntry(P, 'ghost', { fam: 1, aliasOf: 99999, aliasKind: 'synonym' });                              // no links: it is not written
+    const linked = addEntry(P, 'phantom', { fam: 1, aliasOf: 88888, aliasKind: 'regional', typ: { fruits: 2 } });   // a link of its own: written as a word of its own
+    reindex(P);
+    assert.ok(validate(P).some(i => i.kind === 'alias-missing'));
+    const { file } = buildExport(P, opts), i = file.entries.text.indexOf('phantom');
+    assert.ok(!file.entries.text.includes('ghost'));
+    assert.ok(i >= 0); assert.equal(file.entries.root[i], 0); assert.equal(file.entries.linkCount[i], 1);
+    assert.equal(file.entries.text.length, 5);
+    assert.ok(linked.aliasOf === 88888);   // the library is not changed
+  }
+});
+
+test('B40: a theme is not kept on the links of alias rows, which are not written', () => {
+  // recMin 2: the roots of "fruits" at familiarity 1 are filtered out there; an alias at familiarity 3 passes, but its root is kept (through
+  // "citrus"), so the alias row writes no link. Counted, it kept "fruits" with fewer written links than the minimum.
+  const P = project(); reindex(P);
+  const roots = ['apple', 'pear', 'plum', 'fig'].map(w => addEntry(P, w, { fam: 1, typ: { fruits: 1, citrus: 3 } }));
+  for (const r of roots) addEntry(P, r.text + 'let', { fam: 3, aliasOf: r.id, aliasKind: 'synonym' });
+  reindex(P);
+  const { file, report } = buildExport(P, { recMin: 2, minWords: 4 });
+  const ti = id => file.themes.findIndex(r => r[0] === id), written = new Map();
+  for (let i = 0, at = 0; i < file.entries.text.length; i++) for (let k = 0; k < file.entries.linkCount[i]; k++, at += 4) written.set(file.entries.links[at], (written.get(file.entries.links[at]) || 0) + 1);
+  for (const [t, n] of written) assert.ok(n >= 4, `${file.themes[t][0]} is written with ${n} links`);
+  assert.equal(written.get(ti('citrus')), 4);
+  assert.ok(report.droppedThin.includes('fruits'));
+  assert.ok(ti('fruits') < 0 || (file.themes[ti('fruits')][3] & 32), 'fruits is not written as a playable theme');
+  // a root left out with two aliases kept: the first stands in and its links count once
+  const Q = project(); reindex(Q);
+  const qs = ['apple', 'pear', 'plum', 'fig'].map(w => addEntry(Q, w, { fam: 1, typ: { fruits: 1 } }));
+  for (const r of qs) { addEntry(Q, r.text + 'let', { fam: 3, aliasOf: r.id, aliasKind: 'synonym' }); addEntry(Q, r.text + 'kin', { fam: 3, aliasOf: r.id, aliasKind: 'synonym' }); }
+  reindex(Q);
+  const q = buildExport(Q, { recMin: 2, minWords: 4 }).file;
+  assert.deepEqual(q.entries.text.filter((x, i) => q.entries.root[i] === 0), ['applelet', 'pearlet', 'plumlet', 'figlet']);
+  assert.equal(q.entries.linkCount.reduce((a, b) => a + b, 0), 4);
+});
