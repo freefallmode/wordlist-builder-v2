@@ -635,7 +635,7 @@ async function boot() {
       const f = await pickFile('.txt'); if (!f) return;
       const r = mergeOutline(A.P, f.text);
       if (r.added || r.changed) { sortDepthFirst(A.P); A.changed(); }
-      toast(`${r.added} themes added, ${r.changed} updated` + (r.errors.length ? `; ${r.errors.length} problems (see console)` : ''), r.errors.length > 0); if (r.errors.length) console.warn(r.errors);
+      toast(`${r.added} themes added, ${r.changed} updated` + (r.kept ? `; ${r.kept} listed without their parent kept their place` : '') + (r.errors.length ? `; ${r.errors.length} problems (see console)` : ''), r.errors.length > 0); if (r.errors.length) console.warn(r.errors);
     }),
     menuItem('Export theme outline', () => download('themes.txt', formatOutline(A.P.themes), 'text/plain')),
     menuItem('Reset to the starter theme tree…', async () => {

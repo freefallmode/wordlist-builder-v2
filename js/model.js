@@ -407,6 +407,29 @@ export function setKin(P, a, b, on = true) {
     x.kin = l.sort((p, q) => p - q);
   }
 }
+// A list being edited in a window (local), which started from `base`, when the stored list has become `now` meanwhile: what was added to or taken
+// from the stored list is taken over, and the window's own edits stay. The entry editor uses it for kin, which another entry's window can change
+// while this one is open: saving the stale copy brought a removed kin back (ISSUES B31).
+export const rebaseList = (local, base, now) => [...local.filter(id => now.includes(id) || !base.includes(id)), ...now.filter(id => !base.includes(id) && !local.includes(id))];
+
+// The lines of "+ Add words…": word | meaning | familiarity | typicality, the last three optional. Returns { rows: [{ text, gloss, fam, typ }], errors };
+// fam and typ are 0 when not given (the caller's default applies). A rating is a whole number from 1 to 5: anything else is an error, and so is a
+// line with no word (9 was stored as familiarity 9, and "| donkey" made an entry with no text: ISSUES B32).
+export function parseWordLines(text) {
+  const rows = [], errors = [];
+  String(text).split(/\r?\n/).forEach((line, i) => {
+    if (!line.trim()) return;
+    const parts = line.split('|').map(s => s.trim()), [word, gloss = '', fam = '', typ = ''] = parts, at = `line ${i + 1}`;
+    const bad = [];
+    if (!word) bad.push('no word before the first |');
+    if (parts.length > 4) bad.push('more than four parts (word | meaning | familiarity | typicality)');
+    for (const [name, v] of [['familiarity', fam], ['typicality', typ]]) if (v && !/^[1-5]$/.test(v)) bad.push(`${name} "${v}" is not a whole number from 1 to 5`);
+    if (bad.length) errors.push(`${at}${word ? ` (${word})` : ''}: ${bad.join('; ')}`);
+    else rows.push({ text: word, gloss, fam: +fam || 0, typ: +typ || 0 });
+  });
+  return { rows, errors };
+}
+
 // An entry that becomes an alias hands its kin to its root (the entry editor calls this when it saves the alias).
 export function moveKin(P, from, to) {
   for (const id of from.kin || []) { const k = P.ix.entry.get(id); if (k) { setKin(P, from, k, false); if (k !== to) setKin(P, to, k, true); } }

@@ -474,7 +474,7 @@ test('outline [id:] tag: written when the id is not the slug of the name, read b
   assert.deepEqual(errors, []);
   assert.equal(themes.find(t => t.name === 'dairy').id, 'fruits');
   assert.equal(themes.find(t => t.name === 'citrus').parent, 'fruits');
-  assert.deepEqual(mergeOutline(P, text), { added: 0, changed: 0, errors: [] });
+  assert.deepEqual(mergeOutline(P, text), { added: 0, changed: 0, kept: 0, errors: [] });
   assert.equal(P.themes.length, 6);
   // A line without the tag behaves as before: matched by the slug of its name.
   assert.equal(parseOutline('dairy\n  milk\n').themes[1].parent, 'dairy');
@@ -1873,4 +1873,77 @@ test('B40: a theme is not kept on the links of alias rows, which are not written
   const q = buildExport(Q, { recMin: 2, minWords: 4 }).file;
   assert.deepEqual(q.entries.text.filter((x, i) => q.entries.root[i] === 0), ['applelet', 'pearlet', 'plumlet', 'figlet']);
   assert.equal(q.entries.linkCount.reduce((a, b) => a + b, 0), 4);
+});
+
+// ---------- wrong data from the app's inputs (ISSUES B31, B32, B35, B36) ----------
+
+test('B35: a theme note with a line break or a backslash stays one outline line and comes back as it was', async () => {
+  const { mergeOutline } = await import('../js/outline.js');
+  const P = project(), c = P.themes.find(t => t.id === 'citrus');
+  c.note = 'the members:\nlemon, lime\r\nC:\\fruit\\new and a \\n written out';
+  const text = formatOutline(P.themes);
+  assert.equal(text.split('\n').filter(Boolean).length, P.themes.length);   // one line per theme
+  const { themes, errors } = parseOutline(text);
+  assert.deepEqual(errors, []);
+  assert.equal(themes.length, P.themes.length);
+  assert.equal(themes.find(t => t.id === 'citrus').note, 'the members:\nlemon, lime\nC:\\fruit\\new and a \\n written out');
+  // importing it into the same library changes only the \r\n (now \n), and a second round changes nothing
+  mergeOutline(P, text);
+  assert.deepEqual([mergeOutline(P, formatOutline(P.themes)).changed, P.themes.length], [0, 6]);
+  // an outline written before the rule reads as before, unless it holds \n or \\
+  assert.equal(parseOutline('a -- 50\\50 or C:\\temp\n').themes[0].note, '50\\50 or C:\\temp');
+});
+
+test('B36: part of an outline does not move its themes to the top level; a rating tag must be a whole number from 0 to 5', async () => {
+  const { mergeOutline } = await import('../js/outline.js');
+  const { sortDepthFirst } = await import('../js/model.js');
+  const P = project(); reindex(P);
+  const c = P.themes.find(t => t.id === 'citrus'), fr = P.themes.find(t => t.id === 'fruits'), top = fr.parent;
+  assert.equal(c.parent, 'fruits'); assert.ok(top);
+  // one line, no indent, the parent not listed: the fields are written, the place stays
+  let r = mergeOutline(P, 'citrus [pop:2] -- sour\n');
+  assert.deepEqual([r.added, r.changed, r.kept, c.parent, c.pop, c.note], [0, 1, 1, 'fruits', 2, 'sour']);
+  // listed under another theme: it moves there
+  const other = P.themes.find(t => !t.group && t.id !== 'citrus' && t.id !== 'fruits');
+  r = mergeOutline(P, `${other.name}\n  citrus [pop:2] -- sour\n`); sortDepthFirst(P); reindex(P);
+  assert.equal(c.parent, other.id);
+  c.parent = 'fruits'; sortDepthFirst(P); reindex(P);
+  // the outline lists its parent too, and citrus with no indent: the outline speaks for that part of the tree, citrus goes to the top level
+  r = mergeOutline(P, formatOutline([{ ...fr, parent: null }, { ...c, parent: null }]));
+  assert.deepEqual([r.kept, c.parent, fr.parent], [1, null, top]);   // fruits keeps its place (its own parent is not listed)
+  // rating tags
+  for (const tag of ['pop:2.5', 'pop:9', 'pop:-1', 'pop:x', 'ident:1.5', 'ident:6']) {
+    const { themes, errors, bad } = parseOutline(`a [${tag}]\n`);
+    assert.deepEqual(errors, [`line 1: bad tag [${tag}]`]);
+    assert.deepEqual([themes[0].pop, themes[0].ident], [0, 0]);
+    assert.ok(bad.get(themes[0]).has(tag.split(':')[0]));
+  }
+  assert.deepEqual(parseOutline('a [pop:0] [ident:5]\n').errors, []);
+  // a tag that cannot be read leaves the library's value alone
+  c.pop = 4; c.firstLevel = [40, 40, 40];
+  r = mergeOutline(P, formatOutline(P.themes).replace('[pop:4]', '[pop:4.5]').replace('[from:40]', '[from:0]'));
+  assert.equal(r.errors.length, 2);
+  assert.deepEqual([c.pop, c.firstLevel], [4, [40, 40, 40]]);
+});
+
+test('B32: the lines of Add words are checked: a word, and ratings from 1 to 5', async () => {
+  const { parseWordLines } = await import('../js/model.js');
+  assert.deepEqual(parseWordLines('ass | donkey | 1 | 2\r\n\n  pear  \nplum||3\nfig | | | 4\n'), { errors: [], rows: [
+    { text: 'ass', gloss: 'donkey', fam: 1, typ: 2 }, { text: 'pear', gloss: '', fam: 0, typ: 0 }, { text: 'plum', gloss: '', fam: 3, typ: 0 }, { text: 'fig', gloss: '', fam: 0, typ: 4 }] });
+  const r = parseWordLines('x | | 9 | 7\n| donkey\ngood\ny | | 2.5\nz | a | 1 | 2 | 3\nw | | 0\n');
+  assert.deepEqual(r.rows, [{ text: 'good', gloss: '', fam: 0, typ: 0 }]);
+  assert.equal(r.errors.length, 5);
+  assert.match(r.errors[0], /^line 1 \(x\): familiarity "9" is not a whole number from 1 to 5; typicality "7" is not/);
+  assert.match(r.errors[1], /^line 2: no word before the first \|/);
+  assert.match(r.errors[3], /^line 5 \(z\): more than four parts/);
+});
+
+test('B31: a list edited in a window takes over what changed in the store and keeps its own edits', async () => {
+  const { rebaseList } = await import('../js/model.js');
+  assert.deepEqual(rebaseList([1, 2, 3], [1, 2, 3], [1, 3]), [1, 3]);            // 2 was removed elsewhere: it does not come back
+  assert.deepEqual(rebaseList([1, 2, 3], [1, 2, 3], [1, 2, 3, 4]), [1, 2, 3, 4]);  // 4 was added elsewhere: it is not dropped
+  assert.deepEqual(rebaseList([1, 3, 9], [1, 2, 3], [1, 3, 4]), [1, 3, 9, 4]);     // own edits (2 removed, 9 added) stay, with the stored ones (2 removed, 4 added)
+  assert.deepEqual(rebaseList([1, 2], [1, 2], [1, 2]), [1, 2]);
+  assert.deepEqual(rebaseList([2], [1, 2], [1, 2]), [2]);                          // removed here only: stays removed
+  assert.deepEqual(rebaseList([1, 2, 5], [1, 2], [1, 2, 5]), [1, 2, 5]);           // added in both places: once
 });

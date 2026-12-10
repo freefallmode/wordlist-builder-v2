@@ -3,7 +3,7 @@ import { h, select, check, field, dialog, toast, plural, fmtBytes } from './dom.
 import { A } from './state.js';
 import { newTheme, slug } from './outline.js';
 import { POS, TYPES, TYPE_HELP, REGIONS, mergeRegions, FAMILIARITY_HELP, TYPICALITY_HELP, IDENT_HELP, ALIAS_KINDS, STATUS, STATUS_HELP, addEntry, entryDefaults, reindex, reindexThemes, indexEntry,
-  FLAG_HELP, MODES, SENSITIVE_START, hasFirstLevel, hasMustLevels, pathOf, setKin, moveKin, deleteEntry, deleteTheme, unlinkEntry, linkTarget, moveTheme, isAncestor, ancestors, uniqueThemeId, sameText, themeStats, dialectOf } from './model.js';
+  FLAG_HELP, MODES, SENSITIVE_START, hasFirstLevel, hasMustLevels, pathOf, setKin, moveKin, deleteEntry, deleteTheme, unlinkEntry, linkTarget, moveTheme, isAncestor, ancestors, uniqueThemeId, sameText, themeStats, dialectOf, rebaseList, parseWordLines } from './model.js';
 import { zipf, freqLoaded, loadFreq } from './freq.js';
 import { breakPoints, breaksLoaded, breakOf, validBreak, longWords, setBreaks } from './breaks.js';
 import { validate, SEV_ORDER, themeNameChars } from './validate.js';
@@ -205,6 +205,10 @@ export async function editEntry(e, { isNew = false, themeId = null } = {}) {
 
   // Related words (kin): root entries of the same word family in other themes (DESIGN-entries.md 3.7). Kept on both entries; applied at save.
   const kin = [...(e.kin || [])];
+  // Another entry's window, opened from this one, can change this entry's stored kin (kin is kept on both words). kinBase is the stored list this
+  // window's copy started from; syncKin takes over what changed in the store and keeps this window's own edits (ISSUES B31).
+  let kinBase = [...kin];
+  const syncKin = () => { const now = e.kin || []; kin.splice(0, kin.length, ...rebaseList(kin, kinBase, now)); kinBase = [...now]; drawKin(); };
   const kinList = h('datalist', { id: 'kl' + listSeq });
   const kinInput = h('input', { list: 'kl' + listSeq++, placeholder: 'type a word, pick from the list' });
   kinInput.addEventListener('input', () => {
@@ -215,7 +219,7 @@ export async function editEntry(e, { isNew = false, themeId = null } = {}) {
   const kinRow = id => {
     const k = P.ix.entry.get(id), n = k ? Object.keys(k.typ).length : 0;
     return h('div.row', {},
-      h('a', { href: '#', onclick: async ev => { ev.preventDefault(); if (k && await editEntry(k)) A.changed(); } }, k ? labelOf(k).replace(/ #\d+$/, '') : '#' + id + ' (missing)'),
+      h('a', { href: '#', onclick: async ev => { ev.preventDefault(); if (!k) return; const r = await editEntry(k); syncKin(); if (r) A.changed(); } }, k ? labelOf(k).replace(/ #\d+$/, '') : '#' + id + ' (missing)'),
       k && ` · ${n} theme${n === 1 ? '' : 's'} `,
       h('button.link', { type: 'button', title: 'Remove this kin', onclick: () => { kin.splice(kin.indexOf(id), 1); drawKin(); } }, '✕'));
   };
@@ -234,7 +238,7 @@ export async function editEntry(e, { isNew = false, themeId = null } = {}) {
 
   // Has anything been changed since the dialog opened? (Used to ask before leaving for a theme.)
   const sig = () => JSON.stringify([f.text.value, f.gloss.value, f.pos.value, f.type.value, f.fam.value, f.status.value, f.note.value, f.kind.value, aliasInput.value,
-    Object.values(boxes).map(b => b.querySelector('input').checked), regionBoxes.map(b => b.querySelector('input').checked), flBoxes.sig(), w.typ, w.show, kin]);
+    Object.values(boxes).map(b => b.querySelector('input').checked), regionBoxes.map(b => b.querySelector('input').checked), flBoxes.sig(), w.typ, w.show, kin.filter(id => !kinBase.includes(id)), kinBase.filter(id => !kin.includes(id))]);   // kin: this window's own edits only
   const initialSig = sig();
   const linksBox = h('div.links');
   const addPick = themePicker('add a theme…', { groups: false });
@@ -287,7 +291,7 @@ export async function editEntry(e, { isNew = false, themeId = null } = {}) {
     ev.preventDefault();
     const r = rootEntry();
     if (!r) return toast('Pick the root entry first.', true);
-    if (await editEntry(r)) A.changed();
+    const saved = await editEntry(r); syncKin(); if (saved) A.changed();
   } }, rootLabel());
   const picker = field('Pick the root entry', aliasInput, 'An alias takes its themes from its root unless it is linked to a theme itself (regional, synonym, abbreviation and translation aliases may be; one member of the family per theme); it has its own flags and familiarity. Spelling = same word spelled differently (color/colour); regional = the same thing under another regional word (sidewalk/pavement); synonym = a strict substitute that is always the same answer (besan/gram flour). A near match in meaning (sofa/couch) is an entry of its own, with a synonym group in the theme.');
   const linkRow = h('div.row', {}, rootLink, h('button.link', { type: 'button', onclick: () => { picker.hidden = !picker.hidden; } }, 'change'));
@@ -296,7 +300,7 @@ export async function editEntry(e, { isNew = false, themeId = null } = {}) {
   aliasInput.addEventListener('change', () => { rootLink.textContent = rootLabel(); linkRow.hidden = !rootEntry(); });
   const aliasSection = h('div', {}, h('h3', 'This is an alias of'), linkRow, picker, aliasList, field('Alias kind', f.kind));
   const aliasesList = h('div', {}, h('h3', 'Aliases of this entry'), aliases.map(a => h('div.row', {},
-    h('a', { href: '#', onclick: async ev => { ev.preventDefault(); if (await editEntry(a)) A.changed(); } }, a.text),
+    h('a', { href: '#', onclick: async ev => { ev.preventDefault(); const r = await editEntry(a); syncKin(); if (r) A.changed(); } }, a.text),
     ` ${a.aliasKind || '?'}${a.region.length ? ' · ' + a.region.join('/') : ''} · familiarity ${a.fam || '?'}`)));
   // A root that has aliases cannot become one; a root without any gets a link that reveals the field.
   const revealer = h('div.row', {}, h('button.link', { type: 'button', onclick: () => { revealer.replaceWith(aliasSection); picker.hidden = false; } }, 'Make this an alias of another entry…'));
@@ -318,7 +322,7 @@ export async function editEntry(e, { isNew = false, themeId = null } = {}) {
     kinBlock,
     !e.aliasOf && !isNew && h('div.row', {}, h('button', { type: 'button', onclick: async () => {
       const a = Object.assign(entryDefaults(), { aliasOf: e.id, aliasKind: 'synonym', pos: e.pos, type: e.type });
-      if (await editEntry(a, { isNew: true })) A.changed();
+      const r = await editEntry(a, { isNew: true }); syncKin(); if (r) A.changed();
     } }, '+ Add alias')),
     field('Note', f.note));
 
@@ -368,19 +372,19 @@ export async function editEntry(e, { isNew = false, themeId = null } = {}) {
 
 export async function bulkAdd(tid) {
   const P = A.P, t = P.ix.theme.get(tid);
-  const ta = h('textarea', { rows: 12, placeholder: 'One word per line.\nOptional extras after |  :  meaning | familiarity | typicality\n  ass | donkey | 1 | 2' });
+  const ta = h('textarea', { rows: 12, placeholder: 'One word per line.\nOptional extras after |  :  meaning | familiarity | typicality (each 1 to 5)\n  ass | donkey | 1 | 2' });
   const d = { pos: select(POS, 'noun'), type: select(TYPES, 'common'), fam: select(FAMILIARITY_OPTS, 0), typicality: select(TYPICALITY_OPTS, 0) };
   const body = h('div.form', {}, h('p', {}, `Adding to "${t.name}". Words that already exist are just linked.`), ta,
     h('div.two', {}, field('Part of speech', d.pos), field('Type', d.type)), h('div.two', {}, field('Familiarity', d.fam), field('Typicality in this theme', d.typicality)));
   return dialog('Add words', body, [{ label: 'Cancel' }, { label: 'Add', primary: true, action: () => {
     let added = 0, linked = 0; const problems = [], touched = [], viaRoot = [];
-    for (const line of ta.value.split('\n')) {
-      if (!line.trim()) continue;
-      const [text, gloss = '', fam = '', typ = ''] = line.split('|').map(s => s.trim());
+    const { rows, errors } = parseWordLines(ta.value);   // every line is checked before anything changes (ISSUES B32)
+    if (errors.length) throw Error(`Nothing was added. ${errors.slice(0, 5).join('. ')}${errors.length > 5 ? `. And ${errors.length - 5} more.` : '.'}`);
+    for (const { text, gloss, fam, typ } of rows) {
       const same = sameText(P, text), hit = same.find(x => (x.gloss || '').toLowerCase() === gloss.toLowerCase());
-      if (hit) { const m = linkTarget(P, hit); if (m !== hit) viaRoot.push(text); if (!(tid in m.typ)) { m.typ[tid] = +typ || +d.typicality.value; touched.push(m); linked++; } continue; }   // an alias holds no links: its root is linked
+      if (hit) { const m = linkTarget(P, hit); if (m !== hit) viaRoot.push(text); if (!(tid in m.typ)) { m.typ[tid] = typ || +d.typicality.value; touched.push(m); linked++; } continue; }   // an alias holds no links: its root is linked
       if (same.length && !gloss) { problems.push(text); continue; }
-      const en = addEntry(P, text, { gloss, pos: d.pos.value, type: d.type.value, fam: +fam || +d.fam.value, typ: { [tid]: +typ || +d.typicality.value } });
+      const en = addEntry(P, text, { gloss, pos: d.pos.value, type: d.type.value, fam: fam || +d.fam.value, typ: { [tid]: typ || +d.typicality.value } });
       indexEntry(P, en); touched.push(en); added++;   // filed at once: a later line may repeat it; named in the touch so the theme is recounted (ISSUES B25)
     }
     A.changed({ entries: touched });
