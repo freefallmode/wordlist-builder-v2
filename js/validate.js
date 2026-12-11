@@ -1,6 +1,6 @@
 // Checks over the whole project. Returns issues { sev: 'error' | 'warn' | 'info', kind, msg, themeId?, entryId? }.
 // Errors break the model (a duplicate, a broken alias); warnings are probably mistakes; info is work still to do.
-import { cleanText, oddChars, eff, linkIds, themeStats, sameText, themeLocked, shownFor, ukText, ruleTheme, parseRule, displayKey, isAncestor, plainText, themeDifficulty, themeProfile, difficultyBand, ALIAS_KINDS, POS, TYPES, MODES, levelProblems, hasMustLevels, hasFirstLevel } from './model.js';
+import { cleanText, oddChars, shownAlias, rootAliases, eff, linkIds, themeStats, sameText, themeLocked, shownFor, ukText, ruleTheme, parseRule, displayKey, isAncestor, plainText, themeDifficulty, themeProfile, difficultyBand, ALIAS_KINDS, POS, TYPES, MODES, levelProblems, hasMustLevels, hasFirstLevel } from './model.js';
 import { zipf, freqLoaded, fold } from './freq.js';
 import { caseLint, initialism } from './caselint.js';
 import { familyPairs, clashGroups, CLASH_SOFT, CLASH_MAX } from './family.js';
@@ -61,12 +61,7 @@ export function nameLeak(t, e, words = themeNameKeys(t)) {
 //    words are per-level choices that only ever stop a full text, so every link that passes is taken as one that can show it.
 //    These rows carry full: true; theme-name does not read them (the accepted I40 pattern), nameOk-unneeded does.
 // Each row: { text, who: 'UK' | 'US' | 'all', via, src (the entry whose text it is, whose nameOkIn applies), full }.
-const shownAlias = a => a.enabled && !a.adult && !a.offensive;   // the family export drops adult and offensive alias rows
-export function rootAliases(P, e) {
-  const al = (P.ix.aliases.get(e.id) || []).filter(shownAlias), sp = a => a.aliasKind === 'spelling', reg = a => a.aliasKind === 'regional';
-  return { uk: al.find(a => (sp(a) || reg(a)) && a.region.includes('UK')), us: al.find(a => sp(a) && a.region.includes('US')),
-    syn: al.find(a => a.aliasKind === 'synonym'), ukSpell: al.find(a => sp(a) && a.region.includes('UK') && !a.region.includes('US')) };
-}
+export { rootAliases };   // shownAlias and rootAliases live in js/model.js (the capitals lint reads them too)
 // The game's tests for rule 4 (Word Safari: DynLibrary.Tokens, DynLevelFile.KindsTheme, DropsThemeWord).
 // textTokens: runs of letters and digits, lowercased; tokens shorter than 3 characters are ignored.
 export const textTokens = s => (s.toLowerCase().match(/[\p{L}\p{N}]+/gu) || []).filter(w => w.length >= 3);
@@ -724,7 +719,8 @@ export function regionRaise(P, e) {
   if (!uk && !us) return 2;
   if (uk && us) return 0;
   const other = uk ? 'US' : 'UK';
-  return (P.ix.aliases.get(e.id) || []).some(a => (a.aliasKind === 'spelling' || a.aliasKind === 'regional') && (a.region || []).includes(other)) ? 0 : 1;
+  // a variant the game has: a disabled, adult or offensive alias is not in its file (it counted here: ISSUES B43)
+  return (P.ix.aliases.get(e.id) || []).some(a => shownAlias(a) && (a.aliasKind === 'spelling' || a.aliasKind === 'regional') && (a.region || []).includes(other)) ? 0 : 1;
 }
 function themeGaps(P, add) {
   for (const t of P.themes) {
@@ -736,9 +732,9 @@ function themeGaps(P, add) {
     const words = (P.ix.byTheme.get(t.id) || []).filter(e => !e.aliasOf && e.typ[t.id] !== undefined && e.enabled && !e.adult && !e.offensive && !isNameWord(t, e.show?.[t.id] || e.text));
     const exact = themeLocked(P, t);
     const bands = words.map(e => { let x = difficultyBand(P, e, t.id) || 5;
-      if (!exact) { const as = (P.ix.aliases.get(e.id) || []).filter(a => a.enabled !== false);
-        const uk = as.find(a => (a.aliasKind === 'spelling' || a.aliasKind === 'regional') && (a.region || []).includes('UK')), us = as.find(a => (a.aliasKind === 'spelling' || a.aliasKind === 'regional') && (a.region || []).includes('US')), syn = as.find(a => a.aliasKind === 'synonym');
-        for (const a of [uk, us, syn]) if (a && a.fam > x) x = a.fam; }
+      // The variants are the ones the game shows (rootAliases, as linkDisplay): a US regional alias is never the US text, and an adult or
+      // offensive alias is not in the game's file. Both counted here, so the check measured texts no player sees (ISSUES B43, I48).
+      if (!exact) { const A = rootAliases(P, e); for (const a of [A.uk, A.us, A.syn]) if (a && a.fam > x) x = a.fam; }
       return Math.max(1, Math.min(5, x + regionRaise(P, e))); }).sort((a, b) => a - b);
     const lo = bands.length >= 4 ? bands[3] : 0; if (!lo) continue;   // fewer than 4 words: thin
     const gap = lo - Math.floor(Math.min(5, td) + 0.5);

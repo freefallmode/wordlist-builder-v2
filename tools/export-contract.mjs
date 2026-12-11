@@ -21,6 +21,7 @@ export const ENTRY_COLUMNS = ['text', 'pos', 'type', 'flags', 'familiarity', 're
 export const LINK_FIELDS = ['theme', 'difficulty', 'typicality', 'shown'];   // Links table: the full-JSON reader assumes stride 4 in this order
 export const MAX_DEPTH = 40, NAME_MAX = 30, MIN_WORDS = 4;
 const T_ADULT = 1, T_GROUP = 32;                                     // theme flags the game hard-codes (Themes: flags)
+const T_ALL = 511;   // every theme bit GAME-CONTRACT.md names: 1 adult ... 128 foreign, 256 offensive (the range stopped at 255, so an export with an offensive theme was 'not a bit mask': ISSUES T59)
 const E_DROP = 1 | 8, E_SPELLING = 16, E_REGIONAL = 64;              // entry flags: adult and offensive (8, called vulgar until 2026-11-22) are dropped (game g25 holds sensitive, 2, back to the plan's sensitive start level instead); spelling / regional pick the dialect text
 
 // Themes: rule. The game's wordplay grammar lives in js/model.js (parseRule), shared with js/validate.js; see wordplayRuleIssues below.
@@ -97,7 +98,7 @@ export function checkContract(X) {
     else if ([...r[cName]].length > NAME_MAX) err('contract-theme-name', `the name "${r[cName]}" has ${[...r[cName]].length} characters; at most ${NAME_MAX}`, tName(i));
     const p = r[cParent];
     if (!(p === -1 || isInt(p, 0, nT - 1)) || p === i) err('contract-parent', `parent ${JSON.stringify(p)} is not -1 or another theme's index (an index past the end crashes at load)`, tName(i));
-    if (!isInt(r[cFlags], 0, 255)) err('contract-theme', `flags ${JSON.stringify(r[cFlags])} is not a theme bit mask`, tName(i));
+    if (!isInt(r[cFlags], 0, T_ALL)) err('contract-theme', `flags ${JSON.stringify(r[cFlags])} is not a theme bit mask`, tName(i));
     if (!isInt(r[cKind], 0, KIND_NAMES.length - 1)) err('contract-kind', `kind ${JSON.stringify(r[cKind])} is not an index into kindNames`, tName(i));
     const playable = !(r[cFlags] & (T_ADULT | T_GROUP)) && linked[i];   // Cross-field rules: playable = not a group, not adult (and it has words)
     if (playable) {
@@ -187,20 +188,20 @@ export function checkContract(X) {
     if (k < MIN_WORDS) add('warn', 'contract-thin', `${k} usable word${k === 1 ? '' : 's'} (shown roots: not adult or offensive); a theme needs at least ${MIN_WORDS}`, tName(t));
   }
   // Distinct words (_WS_ report, Simon 2026-12-09): the game shows one member of a clash group per level, never two words whose shown texts share a word
-  // (lead singer / backup singer), and no shown text with a word of the theme name (unless the link is in nameWordLinks). A greedy count of the members
+  // (lead singer / backup singer), no shown text with a word of the theme name, and no link in nameWordLinks (the game never picks those). A greedy count of the members
   // left that are pairwise compatible; under MIN_WORDS the theme cannot fill a level. Fix with short shown texts, more members, or a flag.
   const STOP = new Set(['and', 'the', 'of', 'in', 'on', 'for', 'with', 'to', 'de', 'la', 'le', 'el']);
   // A plural the stem gets wrong also gives its singular (ISSUES B42, as nameAlts in js/validate.js): cookies -> cooky and cookie, gases -> gase and ga (the stem of gas), scarves -> scarf, potatoes -> potato.
   const stem = w => w.replace(/ies$/, 'y').replace(/(?<=[^s])s$/, '');
   const alts = w => /ies$/.test(w) ? [w.slice(0, -1)] : /zzes$/.test(w) ? [w.slice(0, -2), w.slice(0, -3)] : /[sz]es$/.test(w) ? [stem(w.slice(0, -2))] : /ves$/.test(w) ? [w.slice(0, -3) + 'f', w.slice(0, -3) + 'fe'] : /oes$/.test(w) ? [w.slice(0, -2)] : [];
   const toks = str => String(str).toLowerCase().split(/[^a-z0-9\u00c0-\u024f]+/).filter(w => w.length >= 3 && !STOP.has(w)).flatMap(w => [stem(w), ...alts(w)]);
-  const nameOk = new Set(X.nameWordLinks || []), perTheme = new Map();
+  const never = new Set(X.nameWordLinks || []), perTheme = new Map();   // nameWordLinks: links the game never picks (GAME-CONTRACT.md); they counted as usable members here (ISSUES T60)
   for (let l = 0; l < nL; l++) { const i = ownerOf[l]; if (!shownRoot[i]) continue; const t = links[4 * l], sh = links[4 * l + 3];
     if (!perTheme.has(t)) perTheme.set(t, []); perTheme.get(t).push({ i, l, text: sh ? shown[sh - 1]?.[0] : ent.text[i] }); }
   for (const [t, mem0] of perTheme) {
     if (!linked[t] || (themes[t][cFlags] & (T_ADULT | T_GROUP)) || (usable.get(t)?.size || 0) < MIN_WORDS) continue;   // thin themes are contract-thin already
     const nameT = new Set(toks(themes[t][cName]));
-    const mem = mem0.map(m => ({ ...m, tk: new Set(toks(m.text)) })).filter(m => nameOk.has(m.l) || ![...m.tk].some(w => nameT.has(w)));
+    const mem = mem0.map(m => ({ ...m, tk: new Set(toks(m.text)) })).filter(m => !never.has(m.l) && ![...m.tk].some(w => nameT.has(w)));
     const clashes = (a, b) => (ent.clash[a.i] && ent.clash[a.i] === ent.clash[b.i]) || [...a.tk].some(w => b.tk.has(w));
     const deg = mem.map(a => mem.filter(b => b !== a && clashes(a, b)).length);
     const order = mem.map((_, k) => k).sort((x, y) => deg[x] - deg[y]), taken = [];

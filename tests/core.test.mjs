@@ -32,6 +32,10 @@ function project() {
   P.themes = parseOutline(tree).themes;
   return P;
 }
+// The contract checker stops after its first block when the export has no UK and US regions, as a tiny test library's has none: these two words give
+// it both, so the rules further down are really run. ranContract proves it.
+const withDialects = (P, tid) => { addEntry(P, 'zzuk', { fam: 1, typ: { [tid]: 1 }, region: ['UK'] }); addEntry(P, 'zzus', { fam: 1, typ: { [tid]: 1 }, region: ['US'] }); reindex(P); return P; };
+const ranContract = file => assert.deepEqual(checkContract(file).filter(i => i.kind === 'contract-top' || i.kind === 'contract-columns'), [], 'the checker got past its first block');
 
 test('outline round-trips', () => {
   const { themes, errors } = parseOutline(tree);
@@ -155,7 +159,11 @@ test('export size cuts (slimBreaks, slimAliases, slimColumns): unshown aliases g
   const a = slim.entries.text.indexOf('muskmelon'); assert.deepEqual([slim.entries.familiarity[a], slim.entries.clash[a], slim.entries.pos[a]], [3, 0, 0], 'a showable alias keeps its familiarity (it sets the band of the word)');
   const ab = slim.entries.text.indexOf('canta'); assert.equal(slim.entries.familiarity[ab], 0, 'an abbreviation is never shown: 0');
   assert.equal(slim.entries.flags[slim.entries.text.indexOf('cantaloupe')] & ENTRY_BITS.trademark, 0, 'trademark bit not written');
-  assert.deepEqual(checkContract(slim).filter(x => x.sev === 'error' && x.kind !== 'contract-top'), [], 'alias familiarity 0 is allowed under slimColumns (contract-top: this tiny library has no UK or US words)');
+  // the contract is checked on the same library with a UK and a US word added: without them the checker stops at its first block
+  const slim2 = buildExport(withDialects(P, 'fruits'), { slimBreaks: true, slimAliases: true, slimColumns: true }).file;
+  ranContract(slim2);
+  assert.equal(slim2.entries.familiarity[slim2.entries.text.indexOf('canta')], 0);
+  assert.deepEqual(checkContract(slim2).filter(x => x.sev === 'error'), [], 'alias familiarity 0 is allowed under slimColumns');
 });
 
 test('export filters by flag, drops thin themes, promotes aliases', () => {
@@ -1810,7 +1818,9 @@ test('B37: a parent loop ends every tree walk; the export writes the looping the
   assert.deepEqual(pathOf(P, 'citrus'), [ci.name]); assert.equal(typeof isAncestor(P, 'x', 'citrus'), 'boolean');
   assert.ok(formatOutline(P.themes).length > 0);
   assert.ok(validate(P).some(i => i.kind === 'theme-parent'));
+  withDialects(P, 'citrus');
   const { file, report } = buildExport(P);
+  ranContract(file);
   const row = id => file.themes.find(r => r[0] === id);
   assert.equal(row('fruits')[2], -1); assert.equal(row('citrus')[2], -1);
   assert.match(report.notes.join('\n'), /2 themes with a missing or looping parent written at the top level/);
@@ -1824,7 +1834,9 @@ test('B37: a parent loop ends every tree walk; the export writes the looping the
 test('B39: a theme whose parent does not exist is written with parent -1, not null', () => {
   const P = project(); reindex(P);
   fourFruits(P); P.ix.theme.get('fruits').parent = 'nowhere'; reindex(P);
+  withDialects(P, 'fruits');
   const { file, report } = buildExport(P), row = file.themes.find(r => r[0] === 'fruits');
+  ranContract(file);
   assert.equal(row[2], -1);
   assert.match(report.notes.join('\n'), /1 theme with a missing or looping parent written at the top level \(fruits\)/);
   assert.deepEqual(checkContract(file).filter(i => i.kind === 'contract-parent'), []);
@@ -1946,6 +1958,80 @@ test('B31: a list edited in a window takes over what changed in the store and ke
   assert.deepEqual(rebaseList([1, 2], [1, 2], [1, 2]), [1, 2]);
   assert.deepEqual(rebaseList([2], [1, 2], [1, 2]), [2]);                          // removed here only: stays removed
   assert.deepEqual(rebaseList([1, 2, 5], [1, 2], [1, 2, 5]), [1, 2, 5]);           // added in both places: once
+});
+
+test('B43, I48: theme-gap reads the variants the game shows (no US regional, adult, offensive or disabled alias)', async () => {
+  const { regionRaise } = await import('../js/validate.js');
+  const P = newProject();
+  P.themes.push({ id: 'bags', name: 'luggage', parent: null, group: false, enabled: true, region: [], pop: 1, ident: 1 });
+  reindex(P);
+  const [a, b, c, d] = ['case', 'trunk', 'holdall', 'satchel'].map(w => addEntry(P, w, { fam: 1, typ: { bags: 1 } }));
+  const alias = (root, text, over) => addEntry(P, text, { fam: 5, aliasOf: root.id, ...over });
+  alias(a, 'grip', { aliasKind: 'regional', region: ['US'] });                    // a US regional alias is never the US text
+  alias(b, 'chest', { aliasKind: 'synonym', adult: true });                        // not in the game's file
+  alias(c, 'carryall', { aliasKind: 'synonym', offensive: true });
+  const off = alias(d, 'sachel', { aliasKind: 'spelling', region: ['UK'], enabled: false });
+  reindex(P);
+  const gaps = () => validate(P).filter(i => i.kind === 'theme-gap');
+  assert.deepEqual(gaps(), [], 'no player sees these four hard aliases');
+  off.enabled = true; reindex(P);                                                  // a UK spelling the game does show: the word plays at band 5
+  assert.match(gaps()[0].msg, /4th-easiest word is band 5/);
+  off.enabled = false;
+  // the region raise: a variant for the other dialect counts only if the game has it
+  const uk = addEntry(P, 'holdall bag', { fam: 1, region: ['UK'] }), us = addEntry(P, 'duffel', { fam: 1, aliasOf: uk.id, aliasKind: 'regional', region: ['US'] });
+  reindex(P);
+  assert.equal(regionRaise(P, uk), 0);
+  us.enabled = false; assert.equal(regionRaise(P, uk), 1, 'a disabled alias is no variant');
+  us.enabled = true; us.offensive = true; assert.equal(regionRaise(P, uk), 1, 'nor an offensive one');
+});
+
+test('B44: case-shown-alias only for an alias the game shows in place of the root', async () => {
+  const { caseLint } = await import('../js/caselint.js');
+  const P = newProject();
+  P.themes.push({ id: 'pl', name: 'planets', parent: null, group: false, enabled: true, region: [], pop: 1, ident: 1 });
+  reindex(P);
+  const e = addEntry(P, 'Earth', { fam: 1, type: 'place', typ: { pl: 1 }, show: { pl: 'earth' } });
+  const al = addEntry(P, 'Terra', { fam: 2, aliasOf: e.id, aliasKind: 'regional', region: ['AU'] });
+  const hits = over => { Object.assign(al, { aliasKind: 'regional', region: ['AU'], enabled: true, adult: false, offensive: false }, over); reindex(P); return caseLint(P).filter(i => i.kind === 'case-shown-alias').length; };
+  assert.deepEqual([hits({}), hits({ region: ['US'] }), hits({ region: ['UK'], enabled: false }), hits({ region: ['UK'], adult: true }), hits({ aliasKind: 'synonym', region: ['UK'] })], [0, 0, 0, 0, 0]);
+  assert.deepEqual([hits({ region: ['UK'] }), hits({ aliasKind: 'spelling', region: ['UK'] }), hits({ aliasKind: 'spelling', region: ['US'] }), hits({ region: ['AU', 'UK'] })], [1, 1, 1, 1]);
+});
+
+test('T59: the contract checker takes the offensive theme bit (256)', () => {
+  const P = newProject();
+  P.themes.push({ id: 'rude', name: 'rude gestures', parent: null, group: false, enabled: true, region: [], pop: 2, ident: 2, offensive: true },
+    { id: 'signs', name: 'hand signals', parent: 'rude', group: false, enabled: true, region: [], pop: 2, ident: 2 });
+  reindex(P);
+  for (const w of ['wave', 'salute', 'thumbs up', 'high five']) addEntry(P, w, { fam: 1, typ: { signs: 1 } });
+  withDialects(P, 'signs');
+  const { file } = buildExport(P), fi = file.themeFields.indexOf('flags');
+  ranContract(file);
+  assert.deepEqual(file.themes.map(r => r[fi]), [256 | 32, 0], 'the offensive theme is kept as an ancestor of a playable one');
+  assert.deepEqual(checkContract(file).filter(i => i.kind === 'contract-theme'), []);
+  file.themes[0][fi] = 512;
+  assert.equal(checkContract(file).filter(i => i.kind === 'contract-theme').length, 1, 'a bit the contract does not name is still an error');
+});
+
+test('T60: contract-distinct does not count a link the game never picks (nameWordLinks)', () => {
+  const P = newProject();
+  P.themes.push({ id: 'tv', name: 'caf\u00E9 words', parent: null, group: false, enabled: true, region: [], pop: 2, ident: 2 });
+  reindex(P);
+  for (const w of ['cafe', 'barista', 'espresso']) addEntry(P, w, { fam: 1, typ: { tv: 1 } });
+  withDialects(P, 'tv');
+  const { file } = buildExport(P), distinct = () => checkContract(file).filter(i => i.kind === 'contract-distinct');
+  ranContract(file);
+  assert.equal(file.nameWordLinks.length, 1, 'the link of "cafe" shows a word of the theme name');
+  assert.deepEqual(distinct(), [], 'four members are left: barista, espresso and the two dialect words');
+  // one member fewer: three the game can pick, and the name-word link, which it never picks (it made the count 4)
+  const Q = newProject(); Q.themes.push({ ...P.themes[0] }); reindex(Q);
+  for (const w of ['cafe', 'barista']) addEntry(Q, w, { fam: 1, typ: { tv: 1 } });
+  withDialects(Q, 'tv');
+  const X = buildExport(Q, { minWords: 1 }).file;
+  ranContract(X);
+  assert.equal(X.nameWordLinks.length, 1);
+  const v = checkContract(X).filter(i => i.kind === 'contract-distinct' || i.kind === 'contract-thin');
+  assert.deepEqual(v.map(i => i.kind), ['contract-distinct']);
+  assert.match(v[0].msg, /^3 distinct words of 4 usable/);
 });
 
 const plainTheme = (id, over = {}) => ({ id, name: id, parent: null, group: false, enabled: true, region: [], pop: 1, ident: 1, ...over });

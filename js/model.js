@@ -340,6 +340,16 @@ export function ukText(root, uk, text) {
   return changed ? out : null;
 }
 // The key two links compare on when they would read the same in one theme (the export keeps one): the shown text, trimmed and lower-cased.
+// The aliases of a root that the game can show (the game, _WS_, 2026-11-30; the rules are set out in js/validate.js, "what the game shows for a link").
+// shownAlias: the family export drops disabled, adult and offensive alias rows, so the game never has them.
+// rootAliases: uk the first UK alias (spelling or regional tagged UK), us the first US SPELLING alias (a US regional alias is never shown: the root is
+// the US default), syn the first strict synonym, ukSpell the UK-only spelling the export swaps into a shown text (shownUK).
+export const shownAlias = a => a.enabled && !a.adult && !a.offensive;
+export function rootAliases(P, e) {
+  const al = (P.ix.aliases.get(e.id) || []).filter(shownAlias), sp = a => a.aliasKind === 'spelling', reg = a => a.aliasKind === 'regional';
+  return { uk: al.find(a => (sp(a) || reg(a)) && a.region.includes('UK')), us: al.find(a => sp(a) && a.region.includes('US')),
+    syn: al.find(a => a.aliasKind === 'synonym'), ukSpell: al.find(a => sp(a) && a.region.includes('UK') && !a.region.includes('US')) };
+}
 export const displayKey = (P, e, tid) => (shownFor(P, e, tid)?.text ?? e.text).trim().toLowerCase();
 export function dialectMember(P, e) {
   const d = dialectOf(P);

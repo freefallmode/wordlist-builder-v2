@@ -2,7 +2,7 @@
 // A capital is for a proper noun (person, place, org, title, proper; trademarks), an acronym or a letter-shaped term (GI, MIDI, X-ray, T-bar); everything else is lowercase.
 // The game shows words in lowercase while playing, so this only appears on a finished theme, but there every mismatch shows.
 // Returns issues { kind, msg, themeId, entryId }; the kinds are listed below. validate() adds each as a warning of kind `case-<kind>`; the export prints the count.
-import { themeLocked } from './model.js';
+import { themeLocked, shownAlias } from './model.js';
 import { CASE_OK } from './caselint-allow.js';
 import { PROPER_WORDS, LOWER_OK, STYLE_WORDS } from './caselint-words.js';
 
@@ -19,7 +19,10 @@ export function caseLint(P) {
   const byText = new Map();
   for (const e of P.entries) if (!e.aliasOf) { const k = norm(e.text); if (!byText.has(k)) byText.set(k, []); byText.get(k).push(e); }
   const hasUkAlias = new Map();
-  for (const a of P.entries) if (a.aliasOf && (a.aliasKind === 'regional' || a.aliasKind === 'spelling') && a.region && a.region.length) hasUkAlias.set(a.aliasOf, hasUkAlias.get(a.aliasOf) === 'spelling' ? 'spelling' : a.aliasKind);   // a locked theme never swaps in a regional alias, but the export still gives a spelling alias's form (shownUK)
+  // Only an alias the game shows in place of the root: a UK alias (spelling or regional) or a US spelling alias, enabled and not adult or offensive.
+  // An alias of another region (AU, NZ ...) or a US regional alias is never shown, so no player loses the case-only text to it (ISSUES B44).
+  const swapsIn = a => shownAlias(a) && Array.isArray(a.region) && ((a.aliasKind === 'regional' && a.region.includes('UK')) || (a.aliasKind === 'spelling' && (a.region.includes('UK') || a.region.includes('US'))));
+  for (const a of P.entries) if (a.aliasOf && swapsIn(a)) hasUkAlias.set(a.aliasOf, hasUkAlias.get(a.aliasOf) === 'spelling' ? 'spelling' : a.aliasKind);   // a locked theme never swaps in a regional alias, but the export still gives a spelling alias's form (shownUK)
   for (const t of P.themes) {
     if (t.group) continue;
     const members = (ix.byTheme.get(t.id) || []).filter(own(t.id));
@@ -49,7 +52,7 @@ export function caseLint(P) {
       // 3. a shown text that only changes the case, where it does harm
       if (sh && norm(sh) === norm(e.text) && sh !== e.text) {
         if (t.tkind === 'wordplay' || t.tkind === 'compound') add('case-shown-wordplay', `"${e.text}" has a case-only shown text "${sh}" in "${t.name}", a wordplay/compound theme (the game reads a shown text there as a leftover part).`, t, e);
-        if (hasUkAlias.get(e.id) === 'spelling' || hasUkAlias.get(e.id) === 'regional' && !themeLocked(P, t)) add('case-shown-alias', `"${e.text}" has a case-only shown text "${sh}" in "${t.name}" but also a regional/spelling alias (players in that region would lose it).`, t, e);
+        if (hasUkAlias.get(e.id) === 'spelling' || hasUkAlias.get(e.id) === 'regional' && !themeLocked(P, t)) add('case-shown-alias', `"${e.text}" has a case-only shown text "${sh}" in "${t.name}" but also a UK or US alias the game shows in its place (players of that dialect would lose it).`, t, e);
       }
     }
   }
