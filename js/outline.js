@@ -18,7 +18,7 @@
 //   [id:dairy_and_eggs]             the theme's id, written only when it is not the slug of the name (ids stay when a theme is renamed)
 
 
-import { SENSITIVE_START, isLevel, firstLevelText, mustLevelsText, MODE_LETTERS } from './model.js';
+import { cleanText, SENSITIVE_START, isLevel, firstLevelText, mustLevelsText, MODE_LETTERS } from './model.js';
 
 export function slug(s) {
   // "___ball" (words before ball) and "fire___" (words after fire) must not collide with the plain themes "ball" and "fire".
@@ -48,7 +48,7 @@ export function parseOutline(text) {
     const indent = m[1].length;
     if (indent % 2) errors.push(`line ${i + 1}: odd indent`);
     const depth = indent >> 1;
-    let body = m[2], note = '';
+    let body = cleanText(m[2]), note = '';   // the name and the note in the library's one written form (ISSUES B47)
     const k = body.indexOf(' -- ');
     if (k >= 0) { note = unescNote(body.slice(k + 4).trim()); body = body.slice(0, k); }
     const tags = [];

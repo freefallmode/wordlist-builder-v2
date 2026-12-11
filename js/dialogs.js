@@ -3,7 +3,7 @@ import { h, select, check, field, dialog, toast, plural, fmtBytes } from './dom.
 import { A } from './state.js';
 import { newTheme, slug } from './outline.js';
 import { POS, TYPES, TYPE_HELP, REGIONS, mergeRegions, FAMILIARITY_HELP, TYPICALITY_HELP, IDENT_HELP, ALIAS_KINDS, STATUS, STATUS_HELP, addEntry, entryDefaults, reindex, reindexThemes, indexEntry,
-  FLAG_HELP, MODES, SENSITIVE_START, hasFirstLevel, hasMustLevels, pathOf, setKin, moveKin, deleteEntry, deleteTheme, unlinkEntry, linkTarget, moveTheme, isAncestor, ancestors, uniqueThemeId, sameText, themeStats, dialectOf, rebaseList, parseWordLines } from './model.js';
+  cleanText, FLAG_HELP, MODES, SENSITIVE_START, hasFirstLevel, hasMustLevels, pathOf, setKin, moveKin, deleteEntry, deleteTheme, unlinkEntry, linkTarget, moveTheme, isAncestor, ancestors, uniqueThemeId, sameText, themeStats, dialectOf, rebaseList, parseWordLines } from './model.js';
 import { zipf, freqLoaded, loadFreq } from './freq.js';
 import { breakPoints, breaksLoaded, breakOf, validBreak, longWords, setBreaks } from './breaks.js';
 import { validate, SEV_ORDER, themeNameChars } from './validate.js';
@@ -138,7 +138,7 @@ export async function editTheme(t, isNew = false) {
       if (!confirm(`Delete "${t.name}"? Its sub-themes move up a level and words stay but lose this link.`)) return false;
       const touch = deleteTheme(P, t.id); if (A.sel === t.id) A.sel = t.parent; A.changed(touch); } },
     { label: 'Save', primary: true, action: () => {
-      const name = f.name.value.trim();
+      const name = cleanText(f.name.value).trim();   // one written form (ISSUES B47)
       if (!name) throw Error('A theme needs a name.');
       if (themeNameChars(name)) throw Error(`A theme name cannot have ${themeNameChars(name)} (the outline format uses it).`);
       if (P.themes.some(x => x !== t && x.name.toLowerCase() === name.toLowerCase())) throw Error('Another theme already has this name.');
@@ -272,7 +272,7 @@ export async function editEntry(e, { isNew = false, themeId = null } = {}) {
               A.render();
             } }, P.ix.theme.get(tid)?.name || tid + ' (missing)'), inherited && h('span.hint', ' from root (links live on the root)')),
             h('td', {}, inherited ? select(TYPICALITY_OPTS, root.typ[tid] || 0, { disabled: true }) : select(TYPICALITY_OPTS, w.typ[tid] || 0, { onchange: ev => { w.typ[tid] = +ev.target.value; } })),
-            h('td', {}, own && h('input.shown', { value: w.show[tid] || '', placeholder: 'full text', size: 14, oninput: ev => { const v = ev.target.value.trim(); if (v) w.show[tid] = v; else delete w.show[tid]; } })),
+            h('td', {}, own && h('input.shown', { value: w.show[tid] || '', placeholder: 'full text', size: 14, oninput: ev => { const v = cleanText(ev.target.value).trim(); if (v) w.show[tid] = v; else delete w.show[tid]; } })),
             h('td', {}, (own || !root) && h('button.link', { type: 'button', title: 'Unlink', onclick: () => { delete w.typ[tid]; delete w.show[tid]; drawLinks(); } }, '✕')));
         })) : h('p.hint', 'Not linked to any theme yet.'),
       root ? h('p.hint', 'An alias holds no links of its own: the themes are those of the root. Edit the root to link a theme.') : h('div.row', {}, addPick.node, h('button', { type: 'button', onclick: () => {
@@ -329,9 +329,9 @@ export async function editEntry(e, { isNew = false, themeId = null } = {}) {
     field('Note', f.note));
 
   const save = () => {
-    const text = f.text.value.trim();
+    const text = cleanText(f.text.value).trim();   // one written form: a pasted curly apostrophe becomes the straight one (ISSUES B47)
     if (!text) throw Error('The word cannot be empty.');
-    const gloss = f.gloss.value.trim();
+    const gloss = cleanText(f.gloss.value).trim();
     const dup = sameText(P, text).find(x => x !== e && (x.gloss || '').toLowerCase() === gloss.toLowerCase());
     if (dup) throw Error(`"${text}${gloss ? ' (' + gloss + ')' : ''}" already exists. Give each a meaning/context to tell them apart.`);
     const others = sameText(P, text).filter(x => x !== e);
@@ -432,8 +432,8 @@ export async function generate(tid) {
   const add = () => {
     let created = 0, linked = 0; const touched = [];
     for (const x of result.filter(r => r.take)) {
-      const text = x.text.trim(); if (!text) continue;
-      const gloss = (x.gloss || '').trim();
+      const text = cleanText(x.text).trim(); if (!text) continue;   // one written form (a reply often has curly apostrophes: ISSUES B47)
+      const gloss = cleanText(x.gloss || '').trim();
       let root = sameText(P, text).find(o => (o.gloss || '').toLowerCase() === gloss.toLowerCase());
       if (root) {   // an existing word (or one of its alias family) is linked if no member of the family is in the theme yet; an alias is linked through its root
         const fam = root.aliasOf ? P.ix.entry.get(root.aliasOf) : root;
@@ -445,9 +445,9 @@ export async function generate(tid) {
         indexEntry(P, root); touched.push(root); created++;   // named in the touch so the theme is recounted (ISSUES B25)
       }
       for (const a of x.aliases) {
-        const at = a.text.trim(); if (!at || at.toLowerCase() === text.toLowerCase()) continue;
-        if (sameText(P, at).some(o => (o.gloss || '').toLowerCase() === (a.gloss || '').toLowerCase())) continue;
-        const al = addEntry(P, at, { gloss: (a.gloss || '').trim(), pos: root.pos, type: root.type, fam: clamp(a.familiarity), aliasOf: root.id, aliasKind: a.kind, region: a.region, status: 'gen',
+        const at = cleanText(a.text).trim(), ag = cleanText(a.gloss || '').trim(); if (!at || at.toLowerCase() === text.toLowerCase()) continue;
+        if (sameText(P, at).some(o => (o.gloss || '').toLowerCase() === ag.toLowerCase())) continue;
+        const al = addEntry(P, at, { gloss: ag, pos: root.pos, type: root.type, fam: clamp(a.familiarity), aliasOf: root.id, aliasKind: a.kind, region: a.region, status: 'gen',
           adult: root.adult, tm: root.tm, offensive: root.offensive });
         indexEntry(P, al); touched.push(al); created++;   // the alias follows its root's links; a family has only one member linked in a theme
       }

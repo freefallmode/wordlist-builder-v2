@@ -39,6 +39,6 @@ export function offensiveWord(text, whole = false) {
   return null;
 }
 // The list word an entry contains under the name and hyphen rule, or null.
-export const offensiveMatch = e => offensiveWord(e.text, NAME_TYPES.has(e.type) || e.text.includes('-'));
+export const offensiveMatch = e => offensiveWord(e.text, NAME_TYPES.has(e.type) || /[-‐-―−]/.test(e.text));   // any hyphen or dash, not only the plain "-" (ISSUES B47)
 // Is this one piece of a word (one side of a line break) a list word? Pieces are matched exactly, without forms.
 export const offensivePiece = s => { if (!FORMS) build(); const ts = offTokens(s); return ts.length === 1 && OFFENSIVE_WORDS.includes(ts[0]) ? ts[0] : null; };

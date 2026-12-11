@@ -1,6 +1,6 @@
 // Checks over the whole project. Returns issues { sev: 'error' | 'warn' | 'info', kind, msg, themeId?, entryId? }.
 // Errors break the model (a duplicate, a broken alias); warnings are probably mistakes; info is work still to do.
-import { eff, linkIds, themeStats, sameText, themeLocked, shownFor, ukText, ruleTheme, parseRule, displayKey, isAncestor, plainText, themeDifficulty, themeProfile, difficultyBand, ALIAS_KINDS, POS, TYPES, MODES, levelProblems, hasMustLevels, hasFirstLevel } from './model.js';
+import { cleanText, oddChars, eff, linkIds, themeStats, sameText, themeLocked, shownFor, ukText, ruleTheme, parseRule, displayKey, isAncestor, plainText, themeDifficulty, themeProfile, difficultyBand, ALIAS_KINDS, POS, TYPES, MODES, levelProblems, hasMustLevels, hasFirstLevel } from './model.js';
 import { zipf, freqLoaded, fold } from './freq.js';
 import { caseLint, initialism } from './caselint.js';
 import { familyPairs, clashGroups, CLASH_SOFT, CLASH_MAX } from './family.js';
@@ -111,6 +111,9 @@ const words = s => s.trim().split(/\s+/).length;
 const letters = s => s.replace(/[^\p{L}\p{N}]/gu, '').length;
 const label = e => e.text + (e.gloss ? ` (${e.gloss})` : '');
 const isRating = v => Number.isInteger(v) && v >= 1 && v <= 5;   // pop, ident, fam, typ: 1 to 5
+const ONE_FORM = 'the same text written another way would count as a different text (duplicate, needs-gloss and same-display would miss it). Retype it.';   // text-chars
+// Does the text end with this head word as a whole word ("fried rice" and "rice" for "rice"; not "licorice": ISSUES B46)? Both lower-cased.
+export const endsWithWord = (text, hw) => text.endsWith(hw) && (text.length === hw.length || !/[\p{L}\p{N}]/u.test(text[text.length - hw.length - 1]));
 
 // A theme named for words in another language (numbers in german, swahili words, days of the week in french) should carry the foreign flag.
 // Loanword themes (french phrases in english, words from french) are English and are left alone.
@@ -223,6 +226,8 @@ export function validate(P) {
   for (const t of P.themes) {
     { const rt = ruleTheme(t); if (rt && !ix.theme.get(rt)) add('error', 'rule-theme', `"${t.name}" has the rule ${t.rule}, but there is no theme with the id ${rt}.`, { themeId: t.id }); }
     if (t.tkind === 'wordplay' || t.tkind === 'compound') { const pr = parseRule(t.rule); if (pr.state !== 'ok') add('error', 'rule-unknown', `"${t.name}" is a ${t.tkind} theme with ${t.rule ? `the rule "${t.rule}", which ${pr.state === 'bad' ? 'has a bad argument' : "is not in the game's grammar"}` : 'no rule'} (GAME-CONTRACT.md: palindrome, double-letters, homophone, onomatopoeia, anagram, no-vowels, roman, reversible, curated, rhyme:X, contains:X, compound-start:X, compound-end:X, starts:X, ends:X, hidden:@id): the game never plays it.`, { themeId: t.id }); }
+    if (!t.name.trim()) add('error', 'theme-no-name', `The theme ${t.id} has no name.`, { themeId: t.id });
+    for (const o of oddChars(t.name)) add(o.sev, 'text-chars', `The theme name "${t.name}" has ${o.what}: ${ONE_FORM}`, { themeId: t.id });
     { const bad = themeNameChars(t.name); if (bad) add('error', 'theme-name-chars', `The theme name "${t.name}" has ${bad}: it would not survive an outline export and import.`, { themeId: t.id }); }
     { const len = [...t.name].length; if (len > THEME_NAME_MAX) add('warn', 'theme-name-long', `The theme name "${t.name}" has ${len} characters; keep it to ${THEME_NAME_MAX} at most (aim for ${THEME_NAME_SOFT}).`, { themeId: t.id }); }
     const ef = eff(P, t.id);
@@ -255,7 +260,7 @@ export function validate(P) {
       if (heads.size) for (const e of roots) {
         if ((e.show?.[t.id] && e.show[t.id] !== e.text) || e.use?.[t.id]) continue;   // a show equal to the text is no short show (show-noop)
         const tl = e.text.toLowerCase();
-        for (const hw of heads) { if (tl.endsWith(hw)) continue; const full = (ix.byText.get(tl + ' ' + hw) || []).find(x => x.id !== e.id);
+        for (const hw of heads) { if (endsWithWord(tl, hw)) continue; const full = (ix.byText.get(tl + ' ' + hw) || []).find(x => x.id !== e.id);
           if (full) { add('warn', 'head-word-mix', `"${e.text}" in "${t.name}" is stored without the head word "${hw}", which other members keep (shown short); "${full.text}" is an entry: store the member as "${full.text}" shown "${e.text}" (merge the two if they are one thing), or leave it if it is a different thing.`, { themeId: t.id, entryId: e.id }); break; } }
       }
     }
@@ -281,14 +286,21 @@ export function validate(P) {
       for (const d of rows) if (!d.full && d.src !== e && !seen.has(d.src.id) && isNameWord(t, d.text)) { seen.add(d.src.id);
         add('warn', 'alias-name-word', `${sees(d.who)} "${d.text}" (${d.via} of "${e.text}") in "${t.name}", a word of the theme name: unlink "${e.text}" from the theme, or make "${d.text}" an alias the game does not show.`, { themeId: t.id, entryId: d.src.id }); }
     }
-    for (const g of t.groups || []) {   // synonym groups: at most one member per level
-      const mem = g.map(id => ix.entry.get(id));
-      if (g.length < 2) add('warn', 'group-small', `A synonym group in "${t.name}" has fewer than two members.`, { themeId: t.id });
-      for (const [i, e] of mem.entries()) {
-        if (!e) add('error', 'group-missing', `Synonym group member ${g[i]} in "${t.name}" does not exist.`, { themeId: t.id });
-        else if (e.aliasOf || e.typ[t.id] === undefined) add('warn', 'group-member', `Synonym group member ${g[i]} in "${t.name}" is not a word of that theme.`, { themeId: t.id });
-      }
-    }
+    // Synonym groups: at most one member per level. group-small counts the different members (a group [a, a] passed on its length), and group-twice
+    // reports a word listed twice in a group or in two groups of the theme (LIBRARY-RULES 5: one group per word per theme; ISSUES B45).
+    { const groupOf = new Map(), name = id => { const e = ix.entry.get(id); return e ? `"${label(e)}"` : `entry ${id}`; };
+      for (const [n, g] of (t.groups || []).entries()) {
+        const ids = [...new Set(g)];
+        if (ids.length < 2) add('warn', 'group-small', `A synonym group in "${t.name}" has fewer than two members${g.length > ids.length ? ` (it lists ${name(ids[0])} ${g.length} times)` : ''}.`, { themeId: t.id });
+        else if (g.length > ids.length) { const id = g.find((x, i) => g.indexOf(x) !== i); add('warn', 'group-twice', `${name(id)} is listed twice in one synonym group of "${t.name}": keep it once.`, { themeId: t.id, entryId: id }); }
+        for (const id of ids) {
+          const e = ix.entry.get(id);
+          if (!e) add('error', 'group-missing', `Synonym group member ${id} in "${t.name}" does not exist.`, { themeId: t.id });
+          else if (e.aliasOf || e.typ[t.id] === undefined) add('warn', 'group-member', `Synonym group member ${id} in "${t.name}" is not a word of that theme.`, { themeId: t.id });
+          if (groupOf.has(id)) add('warn', 'group-twice', `${name(id)} is in two synonym groups of "${t.name}": a word is in one group per theme (merge the groups, or take it out of one).`, { themeId: t.id, entryId: id });
+          else groupOf.set(id, n);
+        }
+      } }
     const shownAs = new Map();   // two words that read the same in one theme cannot both be placed: compared as the export compares them (model.js displayKey: own links only, enabled, lower-cased, accents kept)
     for (const e of direct) { if (!e.enabled || e.typ[t.id] === undefined) continue; const x = displayKey(P, e, t.id); if (shownAs.has(x)) add('info', 'same-display', `"${e.text}" and "${shownAs.get(x)}" both show as "${x}" in "${t.name}"; the export keeps the more popular one.`, { themeId: t.id, entryId: e.id }); else shownAs.set(x, e.text); }
     // same-display per dialect: two words a UK (or US) player sees as one text through an alias, shownUK or a synonym (the texts above are
@@ -342,6 +354,10 @@ export function validate(P) {
     const text = e.text.trim();
     if (!text) { add('error', 'empty-text', `Entry ${e.id} has no text.`, loc); continue; }
     if (text !== e.text) add('warn', 'spaces', `"${e.text}" has spaces at the start or end.`, loc);
+    // text-chars (ISSUES B47): the text, the meaning and the shown texts in the library's one written form, so the checks that compare texts see one text as one
+    for (const o of oddChars(e.text)) add(o.sev, 'text-chars', `"${label(e)}" has ${o.what}: ${ONE_FORM}`, loc);
+    for (const o of oddChars(e.gloss)) add(o.sev, 'text-chars', `The meaning of "${label(e)}" has ${o.what}: ${ONE_FORM}`, loc);
+    for (const [tid, s] of Object.entries(e.show || {})) for (const o of oddChars(s)) add(o.sev, 'text-chars', `"${label(e)}" shows "${s}" in "${ix.theme.get(tid)?.name || tid}", which has ${o.what}: ${ONE_FORM}`, { themeId: tid, entryId: e.id });
     if (!TYPES.includes(e.type)) add('error', 'bad-type', `"${text}" has type "${e.type}", which is not one of: ${TYPES.join(', ')} (the export writes -1).`, loc);
     if (!POS.includes(e.pos)) add('error', 'bad-pos', `"${text}" has part of speech "${e.pos}", which is not one of: ${POS.join(', ')} (the export writes -1).`, loc);
     const key = text.toLowerCase() + '|' + (e.gloss || '').toLowerCase();
@@ -448,7 +464,7 @@ export function validate(P) {
 
 // ----- complete themes (DESIGN.md 6): the note lists the exact members, separated by commas -----
 // Note: an optional label before a colon is ignored; "(a)" in an item holds alternatives. Items compare folded, without a trailing full stop or a leading "the".
-const noteKey = s => fold(s).replace(/\s+/g, ' ').trim().replace(/\.$/, '').trim().replace(/^the /, '');
+const noteKey = s => fold(cleanText(s)).replace(/\s+/g, ' ').trim().replace(/\.$/, '').trim().replace(/^the /, '');
 export function noteItems(note) {
   // A label ends at the first colon when it is "Exactly", starts with "the" or a digit, or the note has a second colon; otherwise the colon belongs to the first item (Star Wars: A New Hope).
   let s = String(note || ''); const c = s.indexOf(':'), head = c >= 0 ? s.slice(0, c).trim() : '';

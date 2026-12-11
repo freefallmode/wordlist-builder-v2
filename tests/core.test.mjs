@@ -1947,3 +1947,110 @@ test('B31: a list edited in a window takes over what changed in the store and ke
   assert.deepEqual(rebaseList([2], [1, 2], [1, 2]), [2]);                          // removed here only: stays removed
   assert.deepEqual(rebaseList([1, 2, 5], [1, 2], [1, 2, 5]), [1, 2, 5]);           // added in both places: once
 });
+
+const plainTheme = (id, over = {}) => ({ id, name: id, parent: null, group: false, enabled: true, region: [], pop: 1, ident: 1, ...over });
+
+test('B45: a synonym group is counted by its different members, and a word is in one group per theme', () => {
+  const P = newProject();
+  P.themes.push(plainTheme('seats'));
+  reindex(P);
+  const [sofa, couch, settee] = ['sofa', 'couch', 'settee', 'bench'].map(w => addEntry(P, w, { fam: 1, typ: { seats: 1 } }));
+  reindex(P);
+  const t = P.themes[0], groupIssues = () => validate(P).filter(i => /^group-/.test(i.kind));
+  t.groups = [[sofa.id, couch.id]];
+  assert.deepEqual(groupIssues(), []);
+  t.groups = [[sofa.id, sofa.id]];                              // two places, one word: passed when the length was counted
+  assert.deepEqual(groupIssues().map(i => i.kind), ['group-small']);
+  assert.match(groupIssues()[0].msg, /lists "sofa" 2 times/);
+  t.groups = [[sofa.id, couch.id, sofa.id]];
+  assert.deepEqual(groupIssues().map(i => [i.kind, i.sev, i.entryId]), [['group-twice', 'warn', sofa.id]]);
+  t.groups = [[sofa.id, couch.id], [settee.id, sofa.id]];      // LIBRARY-RULES 5: one group per word per theme
+  assert.deepEqual(groupIssues().map(i => [i.kind, i.sev, i.entryId]), [['group-twice', 'warn', sofa.id]]);
+  assert.match(groupIssues()[0].msg, /"sofa" is in two synonym groups of "seats"/);
+});
+
+test('B46: head-word-mix reads the head word as a whole word (licorice does not end with the word rice)', async () => {
+  const { endsWithWord } = await import('../js/validate.js');
+  assert.deepEqual([['fried rice', 'rice'], ['rice', 'rice'], ['wild-rice', 'rice'], ['licorice', 'rice'], ['price', 'rice'], ['rice cake', 'rice']].map(([a, b]) => endsWithWord(a, b)), [true, true, true, false, false, false]);
+  const P = newProject();
+  P.themes.push(plainTheme('grains', { name: 'grain dishes' }));
+  reindex(P);
+  addEntry(P, 'fried rice', { fam: 1, typ: { grains: 1 }, show: { grains: 'fried' } });
+  addEntry(P, 'sticky rice', { fam: 1, typ: { grains: 1 }, show: { grains: 'sticky' } });
+  addEntry(P, 'brown rice', { fam: 1, typ: { grains: 1 } });     // keeps the head word: nothing to report
+  addEntry(P, 'licorice', { fam: 1, typ: { grains: 1 } });       // ends with the letters "rice", not with the word
+  addEntry(P, 'licorice rice', { fam: 1 });
+  reindex(P);
+  const v = validate(P).filter(i => i.kind === 'head-word-mix');
+  assert.deepEqual(v.map(i => i.msg.match(/^"([^"]+)"/)[1]), ['licorice']);
+});
+
+test('B47: one written form per text, so the checks that compare texts see one text as one', async () => {
+  const { cleanText, oddChars, parseWordLines } = await import('../js/model.js');
+  assert.deepEqual(['café', 'don’t', '“so”', 'a–b', 'a‐b', 'a b​', 'plain text', 'café ōtaki'].map(cleanText),
+    ['café', "don't", '"so"', 'a-b', 'a-b', 'a b', 'plain text', 'café ōtaki']);
+  assert.deepEqual([oddChars('plain'), oddChars('café'), oddChars(7)], [[], [], []]);
+  assert.deepEqual([oddChars('café'), oddChars('a b'), oddChars('a​b'), oddChars('don’t'), oddChars('a–b')].map(l => l.map(o => o.sev)), [['error'], ['error'], ['error'], ['warn'], ['warn']]);
+  // the app's ways in: a new entry, the lines of Add words, an outline
+  const P = newProject();
+  P.themes.push(plainTheme('cafes', { name: 'in a café', complete: true, note: 'devil’s claw, cat’s ear, café, décor' }));
+  reindex(P);
+  assert.equal(addEntry(P, 'devil’s claw', { fam: 1, typ: { cafes: 1 } }).text, "devil's claw");
+  assert.deepEqual(parseWordLines('don’t | isn’t\n').rows[0], { text: "don't", gloss: "isn't", fam: 0, typ: 0 });
+  assert.deepEqual(parseOutline('Lovers’ lane -- it’s here\n').themes.map(t => [t.name, t.note]), [["Lovers' lane", "it's here"]]);
+  // Checks: the same word in two byte forms was two texts (no duplicate); now the odd form is an error, and once retyped the duplicate shows
+  addEntry(P, "cat's ear", { fam: 1, typ: { cafes: 1 } });
+  const a = addEntry(P, 'café', { fam: 1, typ: { cafes: 1 } }), b = addEntry(P, 'x', { fam: 1 }), c = addEntry(P, 'décor', { fam: 1, typ: { cafes: 1 } });
+  b.text = 'café';                                         // as a script or a hand edit could write it
+  reindex(P);
+  const of = kind => validate(P).filter(i => i.kind === kind);
+  assert.deepEqual(of('text-chars').map(i => [i.sev, i.entryId]), [['error', b.id]]);
+  assert.equal(of('duplicate').length, 0);
+  b.text = cleanText(b.text); reindex(P);
+  assert.equal(of('text-chars').length, 0);
+  assert.deepEqual(of('duplicate').map(i => i.entryId), [b.id]);
+  b.text = 'rock’n’roll'; c.show = { cafes: 'décor—x' }; P.themes[0].name = 'in a café'; reindex(P);
+  assert.deepEqual(of('text-chars').map(i => [i.sev, i.entryId || i.themeId]).sort(), [['error', 'cafes'], ['warn', b.id], ['warn', c.id]]);
+  // a complete-set note typed with a curly apostrophe still names its members
+  c.show = {}; P.themes[0].name = 'in a café'; reindex(P);
+  assert.deepEqual(validate(P).filter(i => /^complete-/.test(i.kind)).map(i => i.msg), []);
+  // the offensive hyphen rule knows every hyphen, not only the plain one
+  assert.deepEqual(['cock-a-doodle-doo', 'cock‐a‐doodle‐doo'].map(text => offensiveMatch({ text, type: 'common' })), [null, null]);
+});
+
+test('B48: a project file with values of the wrong kind is refused with a message; a null field gets its default; unknown keys are kept', () => {
+  const file = (over = {}, head = {}) => JSON.stringify({ project: { schema: 1, lang: 'en', lib: { version: 3, modified: 'x' }, nextId: 5, settings: {}, ...head },
+    themes: [plainTheme('a')], entries: [{ id: 1, text: 'x', typ: { a: 1 } }], ...over });
+  const P0 = parseProject(file());
+  assert.deepEqual([P0.entries[0].gloss, P0.entries[0].region, 'extra' in P0], ['', [], false]);
+  for (const [over, re] of [
+    [{ entries: undefined }, /Not a wordlist-builder project file: it has no "entries" list\./],
+    [{ entries: {} }, /"entries" is an object, not a list/],
+    [{ entries: [{ id: 1, text: 'x', gloss: 7 }] }, /entry 1 \("x"\): gloss is a number, not text/],
+    [{ entries: [{ id: 1, text: 7 }] }, /entry 1: text is a number, not text/],
+    [{ entries: [{ id: 1, text: 'x', typ: [] }] }, /entry 1 \("x"\): typ is a list, not an object/],
+    [{ entries: [{ id: 1, text: 'x', region: 'UK' }] }, /region is text, not a list/],
+    [{ entries: [{ id: 1, text: 'x', show: { a: 3 } }] }, /the shown text in a is a number, not text/],
+    [{ entries: [{ id: '1', text: 'x' }] }, /the id is text, not a whole number from 1/],
+    [{ entries: [null] }, /entry 1 in the file is null, not an entry/],
+    [{ themes: [plainTheme('a', { groups: { 1: 2 } })] }, /theme a: groups is an object, not a list of lists/],
+    [{ themes: [plainTheme('a', { groups: [1, 2] })] }, /theme a: groups is a list with something that is not a list in it/],
+    [{ themes: [plainTheme('a', { name: 5 })] }, /theme a: name is a number, not text/],
+    [{ themes: ['a'] }, /theme 1 in the file is text, not a theme/],
+  ]) assert.throws(() => parseProject(file(over)), e => !(e instanceof TypeError) && re.test(e.message), String(re));
+  assert.throws(() => parseProject(file({ entries: Array.from({ length: 8 }, (_, i) => ({ id: i + 1, text: 'x', gloss: i })) })), /has 8 values of the wrong kind.*and 3 more/);
+  // a null text, list or object (or a null theme name): the default, and Checks says what is missing instead of crashing
+  const P = parseProject(file({ themes: [plainTheme('a', { name: null, groups: null, note: null })], entries: [{ id: 1, text: null, gloss: null, typ: null, region: null, show: null, kin: null }, { id: 2, text: 'y', typ: { a: 1 } }] }));
+  assert.deepEqual([P.themes[0].name, P.entries[0].text, P.entries[0].typ, P.entries[0].region, P.entries[0].show, P.entries[0].kin], ['', '', {}, [], {}, []]);
+  reindex(P);
+  const kinds = new Set(validate(P).map(i => i.kind));
+  assert.ok(kinds.has('theme-no-name') && kinds.has('empty-text'), [...kinds].join(' '));
+  buildExport(P);
+  // any other null is read with a guard, and stays as the file has it: opening and saving does not change a file
+  const N = parseProject(file({ entries: [{ id: 1, text: 'x', aliasOf: null, aliasKind: null, typ: { a: 1 } }] }));
+  assert.match(serializeProject(N), /\{"id":1,"text":"x","aliasOf":null,"aliasKind":null,"typ":\{"a":1\}\}/);
+  // keys this version does not know come back out on the next save
+  const Q = parseProject(file({ future: { list: [1, 2] } }, { madeBy: 'a newer version' })), out = serializeProject(Q), j = JSON.parse(out);
+  assert.deepEqual([j.future, j.project.madeBy, j.project.nextId], [{ list: [1, 2] }, 'a newer version', 5]);
+  assert.equal(serializeProject(parseProject(out)), out);
+});

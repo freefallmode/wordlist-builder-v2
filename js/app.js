@@ -7,7 +7,7 @@ import { loadLocal, saveLocal, serializeProject, parseProject, download, pickFil
 import { themeNameChars } from './validate.js';
 import { loadFreq } from './freq.js';
 import { editTheme, addTheme, editEntry, bulkAdd, generate, showValidation, showExport, showSettings, openPath } from './dialogs.js';
-import { isAncestor, ancestors } from './model.js';
+import { isAncestor, ancestors, cleanText } from './model.js';
 import { allWordsView } from './allwords.js';
 import { allThemesView } from './allthemes.js';
 
@@ -79,7 +79,7 @@ function renameTheme(t) {
   dialog('Rename theme', h('div.form', {}, input), [
     { label: 'Cancel' },
     { label: 'Rename', primary: true, action: () => {
-      const name = input.value.trim();
+      const name = cleanText(input.value).trim();
       if (!name) throw Error('A theme needs a name.');
       if (themeNameChars(name)) throw Error(`A theme name cannot have ${themeNameChars(name)} (the outline format uses it).`);
       if (A.P.themes.some(x => x !== t && x.name.toLowerCase() === name.toLowerCase())) throw Error('Another theme already has this name.');

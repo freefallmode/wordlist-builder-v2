@@ -40,8 +40,34 @@ export function entryDefaults() {
     region: [], aliasOf: 0, aliasKind: '', typ: {}, status: 'new', note: '', nameOkIn: [], use: {}, show: {}, kin: [] };   // nameOkIn: themes where the full text is the real name and may contain the theme's words (dried apple in dried fruits); use: { themeId: id of a form alias to show instead of the root in that theme }; show: { themeId: text } the theme shows this shorter text for the entry (rock for rock garden)
 }
 
+// ---------- one written form per text (ISSUES B47) ----------
+// The identity checks (duplicate, needs-gloss, same-display, the by-text index) compare texts as they are written, so "café" with a composed é and
+// with e + a separate accent, or "don't" with a straight and with a curly apostrophe, were two different texts to them. The library keeps one form:
+// composed letters (NFC), the straight apostrophe and quote, the plain hyphen, ordinary spaces. oddChars says what a text has outside that form
+// (Checks kind text-chars); cleanText puts a text into it (the app does so wherever a text is typed, pasted or generated).
+const ODD_CHARS = [
+  [/[­​-‏⁠﻿]/g, '', 'an invisible character', 'error'],
+  [/[  -   \t\r\n]/g, ' ', 'a space that is not the ordinary one', 'error'],
+  [/[‘’‛]/g, "'", "a curly apostrophe (use the straight ')", 'warn'],
+  [/[“”]/g, '"', 'a curly quote (use the straight ")', 'warn'],
+  [/[‐-―−]/g, '-', 'a dash that is not the plain hyphen "-"', 'warn'],
+];
+const PLAIN_ASCII = /^[\x20-\x7E]*$/;   // nearly every text: nothing to look for
+export function oddChars(s) {
+  if (typeof s !== 'string' || PLAIN_ASCII.test(s)) return [];
+  const out = [];
+  if (s !== s.normalize('NFC')) out.push({ what: 'a letter written as a base letter plus a separate accent mark (not the composed form, NFC)', sev: 'error' });
+  for (const [re, , what, sev] of ODD_CHARS) { re.lastIndex = 0; if (re.test(s)) out.push({ what, sev }); }
+  return out;
+}
+export function cleanText(s) {
+  s = String(s ?? ''); if (PLAIN_ASCII.test(s)) return s;
+  s = s.normalize('NFC'); for (const [re, to] of ODD_CHARS) s = s.replace(re, to);
+  return s;
+}
+
 export function addEntry(P, text, over = {}) {
-  const e = Object.assign(entryDefaults(), over, { id: P.nextId++, text });
+  const e = Object.assign(entryDefaults(), over, { id: P.nextId++, text: cleanText(text) });
   P.entries.push(e);
   return e;
 }
@@ -419,7 +445,7 @@ export function parseWordLines(text) {
   const rows = [], errors = [];
   String(text).split(/\r?\n/).forEach((line, i) => {
     if (!line.trim()) return;
-    const parts = line.split('|').map(s => s.trim()), [word, gloss = '', fam = '', typ = ''] = parts, at = `line ${i + 1}`;
+    const parts = cleanText(line).split('|').map(s => s.trim()), [word, gloss = '', fam = '', typ = ''] = parts, at = `line ${i + 1}`;   // cleanText: one written form (a pasted curly apostrophe)
     const bad = [];
     if (!word) bad.push('no word before the first |');
     if (parts.length > 4) bad.push('more than four parts (word | meaning | familiarity | typicality)');

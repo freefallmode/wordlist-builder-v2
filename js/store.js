@@ -62,20 +62,63 @@ function packEntry(e) {
 const packTheme = t => JSON.stringify(normThemeLevels({ ...t }));
 
 export function serializeProject(P) {
-  const head = { schema: P.schema, lang: P.lang, lib: P.lib, nextId: P.nextId, settings: P.settings };
+  const head = { schema: P.schema, lang: P.lang, lib: P.lib, nextId: P.nextId, settings: P.settings, ...(P.extra?.head || {}) };   // extra: keys this version does not know, kept from the file (parseProject)
+  const more = Object.entries(P.extra?.top || {}).map(([k, v]) => ',\n' + JSON.stringify(k) + ':' + JSON.stringify(v)).join('');
   // breaks (since v537): one word per line, sorted, so a diff shows exactly the words added or changed
   const bk = Object.keys(P.breaks || {}).sort();
-  return '{"project":' + JSON.stringify(head) + ',\n"themes":[\n' + P.themes.map(packTheme).join(',\n') + '\n],\n"entries":[\n' + P.entries.map(packEntry).join(',\n') + '\n],\n"breaks":{' + (bk.length ? '\n' + bk.map(w => JSON.stringify(w) + ':' + JSON.stringify(P.breaks[w])).join(',\n') + '\n' : '') + '}}\n';
+  return '{"project":' + JSON.stringify(head) + ',\n"themes":[\n' + P.themes.map(packTheme).join(',\n') + '\n],\n"entries":[\n' + P.entries.map(packEntry).join(',\n') + '\n],\n"breaks":{' + (bk.length ? '\n' + bk.map(w => JSON.stringify(w) + ':' + JSON.stringify(P.breaks[w])).join(',\n') + '\n' : '') + '}' + more + '}\n';
 }
+
+// ---------- the shape of a project file (ISSUES B48) ----------
+// The rest of the code takes the kinds of the values for granted (a text is a string, typ an object, groups a list of lists): a file with a number
+// for a meaning or null for a text loaded and then crashed Checks, the index and the export with a raw TypeError. parseProject now settles it at the
+// door: a missing or null field gets its default (Checks then reports an empty text or name), and a value of the wrong kind refuses the file with a
+// message that names the entry or theme and the field.
+const kindOf = v => v === null ? 'null' : Array.isArray(v) ? 'a list' : typeof v === 'object' ? 'an object' : typeof v === 'string' ? 'text' : typeof v === 'number' ? 'a number' : `a ${typeof v}`;
+const isObj = v => !!v && typeof v === 'object' && !Array.isArray(v);
+const ENTRY_KIND = (() => { const d = entryDefaults(), m = {};   // field -> the kind it must be, from the defaults (booleans, ratings and levels are read loosely or checked by Checks)
+  for (const k in d) if (typeof d[k] === 'string') m[k] = 'text'; else if (Array.isArray(d[k])) m[k] = 'a list'; else if (isObj(d[k])) m[k] = 'an object';
+  return m; })();
+const THEME_TEXT = ['name', 'note', 'parent', 'rule', 'tkind'];
+// A null text, list or object gets the default: the code reads these without a guard (text, typ and region crashed the index, Checks and the export).
+// Any other null stays as the file has it and is written back so (the code reads those with a guard; v656 has "aliasOf": null on 3 entries), so
+// opening and saving a file does not change it.
+const NULL_IS_DEFAULT = ['text', ...Object.keys(ENTRY_KIND).filter(k => ENTRY_KIND[k] !== 'text')];
+function shapeEntry(e, i, bad) {
+  if (!isObj(e)) { bad.push(`entry ${i + 1} in the file is ${kindOf(e)}, not an entry`); return entryDefaults(); }
+  const o = entryDefaults(), who = `entry ${Number.isInteger(e.id) ? e.id : `number ${i + 1} in the file`}${typeof e.text === 'string' ? ` ("${e.text}")` : ''}`;
+  for (const k in e) if (e[k] != null || !NULL_IS_DEFAULT.includes(k)) o[k] = e[k];
+  if (!Number.isInteger(o.id) || o.id < 1) bad.push(`${who}: the id is ${typeof e.id === 'number' ? e.id : kindOf(e.id)}, not a whole number from 1`);
+  for (const k in ENTRY_KIND) if (o[k] != null && kindOf(o[k]) !== ENTRY_KIND[k]) bad.push(`${who}: ${k} is ${kindOf(o[k])}, not ${ENTRY_KIND[k]}`);
+  if (isObj(o.show)) for (const [tid, s] of Object.entries(o.show)) if (typeof s !== 'string') bad.push(`${who}: the shown text in ${tid} is ${kindOf(s)}, not text`);
+  return o;
+}
+function shapeTheme(t, i, bad) {
+  if (!isObj(t)) { bad.push(`theme ${i + 1} in the file is ${kindOf(t)}, not a theme`); return { id: '', name: '' }; }
+  const o = { ...t }, who = `theme ${typeof t.id === 'string' && t.id ? t.id : `number ${i + 1} in the file`}`;
+  if (typeof o.id !== 'string' || !o.id) bad.push(`${who}: the id is ${typeof o.id === 'string' ? 'empty' : kindOf(o.id)}, not text`);
+  if (o.name == null) o.name = '';   // Checks: theme-no-name
+  for (const k of THEME_TEXT) if (o[k] != null && typeof o[k] !== 'string') bad.push(`${who}: ${k} is ${kindOf(o[k])}, not text`);
+  if (o.groups != null && !(Array.isArray(o.groups) && o.groups.every(Array.isArray))) bad.push(`${who}: groups is ${Array.isArray(o.groups) ? 'a list with something that is not a list in it' : kindOf(o.groups)}, not a list of lists of entry ids`);
+  return o;
+}
+const HEAD_KEYS = ['schema', 'lang', 'lib', 'nextId', 'settings'], TOP_KEYS = ['project', 'themes', 'entries', 'breaks'];
 
 export function parseProject(text) {
   const j = JSON.parse(text);
-  if (!j.project || !j.themes) throw Error('Not a wordlist-builder project file.');
-  const P = Object.assign(newProject(), j.project);
-  P.settings = Object.assign(newProject().settings, j.project.settings);
-  P.themes = j.themes.map(t => normThemeLevels({ ...t }));   // a theme's legacy sensitive: true becomes firstLevel [31, 31, 31] (unless it has a firstLevel) and the field goes; empty level fields go (model.js)
-  P.entries = j.entries.map(e => normEntryLevels(Object.assign(entryDefaults(), e)));   // a root's legacy sensitive: true becomes firstLevel [31, 31, 31] (unless it has one); sensitive goes from every entry, aliases included (model.js)
-  P.breaks = j.breaks && typeof j.breaks === 'object' ? j.breaks : {};   // split points (since v537); a file from before has none: the export then writes no break points
+  if (!isObj(j) || !isObj(j.project) || !j.themes) throw Error('Not a wordlist-builder project file.');
+  for (const k of ['themes', 'entries']) if (!Array.isArray(j[k])) throw Error(`Not a wordlist-builder project file: ${j[k] === undefined ? `it has no "${k}" list` : `"${k}" is ${kindOf(j[k])}, not a list`}.`);
+  const P = Object.assign(newProject(), Object.fromEntries(HEAD_KEYS.filter(k => j.project[k] != null).map(k => [k, j.project[k]])));
+  P.settings = Object.assign(newProject().settings, isObj(j.project.settings) ? j.project.settings : null);
+  // Keys this version does not know (a file written by a newer version) are kept and written back by serializeProject, not dropped on the next save.
+  { const head = Object.fromEntries(Object.entries(j.project).filter(([k]) => !HEAD_KEYS.includes(k))), top = Object.fromEntries(Object.entries(j).filter(([k]) => !TOP_KEYS.includes(k)));
+    if (Object.keys(head).length || Object.keys(top).length) P.extra = { head, top }; }
+  const bad = [];
+  if (!isObj(P.lib)) bad.push(`project.lib is ${kindOf(P.lib)}, not an object`);
+  P.themes = j.themes.map((t, i) => normThemeLevels(shapeTheme(t, i, bad)));   // a theme's legacy sensitive: true becomes firstLevel [31, 31, 31] (unless it has a firstLevel) and the field goes; empty level fields go (model.js)
+  P.entries = j.entries.map((e, i) => normEntryLevels(shapeEntry(e, i, bad)));   // a root's legacy sensitive: true becomes firstLevel [31, 31, 31] (unless it has one); sensitive goes from every entry, aliases included (model.js)
+  if (bad.length) throw Error(`This project file has ${bad.length === 1 ? 'a value' : `${bad.length} values`} of the wrong kind, so it was not opened: ${bad.slice(0, 5).join('; ')}${bad.length > 5 ? `; and ${bad.length - 5} more` : ''}. Fix the file (a script wrote it wrongly, or it was edited by hand).`);
+  P.breaks = isObj(j.breaks) ? j.breaks : {};   // split points (since v537); a file from before has none: the export then writes no break points
   for (const e of P.entries) if ('vulgar' in e) { e.offensive ||= !!e.vulgar; delete e.vulgar; }   // the flag was called vulgar until 2026-11-22 (DESIGN-entries.md 3.8): an older file still loads, and saving writes the new name
   let n = Math.max(P.nextId || 1, 1);
   for (const e of P.entries) if (e.id + 1 > n) n = e.id + 1;   // a loop, not Math.max(...entries): spreading overflows the stack above ~120,000 entries
