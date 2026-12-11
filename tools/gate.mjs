@@ -49,6 +49,12 @@ const CHECK_SCRIPTS = ['tools/gen/style-case.mjs', 'tools/gen/propword-exception
 const GATE_FILES = ['tools/gate.mjs', 'tools/checks-core.mjs', 'tools/export-contract.mjs', BASELINE, 'tools/export-game.mjs', ...CHECK_SCRIPTS];
 const BATCH = /^tools\/gen\/batch\d+\.mjs$/;
 const STEP_TIMEOUT = 600000;
+// On GitHub Actions each failed step is also written as an annotation of the run (`::error`): the run's page shows annotations to a reader who is
+// not signed in, and the log it does not, so a red run said only "exit code 1" (ISSUES T62). One line each, the newlines escaped as Actions asks;
+// a long detail keeps its start and its end.
+const ON_CI = process.env.GITHUB_ACTIONS === 'true';
+const annotate = (title, text) => { const t = text.length > 3600 ? text.slice(0, 700) + '\n..\n' + text.slice(-2800) : text;
+  console.log(`::error title=${title}::${t.replace(/%/g, '%25').replace(/\r/g, '%0D').replace(/\n/g, '%0A')}`); };
 const args = process.argv.slice(2);
 
 // ---------- internal: the Checks counts of a checked-out tree, as JSON (run as a child so it runs beside the other steps) ----------
@@ -180,9 +186,10 @@ try {
   const R = []; // { id, name, status: PASS | FAIL | WARN | SKIP, ms, detail }
   const result = (id, name, status, ms, detail = '') => R.push({ id, name, status, ms, detail });
 
-  // a. npm test
+  // a. npm test (a failure names the tests that failed first: the end of the output alone often does not)
+  const failedTests = out => { const n = [...new Set(out.split(/\r?\n/).filter(l => /^\s*✖ /.test(l) && !/failing tests:/.test(l)).map(l => l.trim().slice(2, 162)))]; return n.length ? ` (${n.length}: ${n.slice(0, 6).join(' | ')}${n.length > 6 ? ' | ..' : ''})` : ''; };
   const stepA = run('npm test', [], { shell: true }).then(r => result('a', 'npm test', r.code === 0 ? 'PASS' : 'FAIL', r.ms,
-    r.code === 0 ? (r.out.match(/ℹ pass \d+/)?.[0]?.replace('ℹ ', '') || '') : 'npm test failed:\n' + tail(r.out, 25)));
+    r.code === 0 ? (r.out.match(/ℹ pass \d+/)?.[0]?.replace('ℹ ', '') || '') : 'npm test failed' + failedTests(r.out) + ':\n' + tail(r.out, 25)));
 
   // The base's js/ folder, checked out beside the target, so a list in a file that imports others (js/validate.js) can be loaded as it was (steps b and j).
   const atBase = f => base === EMPTY_TREE ? null : tryGit(['show', `${base}:${f}`]);
@@ -340,9 +347,11 @@ try {
   for (const r of R) console.log(`  [${r.status}] ${r.id}. ${r.name} (${secs(r.ms)})${r.detail ? '\n      ' + r.detail : ''}`);
   const fails = R.filter(r => r.status === 'FAIL'), warns = R.filter(r => r.status === 'WARN');
   console.log(`gate: ${fails.length ? 'FAIL' : 'PASS'}: ${R.filter(r => r.status === 'PASS').length} passed, ${fails.length} failed${fails.length ? ' (' + fails.map(r => r.id).join(', ') + ')' : ''}, ${warns.length} warning${warns.length === 1 ? '' : 's'}; ${secs(Date.now() - t0)} in all`);
+  if (ON_CI) for (const r of fails) annotate(`library gate, step ${r.id}`, `${r.name}\n${r.detail}`);
   if (fails.length && FULL) console.log('gate: library changes go through a tools/gen batch script; see CLAUDE.md and PROJECT_STATUS.md ("Library change workflow").');
   exitCode = fails.length ? 1 : 0;
 } catch (e) {
   console.error('gate: error: ' + (e.stack || e.message)); exitCode = 2;
+  if (ON_CI) annotate('library gate', 'the gate stopped: ' + (e.stack || e.message));
 } finally { cleanup(); }
 process.exit(exitCode);

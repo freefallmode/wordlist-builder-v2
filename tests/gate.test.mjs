@@ -18,11 +18,12 @@ test('T56: the gate itself, on a small repository: what passes, what fails at wh
   const { stampSave } = await import('../js/store.js');
   const REPO = fileURLToPath(new URL('..', import.meta.url)), d = mkdtempSync(join(tmpdir(), 'wb-gate-'));
   const LIB = 'data/wordlist-en.project.json', EXP = 'data/export/wordlist-game-family.json', BL = 'tools/checks-baseline.json';
-  const env = { ...process.env }; for (const k of ['NODE_TEST_CONTEXT', 'GIT_DIR', 'GIT_WORK_TREE', 'GIT_INDEX_FILE']) delete env[k];   // the gate's npm test is a run of its own; a hook's git variables would point at this repository
+  const env = { ...process.env }; for (const k of ['NODE_TEST_CONTEXT', 'GIT_DIR', 'GIT_WORK_TREE', 'GIT_INDEX_FILE', 'GITHUB_ACTIONS']) delete env[k];   // the gate's npm test is a run of its own; a hook's git variables would point at this repository
   const put = (f, text) => { mkdirSync(dirname(join(d, f)), { recursive: true }); writeFileSync(join(d, f), text); };
   const git = (...a) => { const r = spawnSync('git', ['-c', 'user.name=gate test', '-c', 'user.email=gate-test@example.invalid', '-c', 'core.autocrlf=false', '-c', 'commit.gpgsign=false', '-c', 'core.hooksPath=' + join(d, 'no-hooks'), ...a], { cwd: d, env, encoding: 'utf8' }); assert.equal(r.status, 0, 'git ' + a.join(' ') + ': ' + r.stderr); return r.stdout; };
   const exportNow = () => { const r = spawnSync(process.execPath, ['tools/export-game.mjs'], { cwd: d, env, encoding: 'utf8' }); assert.equal(r.status, 0, r.stderr); };
-  const gate = (...a) => new Promise(res => execFile(process.execPath, [join(d, 'tools', 'gate.mjs'), ...a], { cwd: d, env, encoding: 'utf8', maxBuffer: 1 << 26 }, (err, out, errOut) => res({ status: err ? err.code : 0, out: out + errOut })));
+  let onCI = false;   // one gate is run as GitHub Actions runs it: its failed steps are annotations of the run (ISSUES T62)
+  const gate = (...a) => new Promise(res => execFile(process.execPath, [join(d, 'tools', 'gate.mjs'), ...a], { cwd: d, env: onCI ? { ...env, GITHUB_ACTIONS: 'true' } : env, encoding: 'utf8', maxBuffer: 1 << 26 }, (err, out, errOut) => res({ status: err ? err.code : 0, out: out + errOut })));
   // a change to the library as a batch makes it: the entries, the version, the export (each can be left out, to make the fault)
   const lib = (fn, { bump = true, exp = true } = {}) => { const Q = parseProject(read(join(d, LIB), 'utf8')); reindex(Q); fn(Q); reindex(Q); if (bump) stampSave(Q); put(LIB, serializeProject(Q)); if (exp) exportNow(); };
   const peach = status => Q => addEntry(Q, 'peach', { fam: 1, typ: { fruits: 1 }, status });
@@ -64,11 +65,14 @@ test('T56: the gate itself, on a small repository: what passes, what fails at wh
     git('checkout', '-q', 'main');
     // as the pre-commit hook asks (--staged): what is staged is judged. Here the export alone was changed (ISSUES T44).
     { const X = JSON.parse(read(join(d, EXP), 'utf8')); X.entries.text[0] = 'figg'; put(EXP, JSON.stringify(X)); git('add', '-A'); } lap('four commits and a staged change');
-    const [staged, ...got] = await Promise.all([gate('--staged'), ...CASES.map((c, i) => gate('--base', 'main', '--head', 'c' + i))]); lap('five gates at once');
+    const [staged, ...got] = await Promise.all([gate('--staged'), ...CASES.map((c, i) => { onCI = i === 2; try { return gate('--base', 'main', '--head', 'c' + i); } finally { onCI = false; } })]); lap('five gates at once');
     git('reset', '-q', '--hard');
     // a base that is no commit, or an option the gate does not know, stops it with exit 2 before anything runs
     { const g = await gate('--base', 'no-such-ref-zzq'); assert.equal(g.status, 2, g.out); assert.match(g.out, /gate: no commit no-such-ref-zzq/); }
     { const g = await gate('--what'); assert.equal(g.status, 2, g.out); assert.match(g.out, /Usage: node tools\/gate\.mjs/); }
+    // the commit with five faults ran as on CI: one annotation for each failed step, on one line, and none anywhere else
+    assert.deepEqual(got[2].out.split('\n').filter(l => l.startsWith('::error ')).map(l => l.match(/^::error title=library gate, step (\w)::/)?.[1]), ['b', 'd', 'e', 'f', 'i']);
+    assert.match(got[2].out, /^::error title=library gate, step b::Checks [^\n]*%0A[^\n]*error bad-theme: 1/m); assert.ok(!got.some((g, i) => i !== 2 && /^::error /m.test(g.out)) && !/^::error /m.test(staged.out));
     CASES.forEach(([name, , status, res], i) => { assert.equal(got[i].status, status, name + ':\n' + got[i].out); for (const re of res) assert.match(got[i].out, re, name); });
     assert.equal(staged.status, 1, staged.out); assert.match(staged.out, /gate: index vs HEAD \(base [0-9a-f]{7}\): 1 changed files, 1 relevant/); assert.match(staged.out, /gate: FAIL: 7 passed, 2 failed \(e, f\)/); assert.match(staged.out, /the library is unchanged but data\/export\/wordlist-game-family\.json changed/);
     // as npm run gate asks: the working tree, with a file git does not know yet
