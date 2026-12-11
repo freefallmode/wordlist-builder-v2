@@ -1,33 +1,114 @@
 Library batch v650 (Simon): answers and clear fixes of the review of Julia's v595-v649: jargon unflagged, kill streak and War Admiral offensive, drunken names adult, spelling merges, same-answer groups, alcohol words at 31, new names typed
 D2. sports and everyday jargon on violent words: no flag (Simon: "agreed")
+  Bullets 61497: offensive true -> false: jargon or an everyday sense: only war, murder and kill words take offensive (Simon v650, review of Julia v595-v649, D2)
+  shotgun 42787: offensive true -> false: jargon or an everyday sense: only war, murder and kill words take offensive (Simon v650, review of Julia v595-v649, D2)
+  sniper 43616: offensive true -> false: jargon or an everyday sense: only war, murder and kill words take offensive (Simon v650, review of Julia v595-v649, D2)
+  slashing 43627: offensive true -> false: jargon or an everyday sense: only war, murder and kill words take offensive (Simon v650, review of Julia v595-v649, D2)
+  chokeslam 43779: offensive true -> false: jargon or an everyday sense: only war, murder and kill words take offensive (Simon v650, review of Julia v595-v649, D2)
+  chokehold 43883: offensive true -> false: jargon or an everyday sense: only war, murder and kill words take offensive (Simon v650, review of Julia v595-v649, D2)
+  stab pass 46379: offensive true -> false: jargon or an everyday sense: only war, murder and kill words take offensive (Simon v650, review of Julia v595-v649, D2)
+  backstab 66717: offensive true -> false: jargon or an everyday sense: only war, murder and kill words take offensive (Simon v650, review of Julia v595-v649, D2)
+  cherry bomb 25252: offensive true -> false: jargon or an everyday sense: only war, murder and kill words take offensive (Simon v650, review of Julia v595-v649, D2)
+  smoke bomb 25238: offensive true -> false: jargon or an everyday sense: only war, murder and kill words take offensive (Simon v650, review of Julia v595-v649, D2)
+  casket 25516: offensive true -> false: jargon or an everyday sense: only war, murder and kill words take offensive (Simon v650, review of Julia v595-v649, D2)
+  War Admiral 44985: offensive false -> true: like Man o' War: a name with the war word (Simon v650, review of Julia v595-v649, D2)
 kill and its forms: offensive (Simon: "'kill' and variants: flag offensive")
+  kill streak 45663: adult true -> false: a game term, not violence (Simon v650, review of Julia v595-v649)
+  kill streak 45663: offensive false -> true: kill and its forms are offensive (Simon v650, review of Julia v595-v649)
 D3. drunken words adult (Simon: "rule: drunken-related words adult")
+  drunken boxing 58700: offensive true -> false: adult in place of offensive (Simon v650, review of Julia v595-v649, D3)
+  drunken boxing 58700: adult false -> true: drunkenness is adult (Simon v650, review of Julia v595-v649, D3)
+  drunken noodles 53188: offensive true -> false: adult in place of offensive (Simon v650, review of Julia v595-v649, D3)
+  drunken noodles 53188: adult false -> true: drunkenness is adult (Simon v650, review of Julia v595-v649, D3)
+  drunken chicken 59781: offensive true -> false: adult in place of offensive (Simon v650, review of Julia v595-v649, D3)
+  drunken chicken 59781: adult false -> true: drunkenness is adult (Simon v650, review of Julia v595-v649, D3)
 Spelling variants: one root with an alias (clear fixes, "agreed")
+  geez 27722: firstLevel [31,31,31] -> null: an alias follows its root (Simon v650, review of Julia v595-v649)
+  geez 27722 becomes a spelling alias of jeez 27721 (familiarity 2): one word, two spellings (Simon v650, review of Julia v595-v649)
+  buckeroo 27611 becomes a spelling alias of buckaroo 27578 (familiarity 4): one word, two spellings (Simon v650, review of Julia v595-v649)
+  veldt 29377 becomes a spelling alias of veld 29473 (familiarity 5); links move: words_from_dutch:5: one word, two spellings (Simon v650, review of Julia v595-v649)
+  paparazzo 29333 becomes a form alias of paparazzi 4637 (familiarity 5): the singular of paparazzi (Simon v650, review of Julia v595-v649)
+  spear fishing 43366 becomes a spelling alias of spearfishing 5320 (familiarity 3); links move: scuba_words:5: the same sport (Simon v650, review of Julia v595-v649)
+  tile grout 23632 becomes a synonym alias of grout 23819 (familiarity 3): the same thing (Simon v650, review of Julia v595-v649)
 Same-answer groups (clear fixes, "agreed")
+  group in breakfast_foods: oatmeal 18610 = porridge 48569: porridge is oatmeal (Simon v650, review of Julia v595-v649)
+  group in pizza_toppings: cheese 515 = extra cheese 19244: extra cheese is cheese (Simon v650, review of Julia v595-v649)
+  group in clock_types: grandfather clock 23524 = longcase clock 65848: a longcase clock is a grandfather clock (Simon v650, review of Julia v595-v649)
+  group in clocks_and_calendars: grandfather clock 23524 = longcase clock 65848: a longcase clock is a grandfather clock (Simon v650, review of Julia v595-v649)
+  group in masks: masquerade mask 70391 = Venetian mask 69626: a Venetian mask is a masquerade mask (Simon v650, review of Julia v595-v649)
+  group in blank_room: utility room 24081 = laundry room 70331: laundry room and utility room are one room (Simon v650, review of Julia v595-v649)
+  group in grand_blank: grandmother 32389 = grandma 56643: grandmother and grandma are one person (Simon v650, review of Julia v595-v649)
+  group in grand_blank: grandfather 32393 = grandpa 32394: grandfather and grandpa are one person (Simon v650, review of Julia v595-v649)
 Alcohol words: firstLevel 31 (clear fixes, "agreed")
+  bottle-o 27488: firstLevel null -> [31,31,31]: an alcohol word (LIBRARY-RULES 4) (Simon v650, review of Julia v595-v649)
+  Molson muscle 27570: firstLevel null -> [31,31,31]: an alcohol word (LIBRARY-RULES 4) (Simon v650, review of Julia v595-v649)
+  barfly 66307: firstLevel null -> [31,31,31]: an alcohol word (LIBRARY-RULES 4) (Simon v650, review of Julia v595-v649)
+  taproom 66224: firstLevel null -> [31,31,31]: an alcohol word (LIBRARY-RULES 4) (Simon v650, review of Julia v595-v649)
+  barroom 66227: firstLevel null -> [31,31,31]: an alcohol word (LIBRARY-RULES 4) (Simon v650, review of Julia v595-v649)
 Types, flags, links and kin of new entries (clear fixes, "agreed")
+  rum and Coke 70386: type "common" -> "proper": a phrase with the proper word Coke, like Cuba libre (Simon v650, review of Julia v595-v649)
+  Sawzall 62782: tm false -> true: a Milwaukee trade name (Simon v650, review of Julia v595-v649)
+  Clark 70370: type "person" -> "proper": surnames are proper, like the 44 older members of surnames that are jobs (Simon v650, review of Julia v595-v649)
+  Clark 70370: gloss "" -> "surname": like Smith (Simon v650, review of Julia v595-v649)
+  Walker 70371: type "person" -> "proper": surnames are proper, like the 44 older members of surnames that are jobs (Simon v650, review of Julia v595-v649)
+  Parker 70372: type "person" -> "proper": surnames are proper, like the 44 older members of surnames that are jobs (Simon v650, review of Julia v595-v649)
+  Parker 70372: gloss "" -> "surname": like Smith (Simon v650, review of Julia v595-v649)
+  Webster 70373: type "person" -> "proper": surnames are proper, like the 44 older members of surnames that are jobs (Simon v650, review of Julia v595-v649)
+  Webster 70373: gloss "" -> "surname": like Smith (Simon v650, review of Julia v595-v649)
+  Baxter 70374: type "person" -> "proper": surnames are proper, like the 44 older members of surnames that are jobs (Simon v650, review of Julia v595-v649)
+  Baxter 70374: gloss "" -> "surname": like Smith (Simon v650, review of Julia v595-v649)
+  Chapman 70375: type "person" -> "proper": surnames are proper, like the 44 older members of surnames that are jobs (Simon v650, review of Julia v595-v649)
+  Chapman 70375: gloss "" -> "surname": like Smith (Simon v650, review of Julia v595-v649)
+  Spencer 70376: type "person" -> "proper": surnames are proper, like the 44 older members of surnames that are jobs (Simon v650, review of Julia v595-v649)
+  Spencer 70376: gloss "" -> "surname": like Smith (Simon v650, review of Julia v595-v649)
+  linked: Andrew 70349 [name] in biblical_names (typicality 3): a given-name theme links the name entry, not the saint (Simon v650, review of Julia v595-v649)
+  out of biblical_names: Andrew 34337 [saint]: wrong sense: Andrew 70349 [name] takes the link (stays in famous_saints)
+  linked: Peter 70347 [name] in biblical_names (typicality 2): a given-name theme links the name entry, not the saint (Simon v650, review of Julia v595-v649)
+  out of biblical_names: Peter 34339 [saint]: wrong sense: Peter 70347 [name] takes the link (stays in famous_saints)
+  linked: Paul 70348 [name] in biblical_names (typicality 2): a given-name theme links the name entry, not the saint (Simon v650, review of Julia v595-v649)
+  out of biblical_names: Paul 34340 [saint]: wrong sense: Paul 70348 [name] takes the link (stays in famous_saints)
+  linked: Mary 70339 [name] in biblical_names (typicality 1): a given-name theme links the name entry, not the saint (Simon v650, review of Julia v595-v649)
+  out of biblical_names: Mary 34342 [saint]: wrong sense: Mary 70339 [name] takes the link (stays in famous_saints)
+  kin: Jennifer 70341 <-> Jenny 70360 [name]: a name and its short form are one family (Simon v650, review of Julia v595-v649)
+  kin: Edward 70346 <-> Ed 70362: a name and its short form are one family (Simon v650, review of Julia v595-v649)
+  kin: Christopher 70350 [name] <-> Chris 70351: a name and its short form are one family (Simon v650, review of Julia v595-v649)
   skipped 0: none
 Difficulty spread and gap of the themes touched (usable words; band 1-2 easy, 3 middle, 4-5 hard; gap = 4th-easiest band - theme difficulty), before -> after:
+  american_exclamations: "American exclamations" pop 2 ident 3: 18 words, easy/middle/hard 7/8/3, theme difficulty 2.5, 4th-easiest band 2, gap -0.5 -> "American exclamations" pop 2 ident 3: 17 words, easy/middle/hard 7/7/3, theme difficulty 2.5, 4th-easiest band 2, gap -0.5
+  biblical_names: "Biblical names" pop 2 ident 2: 56 words, easy/middle/hard 29/18/9, theme difficulty 1.5, 4th-easiest band 1, gap -0.5 -> "Biblical names" pop 2 ident 2: 56 words, easy/middle/hard 29/18/9, theme difficulty 1.5, 4th-easiest band 1, gap -0.5
+  blank_room: "___room" pop 2 ident 3: 68 words, easy/middle/hard 23/26/19, theme difficulty 2.5, 4th-easiest band 1, gap -1.5 -> "___room" pop 2 ident 3: 68 words, easy/middle/hard 23/26/19, theme difficulty 2.5, 4th-easiest band 1, gap -1.5
+  breakfast_foods: "breakfast foods" pop 1 ident 1: 56 words, easy/middle/hard 23/13/20, theme difficulty 1, 4th-easiest band 1, gap 0.0 -> "breakfast foods" pop 1 ident 1: 56 words, easy/middle/hard 23/13/20, theme difficulty 1, 4th-easiest band 1, gap 0.0
+  clock_types: "clock types" pop 2 ident 2: 32 words, easy/middle/hard 7/9/16, theme difficulty 1.5, 4th-easiest band 2, gap 0.5 -> "clock types" pop 2 ident 2: 32 words, easy/middle/hard 7/9/16, theme difficulty 1.5, 4th-easiest band 2, gap 0.5
+  clocks_and_calendars: "clocks and calendars" pop 2 ident 3: 49 words, easy/middle/hard 16/15/18, theme difficulty 2.5, 4th-easiest band 1, gap -1.5 -> "clocks and calendars" pop 2 ident 3: 49 words, easy/middle/hard 16/15/18, theme difficulty 2.5, 4th-easiest band 1, gap -1.5
+  cowboy_slang: "cowboy slang" pop 3 ident 2: 46 words, easy/middle/hard 3/23/20, theme difficulty 2, 4th-easiest band 3, gap 1.0 -> "cowboy slang" pop 3 ident 2: 45 words, easy/middle/hard 3/23/19, theme difficulty 2, 4th-easiest band 3, gap 1.0
+  grand_blank: "grand___" pop 3 ident 3: 24 words, easy/middle/hard 14/7/3, theme difficulty 3, 4th-easiest band 1, gap -2.0 -> "grand___" pop 3 ident 3: 24 words, easy/middle/hard 14/7/3, theme difficulty 3, 4th-easiest band 1, gap -2.0
+  masks: "masks" pop 3 ident 2: 16 words, easy/middle/hard 5/8/3, theme difficulty 2, 4th-easiest band 2, gap 0.0 -> "masks" pop 3 ident 2: 16 words, easy/middle/hard 5/8/3, theme difficulty 2, 4th-easiest band 2, gap 0.0
+  pizza_toppings: "pizza toppings" pop 1 ident 2: 42 words, easy/middle/hard 15/10/17, theme difficulty 1, 4th-easiest band 1, gap 0.0 -> "pizza toppings" pop 1 ident 2: 42 words, easy/middle/hard 15/10/17, theme difficulty 1, 4th-easiest band 1, gap 0.0
+  polite_swears: "polite swears" pop 2 ident 3: 48 words, easy/middle/hard 8/21/19, theme difficulty 2.5, 4th-easiest band 2, gap -0.5 -> "polite swears" pop 2 ident 3: 47 words, easy/middle/hard 8/20/19, theme difficulty 2.5, 4th-easiest band 2, gap -0.5
+  scuba_words: "scuba words" pop 3 ident 2: 57 words, easy/middle/hard 8/17/32, theme difficulty 2, 4th-easiest band 2, gap 0.0 -> "scuba words" pop 3 ident 2: 57 words, easy/middle/hard 8/17/32, theme difficulty 2, 4th-easiest band 2, gap 0.0
+  words_from_afrikaans: "words from Afrikaans" pop 4 ident 4: 30 words, easy/middle/hard 3/5/22, theme difficulty 4.5, 4th-easiest band 3, gap -1.5 -> "words from Afrikaans" pop 4 ident 4: 29 words, easy/middle/hard 3/5/21, theme difficulty 4.5, 4th-easiest band 3, gap -1.5
+  words_from_dutch: "words from Dutch" pop 4 ident 4: 58 words, easy/middle/hard 9/12/37, theme difficulty 4.5, 4th-easiest band 2, gap -2.5 -> "words from Dutch" pop 4 ident 4: 58 words, easy/middle/hard 9/12/37, theme difficulty 4.5, 4th-easiest band 2, gap -2.5
+  words_from_italian: "words from Italian" pop 2 ident 3: 69 words, easy/middle/hard 20/28/21, theme difficulty 2.5, 4th-easiest band 1, gap -1.5 -> "words from Italian" pop 2 ident 3: 68 words, easy/middle/hard 20/28/20, theme difficulty 2.5, 4th-easiest band 1, gap -1.5
 First synonym aliases harder than root familiarity + 1: 30 -> 30: valley 1900 f1 / dale 1901 f3, Big Ben 2314 f1 / Elizabeth Tower 2315 f4, Union Jack 2531 f1 / Union Flag 2532 f3, license plate 2581 f1 / tag 2584 f4, railroad crossing 2879 f2 / grade crossing 2878 f4, garbage truck 3113 f1 / dustcart 3115 f4, notebook 4504 f1 / jotter 4506 f4, dress 4869 f1 / frock 4870 f3, handbag 4957 f1 / pocketbook 4959 f4, peanut 17350 f1 / monkey nut 17369 f3, powdered sugar 18198 f2 / confectioners' sugar 18200 f4, jasmine rice 62895 f1 / Thai jasmine 18688 f3, sub 63368 f1 / hoagie 19023 f4, joust 20904 f2 / tilting 20914 f4, toilet paper 23138 f1 / loo roll 23144 f3, sunrise 25416 f1 / sunup 25424 f3, bricklayer 32956 f2 / bricky 32969 f4, PhD 34934 f2 / DPhil 34952 f5, speed bump 38427 f1 / sleeping policeman 38429 f4, cell membrane 68617 f2 / plasma membrane 40904 f4, fire engine 62692 f1 / fire tender 49032 f3, horn 46600 f1 / hooter 49208 f3, alley 38309 f1 / ginnel 60595 f5, bad breath 68964 f1 / halitosis 62959 f3, egg white 64688 f1 / albumen 63421 f4, whole wheat flour 62548 f2 / wholemeal 64810 f4, vault 33919 f2 / strongroom 66239 f4, checkerboard 38905 f2 / draughtboard 66326 f4, sandpaper 4802 f1 / glass paper 66609 f3, backdrop 12279 f2 / backcloth 66709 f4
 Entries left in no theme (kept in the library, not exported) 0: none
 Entries added 0: none
 Entries deleted 0: none
-library changes 0; entries changed 0; status set to rev 0; themes deleted 0; entries merged 0
-Checks: changed kinds: none
+library changes 79; entries changed 52; status set to rev 13; themes deleted 0; entries merged 6
+Checks: changed kinds: info:offensive-unlisted 154 -> 142, info:orphan 89 -> 88, info:overlap 4828 -> 4827
 Checks after (errors and warnings): head-word-mix 42, rating-vs-zipf 166, region-root-equiv 17
 Export contract (game export, Word Safari slim): no change; after: contract-dup-root 168, contract-root-region 1431
-Committed family export equals the in-memory export of the library before the changes: NO (the library or export code changed since it was written: compared with the in-memory export before the changes)
+Committed family export equals the in-memory export of the library before the changes: yes
 Theme rows 3353 -> 3353; gone none; new none; theme indexes shift: none
-Theme rows whose fields changed (parent compared by id): 0: none
-Entry rows 60771 -> 60771; first row whose entry changed: none; rows that moved: 0; added none; removed none
-root -> alias rows 0: none; alias -> root rows 0: none
+Theme rows whose fields changed (parent compared by id): 10: flat_landscapes (index 599 -> 599: counts [1,7,9,10,7] -> [1,7,9,10,8]); biomes (index 709 -> 709: counts [4,6,10,7,2] -> [4,6,10,7,3]); media_and_communication (index 1512 -> 1512: counts [14,18,24,34,15] -> [14,18,24,34,16]); journalism_words (index 1519 -> 1519: counts [4,6,15,7,19] -> [4,6,15,7,20]); news_roles (index 1520 -> 1520: counts [1,1,5,0,4] -> [1,1,5,0,5]); people_of_the_frontier (index 2506 -> 2506: counts [1,6,7,5,0] -> [1,6,7,6,0]); polite_swears (index 2850 -> 2850: counts [3,5,22,13,6] -> [3,5,21,13,6]); american_exclamations (index 2852 -> 2852: counts [3,4,8,2,1] -> [3,4,7,2,1]); words_from_italian (index 3045 -> 3045: range [1,5] -> [1,4]); words_from_afrikaans (index 3058 -> 3058: range [3,5] -> [3,4])
+Entry rows 60763 -> 60771; first row whose entry changed: 21500 (tile grout 23632, was heated towel rail 23633); rows that moved: 39259; added tile grout 23632 (row 21500), smoke bomb 25238 (row 22976), cherry bomb 25252 (row 22990), casket 25516 (row 23237), shotgun 42787 (row 38408), sniper 43616 (row 39179), slashing 43627 (row 39190), chokeslam 43779 (row 39335), chokehold 43883 (row 39436), stab pass 46379 (row 41499), Bullets 61497 (row 55359), backstab 66717 (row 57876); removed 27611 (row 25208), 27722 (row 25271), 29377 (row 26238), 44985 (row 40422)
+root -> alias rows 1: paparazzo 29333; alias -> root rows 0: none
 Rows whose flags changed: 0
-Links 102668 -> 102668; rows whose link count changed: 0
-Link-index shifts: none
+Links 102662 -> 102668; rows whose link count changed: 10
+Link-index shifts: from row 22977 (grand finale 25239) on, link positions move
 Rows whose text changed: none
 New characters in the export (list them in the notice: the game font needs them): none
-Root links by theme + shown text + row: gone 0, new 0, rating changed 0
-  gone (other than the deleted themes): none
-  new: none
+Root links by theme + shown text + row: gone 11, new 17, rating changed 0
+  gone (other than the deleted themes): cowboy_slang: "buckeroo" (27611), polite_swears: "geez" (27722), american_exclamations: "geez" (27722), words_from_italian: "paparazzo" (29333), words_from_dutch: "veldt" (29377), words_from_afrikaans: "veldt" (29377), biblical_names: "Andrew" (34337), biblical_names: "Peter" (34339), biblical_names: "Paul" (34340), biblical_names: "Mary" (34342), famous_racehorses: "War Admiral" (44985)
+  new: fireworks: "smoke bomb" (25238), fireworks: "cherry bomb" (25252), containers: "casket" (25516), things_with_lids: "casket" (25516), words_from_dutch: "veld" (29473), american_football_terms: "shotgun" (42787), ice_hockey_terms: "sniper" (43616), ice_hockey_terms: "slashing" (43627), wrestling_terms: "chokeslam" (43779), judo_words: "chokehold" (43883), aussie_rules_terms: "stab pass" (46379), nba_teams: "Bullets" (61497), back_blank: "stab" (66717), biblical_names: "Mary" (70339), biblical_names: "Peter" (70347), biblical_names: "Paul" (70348), biblical_names: "Andrew" (70349)
   rating: none
 new issues: none

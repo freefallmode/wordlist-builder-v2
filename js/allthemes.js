@@ -5,7 +5,7 @@ import { eff, pathOf, themeDifficulty, hasFirstLevel, hasMustLevels, firstLevelT
 
 const PAGE = 200;
 const S = { q: '', show: '', sort: 'name', dir: 1, page: 0 };
-const SHOW = [['', 'all themes'], ['play', 'playable themes'], ['group', 'groups'], ['adult', 'adult'], ['late', 'with a first level'], ['must', 'with must levels'], ['tm', 'trademark'], ['lang', 'language-specific'], ['foreign', 'foreign language'], ['region', 'region-specific'],
+const SHOW = [['', 'all themes'], ['play', 'playable themes'], ['group', 'groups'], ['adult', 'adult'], ['offensive', 'offensive'], ['late', 'with a first level'], ['must', 'with must levels'], ['tm', 'trademark'], ['lang', 'language-specific'], ['foreign', 'foreign language'], ['region', 'region-specific'],
   ['complete', 'complete sets'], ['off', 'disabled'], ['empty', 'with no words'], ['thin', 'with too few words']];
 
 // A rating 1-5 in the colours of the theme table's rating cells (.diffcell.rN); a half (difficulty 2.5) takes the harder colour.

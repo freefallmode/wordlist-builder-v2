@@ -11,7 +11,7 @@ import { reindex, unlinkEntry, linkIds, themeDifficulty, difficultyBand, deleteT
 import { validate, nameLeak, isNameWord } from '../../js/validate.js';
 import { buildExport, PRESETS, GAME_PRESET } from '../../js/export.js';
 import { parseFreq, setFreq } from '../../js/freq.js';
-import { parseBreaks, setBreaks } from '../../js/breaks.js';
+import { parseBreaks } from '../../js/breaks.js';
 import { checkContract } from '../export-contract.mjs';
 import { CASE_OK } from '../../js/caselint-allow.js';
 import { newIssues } from '../checks-core.mjs';
@@ -22,7 +22,6 @@ const APPLY = process.argv.includes('--apply'), OUT = arg('--out'), REVIEW = arg
 if (APPLY && OUT) throw Error('--apply or --out, not both');
 const P = parseProject(fs.readFileSync(arg('--lib') || LIB, 'utf8')); reindex(P);
 setFreq(parseFreq(fs.readFileSync(new URL('../../data/freq-en.txt', import.meta.url), 'utf8')));
-{ const b = new URL('../../data/breaks-en.txt', import.meta.url); if (fs.existsSync(b)) setBreaks(parseBreaks(fs.readFileSync(b, 'utf8'))); }
 const ix = new Proxy({}, { get: (_, k) => P.ix[k] }), E = id => { const e = ix.entry.get(id); if (!e) throw Error('no entry ' + id); return e; }, lab = e => `${e.text} ${e.id}`;
 const T = tid => { const t = ix.theme.get(tid); if (!t) throw Error('no theme ' + tid); return t; };
 const count = () => { const c = {}, all = validate(P); for (const i of all) c[i.sev + ':' + i.kind] = (c[i.sev + ':' + i.kind] || 0) + 1; return [c, all]; };
@@ -466,7 +465,10 @@ const NOTICE = fs.existsSync(new URL('./batch656-notice.txt', import.meta.url)) 
 console.log(`${summary.join('\n')}\nnew issues: ${nw.join(' | ') || 'none'}\ngone issues: ${gone.length}\n\n${n} library changes`);
 const reviewText = summary.join('\n') + `\nnew issues: ${nw.join(' | ') || 'none'}\n` + (TAIL ? '\n' + TAIL : '');
 if (CHANGES) fs.writeFileSync(CHANGES, reviewText + (NOTICE ? '\n' + NOTICE : ''));
-fs.writeFileSync(REVIEW || new URL('./batch656-review.txt', import.meta.url), reviewText);
+// The tracked review is the record of the run that made the change. A run that changes nothing (the rerun after --apply, the gate's rerun) writes a
+// review only where --review says: it used to replace the record with "library changes 0" (ISSUES G9).
+if (REVIEW || n) fs.writeFileSync(REVIEW || new URL('./batch656-review.txt', import.meta.url), reviewText);
+else console.log('review file left as it is (0 changes; --review <path> writes this run\'s)');
 if (APPLY || OUT) {
   // rating-vs-zipf is outside the gate (LIBRARY-RULES 4; the gate's Checks run without the frequency list): listed in the review, not refused
   { const hard = nw.filter(x => !x.startsWith('warn rating-vs-zipf') && !x.startsWith('warn head-word-mix'))   /* head-word-mix: the kept members were judged different things (baseline) */; if (hard.length) throw Error('new issues, not written:\n' + hard.join('\n')); }

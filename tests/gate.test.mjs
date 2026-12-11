@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { parseOutline } from '../js/outline.js';
-import { newProject, addEntry, reindex } from '../js/model.js';
+import { newProject, addEntry, reindex, deleteEntry } from '../js/model.js';
 import { serializeProject, parseProject } from '../js/store.js';
 import { tree, project } from './helpers.mjs';
 
@@ -41,6 +41,8 @@ test('T56: the gate itself, on a small repository: what passes, what fails at wh
     for (const w of ['red', 'blue', 'green', 'pink', 'gold']) addEntry(P, w, { fam: 1, typ: { colors: 1 }, status: 'rev' });
     const gray = addEntry(P, 'gray', { fam: 1, typ: { colors: 1 }, status: 'rev', region: ['US'] });   // the export needs both dialects
     addEntry(P, 'grey', { fam: 1, status: 'rev', region: ['UK'], aliasOf: gray.id, aliasKind: 'spelling' });
+    const blind = addEntry(P, 'venetian blind', { fam: 2, typ: { colors: 2 }, status: 'rev' });   // venetian is written with a capital: a key of LOWER_OK keeps the warning off (ISSUES I45)
+    put('js/caselint-words.js', read(join(REPO, 'js/caselint-words.js'), 'utf8').replace('export const LOWER_OK = new Set([', 'export const LOWER_OK = new Set([\n  ' + blind.id + ', // venetian blind (the gate test)'));
     reindex(P); stampSave(P); put(LIB, serializeProject(P)); exportNow();
     git('init', '-q', '-b', 'main'); git('add', '-A'); git('commit', '-q', '-m', 'start'); lap('the repository');
 
@@ -53,6 +55,9 @@ test('T56: the gate itself, on a small repository: what passes, what fails at wh
       ['a commit with five faults: each step that should fail does', () => { lib(Q => { peach('gen')(Q).typ.orchard = 1; }, { bump: false, exp: false }); put('tools/gen/style-case.mjs', "console.log('2 changes');\n"); put(BL, JSON.stringify({ warn: { long: 3 }, contract: {}, accept: [] })); }, 1,
         [/\[FAIL\] b\. [^\n]*\n[^]*?error bad-theme: 1/, /\[FAIL\] d\. [^\n]*\n\s+style-case\.mjs 2 changes/, /\[FAIL\] e\. committed export is current/, /\[FAIL\] f\. [^\n]*\n[^\n]*must bump lib\.version/, /\[FAIL\] i\. [^\n]*\n[^]*?"peach" was added but has status "gen"/,
           /\[WARN\] j\. [^\n]*\n\s+!! needs Simon's approval: tools\/checks-baseline\.json warn\.long: 0 -> 3/, /\[PASS\] a\. npm test/, /gate: FAIL: \d passed, \d failed \([a-j, ]+\), 1 warning/]],
+      // the word leaves the library and its key stays; and a key is added that matches nothing (ISSUES I45)
+      ['an allow-list key left behind, and one added that matches nothing: step b fails on both', () => { lib(Q => deleteEntry(Q, Q.entries.find(e => e.text === 'venetian blind'))); put('js/family-allow.js', read(join(d, 'js/family-allow.js'), 'utf8').replace('export const FAMILY_OK = new Set([', "export const FAMILY_OK = new Set([\n  '900001|900002', // no such entries")); }, 1,
+        [new RegExp(`\\[FAIL\\] b\\. [^\\n]*\\n[^]*?2 allow-list keys match nothing[^]*?js/family-allow\\.js FAMILY_OK: '900001\\|900002'\\n\\s+- js/caselint-words\\.js LOWER_OK: \\d+\\n`), /\[WARN\] j\. [^\n]*\n\s+!! needs Simon's approval: js\/family-allow\.js FAMILY_OK: 1 key added/, /gate: FAIL: \d passed, 1 failed \(b\), 1 warning/]],
       ['a failing test: the tests only, and they fail', () => put('tests/core.test.mjs', "import test from 'node:test';\nimport assert from 'node:assert';\ntest('stand-in', () => assert.equal(1, 2));\n"), 1, [/no validation, export or gate code: the tests only \(tests\/core\.test\.mjs\)/, /gate: FAIL: 0 passed, 1 failed \(a\)/]],
     ];
     CASES.forEach(([name, change], i) => { git('checkout', '-q', '-b', 'c' + i, 'main'); change(); git('add', '-A'); git('commit', '-q', '-m', name); });

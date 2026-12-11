@@ -285,5 +285,7 @@ test('G10: the latest batch script stops when an option has no value (--out as t
     assert.equal(r.status, 2, latest[0] + ' ' + args.join(' ') + ': ' + (r.stderr || r.stdout).slice(0, 200)); assert.match(r.stderr, /needs a value/);
   }
   // the next batch copies this shape: new issues by identity as the gate finds them, and no entry taken out of P.entries by hand
-  assert.match(src, /newIssues\(mAfter, mBefore\)/); assert.ok(!/P\.entries = P\.entries\.filter\(x => x !== /.test(src), 'an entry is deleted with deleteEntry');
+  assert.match(src, /newIssues\(mAfter, mBefore\)/);
+  // a run that changes nothing leaves the tracked review, the record of the run that made the change (ISSUES G9); no file that is gone is read (U9)
+  assert.match(src, /if \(REVIEW \|\| n\) fs\.writeFileSync\(REVIEW \|\| new URL\('\.\/batch\d+-review\.txt'/); assert.ok(!/breaks-en\.txt/.test(src)); assert.ok(!/P\.entries = P\.entries\.filter\(x => x !== /.test(src), 'an entry is deleted with deleteEntry');
 });

@@ -1,6 +1,8 @@
 // Same-text root pairs that are two real senses, so the sense-twin and sense-link checks (js/validate.js) do not report them.
 // Key: smallerId|largerId for the pair, or smallerId|largerId|themeId for one theme only (the "linked on the wrong sense?" form).
 // Add a line only after a person has checked the two are different senses and each is linked in the right themes.
+// A key that keeps nothing off the list any more (its entry or theme is gone, or the check no longer reports it) fails `npm run check` and
+// the gate: take the line out in the change that makes it so (ISSUES I45).
 export const SENSE_OK = new Set([
   '16971|60102|animal_sounds',             // boom [bittern] is the animal sound (Simon, standing approval, 2026-11-24, v451)
   '34718|59139|warships',                  // cutter [coast guard] is the warship (Simon, standing approval, 2026-11-24, v451)
@@ -8,8 +10,6 @@ export const SENSE_OK = new Set([
   '31404|34275|things_that_glow',          // halo [angel] is the glowing ring (Simon, standing approval, 2026-11-24, v451)
   '518|68162|eggs',                        // egg [food from hens] is right in eggs (Simon, standing approval, 2026-11-24, v451)
   '1546|9531',                             // pinto [horse] and pinto [horse color]: kept split (Simon, standing approval, 2026-11-24, v451)
-  '1632|39899|hidden_trees',               // ash [residue] hides the tree: wordplay (Simon, standing approval, 2026-11-24, v451)
-  '10325|14249|animal_body_parts',         // trunk [elephant] is the animal body part (Simon, standing approval, 2026-11-24, v451)
   '3222|9593',                             // flank [body part] and flank [animal part]: kept split (Simon, standing approval, 2026-11-24, v451)
   '4497|35535|head_blank',                 // principal [school] in head___: compound (Simon, standing approval, 2026-11-24, v451)
   '4742|35609|fans_and_followers',         // fan [supporter] is right in fans and followers (Simon, standing approval, 2026-11-24, v451)

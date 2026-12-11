@@ -2557,6 +2557,53 @@ test('E12: the text made a slice at a time is the text made at once; an edit mea
   } finally { restore(); }
 });
 
+test('I45: an allow-list key that matches nothing is found: by loadAndCheck, as new against a base library or a base list, and not for a theme that is switched off', async () => {
+  const { loadAndCheck, deadKeys, unusedId, unusedLine, readAccept } = await import('../tools/checks-core.mjs');
+  const { mkdtempSync, writeFileSync, rmSync } = await import('node:fs'), { tmpdir } = await import('node:os'), { join } = await import('node:path');
+  const make = () => { const P = project(); for (const t of P.themes) { t.pop = 2; t.ident = 2; } return P; };
+  const P = make();
+  const pup = addEntry(P, 'pup', { fam: 1, typ: { wild: 1 } }), puppy = addEntry(P, 'puppy', { fam: 1, typ: { wild: 1 } });
+  const blind = addEntry(P, 'venetian blind', { fam: 2, typ: { fruits: 2 } }), plain = addEntry(P, 'window blind', { fam: 2, typ: { fruits: 2 } });
+  reindex(P);
+  assert.ok(validate(P).some(i => i.kind === 'family-pair' && i.themeId === 'wild') && caseLint(P).some(i => i.kind === 'lower-proper-word' && i.entryId === blind.id));
+  // the lists hold what this test needs alone (each is put back after the test)
+  for (const s of [FAMILY_OK, CASE_OK, LOWER_OK, SENSE_OK, THEME_TWIN_OK, OFFENSIVE_OK]) s.clear();
+  const pair = pup.id + '|' + puppy.id;
+  FAMILY_OK.add(pair + '|wild');     // keeps the pair off the list
+  FAMILY_OK.add(pair + '|citrus');   // the two are not in citrus: nothing to keep off
+  FAMILY_OK.add('900001|900002');    // no such entries
+  LOWER_OK.add(blind.id);            // venetian is written with a capital: the key keeps the line off
+  LOWER_OK.add(plain.id);            // window blind has no such word: the key does nothing (the list is asked last, so being there is not a match)
+  THEME_TWIN_OK.add('citrus|fruits');
+  const d = mkdtempSync(join(tmpdir(), 'wb-i45-')), file = (name, Q) => { const f = join(d, name); writeFileSync(f, serializeProject(Q)); return f; };
+  try {
+    const r = await loadAndCheck(file('a.json', P));
+    assert.ok(!r.issues.some(i => i.kind === 'family-pair' || (i.kind === 'lower-proper-word' && i.entryId === blind.id)), 'the two keys do their work');
+    const own = x => x.unused.filter(u => u.name !== 'accept').map(unusedId).sort();
+    assert.deepEqual(own(r), ['FAMILY_OK|900001|900002', `FAMILY_OK|${pair}|citrus`, `LOWER_OK|${plain.id}`, 'THEME_TWIN_OK|citrus|fruits'].sort());
+    assert.equal(r.unused.filter(u => u.name === 'accept').length, readAccept().size, 'no accepted issue of the real library is in this one');
+    assert.ok(!Object.hasOwn(FAMILY_OK, 'has') && !Object.hasOwn(LOWER_OK, 'has'), 'the lists are as they were');
+    assert.equal(unusedLine({ file: 'js/family-allow.js', name: 'FAMILY_OK', key: '1|2' }), "js/family-allow.js FAMILY_OK: '1|2'"); assert.equal(unusedLine({ file: 'js/caselint-words.js', name: 'LOWER_OK', key: 7 }), 'js/caselint-words.js LOWER_OK: 7');
+    // a theme switched off: its keys are asleep, not dead
+    const Q = parseProject(serializeProject(P)); Q.themes.find(t => t.id === 'citrus').enabled = false; reindex(Q);
+    assert.deepEqual(own(await loadAndCheck(file('b.json', Q))), ['FAMILY_OK|900001|900002', `LOWER_OK|${plain.id}`]);
+    // the change takes away what a key was for: puppy is deleted, so the pair's key matches nothing; that alone is new against the base
+    const N = parseProject(serializeProject(P)); reindex(N); deleteEntry(N, N.ix.entry.get(puppy.id)); reindex(N);
+    const n = await loadAndCheck(file('c.json', N));
+    assert.ok(own(n).includes(`FAMILY_OK|${pair}|wild`));
+    assert.deepEqual(deadKeys(n.unused, r.unused).map(unusedId), [`FAMILY_OK|${pair}|wild`]);
+    assert.deepEqual(deadKeys(r.unused, r.unused), []); assert.equal(deadKeys(r.unused, null).length, r.unused.length);
+    // a key the base's list did not have, and that matches nothing, is new too
+    assert.deepEqual(deadKeys(n.unused, r.unused, u => unusedId(u) !== 'FAMILY_OK|900001|900002').map(unusedId).sort(), ['FAMILY_OK|900001|900002', `FAMILY_OK|${pair}|wild`].sort());
+  } finally { rmSync(d, { recursive: true, force: true }); }
+});
+
+test('I45: no allow-list key of the real library is dead (npm run check says the same, and the gate fails on one that becomes so)', async () => {
+  const { loadAndCheck, unusedLine } = await import('../tools/checks-core.mjs');
+  const { unused } = await loadAndCheck(fileURLToPath(new URL('../data/wordlist-en.project.json', import.meta.url)));
+  assert.deepEqual(unused.map(unusedLine), []);
+});
+
 // The kinds the code can give, read from the source by the calls that give them: add('warn', 'kind', ..) and add(o.sev, 'kind', ..) in the Checks,
 // add('kind', ..) in the case lint, err('kind', ..), warn('kind', ..) and info('kind', ..) in the export contract.
 const kindsInCode = () => {

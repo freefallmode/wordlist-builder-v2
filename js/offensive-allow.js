@@ -1,6 +1,8 @@
 // Entries that contain an offensive word but are not offensive, so the offensive-word check (js/validate.js) does not report them:
 // a phrase that names something harmless (witch hazel, devil ray, volume knob), DESIGN-entries.md 3.8.
 // Key: the entry id. Add a line only with Simon's approval, with the text as a comment.
+// A key that keeps nothing off the list any more (its entry or theme is gone, or the check no longer reports it) fails `npm run check` and
+// the gate: take the line out in the change that makes it so (ISSUES I45).
 export const OFFENSIVE_OK = new Set([
   57190,   // Lesbos (Greek islands): read as the plural of "lesbo" (Simon, 2026-11-22)
   1198,   // thorny devil: harmless phrase, names a lizard (batch 432)

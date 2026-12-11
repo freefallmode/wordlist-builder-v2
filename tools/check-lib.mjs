@@ -9,13 +9,16 @@
 //              (tools/export-contract.mjs, GAME-CONTRACT.md; gate step h); with --diff the other file is exported too and a contract warning new
 //              by identity fails, as in the gate
 //   --json     machine-readable output
-// Exit 0: no errors, no warning kind over tools/checks-baseline.json, and with --diff no new error or warning and no diff-rule problem (and,
-// with --export, the strict export and the export contract pass); 1 otherwise; 2 usage.
+// Allow-list keys that match nothing (ISSUES I45; the allow lists of js/ and the baseline's accept list): on the library itself (no file named)
+// every such key fails; with --diff those that matched in the other file fail (the change took away what the key was for), as in the gate;
+// for a named file with no --diff the count is shown and nothing fails (the lists belong to the real library).
+// Exit 0: no errors, no warning kind over tools/checks-baseline.json, no dead allow-list key, and with --diff no new error or warning and no
+// diff-rule problem (and, with --export, the strict export and the export contract pass); 1 otherwise; 2 usage.
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
-import { HERE, LIB, BASELINE, loadAndCheck, readBaseline, readAccept, summarize, newIssues, where, diffRules, diffRuleLines } from './checks-core.mjs';
+import { HERE, LIB, BASELINE, loadAndCheck, readBaseline, readAccept, summarize, newIssues, where, diffRules, diffRuleLines, deadKeys, unusedLine } from './checks-core.mjs';
 import { checkContract, contractSummary, contractReport, readContractBaseline, newContractIssues, contractReadable, contractKey } from './export-contract.mjs';
 import { plainText } from '../js/model.js';
 
@@ -32,6 +35,7 @@ for (let i = 0; i < argv.length; i++) {
   else if (file === null) file = a;
   else usage('One file only');
 }
+const named = file !== null;
 file = path.resolve(file || path.join(HERE, LIB));
 if (diff) diff = path.resolve(diff);
 for (const f of [file, diff].filter(Boolean)) if (!fs.existsSync(f)) usage('No such file: ' + f);
@@ -41,6 +45,9 @@ const baseline = readBaseline(), sum = summarize(cur.issues, baseline);
 const fresh = other ? newIssues(cur.issues, other.issues, false, readAccept()) : null;   // errors and warnings new in the file
 const dlines = other ? diffRuleLines(diffRules(other.P, cur.P, plainText, { issues: cur.issues })) : [];
 const pick = list => kind ? list.filter(i => i.kind === kind) : list;
+const dead = other ? deadKeys(cur.unused, other.unused) : named ? [] : cur.unused;   // allow-list keys that match nothing and count as a fault here
+const deadText = () => dead.length ? `${dead.length} allow-list key${dead.length === 1 ? ' matches' : 's match'} nothing ${other ? 'here and did in the other file' : 'in the library'} (take the line out):\n${dead.slice(0, 60).map(u => '  ' + unusedLine(u)).join('\n')}${dead.length > 60 ? '\n  .. and ' + (dead.length - 60) + ' more (--json for all)' : ''}`
+  : named && !other && cur.unused.length ? `allow-list keys that match nothing in this file: ${cur.unused.length} (not judged without --diff)` : 'allow-list keys: every one matches something' + (other ? ' it matched in the other file' : '') + '.';
 
 let exp = null;
 if (doExport) {
@@ -63,13 +70,14 @@ if (doExport) {
   try { fs.rmSync(tmp, { force: true }); } catch {}
   exp = { ok: r.status === 0, out: ((r.stdout || '') + (r.stderr || '')).trim(), contract: con };
 }
-const ok = !sum.errors.length && !sum.over.length && (!fresh || !fresh.length) && !dlines.length && (!exp || exp.ok && exp.contract?.ok);
+const ok = !sum.errors.length && !sum.over.length && (!fresh || !fresh.length) && !dlines.length && !dead.length && (!exp || exp.ok && exp.contract?.ok);
 
 if (json) {
   console.log(JSON.stringify({
     file, version: cur.version, ok, errors: sum.errors, warnings: sum.warn, info: sum.info,
     issues: kind ? cur.issues.filter(i => i.kind === kind) : undefined,
     diff: other ? { against: diff, version: other.version, new: pick(fresh), gone: pick(newIssues(other.issues, cur.issues)), rules: dlines } : undefined,
+    unusedKeys: { count: cur.unused.length, dead: dead.map(unusedLine) },
     export: exp || undefined,
   }, null, 1));
   process.exit(ok ? 0 : 1);
@@ -100,7 +108,8 @@ if (other) {
   for (const i of cur.issues) if (i.sev === 'warn') (byKind.get(i.kind) || byKind.set(i.kind, []).get(i.kind)).push(i);
   for (const [k, l] of byKind) { console.log(`${k} (first ${Math.min(3, l.length)} of ${l.length}; --kind ${k} for all):`); for (const i of l.slice(0, 3)) console.log('  ' + where(i).padEnd(18) + ' ' + i.msg); }
 }
+if (!kind || dead.length) console.log(deadText());
 if (exp) console.log(`strict export: ${exp.ok ? 'PASS' : 'FAIL'}\n${exp.out.split(/\r?\n/).slice(exp.ok ? 0 : -15, exp.ok ? 1 : undefined).map(l => '  ' + l.slice(0, 220)).join('\n')}`);
 if (exp?.contract) console.log(`export contract (GAME-CONTRACT.md): ${exp.contract.ok ? 'PASS' : 'FAIL'}\n${exp.contract.lines.map(l => '  ' + l.slice(0, 220)).join('\n')}`);
-console.log(ok ? 'check: OK' : `check: FAIL (${[sum.errors.length && sum.errors.length + ' errors', sum.over.length && 'over baseline: ' + sum.over.map(w => w.kind).join(', '), fresh?.length && fresh.length + ' new issues', dlines.length && dlines.length + ' diff-rule problems', exp && !exp.ok && 'export', exp?.contract && !exp.contract.ok && 'export contract'].filter(Boolean).join('; ')})`);
+console.log(ok ? 'check: OK' : `check: FAIL (${[sum.errors.length && sum.errors.length + ' errors', sum.over.length && 'over baseline: ' + sum.over.map(w => w.kind).join(', '), fresh?.length && fresh.length + ' new issues', dlines.length && dlines.length + ' diff-rule problems', dead.length && dead.length + ' dead allow-list keys', exp && !exp.ok && 'export', exp?.contract && !exp.contract.ok && 'export contract'].filter(Boolean).join('; ')})`);
 process.exit(ok ? 0 : 1);

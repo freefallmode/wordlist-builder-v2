@@ -26,6 +26,8 @@ zamzam zante zimmer zulu
 
 // Entries (by id) that contain one of those words and are right in lowercase, because the word is not a name there (alpine skiing, roman type,
 // venetian blind). Add an id only after checking the entry.
+// A key that keeps nothing off the list any more (its entry or theme is gone, or the check no longer reports it) fails `npm run check` and
+// the gate: take the line out in the change that makes it so (ISSUES I45).
 export const LOWER_OK = new Set([
   56523, // alpine aster
   56537, // alpine clematis

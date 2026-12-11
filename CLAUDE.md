@@ -36,6 +36,7 @@ Raising a warning count in `tools/checks-baseline.json` is an explicit edit that
 
 - `npm run check -- [file] [--diff <other>] [--kind <k>] [--export] [--json]`: the gate's Checks (errors, warnings against `tools/checks-baseline.json`) on a draft library, default the real one; exit 1 on an error or a kind over its baseline; `--diff` shows only issues new compared with another file (kind + message + location). Code shared with the gate: `tools/checks-core.mjs`.
 - `--diff` also fails on a warning new by identity and on the diff rules (every added or changed entry has status `rev`; rule 8 plain aliases); `--export` also runs the export contract.
+- An allow-list key that matches nothing any more (its entry or theme is gone) fails `npm run check` and gate step b: take the line out of `js/*-allow.js` in the change that makes it so.
 - `node tools/export-contract.mjs [export.json] [--diff <other export>] [--kind <k>]`: the export against GAME-CONTRACT.md (errors; warnings against the `contract` baseline; `--diff` fails on a warning new by identity, as the gate does against the base's export).
 - `npm test`, `npm run gate`, `node tools/gate.mjs --base HEAD~1`. A raised baseline, an added allow-list key, a word removed from a check's word list or added to a stop list shows as "needs Simon's approval" (WARN): only with his OK.
 - A new check kind needs a test that makes it fire: the last test of `tests/core.test.mjs` fails for a kind no test produced (DESIGN.md, "Tests").

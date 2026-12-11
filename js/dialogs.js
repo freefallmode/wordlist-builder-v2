@@ -179,10 +179,9 @@ export const addTheme = parentId => editTheme(Object.assign(newTheme('', parentI
 
 // ---------- entry ----------
 
-export async function editEntry(e, { isNew = false, themeId = null } = {}) {
+export async function editEntry(e, { isNew = false } = {}) {
   const P = A.P;
   const w = { ...e, region: [...e.region], typ: { ...e.typ }, show: { ...e.show } };
-  if (isNew && themeId && !w.aliasOf) w.typ[themeId] = w.typ[themeId] ?? 0;
   const f = {
     text: h('input', { value: w.text, autofocus: true }),
     gloss: h('input', { value: w.gloss, placeholder: 'only if the text has other meanings, e.g. donkey' }),

@@ -1,30 +1,141 @@
 Library batch v593: death words adult (death rule), harmless words offensive, willie wagtail and shag offensive (Simon)
 1. death words adult (review-death-words.md section 1)
+  grave 21739: adult false -> true: a death word: death is adult (Simon v593)
+  graveyard 39611: adult false -> true: a death word: death is adult (Simon v593)
+  coffin 21740: adult false -> true: a death word: death is adult (Simon v593)
+  casket 21741: adult false -> true: an alias of coffin: the same flags (Simon v593)
+  hearse 3098: adult false -> true: a death word: death is adult (Simon v593)
+  hearse 3098: firstLevel [31,31,31] -> undefined: its firstLevel 31 was for death, which is adult now (Simon v593)
+  funeral 21759: adult false -> true: a death word: death is adult (Simon v593)
+  wake 32560: adult false -> true: a death word: death is adult (Simon v593)
+  wake 32560: firstLevel [31,31,31] -> undefined: its firstLevel 31 was for death, which is adult now (Simon v593)
+  memorial service 32561: adult false -> true: a death word: death is adult (Simon v593)
+  memorial service 32561: firstLevel [31,31,31] -> undefined: its firstLevel 31 was for death, which is adult now (Simon v593)
+  tangi 35441: adult false -> true: a death word: death is adult (Simon v593)
+  mourning 28773: adult false -> true: a death word: death is adult (Simon v593)
+  mourning dress 40134: adult false -> true: a death word: death is adult (Simon v593)
+  undertaker 55220: adult false -> true: a death word: death is adult (Simon v593)
+  shroud 20977: adult false -> true: a death word: death is adult (Simon v593)
+  embalming 21757: adult false -> true: a death word: death is adult (Simon v593)
+  cremation 21747: adult false -> true: a death word: death is adult (Simon v593)
+  tomb 6868: adult false -> true: a death word: death is adult (Simon v593)
+  tomb 6868: firstLevel [31,31,31] -> undefined: its firstLevel 31 was for death, which is adult now (Simon v593)
+  mausoleum 2506: adult false -> true: a death word: death is adult (Simon v593)
+  mausoleum 2506: firstLevel [31,31,31] -> undefined: its firstLevel 31 was for death, which is adult now (Simon v593)
+  sarcophagus 6899: adult false -> true: a death word: death is adult (Simon v593)
+  sarcophagus 6899: firstLevel [31,31,31] -> undefined: its firstLevel 31 was for death, which is adult now (Simon v593)
+  barrow 6871: adult false -> true: a death word: death is adult (Simon v593)
+  tumulus 6872: adult false -> true: an alias of barrow: the same flags (Simon v593)
+  burial mound 21758: adult false -> true: an alias of barrow: the same flags (Simon v593)
+  catacomb 21742: adult false -> true: a death word: death is adult (Simon v593)
+  catacombs 21743: adult false -> true: an alias of catacomb: the same flags (Simon v593)
+  ossuary 21750: adult false -> true: a death word: death is adult (Simon v593)
+  necropolis 21752: adult false -> true: a death word: death is adult (Simon v593)
+  burial chamber 21760: adult false -> true: a death word: death is adult (Simon v593)
+  grave goods 21756: adult false -> true: a death word: death is adult (Simon v593)
+  tombstone 21744: adult false -> true: a death word: death is adult (Simon v593)
+  gravestone 21745: adult false -> true: a death word: death is adult (Simon v593)
+  headstone 21746: adult false -> true: a death word: death is adult (Simon v593)
+  epitaph 26718: adult false -> true: a death word: death is adult (Simon v593)
+  obituary 35038: adult false -> true: a death word: death is adult (Simon v593)
+  obit 35039: adult false -> true: an alias of obituary: the same flags (Simon v593)
+  obituary 35038: firstLevel [31,31,31] -> undefined: its firstLevel 31 was for death, which is adult now (Simon v593)
+  cenotaph 21751: adult false -> true: a death word: death is adult (Simon v593)
+  memorial 55745: adult false -> true: a death word: death is adult (Simon v593)
+  body bag 66539: adult false -> true: a death word: death is adult (Simon v593)
+  body bag 66539: firstLevel [31,31,31] -> undefined: its firstLevel 31 was for death, which is adult now (Simon v593)
+  dead 67394: adult false -> true: a death word: death is adult (Simon v593)
+  rigor mortis 26955: adult false -> true: a death word: death is adult (Simon v593)
+  rigour mortis 64898: adult false -> true: an alias of rigor mortis: the same flags (Simon v593)
+  autopsy 33738: adult false -> true: a death word: death is adult (Simon v593)
+  bog body 6911: adult false -> true: a death word: death is adult (Simon v593)
+  bog body 6911: firstLevel [31,31,31] -> undefined: its firstLevel 31 was for death, which is adult now (Simon v593)
+  brown bread 18059: adult false -> true: a death word: death is adult (Simon v593)
+  unalive 27262: adult false -> true: a death word: death is adult (Simon v593)
+  unalive 27262: firstLevel [31,31,31] -> undefined: its firstLevel 31 was for death, which is adult now (Simon v593)
+  thanatophobia 16432: adult false -> true: a death word: death is adult (Simon v593)
+  thanatophobia 16432: firstLevel [31,31,31] -> undefined: its firstLevel 31 was for death, which is adult now (Simon v593)
+  necrophobia 16438: adult false -> true: a death word: death is adult (Simon v593)
+  necrophobia 16438: firstLevel [31,31,31] -> undefined: its firstLevel 31 was for death, which is adult now (Simon v593)
+  assassin 29067: adult false -> true: a death word: death is adult (Simon v593)
+  lynch 29555: adult false -> true: a death word: death is adult (Simon v593)
+  lynch 29555: firstLevel [31,31,31] -> undefined: its firstLevel 31 was for death, which is adult now (Simon v593)
+  gallows 21304: adult false -> true: a death word: death is adult (Simon v593)
+  noose 47557: adult false -> true: a death word: death is adult (Simon v593)
+  noose 47557: firstLevel [31,31,31] -> undefined: its firstLevel 31 was for death, which is adult now (Simon v593)
+  hangman's knot 47565: adult false -> true: a death word: death is adult (Simon v593)
+  hangman's knot 47565: firstLevel [31,31,31] -> undefined: its firstLevel 31 was for death, which is adult now (Simon v593)
+  human sacrifice 20427: adult false -> true: a death word: death is adult (Simon v593)
+  human sacrifice 20427: firstLevel [31,31,31] -> undefined: its firstLevel 31 was for death, which is adult now (Simon v593)
+  seppuku 20566: adult false -> true: a death word: death is adult (Simon v593)
+  seppuku 20566: firstLevel [31,31,31] -> undefined: its firstLevel 31 was for death, which is adult now (Simon v593)
+  Death 56819: adult false -> true: a death word: death is adult (Simon v593)
+  Recoleta Cemetery 37679: adult false -> true: a death word: death is adult (Simon v593)
+  Paris Catacombs 70283: adult false -> true: a death word: death is adult (Simon v593)
+  Boot Hill 27616: adult false -> true: a death word: death is adult (Simon v593)
+  Boston Massacre 55147: adult false -> true: a death word: death is adult (Simon v593)
+  theme tombs_and_burials: adult false -> true: a death theme: death is adult (Simon v593)
+  theme tombs_and_burials: firstLevel [31,31,31] -> undefined: its firstLevel 31 was for death (Simon v593)
 2. ASK kinds recommended adult (review-death-words.md section 2: 3, 8, 10, 12, 13, 22)
+  living dead 55009: adult false -> true: death is adult: recommended in the death review (Simon v593)
+  reanimated corpse 55011: adult false -> true: death is adult: recommended in the death review (Simon v593)
+  death knight 55008: adult false -> true: death is adult: recommended in the death review (Simon v593)
+  necromancer 7015: adult false -> true: death is adult: recommended in the death review (Simon v593)
+  necromancer 7015: firstLevel [31,31,31] -> undefined: its firstLevel 31 was for death, which is adult now (Simon v593)
+  necromancy 22413: adult false -> true: death is adult: recommended in the death review (Simon v593)
+  lich 7022: adult false -> true: death is adult: recommended in the death review (Simon v593)
+  lich 7022: firstLevel [31,31,31] -> undefined: its firstLevel 31 was for death, which is adult now (Simon v593)
+  requiem 10818: adult false -> true: death is adult: recommended in the death review (Simon v593)
+  dirge 10944: adult false -> true: death is adult: recommended in the death review (Simon v593)
+  dirge 10944: firstLevel [31,31,31] -> undefined: its firstLevel 31 was for death, which is adult now (Simon v593)
+  threnody 10945: adult false -> true: death is adult: recommended in the death review (Simon v593)
+  threnody 10945: firstLevel [31,31,31] -> undefined: its firstLevel 31 was for death, which is adult now (Simon v593)
+  USS Arizona 47538: adult false -> true: death is adult: recommended in the death review (Simon v593)
+  USS Arizona 47538: firstLevel [31,31,31] -> undefined: its firstLevel 31 was for death, which is adult now (Simon v593)
+  Aokigahara 30227: adult false -> true: death is adult: recommended in the death review (Simon v593)
+  Aokigahara 30227: firstLevel [31,31,31] -> undefined: its firstLevel 31 was for death, which is adult now (Simon v593)
+  miscarriage 15727: adult false -> true: death is adult: recommended in the death review (Simon v593)
+  miscarriage 15727: firstLevel [31,31,31] -> undefined: its firstLevel 31 was for death, which is adult now (Simon v593)
+  stillbirth 15751: adult false -> true: death is adult: recommended in the death review (Simon v593)
+  stillbirth 15751: firstLevel [31,31,31] -> undefined: its firstLevel 31 was for death, which is adult now (Simon v593)
+  death metal 51647: adult false -> true: death is adult: recommended in the death review (Simon v593)
+  Death Note 13115: adult false -> true: death is adult: recommended in the death review (Simon v593)
 3. harmless words: offensive in place of adult (Julia review)
+  dope 10974: adult true -> false: harmless in this sense: offensive, not adult (Simon v593)
+  dope 10974: offensive false -> true: some players object to the word (Simon v593)
+  murder 10240: adult true -> false: harmless in this sense: offensive, not adult (Simon v593)
+  murder 10240: offensive false -> true: some players object to the word (Simon v593)
+  Kinky Boots 52427: adult true -> false: harmless in this sense: offensive, not adult (Simon v593)
+  Kinky Boots 52427: offensive false -> true: some players object to the word (Simon v593)
+  war dance 61991: adult true -> false: harmless in this sense: offensive, not adult (Simon v593)
+  war dance 61991: offensive false -> true: some players object to the word (Simon v593)
 4. willie wagtail and shag offensive (Simon)
+  willie wagtail 51191: offensive false -> true: Simon: "flag offensive: willie wagtail, shag" (Simon v593)
+  shag rug 23512: offensive false -> true: Simon: "flag offensive: willie wagtail, shag" (Simon v593)
+  shag pile 55264: offensive false -> true: Simon: "flag offensive: willie wagtail, shag" (Simon v593)
   skipped 0: none
 Difficulty spread and gap of the themes touched (usable words; band 1-2 easy, 3 middle, 4-5 hard; gap = 4th-easiest band - theme difficulty), before -> after:
+  tombs_and_burials: "tombs and burials" pop 3 ident 2: 39 words, easy/middle/hard 9/11/19, theme difficulty 2, 4th-easiest band 1, gap -1.0 -> "tombs and burials" pop 3 ident 2: 20 words, easy/middle/hard 2/5/13, theme difficulty 2, 4th-easiest band 3, gap 1.0
 First synonym aliases harder than root familiarity + 1: 30 -> 30: valley 1900 f1 / dale 1901 f3, Big Ben 2314 f1 / Elizabeth Tower 2315 f4, Union Jack 2531 f1 / Union Flag 2532 f3, license plate 2581 f1 / tag 2584 f4, railroad crossing 2879 f2 / grade crossing 2878 f4, garbage truck 3113 f1 / dustcart 3115 f4, notebook 4504 f1 / jotter 4506 f4, dress 4869 f1 / frock 4870 f3, handbag 4957 f1 / pocketbook 4959 f4, peanut 17350 f1 / monkey nut 17369 f3, powdered sugar 18198 f2 / confectioners' sugar 18200 f4, jasmine rice 62895 f1 / Thai jasmine 18688 f3, sub 63368 f1 / hoagie 19023 f4, joust 20904 f2 / tilting 20914 f4, toilet paper 23138 f1 / loo roll 23144 f3, sunrise 25416 f1 / sunup 25424 f3, bricklayer 32956 f2 / bricky 32969 f4, PhD 34934 f2 / DPhil 34952 f5, speed bump 38427 f1 / sleeping policeman 38429 f4, cell membrane 68617 f2 / plasma membrane 40904 f4, fire engine 62692 f1 / fire tender 49032 f3, horn 46600 f1 / hooter 49208 f3, alley 38309 f1 / ginnel 60595 f5, bad breath 68964 f1 / halitosis 62959 f3, egg white 64688 f1 / albumen 63421 f4, whole wheat flour 62548 f2 / wholemeal 64810 f4, vault 33919 f2 / strongroom 66239 f4, checkerboard 38905 f2 / draughtboard 66326 f4, sandpaper 4802 f1 / glass paper 66609 f3, backdrop 12279 f2 / backcloth 66709 f4
 Entries left in no theme (kept in the library, not exported) 0: none
 Entries added 0: none
 Entries deleted 0: none
-library changes 0; entries changed 0; status set to rev 0; themes deleted 0; entries merged 0
-Checks: changed kinds: none
-Checks after (errors and warnings): head-word-mix 42, rating-vs-zipf 166, region-root-equiv 17
+library changes 164; entries changed 79; status set to rev 54; themes deleted 0; entries merged 0
+Checks: changed kinds: info:offensive-unlisted 105 -> 109, warn:offensive-word 3 -> 0
+Checks after (errors and warnings): head-word-mix 42, offensive-word 0, rating-vs-zipf 166, region-root-equiv 17
 Export contract (game export, Word Safari slim): no change; after: contract-dup-root 169, contract-root-region 1443
-Committed family export equals the in-memory export of the library before the changes: NO (the library or export code changed since it was written: compared with the in-memory export before the changes)
-Theme rows 3352 -> 3352; gone none; new none; theme indexes shift: none
+Committed family export equals the in-memory export of the library before the changes: yes
+Theme rows 3353 -> 3352; gone tombs_and_burials (index 2414); new none; theme indexes shift: from index 2414 ("ancient_writing", was "tombs_and_burials") to the last index 3351
 Theme rows whose fields changed (parent compared by id): 0: none
-Entry rows 60958 -> 60958; first row whose entry changed: none; rows that moved: 0; added none; removed none
+Entry rows 61032 -> 60958; first row whose entry changed: 2417 (rotunda 2507, was mausoleum 2506); rows that moved: 58541; added none; removed 2506 (row 2417), 3098 (row 2982), 6868 (row 6469), 6871 (row 6472), 6872 (row 6473), 6899 (row 6499), 6911 (row 6511), 7015 (row 6609), 7022 (row 6615), 10818 (row 10168), 10944 (row 10291), 10945 (row 10292), 13115 (row 12378), 15727 (row 14719), 15751 (row 14743), 16432 (row 15362), 16438 (row 15368), 18059 (row 16780), 20427 (row 18851), 20566 (row 18979), 20977 (row 19307), 21304 (row 19586), 21739 (row 19885), 21740 (row 19886), 21741 (row 19887), 21742 (row 19888), 21743 (row 19889), 21744 (row 19890), 21745 (row 19891), 21746 (row 19892), 21747 (row 19893), 21748 (row 19894), 21749 (row 19895), 21750 (row 19896), 21751 (row 19897), 21752 (row 19898), 21753 (row 19899), 21754 (row 19900), 21755 (row 19901), 21756 (row 19902), 21757 (row 19903), 21758 (row 19904), 21759 (row 19905), 21760 (row 19906), 21761 (row 19907), 23512 (row 21482), 26718 (row 24516), 26955 (row 24745), 27616 (row 25353), 28773 (row 25899), 29067 (row 26145), 29555 (row 26558), 30227 (row 27196), 32560 (row 29357), 32561 (row 29358), 33738 (row 30444), 35038 (row 31565), 35039 (row 31566), 35441 (row 31944), 37679 (row 33900), 39611 (row 35661), 40134 (row 36104), 47538 (row 42789), 47557 (row 42805), 47565 (row 42812), 51191 (row 46108), 55147 (row 49648), 55220 (row 49716), 55264 (row 49755), 55745 (row 50200), 62878 (row 56847), 64898 (row 57518), 66539 (row 58013), 70283 (row 60989)
 root -> alias rows 0: none; alias -> root rows 0: none
 Rows whose flags changed: 0
-Links 102296 -> 102296; rows whose link count changed: 0
-Link-index shifts: none
+Links 102413 -> 102296; rows whose link count changed: 13
+Link-index shifts: from row 2238 (the Taj 2319) on, link positions move
 Rows whose text changed: none
 New characters in the export (list them in the notice: the game font needs them): none
-Root links by theme + shown text + row: gone 0, new 0, rating changed 0
-  gone (other than the deleted themes): none
+Root links by theme + shown text + row: gone 117, new 0, rating changed 0
+  gone (other than the deleted themes): buildings: "mausoleum" (2506), architecture: "mausoleum" (2506), words_named_after_people: "mausoleum" (2506), middle_eastern_buildings: "mausoleum" (2506), tourist_attractions: "mausoleum" (2506), special_vehicles: "hearse" (3098), things_with_wheels: "hearse" (3098), archaeology: "tomb" (6868), egyptian_afterlife: "tomb" (6868), silent_b_words: "tomb" (6868), archaeology: "barrow" (6871), archaeology: "sarcophagus" (6899), ancient_egypt: "sarcophagus" (6899), artifacts: "sarcophagus" (6899), egyptian_afterlife: "sarcophagus" (6899), things_with_lids: "sarcophagus" (6899), archaeology: "bog body" (6911), fantasy: "necromancer" (7015), fantasy: "lich" (7022), undead: "lich" (7022), classical_forms: "requiem" (10818), works_for_voices: "requiem" (10818), song_types: "dirge" (10944), song_types: "threnody" (10945), anime_and_manga_words: "Death Note" (13115), pregnancy_words: "miscarriage" (15727), childbirth_words: "stillbirth" (15751), phobias: "thanatophobia" (16432), phobias: "necrophobia" (16438), cockney_rhyming_slang: "brown bread" (18059), aztecs_and_maya: "human sacrifice" (20427), feudal_japan: "seppuku" (20566), wild_west_town: "gallows" (21304), egyptian_afterlife: "coffin" (21740), things_made_of_wood: "coffin" (21740), silent_b_words: "catacomb" (21742), tourist_attractions: "catacomb" (21742), heavy_things: "tombstone" (21744), blank_stone: "tomb" (21744), halloween: "gravestone" (21745), heavy_things: "gravestone" (21745), blank_stone: "grave" (21745), heavy_things: "headstone" (21746), blank_stone: "head" (21746), head_blank: "stone" (21746), anzac_day: "cenotaph" (21751), egyptian_afterlife: "embalming" (21757), life_events: "funeral" (21759), soft_furnishings: "shag rug" (23512), rugs_and_carpets: "shag" (23512), poetry_forms: "epitaph" (26718), things_you_read: "epitaph" (26718), latin_phrases: "rigor mortis" (26955), cowboy_slang: "Boot Hill" (27616), wild_west_town: "Boot Hill" (27616), homophones: "mourning" (28773), double_letters: "assassin" (29067), words_from_arabic: "assassin" (29067), words_named_after_people: "lynch" (29555), famous_forests: "Aokigahara" (30227), life_events: "wake" (32560), life_events: "memorial service" (32561), detective_words: "autopsy" (33738), newspaper_words: "obituary" (35038), maori_culture: "tangi" (35441), south_american_landmarks: "Recoleta Cemetery" (37679), quiet_things: "graveyard" (39611), black_things: "mourning dress" (40134), famous_ships: "USS Arizona" (47538), knots: "noose" (47557), knots: "hangman's" (47565), australian_birds: "willie wagtail" (51191), american_revolution: "Boston Massacre" (55147), wild_west_town: "undertaker" (55220), rugs_and_carpets: "shag pile" (55264), anzac_day: "memorial" (55745), blank_bag: "body" (66539), paris_landmarks: "Catacombs" (70283)
   new: none
   rating: none
 new issues: none

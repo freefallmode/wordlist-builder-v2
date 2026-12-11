@@ -8,12 +8,37 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 export const HERE = fileURLToPath(new URL('..', import.meta.url));
 export const LIB = 'data/wordlist-en.project.json', BASELINE = 'tools/checks-baseline.json';
 
-// Loads a library file and validates it. Returns { P, version, issues } (issues: { sev, kind, msg, themeId?, entryId? }).
+// Loads a library file and validates it. Returns { P, version, issues, unused } (issues: { sev, kind, msg, themeId?, entryId? }).
+// unused: the keys of the allow lists (ALLOW_LISTS below) that no check found in this run, and the keys of the baseline's accept list that are
+// no issue of it, each { file, name, key }: a key that keeps nothing off the list any more (ISSUES I45); not a key of something switched off. A check asks its list last, after
+// everything else that would let the pair or the entry pass, so a key that was found is a key that did something. While the Checks run each
+// list's `has` is watched; it is put back before this returns.
 export async function loadAndCheck(file, root = HERE) {
   const imp = f => import(pathToFileURL(path.join(root, f)).href);
   const [{ parseProject }, { reindex }, { validate }] = await Promise.all([imp('js/store.js'), imp('js/model.js'), imp('js/validate.js')]);
   const P = parseProject(fs.readFileSync(file, 'utf8')); reindex(P);
-  return { P, version: P.lib.version, issues: validate(P) };
+  const lists = [];
+  for (const [f, names] of Object.entries(ALLOW_LISTS)) { if (!fs.existsSync(path.join(root, f))) continue; const m = await imp(f); for (const name of names) if (m[name] instanceof Set) lists.push({ file: f, name, set: m[name], hit: new Set() }); }
+  const has = Set.prototype.has; let issues;
+  for (const l of lists) l.set.has = function (k) { const r = has.call(this, k); if (r) l.hit.add(k); return r; };
+  try { issues = validate(P); } finally { for (const l of lists) delete l.set.has; }
+  // A key that names a theme or an entry that is switched off is asleep, not dead: the checks pass over what is off, and the key counts again
+  // when it is switched on (the decision it records still stands).
+  const asleep = key => String(key).split('|').some(p => P.ix.entry.get(+p)?.enabled === false || P.ix.theme.get(p)?.enabled === false);
+  const unused = lists.flatMap(l => [...l.set].filter(k => !l.hit.has(k) && !asleep(k)).map(key => ({ file: l.file, name: l.name, key })));
+  let accept = []; try { accept = [...readAccept(root)]; } catch {}   // a tree with no baseline file has no accept list
+  const have = new Set(issues.map(issueKey)); for (const key of accept) if (!have.has(key)) unused.push({ file: BASELINE, name: 'accept', key });
+  return { P, version: P.lib.version, issues, unused };
+}
+// A key's identity, and its line in a report.
+export const unusedId = u => u.name + '|' + u.key;
+export const unusedLine = u => `${u.file} ${u.name}: ${typeof u.key === 'string' ? "'" + u.key + "'" : u.key}`;
+// The keys that match nothing in the library now and are new as such: not among the keys that matched nothing in the base library (the change
+// took away what the key was for: an entry deleted or merged, a theme renamed, the issue fixed), or not in the base's list at all (wasKey says
+// whether the base had the key; a key added that matches nothing). Without wasKey only the first is asked (npm run check --diff: one set of lists).
+export function deadKeys(nextUnused, baseUnused, wasKey = null) {
+  const was = new Set((baseUnused || []).map(unusedId));
+  return nextUnused.filter(u => !was.has(unusedId(u)) || (wasKey && !wasKey(u)));
 }
 
 // Files only npm test depends on (the tests, the other app and tool code they load or start, how files are checked out): for a change to these alone

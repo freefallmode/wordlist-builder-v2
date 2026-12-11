@@ -267,7 +267,7 @@ function select_(id) {
 // ---------- main pane ----------
 
 const RECCLASS = ['r0', 'r1', 'r2', 'r3', 'r4', 'r5'];
-const themeBadge = (P, t) => { const p = themeProfile(P, t.id); return p.reach ? h('span.badge.d', { title: `Worked out from the words: the difficulty levels in which the theme can fill a 4-word set from its words. Roots at difficulty 1-5: ${p.counts.slice(1).join(' / ')}` }, (() => { const d = p.lo ? [p.lo, p.hi] : [1, 2, 3, 4, 5].filter(n => p.counts[n]); return `fills levels ${d[0]}–${d[d.length - 1]}`; })()) : null; };
+const themeBadge = (P, t) => { const p = themeProfile(P, t.id); return p.reach ? h('span.badge', { title: `Worked out from the words: the difficulty levels in which the theme can fill a 4-word set from its words. Roots at difficulty 1-5: ${p.counts.slice(1).join(' / ')}` }, (() => { const d = p.lo ? [p.lo, p.hi] : [1, 2, 3, 4, 5].filter(n => p.counts[n]); return `fills levels ${d[0]}–${d[d.length - 1]}`; })()) : null; };
 const famTpl = {};   // the rating select is built once per kind and cloned for each row (two per row of the word table)
 const familiaritySel = (value, onchange, auto = false) => {
   // auto: the typicality of a link, which is 1 to 5: its "not rated" option shows on a link without a rating and cannot be chosen (it was offered as "auto", ISSUES B33)
@@ -301,7 +301,7 @@ function themeView(t) {
   const path = pathOf(P, t.id);
   const head = h('div.thead', {},
     h('div.crumbs', {}, h('a', { href: '#', onclick: ev => { ev.preventDefault(); A.sel = null; A.view = null; render(); } }, 'Overview › '), path.slice(0, -1).map((n, i) => h('a', { href: '#', onclick: ev => { ev.preventDefault(); select_(P.ix.theme.get(pathIds(t.id)[i]).id); } }, n + ' › '))),
-    h('div.titlebar', {}, h('div.titleleft', {}, h('h1', {}, t.name, t.group && h('span.tag', 'group'), !ef.enabled && h('span.tag.off', 'disabled')), h('div.chips', {}, badges(t), t.pop ? h('span.badge.d', { title: 'Theme popularity (1 most popular)' }, 'popularity ' + t.pop) : h('span.badge.d0', 'popularity not rated'), t.ident ? h('span.badge.d', { title: 'Identifiability (1 obvious, 5 obscure)' }, 'identifiability ' + t.ident) : h('span.badge.d0', 'identifiability not rated'), themeDifficulty(t) > 0 && h('span.badge.d', { title: 'Theme difficulty: identifiability moved by popularity (1 easiest, 5 hardest); worked out from the two ratings' }, 'difficulty ' + themeDifficulty(t).toFixed(1)), !t.group && themeBadge(A.P, t))),
+    h('div.titlebar', {}, h('div.titleleft', {}, h('h1', {}, t.name, t.group && h('span.tag', 'group'), !ef.enabled && h('span.tag.off', 'disabled')), h('div.chips', {}, badges(t), t.pop ? h('span.badge', { title: 'Theme popularity (1 most popular)' }, 'popularity ' + t.pop) : h('span.badge', 'popularity not rated'), t.ident ? h('span.badge', { title: 'Identifiability (1 obvious, 5 obscure)' }, 'identifiability ' + t.ident) : h('span.badge', 'identifiability not rated'), themeDifficulty(t) > 0 && h('span.badge', { title: 'Theme difficulty: identifiability moved by popularity (1 easiest, 5 hardest); worked out from the two ratings' }, 'difficulty ' + themeDifficulty(t).toFixed(1)), !t.group && themeBadge(A.P, t))),
       h('div.actions', {}, h('button', { onclick: () => editTheme(t) }, 'Theme settings…'), h('button', { onclick: () => addTheme(t.id) }, '+ Sub-theme'),
       !t.group && h('button', { onclick: () => bulkAdd(t.id) }, '+ Add words…'), !t.group && h('button.primary', { onclick: () => generate(t.id) }, 'Generate with Claude…'))),
     t.note && h('p.note', t.note));

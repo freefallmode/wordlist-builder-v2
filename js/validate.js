@@ -755,7 +755,6 @@ function themeGaps(P, add) {
     if (gap >= GAP_MAX) add('warn', 'theme-gap', `"${t.name}" has the theme difficulty ${td} (ident ${t.ident}, pop ${t.pop || '-'}) but its 4th-easiest word is band ${lo} (gap ${gap}): the theme rarely plays. Fix a wrong word rating, add easier words, or raise ident (or pop).`, { themeId: t.id });
   }
 }
-const round1 = x => Math.round(x * 10) / 10;
 
 function shares(P, a, b) {
   const x = new Set(linkIds(P, a));

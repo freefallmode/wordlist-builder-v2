@@ -17,7 +17,8 @@
 //   b. Checks (tools/checks-core.mjs, shared with npm run check: js/validate.js, no frequency list, as the batch scripts run them): 0 errors; each
 //      warning kind at most its count in tools/checks-baseline.json (a kind not listed there counts as 0); and no error or warning new by identity
 //      (kind + theme/entry id) against the base library, so a fixed warning cannot hide a new one (keys in the baseline's "accept" list excepted).
-//      Info is reported, not gated.
+//      Info is reported, not gated. And no key of an allow list (js/*-allow.js, LOWER_OK) or of the baseline's accept list that matches nothing
+//      in the library and is new as such: it matched in the base library, or the base's list did not have it (ISSUES I45).
 //   c. A strict full export (tools/export-game.mjs --strict) to a temporary file exits 0.
 //   d. tools/gen/style-case.mjs and tools/gen/propword-exceptions.mjs, without --apply, report 0 changes.
 //   e. The committed data/export/wordlist-game-family.json equals a fresh export (parsed JSON, `generated` ignored).
@@ -53,7 +54,7 @@ const args = process.argv.slice(2);
 // ---------- internal: the Checks counts of a checked-out tree, as JSON (run as a child so it runs beside the other steps) ----------
 if (args[0] === '--checks-json') {
   const R = args[1], baseLib = args[2], imp = f => import(pathToFileURL(path.join(R, f)).href);
-  const { loadAndCheck, newIssues, where, diffRules, diffRuleLines, issueKey, readAccept } = await imp('tools/checks-core.mjs');
+  const { loadAndCheck, newIssues, where, diffRules, diffRuleLines, issueKey, readAccept, unusedId = u => u.name + '|' + u.key, unusedLine = u => u.name + ' ' + u.key } = await imp('tools/checks-core.mjs');
   const { plainText } = await imp('js/model.js');
   const cur = await loadAndCheck(path.join(R, LIB), R);
   const counts = {}, msgs = {};
@@ -61,14 +62,16 @@ if (args[0] === '--checks-json') {
     const k = i.sev + ':' + i.kind; counts[k] = (counts[k] || 0) + 1;
     if (i.sev !== 'info') { (msgs[k] ||= []); if (msgs[k].length < 5) msgs[k].push(i.msg); }
   }
-  let fresh = null, diff = null, baseErr = null;
+  let fresh = null, diff = null, baseErr = null, unusedBase = null;
   if (baseLib) {
     // The same library file under the same code gives the same issues: a change that leaves the library alone is checked once (ISSUES E13).
     let base = null, same = false; try { same = fs.readFileSync(baseLib).equals(fs.readFileSync(path.join(R, LIB))); } catch {}
     try { base = same ? cur : await loadAndCheck(baseLib, R); } catch (e) { baseErr = e.message; }
-    if (base) { fresh = newIssues(cur.issues, base.issues, false, readAccept(R)).map(i => ({ key: issueKey(i), line: `${i.sev} ${i.kind}: ${i.msg}${where(i) ? ' (' + where(i) + ')' : ''}` })); diff = diffRuleLines(diffRules(base.P, cur.P, plainText, { issues: cur.issues })); }
+    if (base) { fresh = newIssues(cur.issues, base.issues, false, readAccept(R)).map(i => ({ key: issueKey(i), line: `${i.sev} ${i.kind}: ${i.msg}${where(i) ? ' (' + where(i) + ')' : ''}` })); diff = diffRuleLines(diffRules(base.P, cur.P, plainText, { issues: cur.issues })); unusedBase = (base.unused || []).map(unusedId); }
   }
-  process.stdout.write(JSON.stringify({ version: cur.version, counts, msgs, fresh, diff, baseErr }));
+  // the allow-list and accept keys that match nothing, in the library now and in the base's (ISSUES I45): the gate works out which are new
+  const unused = (cur.unused || []).map(u => ({ id: unusedId(u), name: u.name, line: unusedLine(u) }));
+  process.stdout.write(JSON.stringify({ version: cur.version, counts, msgs, fresh, diff, baseErr, unused, unusedBase }));
   process.exit(0);
 }
 
@@ -181,15 +184,39 @@ try {
   const stepA = run('npm test', [], { shell: true }).then(r => result('a', 'npm test', r.code === 0 ? 'PASS' : 'FAIL', r.ms,
     r.code === 0 ? (r.out.match(/ℹ pass \d+/)?.[0]?.replace('ℹ ', '') || '') : 'npm test failed:\n' + tail(r.out, 25)));
 
+  // The base's js/ folder, checked out beside the target, so a list in a file that imports others (js/validate.js) can be loaded as it was (steps b and j).
+  const atBase = f => base === EMPTY_TREE ? null : tryGit(['show', `${base}:${f}`]);
+  const BJ = path.join(OUTS, 'base-js');
+  const baseJs = FULL && (async () => {
+    fs.mkdirSync(BJ, { recursive: true });
+    if (base !== EMPTY_TREE) { const env = { ...process.env, GIT_INDEX_FILE: path.join(TMP, 'index-base') }; git(['read-tree', base], { env });
+      const files = git(['ls-files', '-z', '--', 'js/'], { env });
+      if (files) execFileSync('git', ['checkout-index', '-f', '-z', '--stdin', '--prefix=' + BJ.replace(/\\/g, '/') + '/'], { cwd: REPO, env, input: files, stdio: ['pipe', 'ignore', 'inherit'] }); }
+  })();
+  baseJs && baseJs.catch(() => {});   // step j reports it
+  const mods = new Map(), load = async (dir, f) => { const k = dir + '|' + f; if (!mods.has(k)) mods.set(k, fs.existsSync(path.join(dir, f)) ? await import(pathToFileURL(path.join(dir, f)).href) : null); return mods.get(k); };
+  // The keys the base's allow lists and accept list held, as "NAME|key" (ISSUES I45: a key that matches nothing fails step b when it is new as
+  // such). "NAME|*" stands for a list of the base that could not be read: its keys are then judged by the two libraries alone.
+  const baseKeys = FULL && (async () => {
+    const out = new Set(), { ALLOW_LISTS = {} } = await import(pathToFileURL(path.join(T, 'tools/checks-core.mjs')).href);
+    let ok = true; try { await baseJs; } catch { ok = false; }
+    for (const [f, names] of Object.entries(ALLOW_LISTS)) {
+      let was = null, read = ok; if (ok) try { was = await load(BJ, f); } catch { read = false; }
+      for (const n of names) { if (!read) out.add(n + '|*'); else if (was?.[n] instanceof Set) for (const k of was[n]) out.add(n + '|' + k); }
+    }
+    try { for (const k of JSON.parse(atBase(BASELINE) || '{}').accept || []) out.add('accept|' + k); } catch { out.add('accept|*'); }
+    return out;
+  })();
+
   // b. Checks against the baseline
   const baseBlobB = !FULL || base === EMPTY_TREE ? null : tryGit(['rev-parse', '-q', '--verify', `${base}:${LIB}`])?.trim();
   let baseLibFile = null;
   if (baseBlobB) { baseLibFile = path.join(OUTS, 'base-lib.json'); fs.writeFileSync(baseLibFile, git(['cat-file', 'blob', baseBlobB], { encoding: 'buffer' })); }
-  const stepB = FULL && node(fileURLToPath(import.meta.url), '--checks-json', T, ...(baseLibFile ? [baseLibFile] : [])).then(r => {
+  const stepB = FULL && node(fileURLToPath(import.meta.url), '--checks-json', T, ...(baseLibFile ? [baseLibFile] : [])).then(async r => {
     const I = 'i', iName = 'changed entries have status rev; accented roots keep their plain alias (rule 8); new roots have kin judged and break lines';
     if (r.code !== 0) { result(I, iName, 'FAIL', r.ms, 'the Checks did not run (see b)'); return result('b', 'Checks', 'FAIL', r.ms, 'the Checks did not run:\n' + tail(r.out)); }
     let res; try { res = JSON.parse(r.stdout); } catch (e) { result(I, iName, 'FAIL', r.ms, 'the Checks gave no result (see b)'); return result('b', 'Checks', 'FAIL', r.ms, `the Checks gave no result that can be read (${e.message}):\n` + tail(r.out)); }
-    const { counts, msgs, fresh, diff, baseErr } = res, bad = [], below = [];
+    const { counts, msgs, fresh, diff, baseErr, unused, unusedBase } = res, bad = [], below = [];
     // i. rules of record on the diff (tools/checks-core.mjs diffRules)
     if (!baseLibFile) result(I, iName, 'SKIP', r.ms, 'no library in the base');
     else if (!diff) result(I, iName, 'FAIL', r.ms, 'the base library could not be loaded: ' + baseErr);
@@ -211,7 +238,12 @@ try {
     if (below.length) d += `\n      below the baseline (lower it in ${BASELINE} to lock the gain): ${below.join(', ')}`;
     if (bad.length) d += `\n      over the limit:\n      - ${bad.join('\n      - ')}\n      Errors must be fixed. A warning count above the baseline must be fixed, or the baseline raised by an explicit, approved edit of ${BASELINE} committed with the change.`;
     if (fresh?.length) d += '\n      ' + fresh.length + ' error/warning issue' + (fresh.length === 1 ? '' : 's') + ' new by identity (kind + theme/entry) against the base library; a fixed one must not hide a new one, so this fails (npm run check -- <file> --diff <base file>):\n      - ' + fresh.slice(0, 10).map(f => f.line).join('\n      - ') + (fresh.length > 10 ? '\n      .. and ' + (fresh.length - 10) + ' more' : '') + `\n      Fix it. A warning Simon approves to keep goes into the "accept" list of ${BASELINE} (its key: ${fresh[0].key}).`;
-    result('b', 'Checks (0 errors, warnings within tools/checks-baseline.json, none new)', bad.length || fresh?.length ? 'FAIL' : 'PASS', r.ms, d);
+    // An allow-list key, or a key of the baseline's accept list, that matches nothing in the library and is new as such: it matched in the base
+    // library, or the base's list did not have it (ISSUES I45). With no library in the base there is nothing to compare with.
+    let dead = [];
+    if (unused && unusedBase) { const bk = await baseKeys, was = new Set(unusedBase); dead = unused.filter(u => !was.has(u.id) || !(bk.has(u.id) || bk.has(u.name + '|*'))); }
+    if (dead.length) d += '\n      ' + dead.length + ' allow-list key' + (dead.length === 1 ? ' matches' : 's match') + ' nothing in the library any more, or never did (the entry or theme is gone, the pair is no longer reported, the accepted issue is fixed, or the key was added so): take the line out\n      - ' + dead.slice(0, 15).map(u => u.line).join('\n      - ') + (dead.length > 15 ? '\n      .. and ' + (dead.length - 15) + ' more (npm run check lists every one)' : '');
+    result('b', 'Checks (0 errors, warnings within tools/checks-baseline.json, none new, no allow-list key gone dead)', bad.length || fresh?.length || dead.length ? 'FAIL' : 'PASS', r.ms, d);
   });
 
   // c. strict export, then e. the committed export equals a fresh one
@@ -285,14 +317,8 @@ try {
   const stepJ = FULL && (async () => {
     const s = Date.now(), lines = [];
     const { baselineRaises, allowAdds, listRemoves, ALLOW_LISTS, WORD_LISTS = {}, STOP_LISTS = {} } = await import(pathToFileURL(path.join(T, 'tools/checks-core.mjs')).href);
-    const atBase = f => base === EMPTY_TREE ? null : tryGit(['show', `${base}:${f}`]);
     try { lines.push(...baselineRaises(JSON.parse(atBase(BASELINE) || '{}'), JSON.parse(fs.readFileSync(path.join(T, BASELINE), 'utf8')))); } catch (e) { lines.push(`${BASELINE}: could not compare (${e.message})`); }
-    // The base's js/ folder, checked out beside the target, so a list in a file that imports others (js/validate.js) can be loaded as it was.
-    const BJ = path.join(OUTS, 'base-js'); fs.mkdirSync(BJ, { recursive: true });
-    if (base !== EMPTY_TREE) { const env = { ...process.env, GIT_INDEX_FILE: path.join(TMP, 'index-base') }; git(['read-tree', base], { env });
-      const files = git(['ls-files', '-z', '--', 'js/'], { env });
-      if (files) execFileSync('git', ['checkout-index', '-f', '-z', '--stdin', '--prefix=' + BJ.replace(/\\/g, '/') + '/'], { cwd: REPO, env, input: files, stdio: ['pipe', 'ignore', 'inherit'] }); }
-    const mods = new Map(), load = async (dir, f) => { const k = dir + '|' + f; if (!mods.has(k)) mods.set(k, fs.existsSync(path.join(dir, f)) ? await import(pathToFileURL(path.join(dir, f)).href) : null); return mods.get(k); };
+    await baseJs;   // the base's js/ folder (made above)
     // allow lists: a key added. Stop lists: a word added. Word lists: a word removed. A stop or word list the base does not have is not compared.
     for (const [lists, how] of [[ALLOW_LISTS, 'allow'], [STOP_LISTS, 'stop'], [WORD_LISTS, 'words']]) for (const [f, names] of Object.entries(lists)) {
       try {

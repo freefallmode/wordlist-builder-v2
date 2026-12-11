@@ -1,11 +1,12 @@
 // Theme pairs that share most of their words on purpose (a true subset kept as its own theme: planets in things in space), so the
 // theme-twin and xwords-twin checks (js/validate.js) do not report them. Key: themeIdA|themeIdB, the two ids in sorted order.
 // Add a line only after a person has decided both themes stay.
+// A key that keeps nothing off the list any more (its entry or theme is gone, or the check no longer reports it) fails `npm run check` and
+// the gate: take the line out in the change that makes it so (ISSUES I45).
 export const THEME_TWIN_OK = new Set([
   'police_station|police_words',         // police words: the topic beside the place police station (Simon, standing approval, 2026-11-23, v448)
   'internet_words|social_media_words',    // social media words: a sub-topic of internet words (Simon, standing approval, 2026-11-23, v448)
   'fantasy|wizard_words',                 // wizard words: offensive, never plays; kept (Simon, 2026-11-23, v444)
-  'witchcraft|wizard_words',              // wizard words: offensive, never plays; kept (Simon, 2026-11-23, v444)
   'planets|things_in_space',              // planets: a subset of things in space (Simon, 2026-11-23, v445)
   'insect_life_cycle|life_cycle_words',   // insect life cycle: a sub-theme of life cycle words (Simon, 2026-11-23, v445)
   'astronomy_terms|space',                // astronomy terms: the science, beside space (Simon, 2026-11-23, v445)
@@ -17,11 +18,7 @@ export const THEME_TWIN_OK = new Set([
   'archaic_pronouns_and_verb_forms|old_fashioned_english_words',  // archaic grammar words: a sub-theme of old-fashioned words (Simon, 2026-11-23, v446)
   'archaic_pronouns_and_verb_forms|pronouns',                     // archaic grammar words share thee, thou, thy with pronouns (Simon, 2026-11-23, v446)
   'maori_culture|maori_words',                                    // Māori words: the language's words, not the culture's things (Simon, 2026-11-23, v446)
-  'foods_and_flavors|foods_you_peel',                             // Spanish food words: loanwords overlapping a food topic (Simon, 2026-11-23, v446)
-  'colors_named_after_foods|foods_and_flavors',                   // Spanish food words: loanwords overlapping a food topic (Simon, 2026-11-23, v446)
-  'burger_toppings|foods_and_flavors',                            // Spanish food words: loanwords overlapping a food topic (Simon, 2026-11-23, v446)
   'foods_and_flavors|mexican_food',                               // Spanish food words: loanwords overlapping a food topic (Simon, 2026-11-23, v446)
-  'dinner_foods|italian_food_words',                              // Italian food words: loanwords overlapping a food topic (Simon, 2026-11-23, v446)
   'boats_and_ships|ships_and_sailing_words',                      // Dutch sailing words: loanwords overlapping boats and ships (Simon, 2026-11-23, v446)
   'american_campaign_terms|election_words',   // American campaign terms: a regional sub-theme of election words (Simon, 2026-11-23, v440)
   'british_campaign_terms|election_words',    // British campaign terms: a regional sub-theme of election words (Simon, 2026-11-23, v440)
@@ -48,5 +45,4 @@ export const THEME_TWIN_OK = new Set([
   'chemical_elements|precious_elements', // precious metals: a subset of the elements kept as its own theme (Simon, 2026-11-23, v436)
   'fruits|jam_flavours',                 // jam flavors: a flavors theme; its words are fruits by nature (Simon, 2026-11-23, v434)
   'green_vegetables|vegetables',         // green vegetables: a color property theme, a subset of vegetables kept on purpose (Simon, 2026-11-23, v434)
-  'rain_words|weather',                  // rain words: a sub-topic of weather, not a same-topic twin (Simon, 2026-11-23, v436)
 ]);

@@ -1,30 +1,90 @@
 Library batch v651 (Simon): the rules of 2026-12-09 across the library: 33 tobacco words, 4 drunkenness words and 7 lingerie words adult; 9 kill words and 2 cigar names offensive
 T1, T2. Tobacco: adult (Simon: "tabacco-related/cigarette adult")
+  bidi 15471: adult false -> true: tobacco is adult (T1, T2) (Simon v651, review-new-rules.md)
+  calumet 15467: adult false -> true: tobacco is adult (T1, T2) (Simon v651, review-new-rules.md)
+  chain smoker 15466: adult false -> true: tobacco is adult (T1, T2) (Simon v651, review-new-rules.md)
+  chewing tobacco 15450: adult false -> true: tobacco is adult (T1, T2) (Simon v651, review-new-rules.md)
+  cigar cutter 15456: adult false -> true: tobacco is adult (T1, T2) (Simon v651, review-new-rules.md)
+  cigarette 15437: adult false -> true: tobacco is adult (T1, T2) (Simon v651, review-new-rules.md)
+  cigarette butt 15452: adult false -> true: tobacco is adult (T1, T2) (Simon v651, review-new-rules.md)
+  dog-end 15453: adult false -> true: an alias of cigarette butt: the same flags (Simon v651, review-new-rules.md)
+  cigarette filter 15446: adult false -> true: tobacco is adult (T1, T2) (Simon v651, review-new-rules.md)
+  cigarette girl 33142: adult false -> true: tobacco is adult (T1, T2) (Simon v651, review-new-rules.md)
+  cigarette holder 15473: adult false -> true: tobacco is adult (T1, T2) (Simon v651, review-new-rules.md)
+  cigarette smoke 39707: adult false -> true: tobacco is adult (T1, T2) (Simon v651, review-new-rules.md)
+  cigarillo 15462: adult false -> true: tobacco is adult (T1, T2) (Simon v651, review-new-rules.md)
+  humidor 15455: adult false -> true: tobacco is adult (T1, T2) (Simon v651, review-new-rules.md)
+  kretek 15470: adult false -> true: tobacco is adult (T1, T2) (Simon v651, review-new-rules.md)
+  light up 15465: adult false -> true: tobacco is adult (T1, T2) (Simon v651, review-new-rules.md)
+  matches 15447: adult false -> true: tobacco is adult (T1, T2) (Simon v651, review-new-rules.md)
+  nicotine gum 15459: adult false -> true: tobacco is adult (T1, T2) (Simon v651, review-new-rules.md)
+  nicotine patch 15458: adult false -> true: tobacco is adult (T1, T2) (Simon v651, review-new-rules.md)
+  no smoking 15474: adult false -> true: tobacco is adult (T1, T2) (Simon v651, review-new-rules.md)
+  pack of cigarettes 15454: adult false -> true: tobacco is adult (T1, T2) (Simon v651, review-new-rules.md)
+  roll-up 15460: adult false -> true: tobacco is adult (T1, T2) (Simon v651, review-new-rules.md)
+  rollie 15461: adult false -> true: an alias of roll-up: the same flags (Simon v651, review-new-rules.md)
+  smoking ban 15457: adult false -> true: tobacco is adult (T1, T2) (Simon v651, review-new-rules.md)
+  smoking jacket 15472: adult false -> true: tobacco is adult (T1, T2) (Simon v651, review-new-rules.md)
+  smoking room 48380: adult false -> true: tobacco is adult (T1, T2) (Simon v651, review-new-rules.md)
+  snuff 15449: adult false -> true: tobacco is adult (T1, T2) (Simon v651, review-new-rules.md)
+  snus 15468: adult false -> true: tobacco is adult (T1, T2) (Simon v651, review-new-rules.md)
+  tobacco leaf 39751: adult false -> true: tobacco is adult (T1, T2) (Simon v651, review-new-rules.md)
+  tobacco pipe 62730: adult false -> true: tobacco is adult (T1, T2) (Simon v651, review-new-rules.md)
+  tobacconist 33274: adult false -> true: tobacco is adult (T1, T2) (Simon v651, review-new-rules.md)
+  vape pen 15469: adult false -> true: tobacco is adult (T1, T2) (Simon v651, review-new-rules.md)
+  Zippo 15464: adult false -> true: tobacco is adult (T1, T2) (Simon v651, review-new-rules.md)
+  cigarette lighter 15441: adult false -> true: tobacco is adult (T1, T2) (Simon v651, review-new-rules.md)
+  tobacco plantation 23045: adult false -> true: tobacco is adult (T1, T2) (Simon v651, review-new-rules.md)
+  Cigar Galaxy 41396: offensive false -> true: a name with the word cigar, like Cigar [racehorse] (T2) (Simon v651, review-new-rules.md)
+  M82 66077: offensive false -> true: an alias of Cigar Galaxy: the same flags (Simon v651, review-new-rules.md)
+  cigar box guitar 51368: offensive false -> true: a name with the word cigar, like Cigar [racehorse] (T2) (Simon v651, review-new-rules.md)
 R1. Drunkenness: adult (Simon: "drunken-related words adult")
+  legless 27333: adult false -> true: a word for being drunk or a drunkard (R1) (Simon v651, review-new-rules.md)
+  sozzled 27334: adult false -> true: a word for being drunk or a drunkard (R1) (Simon v651, review-new-rules.md)
+  trollied 27332: adult false -> true: a word for being drunk or a drunkard (R1) (Simon v651, review-new-rules.md)
+  barfly 66307: adult false -> true: a word for being drunk or a drunkard (R1) (Simon v651, review-new-rules.md)
 L1, L2. Lingerie: adult (Simon: "lingerie words adult")
+  lingerie 29279: adult false -> true: lingerie (L1, L2) (Simon v651, review-new-rules.md)
+  bralette 24426: adult false -> true: lingerie (L1, L2) (Simon v651, review-new-rules.md)
+  peignoir 16071: adult false -> true: lingerie (L1, L2) (Simon v651, review-new-rules.md)
+  seamed stockings 24584: adult false -> true: lingerie (L1, L2) (Simon v651, review-new-rules.md)
+  slip 24414: adult false -> true: lingerie (L1, L2) (Simon v651, review-new-rules.md)
+  shapewear 24415: adult false -> true: lingerie (L1, L2) (Simon v651, review-new-rules.md)
+  panties 24403: adult false -> true: lingerie (L1, L2) (Simon v651, review-new-rules.md)
+  knickers 66204: adult false -> true: an alias of panties: the same flags (Simon v651, review-new-rules.md)
 K1, K2. kill and its forms: offensive (Simon: "'kill' and variants: flag offensive")
+  killer whale 1305: offensive false -> true: kill or a form of it is a whole part of the word (K1, K2) (Simon v651, review-new-rules.md)
+  false killer whale 7890: offensive false -> true: kill or a form of it is a whole part of the word (K1, K2) (Simon v651, review-new-rules.md)
+  killer bee 9063: offensive false -> true: kill or a form of it is a whole part of the word (K1, K2) (Simon v651, review-new-rules.md)
+  kill 48742: offensive false -> true: kill or a form of it is a whole part of the word (K1, K2) (Simon v651, review-new-rules.md)
+  kill fee 61363: offensive false -> true: kill or a form of it is a whole part of the word (K1, K2) (Simon v651, review-new-rules.md)
+  Killer Croc 52922: offensive false -> true: kill or a form of it is a whole part of the word (K1, K2) (Simon v651, review-new-rules.md)
+  Killmonger 52927: offensive false -> true: kill or a form of it is a whole part of the word (K1, K2) (Simon v651, review-new-rules.md)
+  painkiller 15123: offensive false -> true: kill or a form of it is a whole part of the word (K1, K2) (Simon v651, review-new-rules.md)
+  painkillers 15333: offensive false -> true: an alias of painkiller: the same flags (Simon v651, review-new-rules.md)
+  weed killer 40578: offensive false -> true: kill or a form of it is a whole part of the word (K1, K2) (Simon v651, review-new-rules.md)
   skipped 0: none
 Difficulty spread and gap of the themes touched (usable words; band 1-2 easy, 3 middle, 4-5 hard; gap = 4th-easiest band - theme difficulty), before -> after:
 First synonym aliases harder than root familiarity + 1: 30 -> 30: valley 1900 f1 / dale 1901 f3, Big Ben 2314 f1 / Elizabeth Tower 2315 f4, Union Jack 2531 f1 / Union Flag 2532 f3, license plate 2581 f1 / tag 2584 f4, railroad crossing 2879 f2 / grade crossing 2878 f4, garbage truck 3113 f1 / dustcart 3115 f4, notebook 4504 f1 / jotter 4506 f4, dress 4869 f1 / frock 4870 f3, handbag 4957 f1 / pocketbook 4959 f4, peanut 17350 f1 / monkey nut 17369 f3, powdered sugar 18198 f2 / confectioners' sugar 18200 f4, jasmine rice 62895 f1 / Thai jasmine 18688 f3, sub 63368 f1 / hoagie 19023 f4, joust 20904 f2 / tilting 20914 f4, toilet paper 23138 f1 / loo roll 23144 f3, sunrise 25416 f1 / sunup 25424 f3, bricklayer 32956 f2 / bricky 32969 f4, PhD 34934 f2 / DPhil 34952 f5, speed bump 38427 f1 / sleeping policeman 38429 f4, cell membrane 68617 f2 / plasma membrane 40904 f4, fire engine 62692 f1 / fire tender 49032 f3, horn 46600 f1 / hooter 49208 f3, alley 38309 f1 / ginnel 60595 f5, bad breath 68964 f1 / halitosis 62959 f3, egg white 64688 f1 / albumen 63421 f4, whole wheat flour 62548 f2 / wholemeal 64810 f4, vault 33919 f2 / strongroom 66239 f4, checkerboard 38905 f2 / draughtboard 66326 f4, sandpaper 4802 f1 / glass paper 66609 f3, backdrop 12279 f2 / backcloth 66709 f4
 Entries left in no theme (kept in the library, not exported) 0: none
 Entries added 0: none
 Entries deleted 0: none
-library changes 0; entries changed 0; status set to rev 0; themes deleted 0; entries merged 0
-Checks: changed kinds: none
+library changes 109; entries changed 60; status set to rev 49; themes deleted 0; entries merged 0
+Checks: changed kinds: info:offensive-unlisted 142 -> 155
 Checks after (errors and warnings): head-word-mix 42, rating-vs-zipf 166, region-root-equiv 17
-Export contract (game export, Word Safari slim): no change; after: contract-dup-root 168, contract-root-region 1430
-Committed family export equals the in-memory export of the library before the changes: NO (the library or export code changed since it was written: compared with the in-memory export before the changes)
+Export contract (game export, Word Safari slim): contract-root-region 1431 -> 1430; after: contract-dup-root 168, contract-root-region 1430
+Committed family export equals the in-memory export of the library before the changes: yes
 Theme rows 3353 -> 3353; gone none; new none; theme indexes shift: none
 Theme rows whose fields changed (parent compared by id): 0: none
-Entry rows 60740 -> 60740; first row whose entry changed: none; rows that moved: 0; added none; removed none
+Entry rows 60771 -> 60740; first row whose entry changed: 1267 (blue whale 1306, was killer whale 1305); rows that moved: 59473; added none; removed 1305 (row 1267), 7890 (row 7430), 9063 (row 8516), 15123 (row 14189), 15333 (row 14394), 15441 (row 14493), 16071 (row 14986), 23045 (row 20954), 24414 (row 22212), 24415 (row 22213), 24426 (row 22221), 24584 (row 22369), 27332 (row 24975), 27333 (row 24976), 27334 (row 24977), 29279 (row 26157), 33142 (row 29741), 33274 (row 29865), 39707 (row 35558), 39751 (row 35596), 40578 (row 36320), 41396 (row 37083), 48380 (row 43328), 48742 (row 43651), 51368 (row 46011), 52922 (row 47486), 52927 (row 47491), 61363 (row 55234), 66077 (row 57363), 66204 (row 57391), 66307 (row 57486)
 root -> alias rows 0: none; alias -> root rows 0: none
 Rows whose flags changed: 0
-Links 102622 -> 102622; rows whose link count changed: 0
-Link-index shifts: none
+Links 102668 -> 102622; rows whose link count changed: 0
+Link-index shifts: from row 1267 (blue whale 1306) on, link positions move
 Rows whose text changed: none
 New characters in the export (list them in the notice: the game font needs them): none
-Root links by theme + shown text + row: gone 0, new 0, rating changed 0
-  gone (other than the deleted themes): none
+Root links by theme + shown text + row: gone 46, new 0, rating changed 0
+  gone (other than the deleted themes): black_and_white_animals: "killer whale" (1305), sea_mammals: "killer whale" (1305), ocean_giants: "killer whale" (1305), antarctic_animals: "killer whale" (1305), arctic_animals: "killer whale" (1305), fast_animals: "killer whale" (1305), antarctic_coast: "killer whale" (1305), sea_life: "killer whale" (1305), whales_and_dolphins: "killer" (1305), predators: "killer whale" (1305), whales_and_dolphins: "false killer" (7890), bees_and_wasps: "killer" (9063), medicines: "painkiller" (15123), pharmacy: "painkillers" (15123), in_a_handbag: "painkillers" (15123), medicine_cabinet: "painkiller" (15123), dashboard_items: "cigarette lighter" (15441), things_inside_the_cabin: "cigarette lighter" (15441), nightwear: "peignoir" (16071), colonial_america: "tobacco plantation" (23045), underwear: "slip" (24414), hidden_body_parts: "slip" (24414), underwear: "shapewear" (24415), underwear: "bralette" (24426), socks_and_hosiery: "seamed stockings" (24584), british_slang: "trollied" (27332), british_slang: "legless" (27333), british_slang: "sozzled" (27334), words_from_french: "lingerie" (29279), old_time_jobs: "cigarette girl" (33142), shopkeepers: "tobacconist" (33274), shops: "tobacconist" (33274), things_that_smell_bad: "cigarette smoke" (39707), candle_scents: "tobacco leaf" (39751), household_chemicals: "weed killer" (40578), in_a_garden_shed: "weed killer" (40578), galaxies_and_nebulae: "Cigar" (41396), room_types: "smoking" (48380), safari_words: "kill" (48742), guitar_types: "cigar box" (51368), supervillains: "Killer Croc" (52922), supervillains: "Killmonger" (52927), journalism_words: "kill fee" (61363), underwear: "knickers" (66204), silent_k_words: "knickers" (66204), blank_fly: "bar" (66307)
   new: none
   rating: none
 new issues: none

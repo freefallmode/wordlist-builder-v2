@@ -1,44 +1,122 @@
 Library batch v594: the review of Julia's v556-v592 as recommended (Simon)
 1. king of the jungle back in big cats (v435, Simon: "Take all")
+  linked: king of the jungle 7766 in big_cats (typicality 3): a name for the lion: one answer with it (v435); v556 took it out (Simon v594, review of Julia v556-v592 1)
+  group in big_cats: lion 215 = African lion 7754 = Asiatic lion 7755 = Barbary lion 7760 = lioness 7756 = king of the jungle 7766: king of the jungle is the lion (v435) (Simon v594, review of Julia v556-v592 1)
 2. bird sounds is language-specific
+  theme bird_sounds: lang false -> true: like its parent animal sounds and every sound theme: the words differ by language (Simon v594, review of Julia v556-v592 2)
 3. predators: the other names and the first answers
+  linked: killer whale 1305 in predators (typicality 2): the commoner name of orca, which is linked (Simon v594, review of Julia v556-v592 3)
+  group in predators: orca 1304 = killer whale 1305: orca and killer whale are one answer, as elsewhere (Simon v594, review of Julia v556-v592 3)
+  linked: puma 221 in predators (typicality 3): another name of cougar, which is linked (Simon v594, review of Julia v556-v592 3)
+  linked: mountain lion 222 in predators (typicality 3): another name of cougar, which is linked (Simon v594, review of Julia v556-v592 3)
+  group in predators: cougar 220 = mountain lion 222 = puma 221: cougar, mountain lion and puma are one answer, as in big cats (Simon v594, review of Julia v556-v592 3)
+  linked: fox 996 in predators (typicality 2): a predator a player names first (Simon v594, review of Julia v556-v592 3)
+  linked: snake 1135 [animal] in predators (typicality 2): a predator a player names first (Simon v594, review of Julia v556-v592 3)
 4. sum out of math operations
+  out of math_operations: sum 41435 [math]: a sum is the result of adding, not an operation (LIBRARY-RULES 5: sum / addition is not a group); it stays in math terms (Simon v594, review of Julia v556-v592 4) (stays in math_terms)
 5. ft is the abbreviation of foot
+  ft 41871 becomes a abbreviation alias of foot 41734 (familiarity 2): ft is the abbreviation of foot, as lb is of pound and oz of ounce (Simon v594, review of Julia v556-v592 5)
 6. computer words: one answer each
-  (skipped: feed 35066 into feed 42421: feed is gone already)
+  group in keyboard_keys: alt 58273 = option 58288: alt and option are the same key (PC and Mac), like enter and return (Simon v594, review of Julia v556-v592 6)
+  group in keyboard_keys: function key 58283 = F1 46690: F1 is a function key (Simon v594, review of Julia v556-v592 6)
+  group in internal_components: expansion slot 42235 = PCIe slot 62146: a PCIe slot is an expansion slot (Simon v594, review of Julia v556-v592 6)
+  group in computer_parts: expansion slot 42235 = PCIe slot 62146: a PCIe slot is an expansion slot (Simon v594, review of Julia v556-v592 6)
+  kin of feed 35066 moves to feed 42421: feeder 62281
+  feed 35066 [online] merged into feed 42421 [internet] and deleted (same text); links move: social_media_words:1: feed [online] and feed [internet] are one sense (Simon v594, review of Julia v556-v592 6)
+  group in internet_words: feed 42421 = newsfeed 42430: feed and newsfeed are the same thing (Simon v594, review of Julia v556-v592 6)
 7. Optimus is not Optimus Prime
+  group in robots: Optimus 49411 leaves Optimus = Optimus Prime (dissolved): Optimus is Tesla's robot, not the Transformer (Simon v594, review of Julia v556-v592 7)
+  Optimus 49411: gloss "robot" -> "Tesla robot": tells it from Optimus Prime [robot] (Simon v594, review of Julia v556-v592 7)
 8. instrument groups: the other members of each kind
+  group in pacific_instruments: slit drum 51394 = log drum 61859 = garamut 51523 = lali 51522 = toere 51520 = tokere 51532: lali, toere and tokere are slit drums (Simon v594, review of Julia v556-v592 8)
+  group in japanese_instruments: taiko 10662 = wadaiko 51472 = Japanese drum 61856 = odaiko 51475 = tsuri-daiko 51482 = uchiwa-daiko 51487 = okedo 51483: odaiko, tsuri-daiko, uchiwa-daiko and okedo are taiko (Simon v594, review of Julia v556-v592 8)
+  group in andean_instruments: panpipes 10565 = zampona 10672 = siku 51537 = antara 51545 = rondador 51546: antara and rondador are panpipes (Simon v594, review of Julia v556-v592 8)
+  group in andean_instruments: Andean flute 61860 = quena 10671 = quenacho 51547: a quenacho is a large quena (Simon v594, review of Julia v556-v592 8)
 9. Peter Pan is a trademark character
+  Peter Pan 70321: tm false -> true: like Captain Hook and Tinker Bell (Simon v594, review of Julia v556-v592 9)
 10-12. first answers in mammals, farm and animal categories
+  linked: pig 150 [animal] in mammals (typicality 1): a mammal a player names first; v556 added cow and horse (Simon v594, review of Julia v556-v592 10)
+  linked: sheep 151 [farm animal] in mammals (typicality 1): a mammal a player names first; v556 added cow and horse (Simon v594, review of Julia v556-v592 10)
+  linked: goat 154 [animal] in mammals (typicality 1): a mammal a player names first; v556 added cow and horse (Simon v594, review of Julia v556-v592 10)
+  linked: rabbit 1443 in mammals (typicality 1): a mammal a player names first; v556 added cow and horse (Simon v594, review of Julia v556-v592 10)
+  linked: horse 153 [animal] in farm (typicality 1): a farm animal a player names first; v572 added cow, pig, sheep, chicken (Simon v594, review of Julia v556-v592 11)
+  linked: goat 154 [animal] in farm (typicality 1): a farm animal a player names first; v572 added cow, pig, sheep, chicken (Simon v594, review of Julia v556-v592 11)
+  linked: bird 27973 in animal_categories (typicality 1): the one vertebrate class left out; fish and the mollusk classes are in (Simon v594, review of Julia v556-v592 12)
 16, 20. offensive in place of adult
+  cloaca 8403: adult true -> false: a body word like anus and anal fin (offensive), not adult (Simon v594, review of Julia v556-v592)
+  cloaca 8403: offensive false -> true: a body word like anus and anal fin (offensive) (Simon v594, review of Julia v556-v592)
+  mongrel 10532: adult true -> false: an insult in its other use: the rules flag insults offensive, not adult (Simon v594, review of Julia v556-v592)
+  mongrel 10532: offensive false -> true: an insult in its other use: the rules flag insults offensive (Simon v594, review of Julia v556-v592)
+  hammer and sickle 2558: adult true -> false: a symbol some players object to, like swastika, not adult (Simon v594, review of Julia v556-v592)
+  hammer and sickle 2558: offensive false -> true: a symbol some players object to, like swastika (Simon v594, review of Julia v556-v592)
 18. bomb disposal dog plays
+  bomb disposal dog 9468: adult true -> false: a safety job, not a weapon; bomb squad and sniffer dog are unflagged (Simon v594, review of Julia v556-v592 18)
 19. Gallipoli split: the battle (adult) and the peninsula
+  new entry: Gallipoli 70326 [peninsula] noun, place, familiarity 3: the peninsula; Gallipoli [battle] stays adult, as Normandy and Midway are split (Simon v594, review of Julia v556-v592 19)
+  linked: Gallipoli 70326 [peninsula] in peninsulas (typicality 3): the place, not the battle (Simon v594, review of Julia v556-v592 19)
+  out of peninsulas: Gallipoli 20655: wrong sense: Gallipoli 70326 [peninsula] takes the link (stays in ottoman_empire, famous_battles, turkish_landmarks, world_war_i_battles, anzac_day)
+  linked: Gallipoli 70326 [peninsula] in turkish_landmarks (typicality 2): the place, not the battle (Simon v594, review of Julia v556-v592 19)
+  out of turkish_landmarks: Gallipoli 20655: wrong sense: Gallipoli 70326 [peninsula] takes the link (stays in ottoman_empire, famous_battles, world_war_i_battles, anzac_day)
+  linked: Gallipoli 70326 [peninsula] in ottoman_empire (typicality 3): the place, not the battle (Simon v594, review of Julia v556-v592 19)
+  out of ottoman_empire: Gallipoli 20655: wrong sense: Gallipoli 70326 [peninsula] takes the link (stays in famous_battles, world_war_i_battles, anzac_day)
+  Gallipoli 20655: gloss "" -> "battle": the battle; Gallipoli [peninsula] is its own entry (Simon v594, review of Julia v556-v592 19)
 21. airport: suitcase and luggage are one answer
+  group in airport: suitcase 23183 = luggage 47150: a player gives either (Simon v594, review of Julia v556-v592 21)
 22. branches of math rated like branches of biology
+  theme branches_of_math: pop 3 -> 2: algebra, geometry and arithmetic: as known as branches of biology (Simon v594, review of Julia v556-v592 22)
+  theme branches_of_math: ident 3 -> 2: as clear as branches of biology (Simon v594, review of Julia v556-v592 22)
 23. psychedelia and psytrance adult, like the drug-named rock genres
+  psychedelia 10811: adult false -> true: named after psychedelic drugs, like psychedelic rock (Simon kept those adult) (Simon v594, review of Julia v556-v592 23)
+  psytrance 51674: adult false -> true: psychedelic trance, like psychedelic rock (Simon v594, review of Julia v556-v592 23)
 24. toucan and beetle out
+  out of black_and_white_animals: toucan 1079: black with an orange beak and a yellow throat, like hoopoe, which v563 took out (Simon v594, review of Julia v556-v592 24) (stays in birds, colorful_birds, south_american_animals, rainforest_animals, words_from_south_american_languages, rainforest, amazon_animals, zoo_animals, tree_dwelling_animals)
+  out of animals_with_shells: beetle 1350 [insect]: wing cases, not a shell, like pangolin, which v563 took out (Simon v594, review of Julia v556-v592 24) (stays in insects_and_bugs, beetles, pollinators, forest_floor, black_things, things_with_shells, hidden_insects, dark_creatures, things_that_buzz, in_a_compost_bin)
   skipped 0: none
 Difficulty spread and gap of the themes touched (usable words; band 1-2 easy, 3 middle, 4-5 hard; gap = 4th-easiest band - theme difficulty), before -> after:
+  airport: "airport" pop 2 ident 2: 54 words, easy/middle/hard 25/13/16, theme difficulty 1.5, 4th-easiest band 1, gap -0.5 -> "airport" pop 2 ident 2: 54 words, easy/middle/hard 25/13/16, theme difficulty 1.5, 4th-easiest band 1, gap -0.5
+  andean_instruments: "Andean instruments" pop 5 ident 3: 31 words, easy/middle/hard 0/2/29, theme difficulty 4, 4th-easiest band 4, gap 0.0 -> "Andean instruments" pop 5 ident 3: 31 words, easy/middle/hard 0/2/29, theme difficulty 4, 4th-easiest band 4, gap 0.0
+  animal_categories: "animal categories" pop 3 ident 2: 21 words, easy/middle/hard 7/6/8, theme difficulty 2, 4th-easiest band 1, gap -1.0 -> "animal categories" pop 3 ident 2: 22 words, easy/middle/hard 8/6/8, theme difficulty 2, 4th-easiest band 1, gap -1.0
+  animals_with_shells: "animals with shells" pop 2 ident 2: 37 words, easy/middle/hard 13/7/17, theme difficulty 1.5, 4th-easiest band 1, gap -0.5 -> "animals with shells" pop 2 ident 2: 36 words, easy/middle/hard 13/7/16, theme difficulty 1.5, 4th-easiest band 1, gap -0.5
+  big_cats: "big cats" pop 2 ident 1: 29 words, easy/middle/hard 12/6/11, theme difficulty 1, 4th-easiest band 1, gap 0.0 -> "big cats" pop 2 ident 1: 30 words, easy/middle/hard 12/7/11, theme difficulty 1, 4th-easiest band 1, gap 0.0
+  bird_sounds: "bird sounds" pop 3 ident 2: 22 words, easy/middle/hard 12/8/2, theme difficulty 2, 4th-easiest band 1, gap -1.0 -> "bird sounds" pop 3 ident 2: 22 words, easy/middle/hard 12/8/2, theme difficulty 2, 4th-easiest band 1, gap -1.0
+  black_and_white_animals: "black and white animals" pop 2 ident 2: 25 words, easy/middle/hard 12/4/9, theme difficulty 1.5, 4th-easiest band 1, gap -0.5 -> "black and white animals" pop 2 ident 2: 24 words, easy/middle/hard 12/4/8, theme difficulty 1.5, 4th-easiest band 1, gap -0.5
+  branches_of_math: "branches of math" pop 3 ident 3: 7 words, easy/middle/hard 5/2/0, theme difficulty 3, 4th-easiest band 2, gap -1.0 -> "branches of math" pop 2 ident 2: 7 words, easy/middle/hard 5/2/0, theme difficulty 1.5, 4th-easiest band 2, gap 0.5
+  computer_parts: "computer parts" pop 2 ident 2: 54 words, easy/middle/hard 11/19/24, theme difficulty 1.5, 4th-easiest band 2, gap 0.5 -> "computer parts" pop 2 ident 2: 54 words, easy/middle/hard 11/19/24, theme difficulty 1.5, 4th-easiest band 2, gap 0.5
+  farm: "farm" pop 1 ident 1: 43 words, easy/middle/hard 19/13/11, theme difficulty 1, 4th-easiest band 1, gap 0.0 -> "farm" pop 1 ident 1: 45 words, easy/middle/hard 21/13/11, theme difficulty 1, 4th-easiest band 1, gap 0.0
+  imperial_units: "imperial units" pop 2 ident 2: 46 words, easy/middle/hard 13/10/23, theme difficulty 1.5, 4th-easiest band 1, gap -0.5 -> "imperial units" pop 2 ident 2: 45 words, easy/middle/hard 12/10/23, theme difficulty 1.5, 4th-easiest band 1, gap -0.5
+  internal_components: "inside a computer" pop 3 ident 3: 21 words, easy/middle/hard 5/5/11, theme difficulty 3, 4th-easiest band 2, gap -1.0 -> "inside a computer" pop 3 ident 3: 21 words, easy/middle/hard 5/5/11, theme difficulty 3, 4th-easiest band 2, gap -1.0
+  internet_words: "internet words" pop 2 ident 3: 86 words, easy/middle/hard 31/36/19, theme difficulty 2.5, 4th-easiest band 1, gap -1.5 -> "internet words" pop 2 ident 3: 86 words, easy/middle/hard 31/36/19, theme difficulty 2.5, 4th-easiest band 1, gap -1.5
+  japanese_instruments: "Japanese instruments" pop 5 ident 3: 30 words, easy/middle/hard 1/1/28, theme difficulty 4, 4th-easiest band 4, gap 0.0 -> "Japanese instruments" pop 5 ident 3: 30 words, easy/middle/hard 1/1/28, theme difficulty 4, 4th-easiest band 4, gap 0.0
+  keyboard_keys: "keyboard keys" pop 2 ident 2: 29 words, easy/middle/hard 14/8/7, theme difficulty 1.5, 4th-easiest band 1, gap -0.5 -> "keyboard keys" pop 2 ident 2: 29 words, easy/middle/hard 14/8/7, theme difficulty 1.5, 4th-easiest band 1, gap -0.5
+  mammals: "mammals" pop 1 ident 1: 85 words, easy/middle/hard 35/22/28, theme difficulty 1, 4th-easiest band 1, gap 0.0 -> "mammals" pop 1 ident 1: 89 words, easy/middle/hard 39/22/28, theme difficulty 1, 4th-easiest band 1, gap 0.0
+  math_operations: "math operations" pop 2 ident 2: 39 words, easy/middle/hard 16/8/15, theme difficulty 1.5, 4th-easiest band 1, gap -0.5 -> "math operations" pop 2 ident 2: 38 words, easy/middle/hard 15/8/15, theme difficulty 1.5, 4th-easiest band 1, gap -0.5
+  ottoman_empire: "Ottoman empire" pop 3 ident 2: 30 words, easy/middle/hard 2/8/20, theme difficulty 2, 4th-easiest band 3, gap 1.0 -> "Ottoman empire" pop 3 ident 2: 31 words, easy/middle/hard 2/9/20, theme difficulty 2, 4th-easiest band 3, gap 1.0
+  pacific_instruments: "Pacific instruments" pop 5 ident 4: 32 words, easy/middle/hard 1/5/26, theme difficulty 5, 4th-easiest band 3, gap -2.0 -> "Pacific instruments" pop 5 ident 4: 32 words, easy/middle/hard 1/5/26, theme difficulty 5, 4th-easiest band 3, gap -2.0
+  peninsulas: "peninsulas" pop 4 ident 3: 37 words, easy/middle/hard 0/11/26, theme difficulty 3.5, 4th-easiest band 3, gap -0.5 -> "peninsulas" pop 4 ident 3: 38 words, easy/middle/hard 0/12/26, theme difficulty 3.5, 4th-easiest band 3, gap -0.5
+  predators: "predators" pop 2 ident 2: 32 words, easy/middle/hard 13/10/9, theme difficulty 1.5, 4th-easiest band 1, gap -0.5 -> "predators" pop 2 ident 2: 37 words, easy/middle/hard 16/12/9, theme difficulty 1.5, 4th-easiest band 1, gap -0.5
+  robots: "robots" pop 2 ident 2: 40 words, easy/middle/hard 10/17/13, theme difficulty 1.5, 4th-easiest band 2, gap 0.5 -> "robots" pop 2 ident 2: 40 words, easy/middle/hard 10/17/13, theme difficulty 1.5, 4th-easiest band 2, gap 0.5
+  social_media_words: "social media words" pop 2 ident 2: 52 words, easy/middle/hard 19/15/18, theme difficulty 1.5, 4th-easiest band 1, gap -0.5 -> "social media words" pop 2 ident 2: 52 words, easy/middle/hard 19/15/18, theme difficulty 1.5, 4th-easiest band 1, gap -0.5
+  turkish_landmarks: "Turkish landmarks" pop 4 ident 3: 34 words, easy/middle/hard 1/3/30, theme difficulty 3.5, 4th-easiest band 3, gap -0.5 -> "Turkish landmarks" pop 4 ident 3: 35 words, easy/middle/hard 1/4/30, theme difficulty 3.5, 4th-easiest band 3, gap -0.5
 First synonym aliases harder than root familiarity + 1: 30 -> 30: valley 1900 f1 / dale 1901 f3, Big Ben 2314 f1 / Elizabeth Tower 2315 f4, Union Jack 2531 f1 / Union Flag 2532 f3, license plate 2581 f1 / tag 2584 f4, railroad crossing 2879 f2 / grade crossing 2878 f4, garbage truck 3113 f1 / dustcart 3115 f4, notebook 4504 f1 / jotter 4506 f4, dress 4869 f1 / frock 4870 f3, handbag 4957 f1 / pocketbook 4959 f4, peanut 17350 f1 / monkey nut 17369 f3, powdered sugar 18198 f2 / confectioners' sugar 18200 f4, jasmine rice 62895 f1 / Thai jasmine 18688 f3, sub 63368 f1 / hoagie 19023 f4, joust 20904 f2 / tilting 20914 f4, toilet paper 23138 f1 / loo roll 23144 f3, sunrise 25416 f1 / sunup 25424 f3, bricklayer 32956 f2 / bricky 32969 f4, PhD 34934 f2 / DPhil 34952 f5, speed bump 38427 f1 / sleeping policeman 38429 f4, cell membrane 68617 f2 / plasma membrane 40904 f4, fire engine 62692 f1 / fire tender 49032 f3, horn 46600 f1 / hooter 49208 f3, alley 38309 f1 / ginnel 60595 f5, bad breath 68964 f1 / halitosis 62959 f3, egg white 64688 f1 / albumen 63421 f4, whole wheat flour 62548 f2 / wholemeal 64810 f4, vault 33919 f2 / strongroom 66239 f4, checkerboard 38905 f2 / draughtboard 66326 f4, sandpaper 4802 f1 / glass paper 66609 f3, backdrop 12279 f2 / backcloth 66709 f4
 Entries left in no theme (kept in the library, not exported) 0: none
-Entries added 0: none
-Entries deleted 0: none
-library changes 0; entries changed 0; status set to rev 0; themes deleted 0; entries merged 0
-Checks: changed kinds: none
+Entries added 1: Gallipoli 70326
+Entries deleted 1: feed 35066
+library changes 64; entries changed 28; status set to rev 10; themes deleted 0; entries merged 2
+Checks: changed kinds: info:offensive-unlisted 109 -> 112, info:orphan 1 -> 0, info:overlap 4768 -> 4771, info:theme-twin 0 -> 1
 Checks after (errors and warnings): head-word-mix 42, rating-vs-zipf 166, region-root-equiv 17
 Export contract (game export, Word Safari slim): no change; after: contract-dup-root 169, contract-root-region 1443
-Committed family export equals the in-memory export of the library before the changes: NO (the library or export code changed since it was written: compared with the in-memory export before the changes)
+Committed family export equals the in-memory export of the library before the changes: yes
 Theme rows 3352 -> 3352; gone none; new none; theme indexes shift: none
-Theme rows whose fields changed (parent compared by id): 0: none
-Entry rows 60958 -> 60958; first row whose entry changed: none; rows that moved: 0; added none; removed none
-root -> alias rows 0: none; alias -> root rows 0: none
+Theme rows whose fields changed (parent compared by id): 11: mammals (index 248 -> 248: counts [19,16,24,17,11] -> [23,16,24,17,11]); big_cats (index 249 -> 249: counts [5,7,6,6,5] -> [5,7,7,6,5]); black_and_white_animals (index 433 -> 433: counts [6,6,4,7,4] -> [6,6,4,7,3]); animals_with_shells (index 436 -> 436: counts [4,9,8,14,6] -> [4,9,8,14,5], range [1,5] -> [1,4]); predators (index 440 -> 440: counts [7,7,10,9,0] -> [7,10,12,9,0]); bird_sounds (index 472 -> 472: flags 0 -> 72); animal_categories (index 484 -> 484: counts [4,3,7,5,3] -> [4,4,7,5,3]); farm (index 928 -> 928: counts [9,10,13,9,3] -> [11,10,13,9,3]); math_operations (index 2603 -> 2603: counts [10,6,8,8,7] -> [10,5,8,8,7]); length_units (index 2611 -> 2611: counts [7,2,7,10,9] -> [7,3,7,10,9]); branches_of_math (index 2654 -> 2654: popularity 3 -> 2, identifiability 3 -> 2, difficulty 3 -> 1.5)
+Entry rows 60958 -> 60958; first row whose entry changed: 7325 (king of the jungle 7766, was Indochinese tiger 7768); rows that moved: 38685; added king of the jungle 7766 (row 7325), bomb disposal dog 9468 (row 8893), Gallipoli 70326 (row 60957); removed 10811 (row 10152), 35066 (row 31534), 51674 (row 46480)
+root -> alias rows 1: ft 41871; alias -> root rows 0: none
 Rows whose flags changed: 0
-Links 102307 -> 102307; rows whose link count changed: 0
-Link-index shifts: none
+Links 102296 -> 102307; rows whose link count changed: 16
+Link-index shifts: from row 148 (sheep 151) on, link positions move
 Rows whose text changed: none
 New characters in the export (list them in the notice: the game font needs them): none
-Root links by theme + shown text + row: gone 0, new 0, rating changed 0
-  gone (other than the deleted themes): none
-  new: none
+Root links by theme + shown text + row: gone 7, new 18, rating changed 0
+  gone (other than the deleted themes): black_and_white_animals: "toucan" (1079), animals_with_shells: "beetle" (1350), music_genres: "psychedelia" (10811), social_media_words: "feed" (35066), math_operations: "sum" (41435), imperial_units: "ft" (41871), electronic_music_styles: "psytrance" (51674)
+  new: mammals: "pig" (150), mammals: "sheep" (151), farm: "horse" (153), mammals: "goat" (154), farm: "goat" (154), predators: "puma" (221), predators: "mountain lion" (222), predators: "fox" (996), predators: "snake" (1135), predators: "killer whale" (1305), mammals: "rabbit" (1443), big_cats: "king of the jungle" (7766), working_animals: "bomb disposal dog" (9468), animal_categories: "bird" (27973), social_media_words: "feed" (42421), peninsulas: "Gallipoli" (70326), turkish_landmarks: "Gallipoli" (70326), ottoman_empire: "Gallipoli" (70326)
   rating: none
 new issues: none

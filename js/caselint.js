@@ -71,9 +71,9 @@ export function caseLint(P) {
   }
   // 5. a lowercase entry typed common or phrase that contains a word always written with a capital (french fries, yorkshire terrier): by entry, not by link
   for (const e of P.entries) {
-    if ((e.type !== 'common' && e.type !== 'phrase') || LOWER_OK.has(e.id) || /\p{Lu}/u.test(e.text)) continue;
+    if ((e.type !== 'common' && e.type !== 'phrase') || /\p{Lu}/u.test(e.text)) continue;
     const ws = properWordsIn(e.text);
-    if (ws.length) add('lower-proper-word', `"${e.text}" is lowercase and typed ${e.type} but "${ws[0]}" is written with a capital: capitalise it and type the entry proper, or list the entry in LOWER_OK (js/caselint-words.js) if the word is not a name here.`, null, e);
+    if (ws.length && !LOWER_OK.has(e.id)) add('lower-proper-word', `"${e.text}" is lowercase and typed ${e.type} but "${ws[0]}" is written with a capital: capitalise it and type the entry proper, or list the entry in LOWER_OK (js/caselint-words.js) if the word is not a name here.`, null, e);
   }
   return out;
 }
