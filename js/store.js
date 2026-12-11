@@ -71,6 +71,7 @@ const isDefault = (k, v) => {
   if (d && typeof d === 'object' && !Array.isArray(d) && !Array.isArray(v) && !d.toJSON && !v.toJSON && !Object.keys(d).length) { for (const x in v) if (Object.hasOwn(v, x) && v[x] !== undefined && typeof v[x] !== 'function') return false; return true; }
   return JSON.stringify(v) === DEF_JSON[k];
 };
+export const entryLine = e => packEntry(e);   // an entry as its line of the project file (js/review.js compares an entry before and after an edit by it)
 function packEntry(e) {
   if ('sensitive' in e || (Array.isArray(e.firstLevel) && !e.firstLevel.some(v => v != null))) e = normEntryLevels({ ...e });   // a script that still sets sensitive, or an all-blank firstLevel (model.js)
   const o = {};

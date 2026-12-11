@@ -2718,6 +2718,59 @@ test('B57: an export uses the split points of its own library, whichever library
   assert.deepEqual(brk(A), [5, 8], 'B was indexed last'); assert.deepEqual(brk(B), [6]); assert.deepEqual(brk(A), [5, 8]);
 });
 
+test('I44: an edit by hand sets status rev on the entries it changes, so a file saved from the app passes the gate\'s rule; an added word keeps its status', async () => {
+  const { markRev, watch, entrySig, nearEntry } = await import('../js/review.js');
+  const { diffRules } = await import('../tools/checks-core.mjs');
+  const { plainText } = await import('../js/model.js');
+  const base = project(); for (const t of base.themes) { t.pop = 2; t.ident = 2; }
+  const add = (w, o) => addEntry(base, w, { fam: 2, status: 'gen', ...o });   // as most of the library is: generated, never reviewed
+  const fig = add('fig', { typ: { fruits: 1 } }), plum = add('plum', { typ: { fruits: 2 } }), pear = add('pear', { typ: { fruits: 2 } }), kiwi = add('kiwi', { typ: { fruits: 3 } });
+  add('lime', { typ: { citrus: 1 } }); add('lemon', { typ: { citrus: 1, fruits: 2 } }); add('yuzu', { typ: { citrus: 4 } });
+  const plumb = add('plumb', { aliasOf: plum.id, aliasKind: 'spelling' }); add('peach', { typ: { fruits: 1 } }); add('grape', { typ: { fruits: 1 } });
+  setKin(base, plum, pear, true); reindex(base);
+  const ids = { fig: fig.id, plum: plum.id, pear: pear.id, kiwi: kiwi.id, plumb: plumb.id };
+  // the edits the app's screens make, each with the call the screen makes after it (mark = false: the app as it was)
+  const edits = mark => {
+    const P = parseProject(serializeProject(base)); reindex(P);
+    const E = Object.fromEntries(Object.entries(ids).map(([k, id]) => [k, P.ix.entry.get(id)])), rev = mark ? markRev : () => 0;
+    E.fig.fam = 3; rev([E.fig]);                                                                    // a cell of the word table
+    { const touch = deleteTheme(P, 'citrus'); rev(touch.entries); updateIndex(P, touch); }          // a theme deleted: its words lose the link
+    { const changed = watch(nearEntry(P, E.plum)), touch = deleteEntry(P, E.plum); rev(changed()); updateIndex(P, touch); }   // a root deleted: its alias becomes the root, its kin changes
+    { const changed = watch([E.kiwi, E.fig]); setKin(P, E.kiwi, E.fig, true); rev(changed()); }     // kin set in the entry window
+    const added = addEntry(P, 'quince', { fam: 4, typ: { fruits: 4 } }); reindex(P);                // a word added by hand: status new
+    return { P, E, added };
+  };
+  const { P, E, added } = edits(true);
+  assert.equal(added.status, 'new');
+  for (const k of ['fig', 'pear', 'kiwi', 'plumb']) assert.equal(E[k].status, 'rev', k);
+  for (const w of ['lime', 'lemon', 'yuzu']) assert.equal(P.entries.find(e => e.text === w).status, 'rev', w + ' lost its link to the deleted theme');
+  for (const w of ['peach', 'grape']) assert.equal(P.entries.find(e => e.text === w).status, 'gen', w + ' was not touched');
+  assert.deepEqual(diffRules(base, P, plainText).notRev.map(x => [x.text, x.status, x.how]), [['quince', 'new', 'added']], 'the gate asks only for the added word');
+  const old = edits(false);
+  assert.deepEqual(diffRules(base, old.P, plainText).notRev.map(x => x.text).sort(), ['fig', 'kiwi', 'lemon', 'lime', 'pear', 'plumb', 'quince', 'yuzu'], 'without the mark the gate refuses every edit');
+  // what counts as a change: the entry as the file holds it, not the status, not the order of the keys, not a default written out
+  const e = P.entries.find(x => x.text === 'peach'), sig = entrySig(e);
+  { const changed = watch([e, e, null]); e.status = 'new'; e.firstLevel = null; e.show = {}; e.typ = Object.fromEntries(Object.entries(e.typ).reverse()); assert.deepEqual(changed(), []); assert.equal(entrySig(e), sig); }
+  { const changed = watch([e, E.fig]); e.note = 'checked'; assert.deepEqual(changed(), [e]); assert.notEqual(entrySig(e), sig); }
+  assert.equal(markRev([e, e, null, E.fig]), 1, 'counts the entries it changed'); assert.equal(e.status, 'rev'); assert.equal(markRev(undefined), 0);
+  assert.deepEqual(nearEntry(base, plum).map(x => x.text).sort(), ['pear', 'plumb']);
+  { const user = add('damson', { typ: { fruits: 3 } }); user.use = { fruits: plumb.id }; assert.ok(nearEntry(base, plumb).includes(user), 'a word that shows the entry as its form'); }
+});
+
+test('G10: the latest batch script stops when an option has no value (--out as the last argument was a dry run that looked like a written draft)', async () => {
+  const { spawnSync } = await import('node:child_process'), { readdirSync } = await import('node:fs');
+  const dir = new URL('../tools/gen/', import.meta.url);
+  const latest = readdirSync(dir).map(f => /^batch(\d+)\.mjs$/.exec(f)).filter(Boolean).sort((a, b) => b[1] - a[1])[0];
+  assert.ok(latest, 'tools/gen has a batch script');
+  const src = readFileSync(new URL(latest[0], dir), 'utf8');
+  for (const args of [['--out'], ['--review', '--changes', 'x.txt']]) {
+    const r = spawnSync(process.execPath, [fileURLToPath(new URL(latest[0], dir)), ...args], { encoding: 'utf8' });
+    assert.equal(r.status, 2, latest[0] + ' ' + args.join(' ') + ': ' + (r.stderr || r.stdout).slice(0, 200)); assert.match(r.stderr, /needs a value/);
+  }
+  // the next batch copies this shape: new issues by identity as the gate finds them, and no entry taken out of P.entries by hand
+  assert.match(src, /newIssues\(mAfter, mBefore\)/); assert.ok(!/P\.entries = P\.entries\.filter\(x => x !== /.test(src), 'an entry is deleted with deleteEntry');
+});
+
 // The gate had no test (ISSUES T56). It is run here as it runs for a commit and for a push, on a small repository made for the test: this
 // project's js/ and tools/ as they are, a library of two themes, and in place of this file a test file of one line, so the gate's own step a
 // does not start these tests again. The two check scripts of step d are tied to the real library's entry ids and are stood in for.

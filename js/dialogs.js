@@ -10,6 +10,7 @@ import { validate, SEV_ORDER, themeNameChars } from './validate.js';
 import { caseLint } from './caselint.js';
 import { buildExport, DEFAULT_EXPORT, PRESETS, fixRegion, sizeOf, exportName, lintLine, reportLists, THEME_KINDS } from './export.js';
 import { download } from './store.js';
+import { markRev, watch, nearEntry } from './review.js';
 import { MODELS, getKey, setKey, getModel, setModel, generateWords } from './ai.js';
 
 const FAMILIARITY_OPTS = FAMILIARITY_HELP.map((l, i) => [i, l]);
@@ -136,7 +137,7 @@ export async function editTheme(t, isNew = false) {
     { label: 'Cancel' },
     !isNew && { label: 'Delete', action: async () => {
       if (!confirm(`Delete "${t.name}"? Its sub-themes move up a level and words stay but lose this link.`)) return false;
-      const touch = deleteTheme(P, t.id); if (A.sel === t.id) A.sel = t.parent; A.changed(touch); } },
+      const touch = deleteTheme(P, t.id); markRev(touch.entries); if (A.sel === t.id) A.sel = t.parent; A.changed(touch); } },
     { label: 'Save', primary: true, action: () => {
       const name = cleanText(f.name.value).trim();   // one written form (ISSUES B47)
       if (!name) throw Error('A theme needs a name.');
@@ -313,7 +314,7 @@ export async function editEntry(e, { isNew = false, themeId = null } = {}) {
   const body = h('div.form', {},
     h('div.two', {}, field('Text (as written, with capitals)', f.text), field('Meaning/context', f.gloss)),
     h('div.two', {}, field('Part of speech', f.pos), field('Type', f.type)),
-    h('div.two', {}, field('Familiarity (the word itself)', f.fam, zv === undefined ? '' : zv === null ? 'Not in the frequency list.' : `Zipf frequency ${zv.toFixed(1)} (4+ common, 3 uncommon, 2 rare).`), field('Status', f.status)),
+    h('div.two', {}, field('Familiarity (the word itself)', f.fam, zv === undefined ? '' : zv === null ? 'Not in the frequency list.' : `Zipf frequency ${zv.toFixed(1)} (4+ common, 3 uncommon, 2 rare).`), field('Status', f.status, isNew ? 'A word added here is not a reviewed one: choose rev once it is checked (the commit gate takes an added or changed word only as rev).' : 'Saving a change sets rev, since an edit by hand is a review, unless you choose a status here.')),
     splits.node,
     h('div.flags', Object.values(boxes)),
     regionBox(regionBoxes, 'Region-specific', 'Tick the countries the word is mainly known in (lorry, pavement).', w.region.filter(c => !REGIONS.includes(c))),
@@ -347,6 +348,8 @@ export async function editEntry(e, { isNew = false, themeId = null } = {}) {
     const writeSplits = splits.check();   // split points of the text's long words (P.breaks): checked before the entry changes, so a bad form stops the save
     const fl = aliasOf ? null : flBoxes.read();   // the last thing that can refuse the save: nothing is written before it
     writeSplits();
+    // An edit by hand is a review (js/review.js): what this save changes gets status rev, the entry itself unless a status was chosen here.
+    const statusWas = e.status, changedOf = watch([!isNew && e, aliasOf && P.ix.entry.get(aliasOf), ...[...new Set([...(e.kin || []), ...kin])].map(id => P.ix.entry.get(id))]);
     Object.assign(w, { text, gloss, pos: f.pos.value, type: f.type.value, fam: +f.fam.value, status: f.status.value, note: f.note.value.trim(), aliasOf,
       aliasKind: aliasOf ? (f.kind.value || 'synonym') : '' });
     for (const k of Object.keys(flags)) w[k] = boxes[k].querySelector('input').checked;
@@ -362,11 +365,12 @@ export async function editEntry(e, { isNew = false, themeId = null } = {}) {
     const kinTouched = [...new Set([...kinOld, ...kin])].map(id => P.ix.entry.get(id)).filter(Boolean);
     for (const k of kinTouched) setKin(P, e, k, kin.includes(k.id));
     if (e.aliasOf && e.kin.length) { const r = P.ix.entry.get(e.aliasOf); kinTouched.push(r); moveKin(P, e, r); }   // kin lives on the root
+    { const ch = changedOf(); markRev(ch.filter(x => x !== e)); if (ch.includes(e) && e.status === statusWas) e.status = 'rev'; }
     A.changed({ entries: [e, ...kinTouched] });   // its aliases are re-filed with it
   };
   return dialog(isNew ? 'New entry' : `Entry: ${e.text}${e.gloss ? ' (' + e.gloss + ')' : ''}`, body, [
     { label: 'Cancel' },
-    !isNew && { label: 'Delete', action: () => { if (!confirm(`Delete "${e.text}"?`)) return false; A.changed(deleteEntry(P, e)); } },
+    !isNew && { label: 'Delete', action: () => { if (!confirm(`Delete "${e.text}"?`)) return false; const changedOf = watch(nearEntry(P, e)), touch = deleteEntry(P, e); markRev(changedOf()); A.changed(touch); } },   // its aliases, kin and the words that showed it change with it
     { label: 'Save', primary: true, action: save },
   ].filter(Boolean), { wide: true });
 }
@@ -386,7 +390,7 @@ export async function bulkAdd(tid) {
     if (!+d.typicality.value && rows.some(r => !r.typ)) throw Error('Nothing was added. Choose the typicality in this theme (1 to 5) under the list, or give it on each line.');   // ISSUES B33
     for (const { text, gloss, fam, typ } of rows) {
       const same = sameText(P, text), hit = same.find(x => (x.gloss || '').toLowerCase() === gloss.toLowerCase());
-      if (hit) { const m = linkTarget(P, hit); if (m !== hit) viaRoot.push(text); if (!(tid in m.typ)) { m.typ[tid] = typ || +d.typicality.value; touched.push(m); linked++; } continue; }   // an alias holds no links: its root is linked
+      if (hit) { const m = linkTarget(P, hit); if (m !== hit) viaRoot.push(text); if (!(tid in m.typ)) { m.typ[tid] = typ || +d.typicality.value; markRev([m]); touched.push(m); linked++; } continue; }   // an alias holds no links: its root is linked
       if (same.length && !gloss) { problems.push(text); continue; }
       const en = addEntry(P, text, { gloss, pos: d.pos.value, type: d.type.value, fam: fam || +d.fam.value, typ: { [tid]: typ || +d.typicality.value } });
       indexEntry(P, en); touched.push(en); added++;   // filed at once: a later line may repeat it; named in the touch so the theme is recounted (ISSUES B25)
@@ -437,7 +441,7 @@ export async function generate(tid) {
       let root = sameText(P, text).find(o => (o.gloss || '').toLowerCase() === gloss.toLowerCase());
       if (root) {   // an existing word (or one of its alias family) is linked if no member of the family is in the theme yet; an alias is linked through its root
         const fam = root.aliasOf ? P.ix.entry.get(root.aliasOf) : root;
-        if (![fam, ...P.entries.filter(a => a.aliasOf === fam.id)].some(m => tid in m.typ)) { const m = linkTarget(P, root); m.typ[tid] = clamp(x.typicality); touched.push(m); linked++; }
+        if (![fam, ...P.entries.filter(a => a.aliasOf === fam.id)].some(m => tid in m.typ)) { const m = linkTarget(P, root); m.typ[tid] = clamp(x.typicality); markRev([m]); touched.push(m); linked++; }
         root = fam;
       } else {
         root = addEntry(P, text, { gloss, pos: x.pos, type: x.type, fam: clamp(x.familiarity), adult: x.adult, firstLevel: x.level31 ? [SENSITIVE_START, SENSITIVE_START, SENSITIVE_START] : null, tm: x.tm, offensive: x.offensive, region: x.region,

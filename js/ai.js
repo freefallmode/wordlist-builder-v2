@@ -66,7 +66,7 @@ const entrySchema = { type: 'object', additionalProperties: false,
     adult: bool, level31: bool, tm: bool, offensive: bool, region: { type: 'array', items: { type: 'string', enum: REGIONS } }, aliases: { type: 'array', items: aliasSchema } } };
 export const WORDS_SCHEMA = { type: 'object', additionalProperties: false, required: ['entries'], properties: { entries: { type: 'array', items: entrySchema } } };
 
-export const GAME = `You build the word lists for a themed word-sorting game. A level shows words from 8 to 12 themes, four words per theme, mixed together; the player sorts each word into its theme (and the theme's name is revealed when it is complete). Players are typical adult English readers, and the game has five difficulty modes from easy to ultra-hard, so every theme needs words across the whole range of how well known they are.
+export const GAME = `You build the word lists for a themed word-sorting game. A level shows words from 8 to 12 themes, four words per theme, mixed together; the player sorts each word into its theme (and the theme's name is revealed when it is complete). Players are typical adult English readers, and the game has three difficulty modes (easy, medium and hard), so every theme needs words across the whole range of how well known they are.
 
 Every word you list must belong to the theme unambiguously: a thoughtful player must not be able to argue that it fits a different, ordinary theme better. Prefer words that are specific to the theme.
 

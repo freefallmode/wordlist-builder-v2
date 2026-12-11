@@ -2,6 +2,8 @@
 // cookies/cookie, potato/potatoes, viruses/virus, scarves/scarf, gases/gas): 16 short shown texts in cookies, potato dishes and viruses; 9 nameOkIn keys in
 // scarves and gloves and gases. Base: library v655. Rerun: 0 changes.
 // Run: node tools/gen/batch656.mjs [--apply | --out <path>] [--lib <path>] [--changes <path>] [--review <path>]
+// Template faults fixed here on 2026-12-11 (ISSUES G10; the next batch copies this shape): new issues are found by identity as the gate finds them
+// (newIssues, tools/checks-core.mjs), an option given without its value stops the run, and an alias is deleted with deleteEntry.
 import fs from 'node:fs';
 import { parseProject, serializeProject, stampSave } from '../../js/store.js';
 import { reindex, unlinkEntry, linkIds, themeDifficulty, difficultyBand, deleteTheme, deleteEntry, addEntry, setKin, moveKin, placeTheme, themeProfile, themeLocked, eff } from '../../js/model.js';
@@ -11,9 +13,10 @@ import { parseFreq, setFreq } from '../../js/freq.js';
 import { parseBreaks, setBreaks } from '../../js/breaks.js';
 import { checkContract } from '../export-contract.mjs';
 import { CASE_OK } from '../../js/caselint-allow.js';
+import { newIssues } from '../checks-core.mjs';
 const LIB = new URL('../../data/wordlist-en.project.json', import.meta.url);
 const COMMITTED = new URL('../../data/export/wordlist-game-family.json', import.meta.url);
-const arg = k => { const i = process.argv.indexOf(k); return i < 0 ? null : process.argv[i + 1]; };
+const arg = k => { const i = process.argv.indexOf(k); if (i < 0) return null; const v = process.argv[i + 1]; if (v === undefined || v.startsWith('--')) { console.error(`${k} needs a value: ${k} <path>`); process.exit(2); } return v; };
 const APPLY = process.argv.includes('--apply'), OUT = arg('--out'), REVIEW = arg('--review'), CHANGES = arg('--changes');
 if (APPLY && OUT) throw Error('--apply or --out, not both');
 const P = parseProject(fs.readFileSync(arg('--lib') || LIB, 'utf8')); reindex(P);
@@ -21,7 +24,7 @@ setFreq(parseFreq(fs.readFileSync(new URL('../../data/freq-en.txt', import.meta.
 { const b = new URL('../../data/breaks-en.txt', import.meta.url); if (fs.existsSync(b)) setBreaks(parseBreaks(fs.readFileSync(b, 'utf8'))); }
 const ix = new Proxy({}, { get: (_, k) => P.ix[k] }), E = id => { const e = ix.entry.get(id); if (!e) throw Error('no entry ' + id); return e; }, lab = e => `${e.text} ${e.id}`;
 const T = tid => { const t = ix.theme.get(tid); if (!t) throw Error('no theme ' + tid); return t; };
-const count = () => { const c = {}, m = new Set(); for (const i of validate(P)) { c[i.sev + ':' + i.kind] = (c[i.sev + ':' + i.kind] || 0) + 1; if (i.sev !== 'info') m.add(i.kind === 'rating-vs-zipf' ? `${i.sev} ${i.kind}: entry ${i.entryId}` : `${i.sev} ${i.kind}: ${i.msg}`); } return [c, m]; };
+const count = () => { const c = {}, all = validate(P); for (const i of all) c[i.sev + ':' + i.kind] = (c[i.sev + ':' + i.kind] || 0) + 1; return [c, all]; };
 const contract = () => { const iss = checkContract(buildExport(P, PRESETS[GAME_PRESET]).file), c = {}; for (const i of iss) c[i.kind] = (c[i.kind] || 0) + 1; return { c }; };
 function exp() {   // the family export with the entry id of each row (ids ride in the gloss column, put back afterwards)
   const g = new Map(P.entries.map(e => [e.id, e.gloss])); for (const e of P.entries) e.gloss = String(e.id);
@@ -146,7 +149,7 @@ const mergeInto = (keepId, keepText, goneId, goneText, kind, fam, why, o = {}) =
   const moved = [], rated = [];
   for (const a of P.entries.filter(a => a.aliasOf === goneId)) {
     const dup = P.entries.find(b => b.aliasOf === keepId && b.text === a.text);
-    if (dup || a.text === keep.text) { for (const x of P.entries) if (x.use) for (const [t, id] of Object.entries(x.use)) if (id === a.id) delete x.use[t]; P.entries = P.entries.filter(x => x !== a); n++; A.push(`  deleted alias ${lab(a)} of ${lab(gone)}: ${lab(keep)} has it already`); continue; }
+    if (dup || a.text === keep.text) { deleteEntry(P, a); n++; A.push(`  deleted alias ${lab(a)} of ${lab(gone)}: ${lab(keep)} has it already`); continue; }
     a.aliasOf = keepId; n++; A.push(`  alias ${lab(a)} (${a.aliasKind}) moves to ${lab(keep)}`);
   }
   reindex(P);
@@ -209,8 +212,7 @@ const retext = (id, from, to, why, x = {}) => {
 // ---------- helpers of this batch ----------
 const delAlias = (id, text, why) => {
   const a = ix.entry.get(id); if (!a) return false; chk(id, text); if (!a.aliasOf) throw Error(`${lab(a)} is not an alias`);
-  for (const x of P.entries) if (x.use) for (const [t, u] of Object.entries(x.use)) if (u === id) delete x.use[t];
-  P.entries = P.entries.filter(x => x !== a); reindex(P); n++; deleted.push(lab(a));
+  deleteEntry(P, a); reindex(P); n++; deleted.push(lab(a));   // out of every `use`, synonym group and kin list too
   A.push(`deleted alias: ${lab(a)} (${a.aliasKind} of ${lab(E(a.aliasOf))}): ${why}`); return true;
 };
 const newAlias = (rootId, text, gloss, kind, fam, region, why) => {
@@ -396,7 +398,8 @@ const themeless = [...alone].filter(id => ix.entry.get(id) && !E(id).aliasOf && 
 const [after, mAfter] = count(), x1 = exp(), k1 = contract();
 const ks = [...new Set([...Object.keys(before), ...Object.keys(after)])].sort();
 const diff = ks.filter(k => before[k] !== after[k]).map(k => `${k} ${before[k] || 0} -> ${after[k] || 0}`);
-const nw = [...mAfter].filter(x => !mBefore.has(x)), gone = [...mBefore].filter(x => !mAfter.has(x));
+const issueLine = i => `${i.sev} ${i.kind}: ${i.msg}`;
+const nw = newIssues(mAfter, mBefore).map(issueLine), gone = newIssues(mBefore, mAfter).map(issueLine);   // errors and warnings, matched by identity (kind + theme/entry) as the gate matches them
 const warnLine = c => ks.filter(k => k.startsWith('warn:') || k.startsWith('error:')).map(k => `${k.replace(/^\w+:/, '')} ${c[k] || 0}`).join(', ');
 const ck = [...new Set([...Object.keys(k0.c), ...Object.keys(k1.c)])].sort();
 const CF = JSON.parse(fs.readFileSync(COMMITTED, 'utf8')), CE = CF.entries;

@@ -3,7 +3,8 @@
 //   file       library to check (default data/wordlist-en.project.json), e.g. a scratch copy written by a batch script's --out
 //   --kind k   list all issues of one kind
 //   --diff f   show only issues new in file compared with f (matched by kind + theme/entry id, as the gate does), and the rules of record on
-//              the diff (gate step i): every entry added or changed has status rev; an accented root keeps its plain alias (rule 8)
+//              the diff (gate step i): every entry added or changed has status rev; an accented root keeps its plain alias (rule 8); a new
+//              root has its kin judged (step 13) and every new long word has its break line (step 15)
 //   --export   also run the strict export on the file (tools/export-game.mjs --strict --lib, to a temporary file) and the export contract on it
 //              (tools/export-contract.mjs, GAME-CONTRACT.md; gate step h); with --diff the other file is exported too and a contract warning new
 //              by identity fails, as in the gate
@@ -82,7 +83,7 @@ if (other) {
   for (const i of show) console.log('  ' + line(i));
   const gone = pick(newIssues(other.issues, cur.issues));
   if (gone.length) console.log(`(${gone.length} issue${gone.length === 1 ? '' : 's'} of the other file are gone here.)`);
-  console.log(dlines.length ? `${dlines.length} diff-rule problem${dlines.length === 1 ? '' : 's'} (status rev, rule 8):\n${dlines.map(l => '  ' + l).join('\n')}` : 'diff rules: every added or changed entry has status rev; no accented root lost its plain alias.');
+  console.log(dlines.length ? `${dlines.length} diff-rule problem${dlines.length === 1 ? '' : 's'} (status rev, rule 8, kin, break lines):\n${dlines.map(l => '  ' + l).join('\n')}` : 'diff rules: every added or changed entry has status rev; no accented root lost its plain alias; new roots have kin judged and break lines.');
   console.log(`counts: ${sum.errors.length} errors; ${sum.over.length ? 'over baseline: ' + sum.over.map(w => `${w.kind} by ${w.over}`).join(', ') : 'all warning kinds within the baseline'}`);
 } else if (kind) {
   const l = cur.issues.filter(i => i.kind === kind);

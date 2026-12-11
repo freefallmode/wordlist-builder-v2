@@ -9,6 +9,7 @@ import { loadFreq } from './freq.js';
 import { editTheme, addTheme, editEntry, bulkAdd, generate, showValidation, showExport, showSettings, openPath } from './dialogs.js';
 import { isAncestor, ancestors, cleanText } from './model.js';
 import { allWordsView } from './allwords.js';
+import { markRev } from './review.js';
 import { allThemesView } from './allthemes.js';
 
 const VERSION = '2';
@@ -36,6 +37,8 @@ A.changed = touch => {
   updateIndex(P, touch); memo = null;
   kept = dirty && P.ix === ix && touchedThemes(P, touch, dirty) ? { ix, c: k.c, dirty } : null; A.dirty = true; A.edits++; autosave(); render(); };   // A.edits: read by the Checks window to say its list is out of date
 A.render = keep => render(keep);
+// An edit of one entry made by hand in a table cell: it is a review, so the entry gets status rev (js/review.js, ISSUES I44).
+const edited = e => { markRev([e]); A.changed({ entries: [e] }); };
 
 function renderStatus() {
   $('#save').textContent = held ? (A.dirty ? 'Unsaved to file · ' : '') + 'Autosave off: browser copy unreadable (click for choices)'   // never "File saved" while the browser copy is held: nothing is being kept
@@ -78,7 +81,7 @@ function rowButtons(t) {
     btn('🗑', 'Delete', () => {
       if (!confirm(`Delete "${t.name}"? Its sub-themes move up a level and words stay but lose this link.`)) return;
       let touch; try { touch = deleteTheme(A.P, t.id); } catch (err) { return toast(err.message, true); }
-      if (A.sel === t.id) A.sel = t.parent; A.changed(touch);
+      markRev(touch.entries); if (A.sel === t.id) A.sel = t.parent; A.changed(touch);   // the words that lose the link are changed by hand (js/review.js)
     }));
 }
 
@@ -361,22 +364,22 @@ function entryTable(t) {
   const synCell = (H, t, e) => [...mateIds(t, e).map(id => H('span.chip', {}, groupName(t, id), H('a.x', { href: '#', title: 'Not a synonym', onclick: ev => { ev.preventDefault(); leaveGroup(t, id); } }, '✕'))),
     H('input.synadd', { placeholder: '+', autocomplete: 'off', title: 'Type to find a word of this theme', ...lookup(() => livePool.filter(x => !x.aliasOf && x.typ[t.id] !== undefined && x.id !== e.id && !mateIds(t, e).includes(x.id) && (x.enabled || A.showOff)).map(x => [x.id, label0(x)]), id => joinSynonyms(t, e.id, id)) })];
   // another name of a word (an alias, or the root when the row shows a dialect variant) sits under its row with its own part of speech, type, familiarity, flags and status
-  const subRow = (H, F, a, note) => H('tr.alias', { class: a.enabled ? '' : 'off' }, H('td.on', {}, H('div.onwrap', {}, H('span.expander.none'), H('input', { type: 'checkbox', checked: a.enabled, title: 'enabled', onchange: ev => { a.enabled = ev.target.checked; A.changed({ entries: [a] }); } }))),
-    H('td.word', { onclick: () => editEntry(a) }, a.show?.[t.id] || a.text, a.show?.[t.id] && H('span.root', {}, ' ← ', H('span.rootname', {}, a.text)), a.gloss && H('span.gloss', ` (${a.gloss})`), note && H('span.hint', ' ' + note), selfLinked(H, a)), H('td'), H('td.dim', a.pos), H('td.dim', a.type), H('td', {}, F(a.fam, ev => { a.fam = +ev.target.value; A.changed({ entries: [a] }); })), H('td'), H('td'),
+  const subRow = (H, F, a, note) => H('tr.alias', { class: a.enabled ? '' : 'off' }, H('td.on', {}, H('div.onwrap', {}, H('span.expander.none'), H('input', { type: 'checkbox', checked: a.enabled, title: 'enabled', onchange: ev => { a.enabled = ev.target.checked; edited(a); } }))),
+    H('td.word', { onclick: () => editEntry(a) }, a.show?.[t.id] || a.text, a.show?.[t.id] && H('span.root', {}, ' ← ', H('span.rootname', {}, a.text)), a.gloss && H('span.gloss', ` (${a.gloss})`), note && H('span.hint', ' ' + note), selfLinked(H, a)), H('td'), H('td.dim', a.pos), H('td.dim', a.type), H('td', {}, F(a.fam, ev => { a.fam = +ev.target.value; edited(a); })), H('td'), H('td'),
     H('td', flagsOf(H, a)), H('td', H('span.dot.' + a.status, { title: a.status }, a.status === 'rev' ? '✓' : a.status === 'gen' ? 'g' : '·')));
   // v: the entry the row's columns describe (the form or dialect variant it shows, else the entry itself)
   const mainRow = (H, F, e, s, v, forms) => H('tr', { class: [e.aliasOf && !own(e) ? 'alias' : '', e.enabled ? '' : 'off'].join(' ') },
-        H('td.on', {}, H('div.onwrap', {}, (under.get(e.id) || []).length > 0 ? H('a.expander', { href: '#', title: (openRows.has(e.id) ? 'Hide' : 'Show') + ' its ' + under.get(e.id).length + ' other name(s): spellings, regional words ...', onclick: ev => { ev.preventDefault(); ev.stopPropagation(); openRows.has(e.id) ? openRows.delete(e.id) : openRows.add(e.id); render(); } }, openRows.has(e.id) ? '▾' : '▸') : H('span.expander.none'), H('input', { type: 'checkbox', checked: e.enabled, title: 'enabled', onchange: ev => { e.enabled = ev.target.checked; A.changed({ entries: [e] }); } }))),
+        H('td.on', {}, H('div.onwrap', {}, (under.get(e.id) || []).length > 0 ? H('a.expander', { href: '#', title: (openRows.has(e.id) ? 'Hide' : 'Show') + ' its ' + under.get(e.id).length + ' other name(s): spellings, regional words ...', onclick: ev => { ev.preventDefault(); ev.stopPropagation(); openRows.has(e.id) ? openRows.delete(e.id) : openRows.add(e.id); render(); } }, openRows.has(e.id) ? '▾' : '▸') : H('span.expander.none'), H('input', { type: 'checkbox', checked: e.enabled, title: 'enabled', onchange: ev => { e.enabled = ev.target.checked; edited(e); } }))),
         H('td.word', { onclick: () => editEntry(s !== e ? e : v) },
           s !== e ? H('span.shownform', { title: 'Open this form', onclick: ev => { ev.stopPropagation(); editEntry(s); } }, label(e)) : label(e),
           label(e) !== e.text && H('span.root', { title: 'Open the entry behind it' }, ' ← ', H('span.rootname', {}, e.text)), e.gloss && needLabel(e) && H('span.gloss', ` (${e.gloss})`),
-          forms.length > 0 && inT(e) && H('a.useform', { href: '#', title: 'Choose the form this theme shows', onclick: ev => { ev.preventDefault(); ev.stopPropagation(); formMenu(ev.currentTarget, [[0, e.text], ...forms.map(a => [a.id, a.text])], s === e ? 0 : s.id, v => { if (v) e.use = { ...e.use, [t.id]: v }; else { delete e.use[t.id]; if (!Object.keys(e.use).length) e.use = {}; } A.changed({ entries: [e] }); }); } }, '▾'), e.aliasKind && H('span.hint', ` (${e.aliasKind} alias${e.aliasOf && !inList.has(e.aliasOf) ? ' of ' + (P.ix.entry.get(e.aliasOf)?.text || '?') : ''})`), selfLinked(H, e)),
+          forms.length > 0 && inT(e) && H('a.useform', { href: '#', title: 'Choose the form this theme shows', onclick: ev => { ev.preventDefault(); ev.stopPropagation(); formMenu(ev.currentTarget, [[0, e.text], ...forms.map(a => [a.id, a.text])], s === e ? 0 : s.id, v => { if (v) e.use = { ...e.use, [t.id]: v }; else { delete e.use[t.id]; if (!Object.keys(e.use).length) e.use = {}; } edited(e); }); } }, '▾'), e.aliasKind && H('span.hint', ` (${e.aliasKind} alias${e.aliasOf && !inList.has(e.aliasOf) ? ' of ' + (P.ix.entry.get(e.aliasOf)?.text || '?') : ''})`), selfLinked(H, e)),
         H('td.dim.syn', { title: 'Words of this theme that mean the same: only one of them appears in a level' }, e.aliasOf || !inT(e) ? '' : synCell(H, t, e)),
-        H('td.dim', v.pos), H('td.dim', v.type), H('td', {}, F(v.fam, ev => { v.fam = +ev.target.value; A.changed({ entries: [v] }); })),
+        H('td.dim', v.pos), H('td.dim', v.type), H('td', {}, F(v.fam, ev => { v.fam = +ev.target.value; edited(v); })),
         sub ? H('td.dim', where(e))
           // an alias holds no link of its own (alias-links): a row that shows one, because its root is filtered out, shows the root's rating and cannot change it (ISSUES B27)
           : e.aliasOf ? H('td.dim', { title: 'An alias takes its typicality from its root: open the root to change it' }, typicality(P, e, t.id) || '–')
-          : H('td', {}, F(e.typ[t.id] || 0, ev => { e.typ[t.id] = +ev.target.value; A.changed({ entries: [e] }); }, true)),
+          : H('td', {}, F(e.typ[t.id] || 0, ev => { e.typ[t.id] = +ev.target.value; edited(e); }, true)),
         H('td', {}, sub ? '' : H('span.diffcell.' + RECCLASS[difficultyBand(P, e, t.id)], { title: 'Difficulty: the harder of familiarity and typicality (worked out, not editable)' }, difficultyBand(P, e, t.id) || '–')),
         H('td', flagsOf(H, v)), H('td', H('span.dot.' + v.status, { title: v.status }, v.status === 'rev' ? '✓' : v.status === 'gen' ? 'g' : '·')));
   const K = [P, t, sub], rc = rowCache.k?.every((x, i) => x === K[i]) ? rowCache.rows : new Map(), nc = new Map();

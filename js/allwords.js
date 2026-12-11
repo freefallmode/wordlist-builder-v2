@@ -3,6 +3,7 @@ import { h, select, plural, debounce } from './dom.js';
 import { A } from './state.js';
 import { linkIds, flagKey, hasFirstLevel, firstLevelText } from './model.js';
 import { editEntry } from './dialogs.js';
+import { markRev } from './review.js';
 
 const PAGE = 200;
 const S = { q: '', in: 'wordalias', mode: 'contains', flag: '', fam: '', status: '', show: '', sort: 'text', dir: 1, page: 0 };
@@ -115,7 +116,7 @@ export function allWordsView() {
     h('div.awrap', {}, h('table.aw', { style: 'min-width:' + tableMin() + 'px' }, h('tr', {}, colGrip('on', h('th.on', '')), th('word', 'text', 'text'), th('meaning', 'gloss', 'gloss'), th('aliases', 'aliases', 'aliases'), th('alias of', 'alias', 'aliasof'), th('themes', 'themes', 'themes'), th('pos', 'pos', 'pos'), th('type', 'type', 'type'), th('familiarity', 'fam', 'fam'),
       th('flags', 'flags', 'flags'), th('status', 'status', 'status')),
       rows.length ? rows.map(e => h('tr', { class: [e.aliasOf ? 'alias' : '', e.enabled ? '' : 'off'].join(' ') },
-        h('td.on', {}, h('input', { type: 'checkbox', checked: e.enabled, title: 'enabled', onchange: ev => { e.enabled = ev.target.checked; A.changed({ entries: [e] }); } })),
+        h('td.on', {}, h('input', { type: 'checkbox', checked: e.enabled, title: 'enabled', onchange: ev => { e.enabled = ev.target.checked; markRev([e]); A.changed({ entries: [e] }); } })),
         h('td.word', { onclick: () => editEntry(e) }, e.text),
         h('td.dim', e.gloss || ''), h('td.dim', aliasCell(e)), h('td.dim', rootOf(e) ? `${rootOf(e).text}${e.aliasKind ? ' (' + e.aliasKind + ' alias)' : ''}` : ''),
         h('td.dim', themesCell(e)), h('td.dim', e.pos), h('td.dim', e.type), h('td', e.fam ? h('span.diffcell.r' + e.fam, {}, e.fam) : h('span.hint', '?')),
