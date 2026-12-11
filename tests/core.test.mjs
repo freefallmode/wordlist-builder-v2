@@ -1,5 +1,5 @@
 // Run: node --test tests/core.test.mjs
-import test from 'node:test';
+import test, { beforeEach, afterEach } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -10,15 +10,39 @@ import { parseOutline, formatOutline } from '../js/outline.js';
 import { newProject, addEntry, reindex, themeStats, themeRoots, themeCounts, touchedThemes, difficultyBand, eff, deleteEntry, deleteTheme, unlinkEntry, linkTarget, moveTheme, descendants, blendRatings, themeDifficulty, mergeRegions, updateIndex, indexEntry, placeTheme, entryDefaults, sortByKey, flagKey } from '../js/model.js';
 import { sig } from '../js/dom.js';
 import { serializeProject, parseProject } from '../js/store.js';
-import { validate, nameLeak, themeNameChars, kindsTheme, dropsThemeWord, fullShows, textTokens, linkDisplay } from '../js/validate.js';
+import { validate as validate0, NAME_STOP, GLOSS_STOP, SENSE_STOP, nameLeak, themeNameChars, kindsTheme, dropsThemeWord, fullShows, textTokens, linkDisplay } from '../js/validate.js';
 import { offensiveMatch, offensivePiece } from '../js/offensive.js';
 import { buildExport, capLines, reportLists, ENTRY_BITS, GAME_PRESET } from '../js/export.js';
-import { checkContract } from '../tools/export-contract.mjs';
+import { checkContract as checkContract0 } from '../tools/export-contract.mjs';
 import { parseFreq, setFreq, zipf, loadFreq, freqLoaded } from '../js/freq.js';
 import { setBreaks, breaksLoaded, validBreak } from '../js/breaks.js';
-import { isFamily, familyPairs, clashGroups } from '../js/family.js';
+import { isFamily, familyPairs, clashGroups, FAMILY_STOP } from '../js/family.js';
 import { setKin } from '../js/model.js';
 import { FAMILY_OK } from '../js/family-allow.js';
+import { issueKey } from '../tools/checks-core.mjs';
+import { caseLint as caseLint0 } from '../js/caselint.js';
+import { CASE_OK } from '../js/caselint-allow.js';
+import { LOWER_OK, PROPER_WORDS, STYLE_WORDS } from '../js/caselint-words.js';
+import { OFFENSIVE_OK } from '../js/offensive-allow.js';
+import { SENSE_OK } from '../js/sense-allow.js';
+import { THEME_TWIN_OK } from '../js/theme-twin-allow.js';
+
+// Shared state (ISSUES T55). The checks read module-level lists (the allow lists, the word lists, the stop lists), a frequency list and a table of
+// split points. A test that adds to one, or loads one, used to leave it changed for every test after it, and three tests emptied the real SENSE_OK
+// and THEME_TWIN_OK. Each list is put back as it was at the start, and the frequency list and the split points are unloaded, before and after every test.
+const SHARED = [FAMILY_OK, CASE_OK, LOWER_OK, PROPER_WORDS, STYLE_WORDS, OFFENSIVE_OK, SENSE_OK, THEME_TWIN_OK, FAMILY_STOP, NAME_STOP, GLOSS_STOP, SENSE_STOP].map(set => [set, [...set]]);
+const restoreShared = () => { for (const [set, was] of SHARED) if (set.size !== was.length || was.some(k => !set.has(k))) { set.clear(); for (const k of was) set.add(k); } setFreq(null); setBreaks(null); };
+beforeEach(restoreShared); afterEach(restoreShared);
+
+// Every kind of issue a test gets from the Checks, the case lint or the export contract is noted here; the last test of the file compares the
+// notes with the kinds the code can give, so a check no test can make fire is found (ISSUES T56, T57).
+const SEEN = new Set(), see = list => { for (const i of list) SEEN.add(i.kind); return list; };
+// And two errors or warnings of one library must never have one identity (issueKey): the gate compares issues with the base by identity, so of two
+// that share one, a new one hides behind an old one (ISSUES T48, T56). Every library a test validates is looked at; the last test reports.
+const SAME_KEY = [];
+const oneEach = list => { const by = new Map(); if (list.some(i => i.kind === 'entry-dup-id')) return list;   // a library with two entries of one id: its issues cannot be told apart, and that is the error
+  for (const i of list) if (i.sev !== 'info') { const k = issueKey(i); if (by.has(k)) SAME_KEY.push(`${k}: "${by.get(k).msg}" and "${i.msg}"`); else by.set(k, i); } return list; };
+const validate = (...a) => oneEach(see(validate0(...a))), caseLint = (...a) => see(caseLint0(...a)), checkContract = (...a) => see(checkContract0(...a));
 
 const tree = `Things:
   fruits
@@ -32,6 +56,32 @@ function project() {
   P.themes = parseOutline(tree).themes;
   return P;
 }
+// A library made the same way every time: 190 themes (10 of them groups) and 6,000 entries (roots with one to three links, aliases of every kind,
+// shown texts, wordplay themes whose rule names another theme). The random-edit tests (E1, E9) and the sort test (E7) ran on the real library, so
+// every new version of it gave them another sequence of edits: a failure could come and go with a batch that had nothing to do with it (ISSUES T57).
+function bigLibrary(nEntries = 6000) {
+  let seed = 3; const rnd = n => { seed = (seed * 1103515245 + 12345) % 2147483648; return seed % n; };
+  const lines = [];
+  for (let g = 0; g < 10; g++) { lines.push(`Group ${g}:`); for (let t = 0; t < 15; t++) { lines.push(`  theme ${g} ${t}` + (t === 3 ? ' [adult]' : t === 6 ? ' [region:US,UK]' : t === 9 ? ' [complete] -- a note' : '')); if (t % 7 === 0) lines.push(`    part ${g} ${t}`); } }
+  const parsed = parseOutline(lines.join('\n') + '\n'); assert.deepEqual(parsed.errors, []);
+  const P = newProject(); P.themes = parsed.themes;
+  const ids = P.themes.filter(t => !t.group).map(t => t.id), roots = [];
+  for (const t of P.themes) { t.pop = 1 + rnd(5); t.ident = 1 + rnd(5); }
+  for (let k = 0; k < 6; k++) { const t = P.themes.find(x => x.id === ids[20 * k + 4]); t.tkind = 'wordplay'; t.rule = (k % 2 ? 'starts:@' : 'hidden:@') + ids[20 * k + 11]; }
+  const POS = ['noun', 'verb', 'adjective', 'adverb', 'other'], STATUS = ['new', 'gen', 'rev'], KINDS = ['spelling', 'form', 'synonym', 'regional', 'abbreviation'];
+  for (let i = 0; i < nEntries; i++) {
+    if (i > 50 && rnd(4) === 0) addEntry(P, 'alias ' + i, { fam: rnd(6), aliasOf: roots[rnd(roots.length)].id, aliasKind: KINDS[rnd(5)], region: rnd(3) ? [] : [rnd(2) ? 'UK' : 'US'], status: STATUS[rnd(3)], enabled: rnd(15) !== 0 });
+    else {
+      const typ = {}; for (let k = 1 + rnd(3); k > 0; k--) typ[ids[rnd(ids.length)]] = 1 + rnd(5);
+      const e = addEntry(P, (rnd(9) ? 'word ' : 'Word ') + i, { fam: rnd(6), typ, pos: POS[rnd(5)], status: STATUS[rnd(3)], gloss: rnd(3) ? '' : 'meaning '.repeat(1 + rnd(3)).trim(), enabled: rnd(12) !== 0, adult: rnd(40) === 0, offensive: rnd(60) === 0 });
+      if (rnd(25) === 0) e.show = { [Object.keys(typ)[0]]: 'shown ' + i };
+      if (rnd(30) === 0) e.nameOkIn = [Object.keys(typ)[0]];
+      roots.push(e);
+    }
+  }
+  return P;
+}
+
 // The contract checker stops after its first block when the export has no UK and US regions, as a tiny test library's has none: these two words give
 // it both, so the rules further down are really run. ranContract proves it.
 const withDialects = (P, tid) => { addEntry(P, 'zzuk', { fam: 1, typ: { [tid]: 1 }, region: ['UK'] }); addEntry(P, 'zzus', { fam: 1, typ: { [tid]: 1 }, region: ['US'] }); reindex(P); return P; };
@@ -47,7 +97,7 @@ test('outline round-trips', () => {
   assert.equal(formatOutline(themes), tree);
 });
 
-test('the real skeleton parses cleanly and ids are unique', () => {
+test('data/themes.txt, the tree the app starts from when it finds no library (js/app.js), parses cleanly and its ids are unique', () => {
   const { themes, errors } = parseOutline(readFileSync(new URL('../data/themes.txt', import.meta.url), 'utf8'));
   assert.deepEqual(errors, []);
   assert.equal(new Set(themes.map(t => t.id)).size, themes.length);
@@ -502,10 +552,10 @@ test('outline merge writes only what differs, counts real changes and leaves fie
   assert.deepEqual(c, { ...before, pop: 2, note: 'sour' });
 });
 
-test('outline round trip of the real library changes nothing (format, parse, merge as the app does)', async () => {
+test('outline round trip changes nothing (format, parse, merge as the app does): on a made library, and on the real one as a check of its theme names and tags', async () => {
   const { mergeOutline } = await import('../js/outline.js');
   const { sortDepthFirst } = await import('../js/model.js');
-  const P = parseProject(readFileSync(new URL('../data/wordlist-en.project.json', import.meta.url), 'utf8'));
+  for (const P of [bigLibrary(200), parseProject(readFileSync(new URL('../data/wordlist-en.project.json', import.meta.url), 'utf8'))]) {
   const before = structuredClone(P.themes);
   const text = formatOutline(P.themes);
   const r = mergeOutline(P, text);
@@ -515,10 +565,10 @@ test('outline round trip of the real library changes nothing (format, parse, mer
   assert.equal(P.themes.length, before.length);
   assert.deepEqual(P.themes.map(t => [t.id, t.parent]), before.map(t => [t.id, t.parent]));
   assert.deepEqual(P.themes, before);
+  }
 });
 
 test('case lint runs in validate: a capital shown on an entry typed common is a case-cap-common warning', async () => {
-  const { caseLint } = await import('../js/caselint.js');
   const P = project();
   addEntry(P, 'zembla onion', { fam: 3, typ: { fruits: 3 }, show: { fruits: 'Zembla' } });
   addEntry(P, 'Zembla onion', { type: 'proper', fam: 3, typ: { citrus: 3 }, show: { citrus: 'Zembla' } });
@@ -530,7 +580,6 @@ test('case lint runs in validate: a capital shown on an entry typed common is a 
 });
 
 test('case lint bare-stub: one issue per link, and the full term is found through a plural theme word', async () => {
-  const { caseLint } = await import('../js/caselint.js');
   const P = newProject();
   P.themes = parseOutline('Things:\n  apple pies\n  cakes and cake pops\n').themes;
   addEntry(P, 'Cherry', { fam: 1, typ: { apple_pies: 1 } }); addEntry(P, 'cherry pie', { fam: 1 });
@@ -541,21 +590,22 @@ test('case lint bare-stub: one issue per link, and the full term is found throug
 });
 
 test('case lint lower-proper-word: a lowercase phrase with a nationality word is flagged, the capitalised proper entry is not', async () => {
-  const { caseLint } = await import('../js/caselint.js');
   const { LOWER_OK } = await import('../js/caselint-words.js');
   const P = project();
   const a = addEntry(P, 'french fries', { fam: 1, typ: { fruits: 1 } });
   addEntry(P, 'French toast', { type: 'proper', fam: 1, typ: { fruits: 1 } });
   addEntry(P, 'french', { fam: 1, typ: { fruits: 1 } });   // one word alone is not judged by this rule
   const b = addEntry(P, 'venetian blind', { fam: 2, typ: { fruits: 2 } });
-  const added = !LOWER_OK.has(b.id); LOWER_OK.add(b.id);   // judged right in lowercase (the real list holds library ids, so leave it as it was)
+  // The real list holds library ids, and a test entry's small id may be one of them: the list is emptied here and put back after the test
+  // (restoreShared), so the expected result no longer bends to it (ISSUES T57).
+  LOWER_OK.clear(); LOWER_OK.add(b.id);   // b is judged right in lowercase
   reindex(P);
-  try { assert.deepEqual(caseLint(P).filter(i => i.kind === 'lower-proper-word').map(i => i.entryId), LOWER_OK.has(a.id) ? [] : [a.id]); }
-  finally { if (added) LOWER_OK.delete(b.id); }
+  assert.deepEqual(caseLint(P).filter(i => i.kind === 'lower-proper-word').map(i => i.entryId), [a.id]);
+  LOWER_OK.delete(b.id);
+  assert.deepEqual(caseLint(P).filter(i => i.kind === 'lower-proper-word').map(i => i.entryId).sort(), [a.id, b.id].sort(), 'without its key the second one is flagged too');
 });
 
 test('case lint style-capital: a style word shown with a capital in a theme of styles is flagged, a name is not', async () => {
-  const { caseLint } = await import('../js/caselint.js');
   const P = newProject();
   P.themes = parseOutline('Things:\n  building styles\n  historical periods\n').themes;
   addEntry(P, 'Gothic', { type: 'proper', fam: 2, typ: { building_styles: 2 } });
@@ -568,7 +618,6 @@ test('case lint style-capital: a style word shown with a capital in a theme of s
 });
 
 test('case lint checks a link an alias holds itself (B22), not the links it only inherits from its root', async () => {
-  const { caseLint } = await import('../js/caselint.js');
   const P = project();
   const r = addEntry(P, 'ladybug', { fam: 1, typ: { fruits: 1 } });
   addEntry(P, 'ladybird', { fam: 1, aliasOf: r.id, aliasKind: 'regional', region: ['UK'], typ: { citrus: 2 }, show: { citrus: 'Lady', fruits: 'Lady' } });
@@ -638,8 +687,8 @@ test('E1: indexes updated by each edit equal a full reindex (add, text, alias, l
   step('no touch: rebuilt in full', undefined);
 });
 
-test('E1: a seeded run of random edits on the real library keeps the indexes equal to a full reindex', () => {
-  const P = parseProject(readFileSync(new URL('../data/wordlist-en.project.json', import.meta.url), 'utf8')); reindex(P);
+test('E1: a seeded run of random edits on a made library of 6,000 entries keeps the indexes equal to a full reindex', () => {
+  const P = bigLibrary(); reindex(P);
   let seed = 7; const rnd = n => { seed = (seed * 1103515245 + 12345) % 2147483648; return seed % n; };
   const themes = P.themes.filter(t => !t.group).map(t => t.id), pick = () => P.entries[rnd(P.entries.length)];
   for (let i = 1; i <= 300; i++) {
@@ -846,10 +895,10 @@ test('T54: the server gives no dot folder under another name, nothing outside it
   for (const h of ['evil.example:8100', '192.168.1.21:8100']) assert.ok(!allowedHost(h, true, names), 'refused with --lan: ' + h);
 });
 
-test('E7: sortByKey (each key worked out once) gives the order of the old sort that compared key() at every step, both directions, on the real library', () => {
-  const P = parseProject(readFileSync(new URL('../data/wordlist-en.project.json', import.meta.url), 'utf8'));
+test('E7: sortByKey (each key worked out once) gives the order of the old sort that compared key() at every step, both directions, on a made library of 6,000 entries', () => {
+  const P = bigLibrary();
   const old = (list, key, dir) => { const kv = new Map(list.map(e => [e, key(e)])), kf = e => kv.get(e); return [...list].sort((a, b) => dir * (kf(a) < kf(b) ? -1 : kf(a) > kf(b) ? 1 : 0)); };
-  const list = P.entries.slice(0, 9000);
+  const list = P.entries;
   for (const key of [e => e.text.toLowerCase(), e => e.fam || 9, e => e.pos, e => e.status, flagKey, e => (e.gloss || '').length % 3])
     for (const dir of [1, -1]) assert.deepEqual(sortByKey([...list], key, dir).map(e => e.id), old(list, key, dir).map(e => e.id));
   // with a memo: reused when nothing changed, sorted again when a key, the list or the direction changed; always the order of a sort from scratch
@@ -891,25 +940,30 @@ test('reportLists: names of dropped themes and same-text drops, capped, empty on
   assert.equal(reportLists({ droppedThin: [], sameText: ['x in T (kept a, left out b)'] }, 4, 5)[0].title, 'Same-text drops (1)');
 });
 
-test('dev server listens on 127.0.0.1 only unless --lan', async () => {
+test('dev server listens on 127.0.0.1 only unless --lan', async t => {
+  // Two ports the system gives, not fixed ones: two runs of the tests at once (two gates) no longer meet on 18141 and 18142 (ISSUES T58).
+  const { createServer } = await import('node:net');
+  const freePort = () => new Promise((ok, no) => { const srv = createServer(); srv.once('error', no); srv.listen(0, '127.0.0.1', () => { const p = srv.address().port; srv.close(() => ok(p)); }); });
+  const P1 = await freePort(), P2 = await freePort();
   const up = (extra, port) => new Promise((ok, no) => { const c = spawn(process.execPath, ['serve.mjs', String(port), ...extra], { cwd: new URL('..', import.meta.url), stdio: ['ignore', 'pipe', 'ignore'] }); c.stdout.once('data', () => ok(c)); c.once('error', no); setTimeout(() => no(new Error('server did not start')), 5000).unref(); });
   const reach = (host, port) => new Promise(ok => { const s = connect(port, host); s.once('connect', () => { s.destroy(); ok(true); }); s.once('error', () => ok(false)); });
   const lanIp = Object.values(networkInterfaces()).flat().find(i => i.family === 'IPv4' && !i.internal)?.address;
-  let c = await up([], 18141);
+  if (!lanIp) t.diagnostic('this machine has no external IPv4 address: the LAN half of this test did not run');
+  let c = await up([], P1);
   // over HTTP: its own name gets the page, another Host (a page that pointed its domain here) gets nothing, a dot folder is refused (ISSUES T54)
   const { request } = await import('node:http');
   const get = (port, path, host) => new Promise((ok, no) => { const r = request({ host: '127.0.0.1', port, path, headers: host ? { host } : {} }, res => { res.resume(); res.on('end', () => ok(res.statusCode)); }); r.on('error', no); r.end(); });
   try {
-    assert.equal(await reach('127.0.0.1', 18141), true); if (lanIp) assert.equal(await reach(lanIp, 18141), false);
-    assert.deepEqual([await get(18141, '/'), await get(18141, '/js/model.js', 'localhost:18141'), await get(18141, '/', 'evil.example:18141'), await get(18141, '/.githooks/pre-commit'), await get(18141, '/no-such-file')], [200, 200, 403, 403, 404]);
-    if (lanIp) assert.equal(await get(18141, '/', lanIp + ':18141'), 403, 'the LAN address is not a name of a server that listens on 127.0.0.1 only');
+    assert.equal(await reach('127.0.0.1', P1), true); if (lanIp) assert.equal(await reach(lanIp, P1), false);
+    assert.deepEqual([await get(P1, '/'), await get(P1, '/js/model.js', 'localhost:' + P1), await get(P1, '/', 'evil.example:' + P1), await get(P1, '/.githooks/pre-commit'), await get(P1, '/no-such-file')], [200, 200, 403, 403, 404]);
+    if (lanIp) assert.equal(await get(P1, '/', lanIp + ':' + P1), 403, 'the LAN address is not a name of a server that listens on 127.0.0.1 only');
   } finally { c.kill(); }
-  c = await up(['--lan'], 18142);
-  try { assert.equal(await reach('127.0.0.1', 18142), true); if (lanIp) assert.equal(await reach(lanIp, 18142), true); } finally { c.kill(); }
+  c = await up(['--lan'], P2);
+  try { assert.equal(await reach('127.0.0.1', P2), true); if (lanIp) { assert.equal(await reach(lanIp, P2), true); assert.equal(await get(P2, '/', lanIp + ':' + P2), 200, 'with --lan the address is one of its names'); } } finally { c.kill(); }
 });
 
 test('E9: theme counts recounted only for the themes an edit touched equal a full count (add, text, enable, link, unlink, alias, delete)', () => {
-  const P = parseProject(readFileSync(new URL('../data/wordlist-en.project.json', import.meta.url), 'utf8')); reindex(P);
+  const P = bigLibrary(); reindex(P);
   let seed = 11; const rnd = n => { seed = (seed * 1103515245 + 12345) % 2147483648; return seed % n; };
   const themes = P.themes.filter(t => !t.group).map(t => t.id), pick = () => P.entries[rnd(P.entries.length)];
   let c = themeCounts(P);
@@ -1109,7 +1163,7 @@ function contractProject() {
   reindex(P);
   return P;
 }
-const contractOf = async X => (await import('../tools/export-contract.mjs')).checkContract(X);
+const contractOf = async X => checkContract(X);
 const exportOf = P => JSON.parse(JSON.stringify(buildExport(P, { adult: 'exclude', offensive: 'exclude', zipf: true }).file));
 
 test('export contract: a clean export passes; each broken rule is an error of its kind', async () => {
@@ -1348,7 +1402,7 @@ test('sense-twin: same-text roots that share a meaning word, or one linked where
   assert.ok(st.some(i => i.entryId === p2.id && /share "ship"/.test(i.msg)));
   assert.ok(st.some(i => i.entryId === lang.id && i.themeId === 'dogs' && /wrong sense/.test(i.msg)));
   SENSE_OK.add(`${p1.id}|${p2.id}`); SENSE_OK.add(`${lang.id}|${dog.id}|dogs`);
-  try { assert.equal(kinds(P, 'sense-twin').length, 0); } finally { SENSE_OK.clear(); }
+  assert.equal(kinds(P, 'sense-twin').length, 0);   // the keys go again after the test (restoreShared)
 });
 
 test('theme-twin: two themes, neither inside the other, sharing 80% of the smaller one\'s 8+ words; the allow list silences them', async () => {
@@ -1362,7 +1416,7 @@ test('theme-twin: two themes, neither inside the other, sharing 80% of the small
   assert.deepEqual(tt.map(i => i.themeId), ['bike', 'bike']);   // bike (8 words) in cycling races (10) and in road races (9); road races is inside cycling races: not reported
   assert.match(tt[0].msg, /8 of its 8 words/);
   THEME_TWIN_OK.add('bike|cyc'); THEME_TWIN_OK.add('bike|sub');
-  try { assert.equal(kinds(P, 'theme-twin').length, 0); } finally { THEME_TWIN_OK.clear(); }
+  assert.equal(kinds(P, 'theme-twin').length, 0);
 });
 
 test('xwords-twin: an "X words" theme sharing 30% of its words with another theme, unrelated or parent and child (not a grandparent); THEME_TWIN_OK silences it', async () => {
@@ -1381,7 +1435,7 @@ test('xwords-twin: an "X words" theme sharing 30% of its words with another them
   assert.match(xs[0].msg, /4 of its 10 words \(40%\) with "military" \(its parent\) \(4 words\)/);
   assert.match(xs[2].msg, /\(its parent\)/);
   THEME_TWIN_OK.add('army|mil'); THEME_TWIN_OK.add('army|navy'); THEME_TWIN_OK.add('fleet|navy');
-  try { assert.equal(kinds(P, 'xwords-twin').length, 0); } finally { THEME_TWIN_OK.clear(); }
+  assert.equal(kinds(P, 'xwords-twin').length, 0);
 });
 
 // The four wrong senses v430 fixed: trench [ocean] in army words, pommel [sword] in horse riding words, talon [bird] and shuffle [walk] in card game words.
@@ -1418,7 +1472,7 @@ test('sense-link: a link on a sense whose same-text sibling fits the theme clear
   assert.match(msg, /"trench \(ocean\)" is in "army words", but "trench \(military\)" fits it better/);
   assert.match(msg, new RegExp(`entry ${tm.id}`));
   SENSE_OK.add(`${Math.min(tb.id, tc.id)}|${Math.max(tb.id, tc.id)}|cards`);   // one theme only
-  try { assert.deepEqual(got(), [['army', to.id], ['cards', sw.id], ['ride', pw.id]].sort()); } finally { SENSE_OK.clear(); }
+  assert.deepEqual(got(), [['army', to.id], ['cards', sw.id], ['ride', pw.id]].sort());
   // no neighbours: pommel [saddle part] in no theme, so nothing says it is the horse riding sense
   const { P: P2, ps } = senseProject(); ps.typ = {}; reindex(P2);
   assert.ok(!kinds(P2, 'sense-link').some(i => i.themeId === 'ride'));
@@ -2241,7 +2295,6 @@ test('B43, I48: theme-gap reads the variants the game shows (no US regional, adu
 });
 
 test('B44: case-shown-alias only for an alias the game shows in place of the root', async () => {
-  const { caseLint } = await import('../js/caselint.js');
   const P = newProject();
   P.themes.push({ id: 'pl', name: 'planets', parent: null, group: false, enabled: true, region: [], pop: 1, ident: 1 });
   reindex(P);
@@ -2454,4 +2507,179 @@ test('T45: a word removed from a list a check looks for, or added to one it pass
   assert.deepEqual(allowAdds('f.js', 'S', new Set(['the']), new Set(['the', 'soup'])), ['f.js S: 1 key added (soup)']);
   // every list named there is really exported by its file
   for (const [f, names] of [...Object.entries(WORD_LISTS), ...Object.entries(STOP_LISTS)]) { const m = await import('../' + f); for (const n of names) assert.ok(m[n] && m[n][Symbol.iterator], `${f} exports ${n}`); }
+});
+
+test('T56: the checks no other test made fire, each on the smallest library that has the fault', () => {
+  const lib = fn => { const P = project(); for (const w of ['fig', 'plum', 'pear', 'kiwi']) addEntry(P, w, { fam: 1, typ: { fruits: 1 } }); const r = fn(P, w => P.entries.find(e => e.text === w)); reindex(P); return [P, r]; };
+  const one = (kind, sev, fn, where) => { const [P, r] = lib(fn), got = validate(P).filter(i => i.kind === kind && i.sev === sev); assert.ok(got.length >= 1, kind + ' fires'); if (where) assert.ok(got.some(i => where(i, r)), kind + ' at the right place'); const [Q] = lib(() => {}); assert.equal(validate(Q).filter(i => i.kind === kind).length, 0, kind + ' is silent on the library without the fault'); };
+  one('alias-chain', 'error', P => { const a = addEntry(P, 'figs', { fam: 1, aliasOf: P.entries[0].id, aliasKind: 'form' }); return addEntry(P, 'figgy', { fam: 1, aliasOf: a.id, aliasKind: 'form' }); }, (i, r) => i.entryId === r.id);
+  one('bad-theme', 'error', (P, w) => { w('plum').typ.orchard_gone = 2; return w('plum'); }, (i, r) => i.entryId === r.id);
+  one('alias-kind', 'warn', P => addEntry(P, 'figs', { fam: 1, aliasOf: P.entries[0].id, aliasKind: '' }), (i, r) => i.entryId === r.id && /has no kind/.test(i.msg));
+  one('alias-kind', 'warn', P => addEntry(P, 'figs', { fam: 1, aliasOf: P.entries[0].id, aliasKind: 'nickname' }), (i, r) => i.entryId === r.id && /unknown kind/.test(i.msg));
+  one('alias-fullname', 'info', P => { const r = addEntry(P, 'Zola', { fam: 3, type: 'person', typ: { fruits: 3 } }); return addEntry(P, 'Emile Zola', { fam: 3, type: 'person', aliasOf: r.id, aliasKind: 'form', nameOkIn: ['fruits'] }); }, (i, r) => i.entryId === r.id);
+  one('foreign-flag', 'warn', P => { P.themes.find(t => t.id === 'citrus').name = 'French words'; }, i => i.themeId === 'citrus');
+  one('group-member', 'warn', (P, w) => { const out = addEntry(P, 'lemon', { fam: 1, typ: { citrus: 1 } }); P.themes.find(t => t.id === 'fruits').groups = [[w('fig').id, out.id]]; return out; }, (i, r) => i.themeId === 'fruits' && i.sub === String(r.id));
+  one('group-words', 'warn', P => { addEntry(P, 'thing', { fam: 1, typ: { things: 1 } }); }, i => i.themeId === 'things');
+  one('link-group', 'warn', P => addEntry(P, 'thing', { fam: 1, typ: { things: 1 } }), (i, r) => i.entryId === r.id);
+  one('is-theme-name', 'warn', P => addEntry(P, 'Fruits', { fam: 1, typ: { fruits: 1 } }), (i, r) => i.entryId === r.id);
+  one('show-theme', 'warn', (P, w) => { w('fig').show = { citrus: 'figlet' }; return w('fig'); }, (i, r) => i.entryId === r.id);
+  one('show-theme', 'warn', (P, w) => { w('fig').show = { fruits: '  ' }; return w('fig'); }, (i, r) => i.entryId === r.id);
+  one('spaces', 'warn', (P, w) => { w('pear').text = ' pear '; return P.entries.find(e => e.text === ' pear '); }, (i, r) => i.entryId === r.id);
+  one('type', 'warn', P => addEntry(P, 'Big Apple', { fam: 2, type: 'phrase', typ: { fruits: 2 } }), (i, r) => i.entryId === r.id);
+  one('use-theme', 'warn', (P, w) => { const f = addEntry(P, 'figs', { fam: 1, aliasOf: w('fig').id, aliasKind: 'form' }); w('fig').use = { citrus: f.id }; return w('fig'); }, (i, r) => i.entryId === r.id);
+  one('use-form', 'warn', (P, w) => { w('fig').use = { fruits: w('plum').id }; return w('fig'); }, (i, r) => i.entryId === r.id);
+  // rating-vs-zipf needs a frequency list: an easy word that is rare in text, and one that is not in the list at all
+  { const [P] = lib(P => { addEntry(P, 'quince', { fam: 1, typ: { fruits: 1 } }); });
+    assert.equal(validate(P).filter(i => i.kind === 'rating-vs-zipf').length, 0, 'no frequency list, no judgement');
+    setFreq(parseFreq('60 fig plum pear\n20 kiwi'));
+    const got = validate(P).filter(i => i.kind === 'rating-vs-zipf'), text = i => P.ix.entry.get(i.entryId).text;
+    assert.deepEqual(got.filter(i => i.sev === 'warn').map(i => `${text(i)}: ${/not in the frequency list/.test(i.msg) ? 'missing' : 'rare'}`).sort(), ['kiwi: rare', 'quince: missing']); }
+  // the export contract: a link count that is no whole number, and a break that leaves an offensive piece
+  { const P = project(); for (const t of P.themes) { t.pop = 2; t.ident = 2; } for (const w of ['fig', 'plum', 'pear', 'cocktail']) addEntry(P, w, { fam: 1, typ: { fruits: 1 } }); P.breaks = { cocktail: 'cock-tail' };
+    const X = JSON.parse(JSON.stringify(buildExport(withDialects(P, 'fruits')).file)), row = X.entries.text.indexOf('cocktail'); ranContract(X);
+    assert.deepEqual(X.entries.breaks[row], [4]);
+    assert.deepEqual(checkContract(X).filter(i => i.kind === 'contract-offensive-break').map(i => i.at), [`entry ${row} cocktail`]);
+    X.entries.breaks[row] = []; assert.equal(checkContract(X).filter(i => i.kind === 'contract-offensive-break').length, 0);
+    X.entries.linkCount[row] = 1.5; assert.deepEqual(checkContract(X).filter(i => i.kind === 'contract-entry').map(i => i.at), [`entry ${row}`]); }
+  // the case lint's rules no other test made fire; most need a theme of eight or more words
+  { const PLACES = ['Paris', 'Rome', 'Oslo', 'Cairo', 'Lima', 'Quito', 'Hanoi', 'Seoul'], WORDS = ['fig', 'plum', 'pear', 'kiwi', 'lime', 'date', 'melon', 'peach'];
+    const places = (P, tid) => PLACES.forEach(w => addEntry(P, w, { type: 'place', fam: 2, typ: { [tid]: 2 } })), words = (P, tid) => WORDS.forEach(w => addEntry(P, w, { fam: 1, typ: { [tid]: 1 } }));
+    const got = fn => { const P = project(), e = fn(P); reindex(P); return caseLint(P).filter(i => i.entryId === e.id).map(i => `${i.kind} ${i.themeId}`); };
+    const fires = (kind, fault, clean) => { assert.ok(got(fault).includes(kind), kind + ' fires'); assert.ok(!got(clean).some(k => k.startsWith(kind.split(' ')[0] + ' ')), kind.split(' ')[0] + ' is silent without the fault'); };
+    const shown = (e, tid, text) => { e.show = { [tid]: text }; return e; };
+    fires('lower-proper fruits', P => { places(P, 'fruits'); return shown(addEntry(P, 'Turin', { type: 'place', fam: 2, typ: { fruits: 2 } }), 'fruits', 'turin'); },
+      P => { places(P, 'fruits'); return addEntry(P, 'Turin', { type: 'place', fam: 2, typ: { fruits: 2 } }); });
+    fires('sense-proper fruits', P => { words(P, 'fruits'); addEntry(P, 'turkey', { fam: 1, typ: { citrus: 1 } }); return addEntry(P, 'Turkey', { type: 'place', fam: 2, typ: { fruits: 2 } }); },
+      P => { words(P, 'fruits'); return addEntry(P, 'Turkey', { type: 'place', fam: 2, typ: { fruits: 2 } }); });   // no common entry of that spelling
+    fires('sense-common fruits', P => { places(P, 'fruits'); addEntry(P, 'Turkey', { type: 'place', fam: 2, typ: { citrus: 2 } }); return addEntry(P, 'turkey', { fam: 1, typ: { fruits: 1 } }); },
+      P => { places(P, 'fruits'); return addEntry(P, 'turkey', { fam: 1, typ: { fruits: 1 } }); });
+    fires('common-in-names citrus', P => { P.themes.find(t => t.id === 'citrus').name = 'City names'; places(P, 'citrus'); return addEntry(P, 'market', { fam: 1, typ: { citrus: 1 } }); },
+      P => { places(P, 'citrus'); return addEntry(P, 'market', { fam: 1, typ: { citrus: 1 } }); });   // the theme's title does not say names
+    fires('case-shown-wordplay citrus', P => { P.themes.find(t => t.id === 'citrus').tkind = 'wordplay'; return shown(addEntry(P, 'lime', { fam: 1, typ: { citrus: 1 } }), 'citrus', 'Lime'); },
+      P => shown(addEntry(P, 'lime', { fam: 1, typ: { citrus: 1 } }), 'citrus', 'Lime')); }
+});
+
+test('T56: stampSave, loadAndCheck, readBaseline, readAccept, summarize and contractReport do what the gate relies on', async () => {
+  const { mkdtempSync, mkdirSync, writeFileSync, rmSync, cpSync } = await import('node:fs');
+  const { tmpdir } = await import('node:os'); const { join } = await import('node:path'); const { spawnSync } = await import('node:child_process');
+  const { stampSave } = await import('../js/store.js');
+  const { loadAndCheck, readBaseline, readAccept, summarize } = await import('../tools/checks-core.mjs');
+  const { contractSummary, contractReport } = await import('../tools/export-contract.mjs');
+  // stampSave: one version up and the time of the save, in the library's own stamp
+  const P = project(); for (const w of ['fig', 'plum', 'pear', 'kiwi']) addEntry(P, w, { fam: 1, typ: { fruits: 1 } });
+  const bad = addEntry(P, 'lost', { fam: 1, typ: { gone: 1 } }); reindex(P);
+  const v = P.lib.version; P.lib.modified = '2000-01-01 00:00'; stampSave(P);
+  assert.equal(P.lib.version, v + 1); assert.match(P.lib.modified, /^20\d\d-\d\d-\d\d \d\d:\d\d/); assert.notEqual(P.lib.modified, '2000-01-01 00:00');
+  const d = mkdtempSync(join(tmpdir(), 'wb-core-'));
+  try {
+    // loadAndCheck: the file as a library, its version, and the issues of the Checks (here one error)
+    writeFileSync(join(d, 'lib.json'), serializeProject(P));
+    const r = await loadAndCheck(join(d, 'lib.json'));
+    assert.equal(r.version, v + 1); assert.equal(r.P.entries.length, P.entries.length);
+    assert.deepEqual(r.issues.filter(i => i.kind === 'bad-theme').map(i => [i.sev, i.entryId]), [['error', bad.id]]);
+    await assert.rejects(loadAndCheck(join(d, 'none.json')));
+    // readBaseline and readAccept read the baseline file of a root; a count that is no whole number is refused
+    mkdirSync(join(d, 'tools'));
+    const write = o => writeFileSync(join(d, 'tools', 'checks-baseline.json'), JSON.stringify(o));
+    write({ warn: { 'theme-name': 3, long: 0 }, contract: {}, accept: ['warn|long|fruits|7|words'] });
+    assert.deepEqual(readBaseline(d), { 'theme-name': 3, long: 0 }); assert.deepEqual([...readAccept(d)], ['warn|long|fruits|7|words']);
+    write({ warn: { long: '5' } }); assert.throws(() => readBaseline(d), /long/); assert.deepEqual([...readAccept(d)], [], 'no accept list is an empty one');
+    // summarize: errors, and each warning kind against its count (over, below, a kind the baseline does not name counts from 0)
+    const is = [{ sev: 'error', kind: 'bad-theme', msg: 'e' }, ...['long', 'long', 'theme-name', 'spaces'].map(kind => ({ sev: 'warn', kind, msg: 'w' })), { sev: 'info', kind: 'show-dialect', msg: 'i' }];
+    const sm = summarize(is, { long: 1, 'theme-name': 3 });
+    assert.equal(sm.errors.length, 1); assert.deepEqual(sm.info, { 'show-dialect': 1 });
+    assert.deepEqual(sm.warn.map(w => [w.kind, w.n, w.max, w.status]), [['long', 2, 1, 'OVER'], ['spaces', 1, 0, 'OVER'], ['theme-name', 1, 3, 'below']]);
+    assert.deepEqual(sm.over.map(w => [w.kind, w.over]), [['long', 1], ['spaces', 1]]);
+    // contractReport: the lines the gate prints, errors first with their place
+    const cs = [{ sev: 'error', kind: 'contract-type', msg: 'type 99', at: 'entry 3 plum' }, { sev: 'warn', kind: 'contract-thin', msg: '2 usable words', at: 'theme 1 fruits' }, { sev: 'info', kind: 'contract-root-region', msg: 'r', at: 'entry 4 pear' }];
+    const lines = contractReport(contractSummary(cs, { 'contract-thin': 0, 'contract-dup-root': 2 }));
+    assert.equal(lines[0], 'errors: 1 (contract-type 1)'); assert.equal(lines[1], '  [error] contract-type: entry 3 plum: type 99');
+    assert.match(lines.join('\n'), /warnings \(count \/ baseline\): contract-dup-root 0\/2 \(below: lower it\), contract-thin 1\/0 OVER/); assert.match(lines.join('\n'), /info \(not gated\): contract-root-region 1/);
+  } finally { rmSync(d, { recursive: true, force: true }); }
+});
+
+// The gate had no test (ISSUES T56). It is run here as it runs for a commit and for a push, on a small repository made for the test: this
+// project's js/ and tools/ as they are, a library of two themes, and in place of this file a test file of one line, so the gate's own step a
+// does not start these tests again. The two check scripts of step d are tied to the real library's entry ids and are stood in for.
+test('T56: the gate itself, on a small repository: what passes, what fails at which step, what needs approval; for a push, a commit and the working tree', async t => {
+  const T0 = Date.now(), times = []; let last = T0; const lap = what => { times.push(`${what} ${((Date.now() - last) / 1000).toFixed(1)} s`); last = Date.now(); };
+  const { mkdtempSync, mkdirSync, writeFileSync, readFileSync: read, readdirSync, rmSync, cpSync, appendFileSync } = await import('node:fs');
+  const { tmpdir } = await import('node:os'); const { join, dirname } = await import('node:path'); const { spawnSync, execFile } = await import('node:child_process');
+  const { stampSave } = await import('../js/store.js');
+  const REPO = fileURLToPath(new URL('..', import.meta.url)), d = mkdtempSync(join(tmpdir(), 'wb-gate-'));
+  const LIB = 'data/wordlist-en.project.json', EXP = 'data/export/wordlist-game-family.json', BL = 'tools/checks-baseline.json';
+  const env = { ...process.env }; for (const k of ['NODE_TEST_CONTEXT', 'GIT_DIR', 'GIT_WORK_TREE', 'GIT_INDEX_FILE']) delete env[k];   // the gate's npm test is a run of its own; a hook's git variables would point at this repository
+  const put = (f, text) => { mkdirSync(dirname(join(d, f)), { recursive: true }); writeFileSync(join(d, f), text); };
+  const git = (...a) => { const r = spawnSync('git', ['-c', 'user.name=gate test', '-c', 'user.email=gate-test@example.invalid', '-c', 'core.autocrlf=false', '-c', 'commit.gpgsign=false', '-c', 'core.hooksPath=' + join(d, 'no-hooks'), ...a], { cwd: d, env, encoding: 'utf8' }); assert.equal(r.status, 0, 'git ' + a.join(' ') + ': ' + r.stderr); return r.stdout; };
+  const exportNow = () => { const r = spawnSync(process.execPath, ['tools/export-game.mjs'], { cwd: d, env, encoding: 'utf8' }); assert.equal(r.status, 0, r.stderr); };
+  const gate = (...a) => new Promise(res => execFile(process.execPath, [join(d, 'tools', 'gate.mjs'), ...a], { cwd: d, env, encoding: 'utf8', maxBuffer: 1 << 26 }, (err, out, errOut) => res({ status: err ? err.code : 0, out: out + errOut })));
+  // a change to the library as a batch makes it: the entries, the version, the export (each can be left out, to make the fault)
+  const lib = (fn, { bump = true, exp = true } = {}) => { const Q = parseProject(read(join(d, LIB), 'utf8')); reindex(Q); fn(Q); reindex(Q); if (bump) stampSave(Q); put(LIB, serializeProject(Q)); if (exp) exportNow(); };
+  const peach = status => Q => addEntry(Q, 'peach', { fam: 1, typ: { fruits: 1 }, status });
+  const PASS = /gate: PASS: 9 passed, 0 failed, 0 warnings/;
+  try {
+    cpSync(join(REPO, 'js'), join(d, 'js'), { recursive: true });
+    for (const f of readdirSync(join(REPO, 'tools')).filter(f => f.endsWith('.mjs'))) put('tools/' + f, read(join(REPO, 'tools', f)));
+    put('package.json', read(join(REPO, 'package.json')));
+    for (const f of ['tools/gen/style-case.mjs', 'tools/gen/propword-exceptions.mjs']) put(f, "console.log('0 changes');\n");
+    put('tests/core.test.mjs', "import test from 'node:test';\ntest('stand-in', () => {});\n");
+    put('README.md', 'a small repository for the gate test\n');
+    put('data/freq-en.txt', '60 red blue green\n50 gold pink grey gray date\n45 fig plum pear kiwi lime peach\n');
+    put(BL, JSON.stringify({ warn: {}, contract: {}, accept: [] }));
+    const P = newProject(); P.themes = parseOutline('Things:\n  fruits\n  colors\n').themes; for (const t of P.themes) { t.pop = 2; t.ident = 2; }
+    for (const w of ['fig', 'plum', 'pear', 'kiwi', 'lime', 'date']) addEntry(P, w, { fam: 1, typ: { fruits: 1 }, status: 'rev' });
+    for (const w of ['red', 'blue', 'green', 'pink', 'gold']) addEntry(P, w, { fam: 1, typ: { colors: 1 }, status: 'rev' });
+    const gray = addEntry(P, 'gray', { fam: 1, typ: { colors: 1 }, status: 'rev', region: ['US'] });   // the export needs both dialects
+    addEntry(P, 'grey', { fam: 1, status: 'rev', region: ['UK'], aliasOf: gray.id, aliasKind: 'spelling' });
+    reindex(P); stampSave(P); put(LIB, serializeProject(P)); exportNow();
+    git('init', '-q', '-b', 'main'); git('add', '-A'); git('commit', '-q', '-m', 'start'); lap('the repository');
+
+    // one commit each, on a branch of its own off the start: the gate is asked as the pre-push hook and CI ask it (--base, --head)
+    const CASES = [
+      ['a note only: nothing to check', () => put('README.md', 'changed\n'), 0, [/1 changed file, none under data\/, no code or tests; nothing to check\./]],
+      ['a library change as a batch makes it: every step runs and passes', () => lib(peach('rev')), 0, [/2 relevant/, PASS, /library version bumped \(.*\n\s+v2 -> v3/, ...'abcdefhij'.split('').map(id => new RegExp(`\\[PASS\\] ${id}\\. `))]],
+      // five faults in one commit: an entry added without status rev and linked to a theme that does not exist, no new version, the old export,
+      // a check script with changes left; and a raised baseline, which is allowed but shown for approval
+      ['a commit with five faults: each step that should fail does', () => { lib(Q => { peach('gen')(Q).typ.orchard = 1; }, { bump: false, exp: false }); put('tools/gen/style-case.mjs', "console.log('2 changes');\n"); put(BL, JSON.stringify({ warn: { long: 3 }, contract: {}, accept: [] })); }, 1,
+        [/\[FAIL\] b\. [^\n]*\n[^]*?error bad-theme: 1/, /\[FAIL\] d\. [^\n]*\n\s+style-case\.mjs 2 changes/, /\[FAIL\] e\. committed export is current/, /\[FAIL\] f\. [^\n]*\n[^\n]*must bump lib\.version/, /\[FAIL\] i\. [^\n]*\n[^]*?"peach" was added but has status "gen"/,
+          /\[WARN\] j\. [^\n]*\n\s+!! needs Simon's approval: tools\/checks-baseline\.json warn\.long: 0 -> 3/, /\[PASS\] a\. npm test/, /gate: FAIL: \d passed, \d failed \([a-j, ]+\), 1 warning/]],
+      ['a failing test: the tests only, and they fail', () => put('tests/core.test.mjs', "import test from 'node:test';\nimport assert from 'node:assert';\ntest('stand-in', () => assert.equal(1, 2));\n"), 1, [/no validation, export or gate code: the tests only \(tests\/core\.test\.mjs\)/, /gate: FAIL: 0 passed, 1 failed \(a\)/]],
+    ];
+    CASES.forEach(([name, change], i) => { git('checkout', '-q', '-b', 'c' + i, 'main'); change(); git('add', '-A'); git('commit', '-q', '-m', name); });
+    git('checkout', '-q', 'main');
+    // as the pre-commit hook asks (--staged): what is staged is judged. Here the export alone was changed (ISSUES T44).
+    { const X = JSON.parse(read(join(d, EXP), 'utf8')); X.entries.text[0] = 'figg'; put(EXP, JSON.stringify(X)); git('add', '-A'); } lap('four commits and a staged change');
+    const [staged, ...got] = await Promise.all([gate('--staged'), ...CASES.map((c, i) => gate('--base', 'main', '--head', 'c' + i))]); lap('five gates at once');
+    git('reset', '-q', '--hard');
+    // a base that is no commit, or an option the gate does not know, stops it with exit 2 before anything runs
+    { const g = await gate('--base', 'no-such-ref-zzq'); assert.equal(g.status, 2, g.out); assert.match(g.out, /gate: no commit no-such-ref-zzq/); }
+    { const g = await gate('--what'); assert.equal(g.status, 2, g.out); assert.match(g.out, /Usage: node tools\/gate\.mjs/); }
+    CASES.forEach(([name, , status, res], i) => { assert.equal(got[i].status, status, name + ':\n' + got[i].out); for (const re of res) assert.match(got[i].out, re, name); });
+    assert.equal(staged.status, 1, staged.out); assert.match(staged.out, /gate: index vs HEAD \(base [0-9a-f]{7}\): 1 changed files, 1 relevant/); assert.match(staged.out, /gate: FAIL: 7 passed, 2 failed \(e, f\)/); assert.match(staged.out, /the library is unchanged but data\/export\/wordlist-game-family\.json changed/);
+    // as npm run gate asks: the working tree, with a file git does not know yet
+    put('js/new-note.js', '// not imported by anything\n'); appendFileSync(join(d, 'js/validate.js'), '\n// a comment\n');
+    { const g = await gate(); assert.equal(g.status, 0, g.out); assert.match(g.out, /gate: working tree vs HEAD \(base [0-9a-f]{7}\): 2 changed files, 1 relevant \(js\/validate\.js\)/); assert.match(g.out, PASS); lap('working tree'); }
+  } finally { rmSync(d, { recursive: true, force: true, maxRetries: 5 }); t.diagnostic(times.join(', ')); }
+});
+
+// The kinds the code can give, read from the source by the calls that give them: add('warn', 'kind', ..) and add(o.sev, 'kind', ..) in the Checks,
+// add('kind', ..) in the case lint, err('kind', ..), warn('kind', ..) and info('kind', ..) in the export contract.
+const kindsInCode = () => {
+  const out = new Map(), SEV = new Set(['error', 'warn', 'info']);
+  for (const f of ['js/validate.js', 'js/caselint.js', 'tools/export-contract.mjs'])
+    for (const m of readFileSync(new URL('../' + f, import.meta.url), 'utf8').matchAll(/(?<![.\w])(?:add|err|warn|info)\(\s*(?:(?:'(?:error|warn|info)'|[\w.]+)\s*,\s*)?'([A-Za-z][\w-]*)'\s*,/g)) if (!SEV.has(m[1]) && !out.has(m[1])) out.set(m[1], f);
+  return out;
+};
+
+// KEEP THIS TEST LAST. It reads what every test above got from the checks.
+test('T56: every kind of issue the code can give is produced by a test above', t => {
+  if ([...process.execArgv, ...process.argv].some(a => /^--test-(name-pattern|only|skip-pattern)/.test(a))) return t.skip('only some tests ran');
+  const code = kindsInCode();
+  assert.ok(code.size > 90, 'the kinds were read from the source: ' + code.size);
+  const never = [...code].filter(([k]) => !SEEN.has(k)).map(([k, f]) => `${k} (${f})`).sort();
+  assert.deepEqual(never, [], 'no test makes these fire; a check that cannot fire in a test may be dead, or may die unnoticed');
+  // and nothing was produced that the reading of the source does not know: the pattern above still fits the code
+  assert.deepEqual([...new Set(SAME_KEY)].slice(0, 20), [], 'two errors or warnings of one library share one identity');
+  // (the Checks pass the case lint's kinds on with case- in front)
+  assert.deepEqual([...SEEN].filter(k => !code.has(k) && !(k.startsWith('case-') && code.get(k.slice(5)) === 'js/caselint.js')).sort(), []);
 });

@@ -38,5 +38,6 @@ Raising a warning count in `tools/checks-baseline.json` is an explicit edit that
 - `--diff` also fails on a warning new by identity and on the diff rules (every added or changed entry has status `rev`; rule 8 plain aliases); `--export` also runs the export contract.
 - `node tools/export-contract.mjs [export.json] [--diff <other export>] [--kind <k>]`: the export against GAME-CONTRACT.md (errors; warnings against the `contract` baseline; `--diff` fails on a warning new by identity, as the gate does against the base's export).
 - `npm test`, `npm run gate`, `node tools/gate.mjs --base HEAD~1`. A raised baseline, an added allow-list key, a word removed from a check's word list or added to a stop list shows as "needs Simon's approval" (WARN): only with his OK.
+- A new check kind needs a test that makes it fire: the last test of `tests/core.test.mjs` fails for a kind no test produced (DESIGN.md, "Tests").
 - One-time per clone: `git config core.hooksPath .githooks`.
 - Write scripts with the Write tool: shell heredocs and node one-liners mangle backslashes and quotes.
