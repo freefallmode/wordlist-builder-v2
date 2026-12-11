@@ -13,7 +13,9 @@ import { download } from './store.js';
 import { MODELS, getKey, setKey, getModel, setModel, generateWords } from './ai.js';
 
 const FAMILIARITY_OPTS = FAMILIARITY_HELP.map((l, i) => [i, l]);
-const TYPICALITY_OPTS = [[0, 'auto'], ...TYPICALITY_HELP.slice(1).map((l, i) => [i + 1, l])];
+// A link's typicality is 1 to 5 (Checks: bad-rating). 0 is "not chosen yet": the entry window and Add words refuse to save a link with it (it was
+// offered as "auto", a value Checks rejects: ISSUES B33).
+const TYPICALITY_OPTS = [[0, 'choose…'], ...TYPICALITY_HELP.slice(1).map((l, i) => [i + 1, l])];
 const POPULARITY_OPTS = [[0, 'not rated'], [1, '1 headline themes people love (fruits, weather, the planets)'], [2, '2 popular'], [3, '3 ordinary'], [4, '4 less popular'], [5, '5 narrow, dry or niche']];   // theme popularity, DESIGN.md section 5
 
 // Region ticks in the same box, with all / none links, as the region section of the Export window.
@@ -340,6 +342,7 @@ export async function editEntry(e, { isNew = false, themeId = null } = {}) {
     if (aliasOf && P.ix.entry.get(aliasOf).aliasOf) throw Error('Point the alias at the root entry, not at another alias.');
     if (aliasOf && aliasOf === e.id) throw Error('An entry cannot be an alias of itself.');
     if (aliasOf && Object.keys(w.typ).length) throw Error('An alias holds no links of its own: unlink it from its themes (✕) and link the root instead.');
+    { const tid = Object.keys(w.typ).find(tid => !(w.typ[tid] >= 1 && w.typ[tid] <= 5)); if (tid) throw Error(`Choose the typicality in "${P.ix.theme.get(tid)?.name || tid}" (1 to 5).`); }
     if (aliasOf && e.id && P.entries.some(a => a.aliasOf === e.id)) throw Error('This entry has aliases of its own; move them first.');
     const writeSplits = splits.check();   // split points of the text's long words (P.breaks): checked before the entry changes, so a bad form stops the save
     const fl = aliasOf ? null : flBoxes.read();   // the last thing that can refuse the save: nothing is written before it
@@ -380,6 +383,7 @@ export async function bulkAdd(tid) {
     let added = 0, linked = 0; const problems = [], touched = [], viaRoot = [];
     const { rows, errors } = parseWordLines(ta.value);   // every line is checked before anything changes (ISSUES B32)
     if (errors.length) throw Error(`Nothing was added. ${errors.slice(0, 5).join('. ')}${errors.length > 5 ? `. And ${errors.length - 5} more.` : '.'}`);
+    if (!+d.typicality.value && rows.some(r => !r.typ)) throw Error('Nothing was added. Choose the typicality in this theme (1 to 5) under the list, or give it on each line.');   // ISSUES B33
     for (const { text, gloss, fam, typ } of rows) {
       const same = sameText(P, text), hit = same.find(x => (x.gloss || '').toLowerCase() === gloss.toLowerCase());
       if (hit) { const m = linkTarget(P, hit); if (m !== hit) viaRoot.push(text); if (!(tid in m.typ)) { m.typ[tid] = typ || +d.typicality.value; touched.push(m); linked++; } continue; }   // an alias holds no links: its root is linked
@@ -402,12 +406,11 @@ export async function generate(tid) {
     extra: h('input', { placeholder: 'optional, e.g. include some tropical ones' }),
   };
   const out = h('div.gen');
-  let result = null, ctl = null;
-  const run = async st => {
+  let result = null;
+  const run = async (st, signal) => {   // signal: aborted by Stop or Esc while the request runs (dom.js dialog)
     setModel(f.model.value);
     st.textContent = 'Asking Claude…'; st.classList.remove('err');
-    ctl = new AbortController();
-    const r = await generateWords(P, t, { n: +f.n.value || 20, spread: f.spread.value, extra: f.extra.value, model: f.model.value, signal: ctl.signal });
+    const r = await generateWords(P, t, { n: +f.n.value || 20, spread: f.spread.value, extra: f.extra.value, model: f.model.value, signal });
     result = r.entries.map(x => ({ ...x, take: true }));
     st.textContent = `${plural(result.length, 'entry')} · cost $${r.cost.toFixed(3)}`;
     draw();
@@ -456,8 +459,8 @@ export async function generate(tid) {
     h('div.two', {}, field('Model', f.model), field(t.complete ? 'Words (complete set: all of them)' : 'About how many words', f.n)),
     field('Difficulty mix', f.spread), field('Extra instructions', f.extra), out);
   return dialog('Generate words', body, [
-    { label: 'Close', action: () => { ctl && ctl.abort(); } },
-    { label: 'Generate', action: run },
+    { label: 'Close' },
+    { label: 'Generate', action: run, stoppable: true },
     { label: 'Add selected', primary: true, action: () => { if (!result) throw Error('Generate first.'); add(); } },
   ], { wide: true });
 }
@@ -466,23 +469,31 @@ export async function generate(tid) {
 
 export async function showValidation() {
   const P = A.P;
-  const issues = validate(P).sort((a, b) => SEV_ORDER[a.sev] - SEV_ORDER[b.sev]);
-  const counts = { error: 0, warn: 0, info: 0 };
-  issues.forEach(i => counts[i.sev]++);
-  const kinds = [...new Set(issues.map(i => i.kind))].sort();
+  // The list is worked out when the window opens and when "Check again" is pressed (one run takes seconds on the whole library). After an edit made
+  // from the window, a line above the list says it may be out of date (it stayed as it was, with no word of it: ISSUES B51).
+  let issues, counts, at;
   const sev = { error: true, warn: true, info: false };
-  const kind = select([['', 'all kinds'], ...kinds], '');
-  const list = h('div.issues');
+  const kind = h('select'), head = h('div.row'), list = h('div.issues'), old = h('p.hint', { hidden: true });
+  const compute = () => {
+    issues = validate(P).sort((a, b) => SEV_ORDER[a.sev] - SEV_ORDER[b.sev]);
+    counts = { error: 0, warn: 0, info: 0 }; issues.forEach(i => counts[i.sev]++);
+    at = A.edits; old.hidden = true;
+    const was = kind.value, kinds = [...new Set(issues.map(i => i.kind))].sort();
+    kind.replaceChildren(...[['', 'all kinds'], ...kinds.map(k => [k, k])].map(([v, l]) => h('option', { value: v }, l))); kind.value = kinds.includes(was) ? was : '';
+    head.replaceChildren(...['error', 'warn', 'info'].map(s => check(`${s} (${counts[s]})`, sev[s], { onchange: ev => { sev[s] = ev.target.checked; draw(); } })), kind);
+    draw();
+  };
+  const stale = () => { if (A.edits === at) return; old.hidden = false; old.replaceChildren('The library has changed since this list was made: some lines may be out of date. ', h('button.link', { type: 'button', onclick: compute }, 'Check again')); };
   const draw = () => {
     const shown = issues.filter(i => sev[i.sev] && (!kind.value || i.kind === kind.value));
     list.replaceChildren(...[h('p.hint', `${plural(shown.length, 'issue')}${shown.length > 400 ? ' (showing the first 400)' : ''}`),
       shown.slice(0, 400).map(i => h('div.issue.' + i.sev, {}, h('span.sevtag', i.sev), ' ', i.msg, ' ',
-        i.themeId && h('button.link', { type: 'button', onclick: () => { A.sel = i.themeId; openPath(i.themeId); A.render(); document.querySelector('dialog')?.dispatchEvent(new Event('cancel')); } }, 'go to theme'),
-        i.entryId && h('button.link', { type: 'button', onclick: () => { const e = P.ix.entry.get(i.entryId); if (e) editEntry(e); } }, 'edit')))].flat());
+        i.themeId && h('button.link', { type: 'button', onclick: ev => { A.sel = i.themeId; openPath(i.themeId); A.render(); ev.currentTarget.closest('dialog').dispatchEvent(new Event('cancel')); } }, 'go to theme'),   // its own window (it closed the first one on the page)
+        i.entryId && h('button.link', { type: 'button', onclick: async () => { const e = P.ix.entry.get(i.entryId); if (e) { await editEntry(e); stale(); } } }, 'edit')))].flat());
   };
-  const body = h('div', {}, h('div.row', {}, ['error', 'warn', 'info'].map(s => check(`${s} (${counts[s]})`, sev[s], { onchange: ev => { sev[s] = ev.target.checked; draw(); } })), kind), list);
+  const body = h('div', {}, head, old, list);
   kind.addEventListener('change', draw);
-  draw();
+  compute();
   return dialog('Checks', body, [{ label: 'Close', primary: true }], { wide: true });
 }
 
@@ -559,7 +570,10 @@ export async function showExport() {
       if (A.dirty) {   // the version in the file is the last saved one, so two different exports could carry the same version
         const ans = await dialog('Save the project file first?', h('p', {}, `The library has edits that are not in a project file, so this export would carry the version of the last save (v${P.lib.version}). Saving first gives it a new version.`),
           [{ label: 'Cancel', action: () => 'cancel' }, { label: 'Export anyway', action: () => 'anyway' }, { label: 'Save', primary: true, action: () => 'save' }]);
-        if (ans === 'save') A.saveFile(); else if (ans === 'anyway') unsaved = true; else return false;
+        // Saving downloads the project file. The export is a second file, and a browser lets one click start one download (the second was blocked,
+        // or asked about, back to back: ISSUES B49): the window stays open and Download is pressed again for the export.
+        if (ans === 'save') { A.saveFile(); info.replaceChildren(h('p', {}, `Project file saved as v${P.lib.version}. Press Download again for the export.`)); return false; }
+        if (ans === 'anyway') unsaved = true; else return false;
       }
       const text = await run(unsaved);
       download(exportName(P, presetName, true).replace(/.json$/, unsaved ? '-unsaved.json' : '.json'), text);

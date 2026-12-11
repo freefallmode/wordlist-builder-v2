@@ -52,16 +52,30 @@ export function dialog(title, body, buttons = [{ label: 'Close' }], { wide = fal
     const d = h('dialog' + (wide ? '.wide' : ''));
     const st = h('div.st');
     const close = v => { d.close(); d.remove(); resolve(v); };
-    d.append(h('h2', title), h('div.dbody', body), st, h('div.dbtns', buttons.map(b => h('button' + (b.primary ? '.primary' : ''), {
+    // While an action is in hand every button is off (a second click, or another button, started a second action over the first), and Esc does not
+    // close the window under it (ISSUES B50). An action gets (st, signal); a button marked `stoppable` turns into "Stop" while its action runs, and
+    // Stop or Esc aborts the signal: the action ends with "Stopped." and the window stays open.
+    let running = null;   // { ctl, stoppable } of the action in hand
+    const btns = buttons.map(b => h('button' + (b.primary ? '.primary' : ''), {
       type: 'button',
       onclick: async ev => {
-        ev.target.disabled = true;
-        try { const r = b.action ? await b.action(st) : true; if (r !== false) close(r === undefined ? true : r); }
-        catch (e) { st.textContent = e.message; st.classList.add('err'); }
-        finally { ev.target.disabled = false; }
+        const el = ev.currentTarget;
+        if (running) { if (running.el === el && running.stoppable) { running.ctl.abort(); st.textContent = 'Stopping…'; } return; }
+        const ctl = new AbortController();
+        running = { ctl, stoppable: !!b.stoppable, el };
+        for (const x of btns) x.disabled = true;
+        if (b.stoppable) { el.disabled = false; el.textContent = 'Stop'; }
+        try { const r = b.action ? await b.action(st, ctl.signal) : true; if (r !== false) close(r === undefined ? true : r); }
+        catch (e) { st.textContent = ctl.signal.aborted ? 'Stopped.' : e.message; st.classList.toggle('err', !ctl.signal.aborted); }
+        finally { running = null; el.textContent = b.label; for (const x of btns) x.disabled = false; }
       },
-    }, b.label))));
-    d.addEventListener('cancel', ev => { ev.preventDefault(); close(false); });
+    }, b.label));
+    d.append(h('h2', title), h('div.dbody', body), st, h('div.dbtns', btns));
+    d.addEventListener('cancel', ev => {
+      ev.preventDefault();
+      if (running) { if (running.stoppable) { running.ctl.abort(); st.textContent = 'Stopping…'; } return; }   // the action in hand ends first
+      close(false);
+    });
     document.body.append(d);
     d.showModal();
   });

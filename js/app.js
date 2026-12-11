@@ -27,7 +27,7 @@ addEventListener('pagehide', () => autosave.flush());
 A.changed = touch => {
   const P = A.P, ix = P.ix, k = memo || kept, inc = k?.ix === ix && touch && !touch.themes && ix?.at, dirty = inc ? touchedThemes(P, touch, new Set(k.dirty)) : null;
   updateIndex(P, touch); memo = null;
-  kept = dirty && P.ix === ix && touchedThemes(P, touch, dirty) ? { ix, c: k.c, dirty } : null; A.dirty = true; autosave(); render(); };
+  kept = dirty && P.ix === ix && touchedThemes(P, touch, dirty) ? { ix, c: k.c, dirty } : null; A.dirty = true; A.edits++; autosave(); render(); };   // A.edits: read by the Checks window to say its list is out of date
 A.render = keep => render(keep);
 
 function renderStatus() {
@@ -244,7 +244,8 @@ const RECCLASS = ['r0', 'r1', 'r2', 'r3', 'r4', 'r5'];
 const themeBadge = (P, t) => { const p = themeProfile(P, t.id); return p.reach ? h('span.badge.d', { title: `Worked out from the words: the difficulty levels in which the theme can fill a 4-word set from its words. Roots at difficulty 1-5: ${p.counts.slice(1).join(' / ')}` }, (() => { const d = p.lo ? [p.lo, p.hi] : [1, 2, 3, 4, 5].filter(n => p.counts[n]); return `fills levels ${d[0]}–${d[d.length - 1]}`; })()) : null; };
 const famTpl = {};   // the rating select is built once per kind and cloned for each row (two per row of the word table)
 const familiaritySel = (value, onchange, auto = false) => {
-  const s = (famTpl[auto] ||= select([[0, auto ? 'auto' : '–'], 1, 2, 3, 4, 5], 0)).cloneNode(true);
+  // auto: the typicality of a link, which is 1 to 5: its "not rated" option shows on a link without a rating and cannot be chosen (it was offered as "auto", ISSUES B33)
+  const s = (famTpl[auto] ||= (() => { const t = select([[0, '–'], 1, 2, 3, 4, 5], 0); if (auto) { t.options[0].disabled = true; t.options[0].hidden = true; } return t; })()).cloneNode(true);
   s.className = 'rs ' + RECCLASS[value]; s.value = value; s.addEventListener('change', onchange); return s;
 };
 
@@ -626,7 +627,9 @@ async function boot() {
   countMain();
   $('#btn-home').onclick = () => { A.sel = null; A.view = null; render(); };
   $('#filemenu .mpop').append(
-    menuItem('Save project file', () => { if (!A.dirty) return toast('No changes since the last file save.'); saveFile(); }),
+    // With no changes the same file is downloaded again, version unchanged: a save whose download was cancelled or lost had no way back, because
+    // the save had already cleared the unsaved flag (ISSUES B49; the page cannot see whether a download was kept).
+    menuItem('Save project file', () => { if (A.dirty) return saveFile(); download(`wordlist-${A.P.lang}.project.json`, serializeProject(A.P)); toast(`No changes since the last save: the same file (v${A.P.lib.version}) downloaded again.`); }),
     menuItem('Open project file…', async () => {
       const f = await pickFile('.json'); if (!f) return;
       try { await openProject(f); } catch (e) { toast(e.message, true); }

@@ -8,6 +8,7 @@ export const A = {
   filter: '',
   showOff: false,
   dirty: false,           // changed since the project file was last saved
+  edits: 0,               // counts the edits (A.changed); a window that holds a list worked out earlier compares it (the Checks window)
   render: () => {},
   changed: () => {},
 };
