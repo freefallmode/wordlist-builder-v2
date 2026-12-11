@@ -1,8 +1,8 @@
 {
   "hooks": {
     "PreToolUse": [
-      { "matcher": "Edit|Write|NotebookEdit", "hooks": [{ "type": "command", "command": "node tools/claude-guard.mjs" }] },
-      { "matcher": "Bash|PowerShell", "hooks": [{ "type": "command", "command": "node tools/claude-guard.mjs" }] }
+      { "matcher": "Edit|Write|MultiEdit|NotebookEdit", "hooks": [{ "type": "command", "command": "node \"${CLAUDE_PROJECT_DIR}/tools/claude-guard.mjs\"", "onFailure": "block" }] },
+      { "matcher": "Bash|PowerShell", "hooks": [{ "type": "command", "command": "node \"${CLAUDE_PROJECT_DIR}/tools/claude-guard.mjs\"", "onFailure": "block" }] }
     ]
   }
 }

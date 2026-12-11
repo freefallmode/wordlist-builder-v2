@@ -1391,6 +1391,92 @@ test('the guard as a hook: blocks a hand edit of the library, a push that skips 
   assert.equal(spawnSync(process.execPath, [guard], { input: 'not json', encoding: 'utf8' }).status, 0);
 });
 
+test('T38: the guard blocks a commit that skips its hook whatever has changed, and a commit in a clone with no gate installed', async () => {
+  const { spawnSync, execFileSync } = await import('node:child_process');
+  const fs = await import('node:fs'), os = await import('node:os'), path = await import('node:path');
+  const guard = fileURLToPath(new URL('../tools/claude-guard.mjs', import.meta.url)), repo = fileURLToPath(new URL('..', import.meta.url));
+  const bash = (command, cwd) => spawnSync(process.execPath, [guard], { input: JSON.stringify({ cwd, tool_name: 'Bash', tool_input: { command } }), encoding: 'utf8' });
+  // the test of "data/ has changes" is gone: no staged, untracked or later change can slip past it
+  for (const c of ['git commit --no-verify -m x', 'git commit -n -m x', 'git add tools/checks-baseline.json && git commit -nm x', 'node tools/gen/batch1.mjs --apply && git commit -anm x']) {
+    const r = bash(c, repo); assert.equal(r.status, 2, c); assert.match(r.stderr, /skips the pre-commit library gate/);
+  }
+  // a clone of this project (it has the gate and its hook) without core.hooksPath: a commit there would not be checked
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'wlb-guard-'));
+  try {
+    const git = a => execFileSync('git', a, { cwd: tmp, stdio: ['ignore', 'pipe', 'ignore'] });
+    git(['init', '-q']);
+    assert.equal(bash('git commit -m x', tmp).status, 0, 'another repository has no gate to install');
+    fs.mkdirSync(path.join(tmp, '.githooks')); fs.mkdirSync(path.join(tmp, 'tools'));
+    fs.writeFileSync(path.join(tmp, '.githooks', 'pre-commit'), '#!/bin/sh\n'); fs.writeFileSync(path.join(tmp, 'tools', 'gate.mjs'), '');
+    { const r = bash('git commit -m x', tmp); assert.equal(r.status, 2); assert.match(r.stderr, /not installed in this clone/); }
+    assert.equal(bash('git status', tmp).status, 0);
+    git(['config', 'core.hooksPath', '.githooks']);
+    assert.equal(bash('git commit -m x', tmp).status, 0);
+  } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
+});
+
+test('T39: the guard knows the library and the export under another name, and a shell command that writes them', async () => {
+  const { spawnSync } = await import('node:child_process');
+  const fs = await import('node:fs');
+  const { writes, canon, protectedFile } = await import('../tools/claude-guard.mjs');
+  const guard = fileURLToPath(new URL('../tools/claude-guard.mjs', import.meta.url)), repo = fileURLToPath(new URL('..', import.meta.url));
+  const edit = (file_path, tool_name = 'Edit') => spawnSync(process.execPath, [guard], { input: JSON.stringify({ cwd: repo, tool_name, tool_input: { file_path } }), encoding: 'utf8' }).status;
+  const win = process.platform === 'win32', short = 'data/WORDLI~1.JSO';
+  for (const f of ['data/wordlist-en.project.json', 'DATA/Wordlist-EN.Project.json', 'data\\wordlist-en.project.json', 'tools/../data/wordlist-en.project.json', 'data/other.json',
+    'data/export/wordlist-game-family.json', 'data/export/sub/deep/x.json', ...(win ? ['data/wordlist-en.project.json::$DATA', 'data/wordlist-en.project.json.'] : []),
+    ...(win && fs.existsSync(new URL('../' + short, import.meta.url)) ? [short] : [])]) assert.equal(edit(f), 2, 'blocked: ' + f);
+  assert.equal(edit('data/export/x.json', 'Write'), 2);
+  for (const f of ['data/themes.txt', 'tools/gen/x.json', 'README.md', 'tests/data.json']) assert.equal(edit(f), 0, 'free: ' + f);
+  assert.ok(protectedFile(canon('x/../data/export/a/b.json', repo)));
+  const L = 'data/wordlist-en.project.json', X = 'data/export/wordlist-game-family.json';
+  for (const c of [
+    `sed -i 's/a/b/' ${L}`, `sed --in-place -e s/a/b/ ./${L}`, `perl -pi -e 's/a/b/' ${L}`, `echo x > ${L}`, `echo x >>${X}`, `node tools/export-game.mjs 2> ${X}`, `cat a.json | tee ${L}`,
+    `cp /tmp/x.json ${L}`, 'cp x.json data/', 'cp anything data/export/', `mv ${L} /tmp/`, `rm ${X}`, 'rm -rf data', 'rm data/*.json', 'rm data/export/*', `truncate -s 0 ${L}`, `dd if=/dev/zero of=${L}`,
+    'cd data && sed -i s/a/b/ wordlist-en.project.json', 'cd data; rm *.json', 'cd data/export && echo x > new.json', 'echo x > data/export/sub/deep.json', "find data -name '*.json' -delete",
+    `node -e "require('fs').writeFileSync('${L}', '{}')"`, `node -e "fs.writeFileSync(path.join('data','export','x.json'),'1')"`, `python -c "open('${L}','w').write('x')"`,
+    `node --input-type=module <<'EOF'\nimport fs from 'node:fs';\nfs.writeFileSync('${L}', 'x');\nEOF`,
+    `bash -c "sed -i s/a/b/ ${L}"`, `sh -c 'echo x > ${X}'`, `powershell -Command "Set-Content ${L} 'x'"`, 'cmd /c del data\\wordlist-en.project.json', `env A=1 rm ${L}`,
+    'Set-Content -Path data\\wordlist-en.project.json -Value $x', '$x | Out-File data\\export\\a.json', 'Get-Content a.json | Set-Content data\\wordlist-en.project.json',
+    'Remove-Item data\\export -Recurse -Force', 'Copy-Item $env:TEMP\\x.json data\\wordlist-en.project.json', 'Move-Item data\\wordlist-en.project.json $env:TEMP',
+    '[System.IO.File]::WriteAllText("data\\wordlist-en.project.json", $t)', "[IO.File]::Delete('data\\export\\wordlist-game-family.json')",
+    `node tools/gen/batch1.mjs --out ${L}`, `node x.mjs --out=${L}`, `curl -o ${X} https://example.invalid/x`, `sed -i s/a/b/ "$S/clone/${L}"`, `cd "$S/clone" && sed -i s/a/b/ ${L}`,
+    ...(win ? ['sed -i s/a/b/ DATA/Wordlist-EN.Project.JSON'] : []),
+  ]) assert.ok(writes(c, repo), 'writes: ' + c);
+  for (const c of [
+    `grep -n rm ${L}`, `grep -c . ${L} > /dev/null`, `npm run check -- "$S/draft.json" --diff ${L}`, 'node tools/export-game.mjs', 'node tools/export-game.mjs > /dev/null 2>&1', `node tools/export-contract.mjs ${X}`,
+    `cp ${L} "$S/before.json"`, `cp ${L} /tmp/before.json`, `git add ${L} ${X}`, 'git checkout -q js/export.js data/export', 'git diff --stat -- data/', `wc -c ${L}`, 'ls -la data data/export',
+    'node tools/gen/batch1.mjs --out "$S/draft.json"', 'node tools/gen/batch1.mjs --apply', 'npm run gate 2>&1 | tee "$S/gate.txt"', "sed -i 's/a/b/' tests/core.test.mjs", `sed -n 1,5p ${L}`,
+    'rm -rf "$S/clone"', 'rm data/themes.bak', 'echo x > data/notes.txt', 'cd data && wc -l themes.txt', `node -e "console.log(JSON.parse(require('fs').readFileSync('${L}','utf8')).lib.version)"`,
+    `git commit -F - <<'EOF'\nB1: rename a theme; ${X} regenerated\nEOF`, `cat ${L} | node tools/x.mjs > "$S/out.txt"`, 'Get-Content data\\wordlist-en.project.json -TotalCount 3',
+    'Copy-Item data\\wordlist-en.project.json $env:TEMP\\x.json', 'Select-String -Path data\\wordlist-en.project.json -Pattern rm', `sed -i s/a/b/ README.md && grep x ${L}`,
+    `echo "sed -i x ${L}"`, `git commit -m "the guard blocks sed -i on ${L}"`, 'rm tools/gen/data.json',
+  ]) assert.equal(writes(c, repo), null, 'does not write: ' + c);
+  // as the hook
+  const bash = command => spawnSync(process.execPath, [guard], { input: JSON.stringify({ cwd: repo, tool_name: 'Bash', tool_input: { command } }), encoding: 'utf8' });
+  { const r = bash(`sed -i s/a/b/ ${L}`); assert.equal(r.status, 2); assert.match(r.stderr, /writes the library or the game export from the shell \(sed /); }
+  assert.equal(spawnSync(process.execPath, [guard], { input: JSON.stringify({ cwd: repo, tool_name: 'PowerShell', tool_input: { command: 'Set-Content data\\export\\a.json x' } }), encoding: 'utf8' }).status, 2);
+  assert.equal(bash(`grep -c . ${L}`).status, 0);
+});
+
+test('T40: the hook names the guard from the project folder and a guard that cannot run blocks the call', async () => {
+  const { spawnSync } = await import('node:child_process');
+  const os = await import('node:os');
+  const S = JSON.parse(readFileSync(new URL('../.claude/settings.json', import.meta.url), 'utf8')), pre = S.hooks.PreToolUse;
+  for (const t of ['Edit', 'Write', 'NotebookEdit', 'Bash', 'PowerShell']) assert.ok(pre.some(x => x.matcher.split('|').includes(t)), 'guarded: ' + t);
+  for (const x of pre) for (const h of x.hooks) {
+    assert.equal(h.command, 'node "${CLAUDE_PROJECT_DIR}/tools/claude-guard.mjs"', 'not a path relative to the working folder');
+    assert.equal(h.onFailure, 'block', 'a guard that cannot start must not let the call through');
+  }
+  // run from elsewhere, for a session whose working folder is a sub-folder
+  const guard = fileURLToPath(new URL('../tools/claude-guard.mjs', import.meta.url)), sub = fileURLToPath(new URL('../tools/gen/', import.meta.url));
+  const run = input => spawnSync(process.execPath, [guard], { input, encoding: 'utf8', cwd: os.tmpdir() });
+  assert.equal(run(JSON.stringify({ cwd: sub, tool_name: 'Edit', tool_input: { file_path: '../../data/wordlist-en.project.json' } })).status, 2);
+  assert.equal(run(JSON.stringify({ cwd: sub, tool_name: 'Bash', tool_input: { command: 'sed -i s/a/b/ ../../data/wordlist-en.project.json' } })).status, 2);
+  assert.equal(run(JSON.stringify({ cwd: sub, tool_name: 'Bash', tool_input: { command: 'true || git push --no-verify' } })).status, 2);
+  // an error inside the guard: the call was not judged, so it does not pass
+  { const r = run('null'); assert.equal(r.status, 2); assert.match(r.stderr, /the guard itself failed/); }
+});
+
 test('pre-push: the base is what the remote has, else the remote main (ISSUES T41)', async () => {
   const { baseFor } = await import('../tools/pre-push.mjs');
   const Z = '0'.repeat(40), ref = r => r === 'refs/remotes/origin/main' ? 'mainsha' : null;

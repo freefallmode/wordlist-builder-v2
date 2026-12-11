@@ -26,10 +26,10 @@ Raising a warning count in `tools/checks-baseline.json` is an explicit edit that
 
 ## Never
 
-- Hand-edit `data/*.json` (a hook blocks it). Use a batch script.
+- Hand-edit `data/*.json` or anything under `data/export/` (a hook blocks the edit tools and a shell command that writes them: `sed -i`, `>`, `cp`, `Set-Content`, `node -e`; a script of your own is not seen by the hook and is just as forbidden). Use a batch script.
 - Read the library whole: grep it, or load it in a script with `parseProject` and `reindex`.
 - Use port 8100 (Simon's stored library in the browser). Use 8141, launch config `wordlist-builder-v2-test`.
-- Commit with `--no-verify` or `-n` (a hook blocks it while `data/` has changes), merge, pull or push with `--no-verify`, or change `core.hooksPath` (a hook blocks both).
+- Commit, merge, pull or push with `--no-verify` (`-n` for a commit), or change `core.hooksPath` (a hook blocks all of these, always).
 - Push unless Simon says so.
 
 ## Handy
