@@ -9,7 +9,7 @@ import { breakPoints, breaksLoaded, breakOf, validBreak, longWords, setBreaks } 
 import { validate, SEV_ORDER, themeNameChars } from './validate.js';
 import { caseLint } from './caselint.js';
 import { buildExport, DEFAULT_EXPORT, PRESETS, fixRegion, sizeOf, exportName, lintLine, reportLists, THEME_KINDS } from './export.js';
-import { download } from './store.js';
+import { download, serializeProject, serializeProjectSliced } from './store.js';
 import { markRev, watch, nearEntry } from './review.js';
 import { MODELS, getKey, setKey, getModel, setModel, generateWords } from './ai.js';
 
@@ -222,7 +222,7 @@ export async function editEntry(e, { isNew = false, themeId = null } = {}) {
   const kinRow = id => {
     const k = P.ix.entry.get(id), n = k ? Object.keys(k.typ).length : 0;
     return h('div.row', {},
-      h('a', { href: '#', onclick: async ev => { ev.preventDefault(); if (!k) return; const r = await editEntry(k); syncKin(); if (r) A.changed(); } }, k ? labelOf(k).replace(/ #\d+$/, '') : '#' + id + ' (missing)'),
+      h('a', { href: '#', onclick: async ev => { ev.preventDefault(); if (!k) return; await editEntry(k); syncKin(); } }, k ? labelOf(k).replace(/ #\d+$/, '') : '#' + id + ' (missing)'),
       k && ` · ${n} theme${n === 1 ? '' : 's'} `,
       h('button.link', { type: 'button', title: 'Remove this kin', onclick: () => { kin.splice(kin.indexOf(id), 1); drawKin(); } }, '✕'));
   };
@@ -294,7 +294,7 @@ export async function editEntry(e, { isNew = false, themeId = null } = {}) {
     ev.preventDefault();
     const r = rootEntry();
     if (!r) return toast('Pick the root entry first.', true);
-    const saved = await editEntry(r); syncKin(); if (saved) A.changed();
+    await editEntry(r); syncKin();   // the window records its own edit: a second A.changed() here rebuilt every index (ISSUES E15)
   } }, rootLabel());
   const picker = field('Pick the root entry', aliasInput, 'An alias takes its themes from its root and holds no link of its own (Checks: alias-links). To show the alias\'s word in a theme, link the root and give that link a shown text. An alias has its own flags and familiarity. Spelling = same word spelled differently (color/colour); regional = the same thing under another regional word (sidewalk/pavement); synonym = a strict substitute that is always the same answer (besan/gram flour). A near match in meaning (sofa/couch) is an entry of its own, with a synonym group in the theme.');
   const linkRow = h('div.row', {}, rootLink, h('button.link', { type: 'button', onclick: () => { picker.hidden = !picker.hidden; } }, 'change'));
@@ -303,7 +303,7 @@ export async function editEntry(e, { isNew = false, themeId = null } = {}) {
   aliasInput.addEventListener('change', () => { rootLink.textContent = rootLabel(); linkRow.hidden = !rootEntry(); });
   const aliasSection = h('div', {}, h('h3', 'This is an alias of'), linkRow, picker, aliasList, field('Alias kind', f.kind));
   const aliasesList = h('div', {}, h('h3', 'Aliases of this entry'), aliases.map(a => h('div.row', {},
-    h('a', { href: '#', onclick: async ev => { ev.preventDefault(); const r = await editEntry(a); syncKin(); if (r) A.changed(); } }, a.text),
+    h('a', { href: '#', onclick: async ev => { ev.preventDefault(); await editEntry(a); syncKin(); } }, a.text),
     ` ${a.aliasKind || '?'}${a.region.length ? ' · ' + a.region.join('/') : ''} · familiarity ${a.fam || '?'}`)));
   // A root that has aliases cannot become one; a root without any gets a link that reveals the field.
   const revealer = h('div.row', {}, h('button.link', { type: 'button', onclick: () => { revealer.replaceWith(aliasSection); picker.hidden = false; } }, 'Make this an alias of another entry…'));
@@ -325,7 +325,7 @@ export async function editEntry(e, { isNew = false, themeId = null } = {}) {
     kinBlock,
     !e.aliasOf && !isNew && h('div.row', {}, h('button', { type: 'button', onclick: async () => {
       const a = Object.assign(entryDefaults(), { aliasOf: e.id, aliasKind: 'synonym', pos: e.pos, type: e.type });
-      const r = await editEntry(a, { isNew: true }); syncKin(); if (r) A.changed();
+      await editEntry(a, { isNew: true }); syncKin();
     } }, '+ Add alias')),
     field('Note', f.note));
 
@@ -475,22 +475,46 @@ export async function showValidation() {
   const P = A.P;
   // The list is worked out when the window opens and when "Check again" is pressed (one run takes seconds on the whole library). After an edit made
   // from the window, a line above the list says it may be out of date (it stayed as it was, with no word of it: ISSUES B51).
-  let issues, counts, at;
+  let issues = [], counts, at, job = null, took = '';   // job: the run in progress (its worker, when it has one)
   const sev = { error: true, warn: true, info: false };
   const kind = h('select'), head = h('div.row'), list = h('div.issues'), old = h('p.hint', { hidden: true });
-  const compute = () => {
-    issues = validate(P).sort((a, b) => SEV_ORDER[a.sev] - SEV_ORDER[b.sev]);
+  // One run, beside the page (js/checks-worker.js): the window stays usable and says that it is checking (ISSUES E11: the page froze for the
+  // seconds a run takes). The library goes to the worker as the project file's text. Without a worker (a browser that cannot start one, or
+  // one that fails) the run happens here, after the message is on screen.
+  const runBeside = (text, freq) => new Promise((resolve, reject) => {
+    const w = new Worker(new URL('./checks-worker.js', import.meta.url), { type: 'module' }); job.worker = w;
+    w.onmessage = ev => { w.terminate(); ev.data.error ? reject(Error(ev.data.error)) : resolve(ev.data.issues); };
+    w.onerror = ev => { w.terminate(); ev.preventDefault?.(); reject(Error(ev.message || 'the worker did not start')); };
+    w.postMessage({ text, freq });
+  });
+  const compute = async () => {
+    job?.worker?.terminate();   // a run still going is given up: only the last one counts
+    const mine = job = { worker: null }, edits = A.edits, t0 = performance.now();
+    old.hidden = true; head.replaceChildren(); list.replaceChildren(h('p.hint', 'Checking the whole library…'));
+    await new Promise(r => setTimeout(r, 30));   // the message is drawn before any work starts
+    if (job !== mine) return;
+    let found, where = 'beside the page';
+    try {
+      let text = await serializeProjectSliced(P, () => job === mine);   // a slice at a time, as autosave makes it; null when an entry was added or deleted meanwhile
+      if (job !== mine) return;
+      text ??= serializeProject(P);
+      found = await runBeside(text, freqLoaded() ? new URL('../data/freq-en.txt', import.meta.url).href : '');
+    }
+    catch (err) { if (job !== mine) return; where = 'on the page (' + err.message + ')'; found = validate(P); }
+    if (job !== mine) return;
+    job = null;
+    issues = found.sort((a, b) => SEV_ORDER[a.sev] - SEV_ORDER[b.sev]);
     counts = { error: 0, warn: 0, info: 0 }; issues.forEach(i => counts[i.sev]++);
-    at = A.edits; old.hidden = true;
+    at = edits; old.hidden = true; took = `checked in ${((performance.now() - t0) / 1000).toFixed(1)} s, ${where}`;
     const was = kind.value, kinds = [...new Set(issues.map(i => i.kind))].sort();
     kind.replaceChildren(...[['', 'all kinds'], ...kinds.map(k => [k, k])].map(([v, l]) => h('option', { value: v }, l))); kind.value = kinds.includes(was) ? was : '';
     head.replaceChildren(...['error', 'warn', 'info'].map(s => check(`${s} (${counts[s]})`, sev[s], { onchange: ev => { sev[s] = ev.target.checked; draw(); } })), kind);
-    draw();
+    draw(); stale();   // an edit made while the run was going
   };
   const stale = () => { if (A.edits === at) return; old.hidden = false; old.replaceChildren('The library has changed since this list was made: some lines may be out of date. ', h('button.link', { type: 'button', onclick: compute }, 'Check again')); };
   const draw = () => {
     const shown = issues.filter(i => sev[i.sev] && (!kind.value || i.kind === kind.value));
-    list.replaceChildren(...[h('p.hint', `${plural(shown.length, 'issue')}${shown.length > 400 ? ' (showing the first 400)' : ''}`),
+    list.replaceChildren(...[h('p.hint', `${plural(shown.length, 'issue')}${shown.length > 400 ? ' (showing the first 400)' : ''}; ${took}`),
       shown.slice(0, 400).map(i => h('div.issue.' + i.sev, {}, h('span.sevtag', i.sev), ' ', i.msg, ' ',
         i.themeId && h('button.link', { type: 'button', onclick: ev => { A.sel = i.themeId; openPath(i.themeId); A.render(); ev.currentTarget.closest('dialog').dispatchEvent(new Event('cancel')); } }, 'go to theme'),   // its own window (it closed the first one on the page)
         i.entryId && h('button.link', { type: 'button', onclick: async () => { const e = P.ix.entry.get(i.entryId); if (e) { await editEntry(e); stale(); } } }, 'edit')))].flat());
@@ -498,7 +522,9 @@ export async function showValidation() {
   const body = h('div', {}, head, old, list);
   kind.addEventListener('change', draw);
   compute();
-  return dialog('Checks', body, [{ label: 'Close', primary: true }], { wide: true });
+  const closed = dialog('Checks', body, [{ label: 'Close', primary: true }], { wide: true });
+  closed.then(() => { job?.worker?.terminate(); job = null; });   // a run still going when the window closes is given up
+  return closed;
 }
 
 export function openPath(tid) {

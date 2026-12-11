@@ -21,12 +21,25 @@ let savedAt = '', held = null;   // held: the error when the library stored in t
 // force: the next save writes whatever is stored (the user chose this tab's library, or the stored copy could not be read). ISSUES B52.
 let other = false, force = false;
 const tabs = typeof BroadcastChannel === 'function' ? new BroadcastChannel('wlb2-saved') : null;   // tells the other tabs at once, so a tab learns before its next edit, not after
-const autosave = debounce(async () => {
+// The save makes the library's text a slice at a time, so the page stays usable while it does (ISSUES E12: half a second held after every edit).
+// asked counts the requests: a save that is still making its text when another is asked for (an edit, another library opened) gives up, and
+// the new request saves. hurry: the page is going away, so the text is made at once. saveErr: why the last save failed, shown on a click.
+let asked = 0, hurry = false, saveErr = '';
+const autosaveRun = debounce(async () => {
   if (held || other) return renderStatus();
-  try { await saveLocal(A.P, A.dirty, { force }); force = false; savedAt = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }); tabs?.postMessage('saved'); }
-  catch (e) { if (e.otherTab) stale(); else savedAt = 'failed'; }
+  const mine = asked, P = A.P;
+  try {
+    await saveLocal(P, A.dirty, { force, still: hurry ? null : () => asked === mine && A.P === P && !held && !other });
+    force = false; saveErr = ''; savedAt = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }); tabs?.postMessage('saved');
+  } catch (e) {
+    if (e.changed) return;   // the request that changed it is on its way
+    if (e.otherTab) stale();
+    else { const why = e?.message || String(e); if (!saveErr) toast(`Autosave failed: ${why} The library is only on this screen until a save works: save a project file to keep it.`, true); saveErr = why; savedAt = 'failed'; }
+  }
   renderStatus();
 }, 700);
+const autosave = () => { asked++; autosaveRun(); };
+autosave.flush = () => { hurry = true; try { autosaveRun.flush(); } finally { hurry = false; } };
 function stale() { if (other) return; other = true; renderStatus(); toast('Another tab saved this library. Autosave is off in this tab: click the status line at the top for the choices.', true); }
 if (tabs) tabs.onmessage = () => stale();
 addEventListener('pagehide', () => autosave.flush());
@@ -43,7 +56,7 @@ const edited = e => { markRev([e]); A.changed({ entries: [e] }); };
 function renderStatus() {
   $('#save').textContent = held ? (A.dirty ? 'Unsaved to file · ' : '') + 'Autosave off: browser copy unreadable (click for choices)'   // never "File saved" while the browser copy is held: nothing is being kept
     : other ? (A.dirty ? 'Unsaved to file · ' : '') + 'Autosave off: another tab saved this library (click for choices)'
-    : (A.dirty ? 'Unsaved to file · ' : 'File saved · ') + (savedAt === 'failed' ? 'autosave failed' : savedAt ? 'autosaved ' + savedAt : '');
+    : (A.dirty ? 'Unsaved to file · ' : 'File saved · ') + (savedAt === 'failed' ? 'autosave failed (click for the reason)' : savedAt ? 'autosaved ' + savedAt : '');
   const P = A.P; let themes = 0, on = 0;   // counted in loops: filter() copied the 60,000 entries on every render
   for (const t of P.themes) if (!t.group) themes++;
   for (const e of P.entries) if (e.enabled) on++;
@@ -166,8 +179,10 @@ const THEME_FILTERS = [
   ['diff', 'Fills level…'],
 ];
 // The "Popularity…", "Identifiability…" and "Fills level…" choices open a second select for the level.
-let profMemo = null;   // while counting, each theme's profile is worked out once
-const prof = (P, t) => profMemo ? (profMemo.get(t.id) || profMemo.set(t.id, themeProfile(P, t.id)).get(t.id)) : themeProfile(P, t.id);
+// Each theme's profile is worked out once and kept until the library changes (A.edits counts the edits; another library is another P). The filter
+// asked for the profile of every theme on every drawing of the tree, and only the counting kept them (ISSUES E14).
+let profKept = { P: null, edits: -1, m: new Map() };
+const prof = (P, t) => { if (profKept.P !== P || profKept.edits !== A.edits) profKept = { P, edits: A.edits, m: new Map() }; let p = profKept.m.get(t.id); if (!p) profKept.m.set(t.id, p = themeProfile(P, t.id)); return p; };
 const LEVEL_FILTERS = {
   pop: [['0', 'not rated', (P, t) => !t.pop], ...[1, 2, 3, 4, 5].map(n => [String(n), String(n) + (n === 1 ? ' (most popular)' : n === 5 ? ' (least popular)' : ''), (P, t) => t.pop === n])],
   ident: [['0', 'not rated', (P, t) => !t.ident], ...[1, 2, 3, 4, 5].map(n => [String(n), String(n) + (n === 1 ? ' (obvious)' : n === 5 ? ' (obscure)' : ''), (P, t) => t.ident === n])],
@@ -626,7 +641,7 @@ async function boot() {
   if (fresh) { const S = await fetchStarter(); P = S || await loadSkeleton(); if (S) P.settings.basedOn = S.lib.version; dirty = false; }
   A.P = P; A.dirty = dirty; reindex(P);
   if (fresh) autosave();   // writes nothing while held
-  $('#save').onclick = () => { if (held) unreadable(); else if (other) otherTab(); };
+  $('#save').onclick = () => { if (held) unreadable(); else if (other) otherTab(); else if (savedAt === 'failed') toast(`Autosave failed: ${saveErr} The library is only on this screen until a save works: save a project file to keep it.`, true); };
   loadFreq().then(() => A.render()).catch(e => toast('Frequency list did not load: ' + (e instanceof TypeError ? 'could not fetch it (serve the folder over http)' : e.message) + '.', true));
   $('#search').addEventListener('input', debounce(ev => { A.search = ev.target.value; branch = null; renderTree(); }, 120));   // a new search leaves the tree view
   $('#btn-checks').onclick = showValidation;
@@ -644,7 +659,7 @@ async function boot() {
   const countThemes = f => { const P = A.P; let n = 0; for (const t of P.themes) if (f(P, t, eff(P, t.id))) n++; return n; };
   const label = (o, f) => { o.textContent = `${o.dataset.label}${f ? ' (' + countThemes(f).toLocaleString() + ')' : ''}`; };
   const countMain = () => { for (const o of tf.options) { const row = THEME_FILTERS.find(x => x[0] === o.value); label(o, row[0] === '' ? () => true : row[2]); } };
-  const countLevels = () => { const lv = LEVEL_FILTERS[tf.value]; if (!lv) return; profMemo = new Map(); try { lv.forEach(([, , f], i) => label(tl.options[i], (P, t, ef) => !t.group && f(P, t, ef))); } finally { profMemo = null; } };
+  const countLevels = () => { const lv = LEVEL_FILTERS[tf.value]; if (!lv) return; lv.forEach(([, , f], i) => label(tl.options[i], (P, t, ef) => !t.group && f(P, t, ef))); };
   tf.addEventListener('mousedown', countMain); tl.addEventListener('mousedown', countLevels);
   tl.onchange = () => { A.tlevel = tl.value; renderTree(); };
   tf.onchange = () => {

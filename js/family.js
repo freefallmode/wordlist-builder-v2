@@ -1,6 +1,7 @@
 // Word families (DESIGN-entries.md 3.7): two entries whose texts are forms or derivations of one word (joy/joyful, gamer/gaming, pup/puppy),
 // found by suffix stripping as tools/gen/famscan.mjs, with a stop list of look-alikes that are not one family (earl/early, tea/teach).
 // Also the clash groups the export writes (synonym groups + kin, union across themes), shared by the export and the clash-big check.
+import { memo } from './memo.js';
 
 // Endings stripped (one or two at a time), longest first. -y, -ie, -sy and -kins also catch pet and short forms (dad/daddy, tum/tummy, teeny/teensy).
 const SUF = ['fulness', 'lessness', 'ousness', 'iness', 'ness', 'ments', 'ment', 'ings', 'ing', 'ers', 'er', 'est', 'ed', 'ful', 'ous', 'ious', 'less', 'ish', 'ily', 'ly', 'ies', 'es', 's', 'y',
@@ -31,12 +32,9 @@ export function stems(w) {
 }
 
 // A text as the family test sees it: { w, st } for one plain word, { multi } for a phrase (compared only with its plural), null for anything else (digits, hyphens, apostrophes).
-export function famKey(text) {
-  const t = String(text || '').trim().toLowerCase();
-  if (/^[a-z]+$/.test(t)) return { w: t, st: stems(t) };
-  if (/^[a-z]+( [a-z]+)+$/.test(t)) return { multi: t.replace(/s$/, ''), t };
-  return null;
-}
+// Remembered by text (ISSUES E10: a word was stemmed again for every theme it is in); the key is shared, read only.
+const famKeyOf = memo(t => /^[a-z]+$/.test(t) ? { w: t, st: stems(t) } : /^[a-z]+( [a-z]+)+$/.test(t) ? { multi: t.replace(/s$/, ''), t } : null);
+export function famKey(text) { return famKeyOf(String(text || '').trim().toLowerCase()); }
 
 // Are two keys (famKey) one word family? Single words: the shorter is a stem of the longer (vote/voter), or both share a stem of 4+ letters (gamer/gaming).
 // Phrases: only when they differ by a final -s on the last word (onion ring/onion rings).

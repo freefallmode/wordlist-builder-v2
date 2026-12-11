@@ -2,7 +2,8 @@
 // 7 is "the", 5 to 6 everyday words, 4 common, 3 uncommon, 2 rare. Used as a cross-check on ratings and as an optional export column.
 let F = null;
 
-export const fold = s => s.normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase();
+const ASCII = /^[\x00-\x7f]*$/;   // nearly every text: lower case is all the folding it needs (ISSUES E10)
+export const fold = s => ASCII.test(s) ? s.toLowerCase() : s.normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase();
 
 export function parseFreq(text) {
   const m = new Map();

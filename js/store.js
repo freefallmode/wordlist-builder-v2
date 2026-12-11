@@ -40,9 +40,17 @@ export async function loadLocal() {
 // read or wrote: when another tab has saved since, nothing is written and the error has otherTab = true (the app turns autosave off and asks).
 // force: write whatever the mark (the user chose this tab's library, or the stored copy could not be read).
 const TAB = Math.random().toString(36).slice(2, 10);
-let seenMark, saves = 0;
-export async function saveLocal(P, dirty, { force = false } = {}) {
-  const s = serializeProject(P), mark = `${TAB}.${++saves}.${Date.now()}`, db = await idb();
+// still: given by the app's autosave, so the text is made a slice at a time (serializeProjectSliced); when the library changes meanwhile nothing
+// is written and the error has changed = true (the edit has asked for a save of its own). Without it the text is made at once (the last save
+// as the page goes away, and the tests). One save runs at a time: a second one waits for the first, so two never read and write the mark at once.
+let seenMark, saves = 0, queue = Promise.resolve();
+export function saveLocal(P, dirty, opt = {}) { const run = queue.then(() => writeLocal(P, dirty, opt)); queue = run.catch(() => {}); return run; }
+async function writeLocal(P, dirty, { force = false, still = null } = {}) {
+  const gone = () => Object.assign(Error('The library changed while it was being saved: the next save takes it.'), { changed: true });
+  if (still && !still()) throw gone();   // it changed while this save waited for the one before
+  const s = still ? await serializeProjectSliced(P, still) : serializeProject(P);
+  if (s === null || (still && !still())) throw gone();
+  const mark = `${TAB}.${++saves}.${Date.now()}`, db = await idb();
   await new Promise((res, rej) => {
     let other = false, tx;
     const fail = e => { db.close(); rej(other ? Object.assign(Error('Another tab saved the library stored in this browser after this tab read it.'), { otherTab: true }) : e || Error('Browser storage transaction failed.')); };
@@ -86,12 +94,27 @@ function packEntry(e) {
 // A theme is written as it is, except: no empty firstLevel or mustLevels, and a theme `sensitive` set by a script is written as firstLevel 31 (model.js normThemeLevels).
 const packTheme = t => JSON.stringify(normThemeLevels({ ...t }));
 
-export function serializeProject(P) {
+// entryLines: the line of each entry (packEntry), made by the caller: all at once (serializeProject) or a slice at a time (serializeProjectSliced).
+function assemble(P, entryLines) {
   const head = { schema: P.schema, lang: P.lang, lib: P.lib, nextId: P.nextId, settings: P.settings, ...(P.extra?.head || {}) };   // extra: keys this version does not know, kept from the file (parseProject)
   const more = Object.entries(P.extra?.top || {}).map(([k, v]) => ',\n' + JSON.stringify(k) + ':' + JSON.stringify(v)).join('');
   // breaks (since v537): one word per line, sorted, so a diff shows exactly the words added or changed
   const bk = Object.keys(P.breaks || {}).sort();
-  return '{"project":' + JSON.stringify(head) + ',\n"themes":[\n' + P.themes.map(packTheme).join(',\n') + '\n],\n"entries":[\n' + P.entries.map(packEntry).join(',\n') + '\n],\n"breaks":{' + (bk.length ? '\n' + bk.map(w => JSON.stringify(w) + ':' + JSON.stringify(P.breaks[w])).join(',\n') + '\n' : '') + '}' + more + '}\n';
+  return '{"project":' + JSON.stringify(head) + ',\n"themes":[\n' + P.themes.map(packTheme).join(',\n') + '\n],\n"entries":[\n' + entryLines.join(',\n') + '\n],\n"breaks":{' + (bk.length ? '\n' + bk.map(w => JSON.stringify(w) + ':' + JSON.stringify(P.breaks[w])).join(',\n') + '\n' : '') + '}' + more + '}\n';
+}
+export function serializeProject(P) { return assemble(P, P.entries.map(packEntry)); }
+// The same text, made a slice at a time with the page free in between: writing the 64,000 entry lines in one go held the page for about half a
+// second after every edit (ISSUES E12). still() is asked after every pause: when it says no (the library was edited meanwhile, or another one
+// was opened) the work is given up and null comes back, since half the lines would be from before the edit and half from after.
+// ms: how long one slice may take.
+const pause = () => new Promise(r => setTimeout(r, 0));
+export async function serializeProjectSliced(P, still = () => true, ms = 10) {
+  const es = P.entries, n = es.length, lines = new Array(n); let t = performance.now();
+  for (let i = 0; i < n; i++) {
+    lines[i] = packEntry(es[i]);
+    if ((i & 127) === 127 && performance.now() - t >= ms) { await pause(); if (!still() || P.entries !== es || es.length !== n) return null; t = performance.now(); }
+  }
+  return assemble(P, lines);
 }
 
 // ---------- the shape of a project file (ISSUES B48) ----------

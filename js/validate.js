@@ -11,36 +11,44 @@ import { SENSE_OK } from './sense-allow.js';
 import { THEME_TWIN_OK } from './theme-twin-allow.js';
 import { offensiveMatch, offensiveWord } from './offensive.js';
 import { OFFENSIVE_OK } from './offensive-allow.js';
+import { memo, ASCII } from './memo.js';
 import { THEME_KINDS } from './export.js';   // the theme kind as the export writes it (fullShows); a cycle, read only at call time
 
 // A word of the theme's name inside an entry's text ("soup" in "tomato soup" under "soups") gives the theme away. Themes marked nameOk (wordplay, where the shared word is the point) are skipped.
 export const NAME_STOP = new Set(('a an and or the of in on at to for from with by as is are that this these those your my our their its words word names name types type kinds kind famous common things thing parts part ' +
   'varieties variety styles style ways way terms term items item sorts sort different all some other about into over under more most not no blank').split(/\s+/));
 const nameStem = w => w.length > 4 && /ies$/.test(w) ? w.slice(0, -3) + 'y' : w.length > 4 && /(ches|shes|sses|xes)$/.test(w) ? w.slice(0, -2) : w.length > 3 && /[^s]s$/.test(w) ? w.slice(0, -1) : w;
-const nameToks = s => (s.toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '').match(/[a-z]+/g) || []);
+const nameToks = s => { const l = s.toLowerCase(); return (ASCII.test(l) ? l : l.normalize('NFKD').replace(/[̀-ͯ]/g, '')).match(/[a-z]+/g) || []; };   // a fresh list each time: callers may change it
 // Plurals the stem gets wrong get their singular as a second key (ISSUES B42): cookies -> cooky, but also cookie; gases -> gase, but also gas (viruses: viru, the stem of virus);
 // scarves -> scarve, but also scarf (knives: knife); potatoes -> potatoe, but also potato; quizzes: quiz. A name word and a shown word are the same word when any of their keys
 // are equal. nameStem itself stays as it is: the gloss and sense checks use it too.
 const nameAlts = w => w.length <= 4 ? [] : /ies$/.test(w) ? [w.slice(0, -1)] : /zzes$/.test(w) ? [w.slice(0, -2), w.slice(0, -3)] : /[sz]es$/.test(w) ? [nameStem(w.slice(0, -2))]
   : /ves$/.test(w) ? [w.slice(0, -3) + 'f', w.slice(0, -3) + 'fe'] : /oes$/.test(w) ? [w.slice(0, -2)] : [];
 const nameKeys = w => [nameStem(w), ...nameAlts(w)];   // the stem first
+// The words of a text with the keys of each, remembered by text (ISSUES E10): a shared result, read only.
+const textKeys = memo(text => { const raw = nameToks(text); return { raw, ts: raw.map(nameKeys) }; });
 const nameWordsRaw = t => [...new Set(nameToks(t.name).filter(w => w.length > 2 && !NAME_STOP.has(w)))];
 export const themeNameWords = t => [...new Set(nameWordsRaw(t).map(nameStem))];
-const themeNameKeys = t => nameWordsRaw(t).map(w => ({ w, k: nameKeys(w) }));   // per name word: the word and its keys
+// Per name word: the word and its keys. A function of the name alone, remembered by name (ISSUES E10: isNameWord worked it out again for every row of the theme); read only.
+const nameKeysOf = memo(name => nameWordsRaw({ name }).map(w => ({ w, k: nameKeys(w) })), 20000);
+const themeNameKeys = t => nameKeysOf(t.name);
 // A single word that IS the thing the theme collects does not give it away: `pants` in pants and shorts, `bug` in garden bugs. The collected things are the last word of the name or of each part of "A and B" / "A, B" (not `police` in police words or `water` in water park). Longer text (cotton candy, tomato soup) still counts as a leak.
 // A part that names "things" collects things, not its last word: `underground` in things underground, `glow` in things that glow is a leak (ISSUES I37).
-const collected = t => new Set(t.name.toLowerCase().split(/\s+and\s+|\s*[,&/]\s*/).filter(p => !/\bthings?\b/.test(p)).map(p => nameToks(p).pop()).filter(w => w && w.length > 2 && !NAME_STOP.has(w)).flatMap(nameKeys));
+const collectedOf = memo(name => new Set(name.toLowerCase().split(/\s+and\s+|\s*[,&/]\s*/).filter(p => !/\bthings?\b/.test(p)).map(p => nameToks(p).pop()).filter(w => w && w.length > 2 && !NAME_STOP.has(w)).flatMap(nameKeys)), 20000);   // remembered by name, read only
+const collected = t => collectedOf(t.name);
 // The same word in another verb form: `climbing` (climbing frame) for `climb` in things you climb, `baking` for bake, `running` for run (ISSUES I37).
-const formOf = (x, b) => b.length > 2 && ['ing', 'ed', 'er', 'ers'].some(s => x === b + s || x === b + b.at(-1) + s || (b.endsWith('e') && x === b.slice(0, -1) + s));
+const FORM_ENDS = ['ing', 'ed', 'er', 'ers'];
+// Every form is longer than its base and starts with the same letter: most pairs are settled by that alone.
+const formOf = (x, b) => b.length > 2 && x.length > b.length && x.charCodeAt(0) === b.charCodeAt(0) && FORM_ENDS.some(s => x === b + s || x === b + b.at(-1) + s || (b.endsWith('e') && x === b.slice(0, -1) + s));
 const sameWord = (a, b) => a === b || formOf(a, b) || formOf(b, a);
 // True when the text shown in the theme is just a word of the theme name (or its singular/plural): `snake` in "snakes", `red` in "shades of red". The leak check lets some of these through (the thing the theme collects); the export flags them so the game can leave them out.
-export const isNameWord = (t, text) => { const ts = nameToks(text); if (ts.length !== 1) return false; const ks = nameKeys(ts[0]); return themeNameKeys(t).some(n => n.k.some(k => ks.includes(k))); };
+export const isNameWord = (t, text) => { const x = textKeys(text); if (x.raw.length !== 1) return false; const ks = x.ts[0]; return themeNameKeys(t).some(n => n.k.some(k => ks.includes(k))); };
 // words: the theme's name words with their keys (themeNameKeys), passed in by a caller that asks about many texts of one theme.
 // Returns the word found: the stem of the name word, or for a plural matched by an extra key the singular of the two (cookie, scarf, potato).
 // The verb forms (formOf) are tried on the stems only; the extra plural keys match by equality.
 export function nameLeak(t, e, words = themeNameKeys(t)) {
   if (t.nameOk || !words.length || (e.nameOkIn || []).includes(t.id)) return null;
-  const raw = nameToks(e.text), ts = raw.map(nameKeys);
+  const { raw, ts } = textKeys(e.text);
   if (ts.length === 1) { const c = collected(t); if (ts[0].some(k => c.has(k))) return null; }
   for (const n of words) for (let i = 0; i < ts.length; i++) {
     if (sameWord(ts[i][0], n.k[0])) return n.k[0];
@@ -105,7 +113,9 @@ const sees = who => who === 'all' ? 'every player sees' : `${who} players see`;
 const insideName = (t, text) => { const l = nameToks(text).join(''); return themeNameWords(t).some(w => w.length > 2 && l.includes(w)); };
 
 const words = s => s.trim().split(/\s+/).length;
-const letters = s => s.replace(/[^\p{L}\p{N}]/gu, '').length;
+const letters = s => ASCII.test(s) ? s.replace(/[^a-zA-Z0-9]/g, '').length : s.replace(/[^\p{L}\p{N}]/gu, '').length;
+// Runs of letters and digits of a text already in lower case. In plain ASCII those are a-z and 0-9: the Unicode classes cost several times as much (ISSUES E10).
+const runs = l => (ASCII.test(l) ? l.match(/[a-z0-9]+/g) : l.match(/[\p{L}\p{N}]+/gu)) || [];
 const label = e => e.text + (e.gloss ? ` (${e.gloss})` : '');
 const isRating = v => Number.isInteger(v) && v >= 1 && v <= 5;   // pop, ident, fam, typ: 1 to 5
 const ONE_FORM = 'the same text written another way would count as a different text (duplicate, needs-gloss and same-display would miss it). Retype it.';   // text-chars
@@ -324,7 +334,7 @@ export function validate(P) {
   if (unrated) add('info', 'theme-unrated-empty', `${unrated} empty themes have no theme popularity yet.`);
 
   // ----- overlap: one word inside another in the same theme (cola / Coca-Cola, pasta / pasta sauce) -----
-  const toks = s => s.toLowerCase().match(/[\p{L}\p{N}]+/gu) || [];   // Unicode letters: kākā is one word, not k + k
+  const toks = s => runs(s.toLowerCase());   // Unicode letters: kākā is one word, not k + k
   const hasRun = (big, small) => { for (let i = 0; i + small.length <= big.length; i++) if (small.every((w, j) => big[i + j] === w)) return true; return false; };
   for (const t of P.themes) {
     if (t.group || !eff(P, t.id).enabled) continue;
@@ -346,7 +356,8 @@ export function validate(P) {
   regionRootEquiv(P, add);
 
   // ----- entries -----
-  const seen = new Map();
+  const seen = new Map(), nameFold = new Map();   // nameFold: a theme's name folded, once per theme (is-theme-name)
+  for (const t of P.themes) nameFold.set(t, fold(t.name));
   for (const e of P.entries) {
     const loc = { entryId: e.id };
     const text = e.text.trim();
@@ -376,7 +387,7 @@ export function validate(P) {
     if (['person', 'place', 'org', 'title', 'proper'].includes(e.type) && !/\p{Lu}|^\d/u.test(text)) add('warn', 'case', `"${text}" is a ${e.type} name but has no capital letter.`, loc);
     if (e.type === 'common' && !e.tm && /^\p{Lu}/u.test(text) && !initialism(text) && !e.aliasOf) add('info', 'case', `"${text}" is typed as a common word but starts with a capital.`, loc);   // the entry itself; what each theme shows is the case lint at the end (letter-shaped terms and trademarks are fine, as there)
 
-    const ids = linkIds(P, e);
+    const ids = linkIds(P, e); let textFold;
     if (e.aliasOf) {
       const r = ix.entry.get(e.aliasOf);
       if (!r) add('error', 'alias-missing', `"${label(e)}" is an alias of entry ${e.aliasOf}, which does not exist.`, loc);
@@ -391,7 +402,7 @@ export function validate(P) {
         if (e.aliasKind === 'form' && (e.nameOkIn || []).length && text.length > r.text.length && text.toLowerCase().includes(r.text.toLowerCase())
           && !/^(s|es|ing|ed|d)$/.test(text.toLowerCase().slice(r.text.length)) && !(/y$/i.test(r.text) && text.toLowerCase() === r.text.toLowerCase().slice(0, -1) + 'ies'))   // a plural or -ing/-ed form of the root is the same word, not a longer name
           add('info', 'alias-fullname', `"${label(e)}" is kept as a form of "${label(r)}" but is a longer name: make it an entry of its own and give the theme a shown text (show).`, loc);
-        if (e.aliasKind === 'spelling' && e.region.includes('US') && !r.region.includes('US') && !(P.entries.some(x => x.aliasOf === r.id && x.aliasKind === 'spelling' && x.region.includes('UK')))) add('warn', 'alias-us-root', `"${label(r)}" is the root but its US-tagged spelling "${label(e)}" is the alias: make the US spelling the root and tag the other UK (or drop the US tag if both are standard).`, loc);
+        if (e.aliasKind === 'spelling' && e.region.includes('US') && !r.region.includes('US') && !((ix.aliases.get(r.id) || []).some(x => x.aliasKind === 'spelling' && x.region.includes('UK')))) add('warn', 'alias-us-root', `"${label(r)}" is the root but its US-tagged spelling "${label(e)}" is the alias: make the US spelling the root and tag the other UK (or drop the US tag if both are standard).`, loc);
         if (e.aliasKind === 'spelling' && e.fam && r.fam) {   // Simon 2026-11-20: a UK/US display spelling has its root's familiarity; no spelling is easier than its root
           if ((e.region.includes('UK') || e.region.includes('US')) && e.fam !== r.fam) add('warn', 'spelling-fam', `"${label(e)}" is a ${e.region.filter(x => x === 'UK' || x === 'US').join('/')} spelling of "${label(r)}" with familiarity ${e.fam}, root ${r.fam}: a dialect spelling has its root's familiarity.`, loc);
           else if (e.fam < r.fam) add('warn', 'spelling-fam', `"${label(e)}" is a spelling of "${label(r)}" rated easier (${e.fam}) than its root (${r.fam}): raise the alias, lower the root, or make the better-known form the root.`, loc);
@@ -407,7 +418,7 @@ export function validate(P) {
       const t = ix.theme.get(tid);
       if (!t) { add('error', 'bad-theme', `"${label(e)}" is linked to a theme that no longer exists (${tid}).`, loc); continue; }
       if (t.group) add('warn', 'link-group', `"${label(e)}" is linked to "${t.name}", which is a group.`, loc);
-      if (fold(t.name) === fold(text)) add('warn', 'is-theme-name', `"${text}" is the name of the theme it is in ("${t.name}").`, loc);
+      if (nameFold.get(t) === (textFold ??= fold(text))) add('warn', 'is-theme-name', `"${text}" is the name of the theme it is in ("${t.name}").`, loc);
     }
     for (const [tid, v] of Object.entries(e.typ)) if (!isRating(v)) add('error', 'bad-rating', `"${label(e)}" has a typicality of ${JSON.stringify(v)} in ${tid}; it must be 1 to 5 (rated in the batch that makes the link).`, loc);
     for (const [tid, txt] of Object.entries(e.show || {})) if (!ids.includes(tid) || !String(txt).trim()) add('warn', 'show-theme', `"${label(e)}" has a display text for ${tid}, which it is not in (or the text is empty).`, loc);
@@ -556,7 +567,7 @@ function spellingSuspect(e, r) {
 // port [ship side] / port [ship left]), or a root linked in a theme whose name its twin's meaning names and its own does not (Maltese [language]
 // in dog breeds while Maltese [dog] exists: the link is probably on the wrong sense). Allow list: js/sense-allow.js.
 export const GLOSS_STOP = new Set('also with from that this type kind sort used word name thing something someone other more very made like into small large'.split(' '));
-const glossToks = s => (fold(s || '').match(/[\p{L}\p{N}]+/gu) || []).map(nameStem);
+const glossToks = s => runs(fold(s || '')).map(nameStem);
 function senseTwins(P, add) {
   const ix = P.ix, byText = new Map();
   for (const e of P.entries) if (!e.aliasOf && e.enabled) { const k = e.text.trim().toLowerCase(); if (!byText.has(k)) byText.set(k, []); byText.get(k).push(e); }
@@ -590,7 +601,7 @@ function senseTwins(P, add) {
 const regionTagged = e => e.region.length > 0 && !(e.region.includes('UK') && e.region.includes('US'));
 function regionRootEquiv(P, add) {
   const ix = P.ix, live = e => e && !e.aliasOf && e.enabled, hits = new Map();
-  const toks = s => s.toLowerCase().match(/[\p{L}\p{N}]+/gu) || [];
+  const toks = s => runs(s.toLowerCase());
   const wordsOf = (a, b) => { const x = toks(a), y = toks(b); return x.length !== y.length && (x.every(w => y.includes(w)) || y.every(w => x.includes(w))); };
   const hit = (a, b, why) => { if (!hits.has(a.id)) hits.set(a.id, { a, b, why }); };
   for (const t of P.themes) {
@@ -674,7 +685,7 @@ function xwordsTwins(P, add) {
 export const SENSE_STOP = new Set(('a an and or the of in on at to for from with by as is are that this these those your my our their its words word names name types type kinds kind famous common things thing parts part ' +
   'varieties variety styles style ways way terms term items item sorts sort different all some other about into over under more most not no ' +
   'also used something someone very made like small large person people general one two act').split(/\s+/));
-const senseToks = s => [...new Set((fold(s || '').match(/[\p{L}\p{N}]+/gu) || []).map(nameStem).filter(w => w.length >= 3 && !SENSE_STOP.has(w)))];
+const senseToks = s => [...new Set(runs(fold(s || '')).map(nameStem).filter(w => w.length >= 3 && !SENSE_STOP.has(w)))];
 function senseLinks(P, add) {
   const ix = P.ix, byText = new Map(), tk = new Map();
   for (const e of P.entries) if (!e.aliasOf && e.enabled) { const k = e.text.trim().toLowerCase(); if (!byText.has(k)) byText.set(k, []); byText.get(k).push(e); }

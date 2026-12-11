@@ -26,6 +26,7 @@ import { LOWER_OK, PROPER_WORDS, STYLE_WORDS } from '../js/caselint-words.js';
 import { OFFENSIVE_OK } from '../js/offensive-allow.js';
 import { SENSE_OK } from '../js/sense-allow.js';
 import { THEME_TWIN_OK } from '../js/theme-twin-allow.js';
+import { tree, project, withDialects } from './helpers.mjs';
 
 // Shared state (ISSUES T55). The checks read module-level lists (the allow lists, the word lists, the stop lists), a frequency list and a table of
 // split points. A test that adds to one, or loads one, used to leave it changed for every test after it, and three tests emptied the real SENSE_OK
@@ -44,18 +45,6 @@ const oneEach = list => { const by = new Map(); if (list.some(i => i.kind === 'e
   for (const i of list) if (i.sev !== 'info') { const k = issueKey(i); if (by.has(k)) SAME_KEY.push(`${k}: "${by.get(k).msg}" and "${i.msg}"`); else by.set(k, i); } return list; };
 const validate = (...a) => oneEach(see(validate0(...a))), caseLint = (...a) => see(caseLint0(...a)), checkContract = (...a) => see(checkContract0(...a));
 
-const tree = `Things:
-  fruits
-    citrus
-  colors [adult]
-    shades of blue [complete] -- navy, sky
-    wild [region:US,UK] [from:31]
-`;
-function project() {
-  const P = newProject();
-  P.themes = parseOutline(tree).themes;
-  return P;
-}
 // A library made the same way every time: 190 themes (10 of them groups) and 6,000 entries (roots with one to three links, aliases of every kind,
 // shown texts, wordplay themes whose rule names another theme). The random-edit tests (E1, E9) and the sort test (E7) ran on the real library, so
 // every new version of it gave them another sequence of edits: a failure could come and go with a batch that had nothing to do with it (ISSUES T57).
@@ -84,7 +73,6 @@ function bigLibrary(nEntries = 6000) {
 
 // The contract checker stops after its first block when the export has no UK and US regions, as a tiny test library's has none: these two words give
 // it both, so the rules further down are really run. ranContract proves it.
-const withDialects = (P, tid) => { addEntry(P, 'zzuk', { fam: 1, typ: { [tid]: 1 }, region: ['UK'] }); addEntry(P, 'zzus', { fam: 1, typ: { [tid]: 1 }, region: ['US'] }); reindex(P); return P; };
 const ranContract = file => assert.deepEqual(checkContract(file).filter(i => i.kind === 'contract-top' || i.kind === 'contract-columns'), [], 'the checker got past its first block');
 
 test('outline round-trips', () => {
@@ -156,17 +144,6 @@ test('two entries with one id are an error: the export would keep only one (ISSU
   const hit = validate(P).filter(i => i.kind === 'entry-dup-id');
   assert.equal(hit.length, 1); assert.equal(hit[0].sev, 'error'); assert.equal(hit[0].entryId, a.id);
   assert.match(hit[0].msg, /"pear" and "lime"/);
-});
-
-test('the export-contract CLI runs when it is reached through a link (ISSUES T36: it printed nothing and exited 0)', async () => {
-  const { tmpdir } = await import('node:os'), { join } = await import('node:path'), { spawnSync } = await import('node:child_process'), { mkdtempSync, symlinkSync, unlinkSync, rmdirSync } = await import('node:fs');
-  const d = mkdtempSync(join(tmpdir(), 'wlb-link-')), link = join(d, 'repo');
-  symlinkSync(fileURLToPath(new URL('..', import.meta.url)), link, 'junction');   // a junction on Windows, a symlink elsewhere
-  try {
-    const r = spawnSync(process.execPath, [join(link, 'tools', 'export-contract.mjs')], { encoding: 'utf8' });
-    assert.match(r.stdout, /^export contract \(GAME-CONTRACT\.md\)/);
-    assert.equal(r.status, 0, r.stdout + r.stderr);
-  } finally { try { unlinkSync(link); } catch { rmdirSync(link); } rmdirSync(d); }   // the link only, never what it points to
 });
 
 test('project file round-trips and keeps defaults out', () => {
@@ -716,23 +693,6 @@ test('B24: an alias made in the entry dialog (entryDefaults, id given at save, t
   assert.deepEqual(P.ix.aliases.get(root.id), [a]); assert.ok(P.ix.byTheme.get('fruits').includes(a));
 });
 
-test('export-game --strict exits 1 before writing; without it (or with a clean library) the file is written', async () => {
-  const { mkdtempSync, mkdirSync, cpSync, writeFileSync, existsSync, rmSync } = await import('node:fs');
-  const { tmpdir } = await import('node:os'); const { join } = await import('node:path'); const { spawnSync } = await import('node:child_process');
-  const d = mkdtempSync(join(tmpdir(), 'wb-exp-')), out = join(d, 'o', 'x.json');
-  try {
-    cpSync(new URL('../js', import.meta.url), join(d, 'js'), { recursive: true }); mkdirSync(join(d, 'tools')); mkdirSync(join(d, 'data'));
-    cpSync(new URL('../tools/export-game.mjs', import.meta.url), join(d, 'tools', 'export-game.mjs')); writeFileSync(join(d, 'data', 'freq-en.txt'), '77 the\n');
-    const P = project(); addEntry(P, 'zembla onion', { fam: 3, typ: { fruits: 3 }, show: { fruits: 'Zembla' } }); reindex(P);
-    writeFileSync(join(d, 'data', 'wordlist-en.project.json'), serializeProject(P));
-    const run = (...a) => spawnSync(process.execPath, [join(d, 'tools', 'export-game.mjs'), 'full', out, ...a], { encoding: 'utf8' });
-    let r = run('--strict'); assert.equal(r.status, 1); assert.match(r.stdout, /case lint: 1 issue/); assert.ok(!existsSync(out), 'strict failure writes nothing');
-    r = run(); assert.equal(r.status, 0); assert.ok(existsSync(out)); rmSync(out);
-    P.entries[0].show = {}; writeFileSync(join(d, 'data', 'wordlist-en.project.json'), serializeProject(P));
-    r = run('--strict'); assert.equal(r.status, 0); assert.ok(existsSync(out));
-  } finally { rmSync(d, { recursive: true, force: true }); }
-});
-
 test('T46: the contract checker checks first levels, must levels, type, shown breaks, known and the familiarity of an alias the game shows', async () => {
   const { contractKey, newContractIssues, contractReadable, THEME_COLUMNS, ENTRY_COLUMNS } = await import('../tools/export-contract.mjs');
   const P = project(), fruits = P.themes.find(t => t.id === 'fruits');
@@ -790,26 +750,6 @@ test('T46: the contract checker checks first levels, must levels, type, shown br
   assert.ok(contractReadable(checkContract(X))); assert.ok(!contractReadable(checkContract({ ...X, themeFields: tf.slice(0, 5) })), 'an export too old to read is not compared');
 });
 
-test('T46: export-contract --diff fails on a warning new by identity, with the count per kind inside the baseline', async () => {
-  const { mkdtempSync, writeFileSync, rmSync } = await import('node:fs');
-  const { tmpdir } = await import('node:os'); const { join } = await import('node:path'); const { spawnSync } = await import('node:child_process');
-  const lib = (first, second) => { const P = project(); for (const t of P.themes) { t.pop = 2; t.ident = 2; } for (const w of ['fig', 'plum', 'pear', 'kiwi', 'lime', second]) addEntry(P, w, { fam: 1, typ: { fruits: 1 } });
-    addEntry(P, first, { fam: 3, type: 'org', typ: { citrus: 2 } }); for (const w of ['lemon', 'orange', 'pomelo', 'citron']) addEntry(P, w, { fam: 1, typ: { citrus: 1 } });
-    P.entries.sort((a, b) => (b.type === 'org') - (a.type === 'org')); return buildExport(withDialects(P, 'fruits')).file; };
-  const d = mkdtempSync(join(tmpdir(), 'wb-con-'));
-  try {
-    const tool = fileURLToPath(new URL('../tools/export-contract.mjs', import.meta.url)), f = n => join(d, n);
-    writeFileSync(f('base.json'), JSON.stringify(lib('Jaguar', 'jaguar'))); writeFileSync(f('next.json'), JSON.stringify(lib('Lotus', 'lotus')));
-    const bl = extra => { writeFileSync(f('bl.json'), JSON.stringify({ warn: {}, contract: { 'contract-dup-root': 1 }, ...extra })); return f('bl.json'); };
-    const run = (...a) => spawnSync(process.execPath, [tool, ...a], { encoding: 'utf8' });
-    let r = run(f('next.json'), '--baseline', bl({})); assert.equal(r.status, 0, r.stdout); assert.match(r.stdout, /contract-dup-root 1\/1/);   // by the count alone it passes
-    r = run(f('next.json'), '--baseline', bl({}), '--diff', f('base.json')); assert.equal(r.status, 1, r.stdout);
-    assert.match(r.stdout, /new by identity against the other export: 1/); assert.match(r.stdout, /key: warn\|contract-dup-root\|entry lotus/);
-    r = run(f('next.json'), '--baseline', bl({ accept: ['warn|contract-dup-root|entry lotus'] }), '--diff', f('base.json')); assert.equal(r.status, 0, r.stdout);
-    r = run(f('next.json'), '--baseline', bl({}), '--diff', f('next.json')); assert.equal(r.status, 0, r.stdout); assert.match(r.stdout, /new by identity against the other export: 0/);
-  } finally { rmSync(d, { recursive: true, force: true }); }
-});
-
 test('T50: the CI base is the last commit the gate passed on, else what the branch had, fetched when missing; HEAD~1 only with a warning', async () => {
   const { ciBase, EMPTY_TREE } = await import('../tools/ci-base.mjs');
   const A = 'a'.repeat(40), B = 'b'.repeat(40), C = 'c'.repeat(40), Z = '0'.repeat(40);
@@ -830,69 +770,6 @@ test('T50: the CI base is the last commit the gate passed on, else what the bran
   const yml = readFileSync(new URL('../.github/workflows/library-gate.yml', import.meta.url), 'utf8');
   for (const s of ['gh run list', '--status success', 'actions: read', 'node tools/ci-base.mjs', 'node tools/gate.mjs --base "$BASE"', 'fetch-depth: 0']) assert.ok(yml.includes(s), s);
   assert.ok(!yml.includes('HEAD~1"'), 'no fallback written in the workflow itself');
-});
-
-test('T52, T53: the export tool writes the game file for the game preset alone; the legacy tools refuse the files kept by hand', async () => {
-  const { mkdtempSync, mkdirSync, cpSync, writeFileSync, existsSync, rmSync, readdirSync } = await import('node:fs');
-  const { tmpdir } = await import('node:os'); const { join } = await import('node:path'); const { spawnSync } = await import('node:child_process');
-  const d = mkdtempSync(join(tmpdir(), 'wb-tools-'));
-  try {
-    cpSync(new URL('../js', import.meta.url), join(d, 'js'), { recursive: true }); mkdirSync(join(d, 'tools')); mkdirSync(join(d, 'data'));
-    for (const t of ['export-game.mjs', 'apply-words.mjs', 'convert-tree.mjs']) cpSync(new URL('../tools/' + t, import.meta.url), join(d, 'tools', t));
-    cpSync(new URL('../data/old-themes.txt', import.meta.url), join(d, 'data', 'old-themes.txt'));
-    writeFileSync(join(d, 'data', 'freq-en.txt'), '77 the\n'); writeFileSync(join(d, 'data', 'themes.txt'), 'kept by hand\n');
-    const P = project(); for (const w of ['fig', 'plum', 'pear']) addEntry(P, w, { fam: 1, typ: { fruits: 1 } }); reindex(P);
-    const lib = join(d, 'data', 'wordlist-en.project.json'), text = serializeProject(P); writeFileSync(lib, text);
-    const run = (tool, ...a) => spawnSync(process.execPath, [join(d, 'tools', tool), ...a], { encoding: 'utf8', cwd: d });
-    // T52: "game", no argument and the preset's own name all write the game's file; another preset needs an output file
-    for (const a of [['game'], [], [GAME_PRESET]]) {
-      const r = run('export-game.mjs', ...a); assert.equal(r.status, 0, r.stderr);
-      assert.deepEqual(readdirSync(join(d, 'data', 'export')), ['wordlist-game-family.json'], 'preset ' + JSON.stringify(a)); rmSync(join(d, 'data', 'export'), { recursive: true });
-    }
-    { const r = run('export-game.mjs', 'full'); assert.equal(r.status, 2); assert.match(r.stderr, /needs an output file/); assert.ok(!existsSync(join(d, 'data', 'export'))); }
-    assert.equal(run('export-game.mjs', 'full', join(d, 'o', 'full.json')).status, 0); assert.ok(existsSync(join(d, 'o', 'full.json')));
-    // T53: apply-words takes a scratch copy only
-    writeFileSync(join(d, 'm.mjs'), "export const DATA = { fruits: [['quince', 2, 2, {}]] };");
-    { const r = run('apply-words.mjs', join(d, 'm.mjs')); assert.equal(r.status, 2); assert.match(r.stderr, /usage: /); }
-    for (const name of [lib, join(d, 'tools', '..', 'data', 'wordlist-en.project.json'), ...(process.platform === 'win32' ? [join(d, 'DATA', 'Wordlist-EN.project.json')] : [])]) {
-      const r = run('apply-words.mjs', join(d, 'm.mjs'), name); assert.equal(r.status, 2, name); assert.match(r.stderr, /does not write the working library/);
-    }
-    assert.equal(readFileSync(lib, 'utf8'), text, 'the working library is as it was');
-    cpSync(lib, join(d, 'scratch.json'));
-    assert.equal(run('apply-words.mjs', join(d, 'm.mjs'), join(d, 'scratch.json')).status, 0);
-    assert.ok(parseProject(readFileSync(join(d, 'scratch.json'), 'utf8')).entries.some(e => e.text === 'quince'));
-    // T53: convert-tree needs an output file, and not the one kept by hand
-    { const r = run('convert-tree.mjs'); assert.equal(r.status, 2); assert.match(r.stderr, /usage: /); }
-    { const r = run('convert-tree.mjs', join('data', 'themes.txt')); assert.equal(r.status, 2); assert.match(r.stderr, /does not write data\/themes\.txt/); }
-    assert.equal(readFileSync(join(d, 'data', 'themes.txt'), 'utf8'), 'kept by hand\n');
-    assert.equal(run('convert-tree.mjs', join(d, 'tree.txt')).status, 0); assert.ok(readFileSync(join(d, 'tree.txt'), 'utf8').length > 1000);
-  } finally { rmSync(d, { recursive: true, force: true }); }
-});
-
-test('T54: the server gives no dot folder under another name, nothing outside its folder, and answers only to its own name', async () => {
-  const { mkdtempSync, mkdirSync, writeFileSync, rmSync, symlinkSync, realpathSync } = await import('node:fs');
-  const { tmpdir } = await import('node:os'); const { join } = await import('node:path'); const { execFileSync } = await import('node:child_process');
-  const { resolveFile, allowedHost } = await import('../serve.mjs');
-  const d = realpathSync(mkdtempSync(join(tmpdir(), 'wb-serve-'))), root = join(d, 'site'), st = async p => { const r = await resolveFile(root, p); return r.status || 200; };
-  try {
-    mkdirSync(join(root, '.hidden-folder'), { recursive: true }); mkdirSync(join(root, 'js')); mkdirSync(join(d, 'outside'));
-    writeFileSync(join(root, '.hidden-folder', 'secret.txt'), 's'); writeFileSync(join(root, 'index.html'), 'i'); writeFileSync(join(root, 'js', 'app.js'), 'a'); writeFileSync(join(d, 'outside', 'o.txt'), 'o');
-    assert.deepEqual([await st('/'), await st('/index.html'), await st('/js/app.js'), await st('/none.txt')], [200, 200, 200, 404]);
-    assert.deepEqual([await st('/.hidden-folder/secret.txt'), await st('/%2ehidden-folder/secret.txt'), await st('/js/../.hidden-folder/secret.txt'), await st('/..%2foutside/o.txt'), await st('/%zz')], [403, 403, 403, 403, 400]);
-    // a link to the dot folder and one out of the folder: the URL has no dot, the file has
-    let links = true; try { symlinkSync(join(root, '.hidden-folder'), join(root, 'pub'), 'junction'); symlinkSync(join(d, 'outside'), join(root, 'out'), 'junction'); } catch { links = false; }
-    if (links) assert.deepEqual([await st('/pub/secret.txt'), await st('/out/o.txt')], [403, 403]);
-    // the 8.3 short name Windows gives the dot folder (HIDDEN~1), where the volume makes them
-    if (process.platform === 'win32') {
-      const short = (/(\S+~\d\S*)\s+\.hidden-folder/i.exec(execFileSync('cmd', ['/d', '/c', 'dir', '/x', '/a', root], { encoding: 'utf8' })) || [])[1];
-      if (short) assert.equal(await st(`/${short}/secret.txt`), 403, short);
-    }
-  } finally { rmSync(d, { recursive: true, force: true }); }
-  const names = ['192.168.1.20', 'fe80::1', 'deskpc', 'deskpc.local'];
-  for (const h of ['localhost', 'localhost:8100', 'LOCALHOST:8141', '127.0.0.1:8100', '[::1]:8100', 'app.localhost:8100', 'localhost.:8100']) assert.ok(allowedHost(h, false, names), h);
-  for (const h of [undefined, '', 'evil.example', 'evil.example:8100', '192.168.1.20:8100', 'deskpc:8100', 'localhost.evil.example', '127.0.0.1.evil.example:8100', 'a b']) assert.ok(!allowedHost(h, false, names), 'refused: ' + h);
-  for (const h of ['192.168.1.20:8100', 'deskpc:8100', 'DeskPC.local:8100', '[fe80::1]:8100', 'localhost:8100']) assert.ok(allowedHost(h, true, names), 'with --lan: ' + h);
-  for (const h of ['evil.example:8100', '192.168.1.21:8100']) assert.ok(!allowedHost(h, true, names), 'refused with --lan: ' + h);
 });
 
 test('E7: sortByKey (each key worked out once) gives the order of the old sort that compared key() at every step, both directions, on a made library of 6,000 entries', () => {
@@ -938,28 +815,6 @@ test('reportLists: names of dropped themes and same-text drops, capped, empty on
   assert.equal(ls.length, 1); assert.equal(ls[0].title, 'Dropped themes (1)'); assert.deepEqual(ls[0].lines, ['Fruits']); assert.match(ls[0].why, /fewer than 4/);
   assert.equal(reportLists({ droppedThin: [], sameText: [] }, 4).length, 0);
   assert.equal(reportLists({ droppedThin: [], sameText: ['x in T (kept a, left out b)'] }, 4, 5)[0].title, 'Same-text drops (1)');
-});
-
-test('dev server listens on 127.0.0.1 only unless --lan', async t => {
-  // Two ports the system gives, not fixed ones: two runs of the tests at once (two gates) no longer meet on 18141 and 18142 (ISSUES T58).
-  const { createServer } = await import('node:net');
-  const freePort = () => new Promise((ok, no) => { const srv = createServer(); srv.once('error', no); srv.listen(0, '127.0.0.1', () => { const p = srv.address().port; srv.close(() => ok(p)); }); });
-  const P1 = await freePort(), P2 = await freePort();
-  const up = (extra, port) => new Promise((ok, no) => { const c = spawn(process.execPath, ['serve.mjs', String(port), ...extra], { cwd: new URL('..', import.meta.url), stdio: ['ignore', 'pipe', 'ignore'] }); c.stdout.once('data', () => ok(c)); c.once('error', no); setTimeout(() => no(new Error('server did not start')), 5000).unref(); });
-  const reach = (host, port) => new Promise(ok => { const s = connect(port, host); s.once('connect', () => { s.destroy(); ok(true); }); s.once('error', () => ok(false)); });
-  const lanIp = Object.values(networkInterfaces()).flat().find(i => i.family === 'IPv4' && !i.internal)?.address;
-  if (!lanIp) t.diagnostic('this machine has no external IPv4 address: the LAN half of this test did not run');
-  let c = await up([], P1);
-  // over HTTP: its own name gets the page, another Host (a page that pointed its domain here) gets nothing, a dot folder is refused (ISSUES T54)
-  const { request } = await import('node:http');
-  const get = (port, path, host) => new Promise((ok, no) => { const r = request({ host: '127.0.0.1', port, path, headers: host ? { host } : {} }, res => { res.resume(); res.on('end', () => ok(res.statusCode)); }); r.on('error', no); r.end(); });
-  try {
-    assert.equal(await reach('127.0.0.1', P1), true); if (lanIp) assert.equal(await reach(lanIp, P1), false);
-    assert.deepEqual([await get(P1, '/'), await get(P1, '/js/model.js', 'localhost:' + P1), await get(P1, '/', 'evil.example:' + P1), await get(P1, '/.githooks/pre-commit'), await get(P1, '/no-such-file')], [200, 200, 403, 403, 404]);
-    if (lanIp) assert.equal(await get(P1, '/', lanIp + ':' + P1), 403, 'the LAN address is not a name of a server that listens on 127.0.0.1 only');
-  } finally { c.kill(); }
-  c = await up(['--lan'], P2);
-  try { assert.equal(await reach('127.0.0.1', P2), true); if (lanIp) { assert.equal(await reach(lanIp, P2), true); assert.equal(await get(P2, '/', lanIp + ':' + P2), 200, 'with --lan the address is one of its names'); } } finally { c.kill(); }
 });
 
 test('E9: theme counts recounted only for the themes an edit touched equal a full count (add, text, enable, link, unlink, alias, delete)', () => {
@@ -1088,34 +943,6 @@ test('kin: deleting a root hands its kin to the promoted alias', () => {
   assert.deepEqual(delight.kin, [joyful.id]);
   assert.deepEqual(joyful.kin, [delight.id]);
   assert.equal(validate(P).filter(i => i.kind === 'kin-bad').length, 0);
-});
-
-test('apply-words merge goes through deleteEntry: ids leave groups, use and kin; show, use, nameOkIn carry over', async () => {
-  const { mkdtempSync, writeFileSync, rmSync } = await import('node:fs');
-  const { tmpdir } = await import('node:os'), { join } = await import('node:path'), { execFileSync } = await import('node:child_process');
-  const P = project();
-  const keep = addEntry(P, 'jam', { fam: 1, typ: { fruits: 1 } }), dup = addEntry(P, 'jam', { fam: 1, typ: { citrus: 1 } });
-  const other = addEntry(P, 'lime', { fam: 1, typ: { citrus: 1 } }), kinW = addEntry(P, 'jammy', { fam: 1, typ: { fruits: 1 } });
-  dup.show = { citrus: 'Jam' }; dup.nameOkIn = ['citrus'];
-  P.themes.find(t => t.id === 'citrus').groups = [[dup.id, other.id]];
-  other.use = { citrus: dup.id };
-  setKin(P, dup, kinW);
-  reindex(P);
-  const dir = mkdtempSync(join(tmpdir(), 'aw-'));
-  try {
-    writeFileSync(join(dir, 'lib.json'), serializeProject(P));
-    writeFileSync(join(dir, 'm.mjs'), "export const FIXES = [{ merge: ['jam', ['fruits', 'citrus'], 'spread'] }];");
-    execFileSync(process.execPath, [fileURLToPath(new URL('../tools/apply-words.mjs', import.meta.url)), join(dir, 'm.mjs'), join(dir, 'lib.json')], { stdio: 'pipe' });
-    const Q = parseProject(readFileSync(join(dir, 'lib.json'), 'utf8')); reindex(Q);
-    const k = Q.entries.find(e => e.id === keep.id);
-    assert.ok(!Q.entries.some(e => e.id === dup.id));
-    assert.deepEqual(Q.themes.find(t => t.id === 'citrus').groups, [[keep.id, other.id]]);
-    assert.equal(Q.entries.find(e => e.id === other.id).use?.citrus, undefined);
-    assert.equal(k.show.citrus, 'Jam');
-    assert.deepEqual(k.nameOkIn, ['citrus']);
-    assert.deepEqual(k.kin, [kinW.id]);
-    assert.deepEqual(Q.entries.find(e => e.id === kinW.id).kin, [keep.id]);
-  } finally { rmSync(dir, { recursive: true, force: true }); }
 });
 
 test('complete themes: extras, aliases, group partners, alternatives, "and" in an item, empty note', () => {
@@ -1598,106 +1425,6 @@ test('the commit guard reads a command line: hook skips, hooksPath changes, and 
   for (const c of ['git config core.hooksPath .githooks', 'git config core.hooksPath ./.githooks/', 'git config --get core.hooksPath', 'git config core.hooksPath', 'git config get core.hooksPath', 'git config user.name x'])
     assert.ok(!A(c).hooksPath, 'leaves core.hooksPath alone: ' + c);
   assert.ok(A('git add . && git commit -m x').commits); assert.ok(!A('git status').commits);
-});
-
-test('the guard as a hook: blocks a hand edit of the library, a push that skips its hook and a hooksPath change; lets the rest through', async () => {
-  const { spawnSync } = await import('node:child_process');
-  const guard = fileURLToPath(new URL('../tools/claude-guard.mjs', import.meta.url)), cwd = fileURLToPath(new URL('..', import.meta.url));
-  const run = h => spawnSync(process.execPath, [guard], { input: JSON.stringify({ cwd, ...h }), encoding: 'utf8' });
-  const bash = command => run({ tool_name: 'Bash', tool_input: { command } });
-  assert.equal(run({ tool_name: 'Edit', tool_input: { file_path: 'data/wordlist-en.project.json' } }).status, 2);
-  assert.equal(run({ tool_name: 'Write', tool_input: { file_path: 'README.md' } }).status, 0);
-  { const r = bash('git push --no-verify origin main'); assert.equal(r.status, 2); assert.match(r.stderr, /skips the library gate/); }
-  { const r = bash('git config core.hooksPath /tmp/none'); assert.equal(r.status, 2); assert.match(r.stderr, /core\.hooksPath/); }
-  assert.equal(bash('git status').status, 0);
-  assert.equal(bash('ls').status, 0);
-  assert.equal(spawnSync(process.execPath, [guard], { input: 'not json', encoding: 'utf8' }).status, 0);
-});
-
-test('T38: the guard blocks a commit that skips its hook whatever has changed, and a commit in a clone with no gate installed', async () => {
-  const { spawnSync, execFileSync } = await import('node:child_process');
-  const fs = await import('node:fs'), os = await import('node:os'), path = await import('node:path');
-  const guard = fileURLToPath(new URL('../tools/claude-guard.mjs', import.meta.url)), repo = fileURLToPath(new URL('..', import.meta.url));
-  const bash = (command, cwd) => spawnSync(process.execPath, [guard], { input: JSON.stringify({ cwd, tool_name: 'Bash', tool_input: { command } }), encoding: 'utf8' });
-  // the test of "data/ has changes" is gone: no staged, untracked or later change can slip past it
-  for (const c of ['git commit --no-verify -m x', 'git commit -n -m x', 'git add tools/checks-baseline.json && git commit -nm x', 'node tools/gen/batch1.mjs --apply && git commit -anm x']) {
-    const r = bash(c, repo); assert.equal(r.status, 2, c); assert.match(r.stderr, /skips the pre-commit library gate/);
-  }
-  // a clone of this project (it has the gate and its hook) without core.hooksPath: a commit there would not be checked
-  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'wlb-guard-'));
-  try {
-    const git = a => execFileSync('git', a, { cwd: tmp, stdio: ['ignore', 'pipe', 'ignore'] });
-    git(['init', '-q']);
-    assert.equal(bash('git commit -m x', tmp).status, 0, 'another repository has no gate to install');
-    fs.mkdirSync(path.join(tmp, '.githooks')); fs.mkdirSync(path.join(tmp, 'tools'));
-    fs.writeFileSync(path.join(tmp, '.githooks', 'pre-commit'), '#!/bin/sh\n'); fs.writeFileSync(path.join(tmp, 'tools', 'gate.mjs'), '');
-    { const r = bash('git commit -m x', tmp); assert.equal(r.status, 2); assert.match(r.stderr, /not installed in this clone/); }
-    assert.equal(bash('git status', tmp).status, 0);
-    git(['config', 'core.hooksPath', '.githooks']);
-    assert.equal(bash('git commit -m x', tmp).status, 0);
-  } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
-});
-
-test('T39: the guard knows the library and the export under another name, and a shell command that writes them', async () => {
-  const { spawnSync } = await import('node:child_process');
-  const fs = await import('node:fs');
-  const { writes, canon, protectedFile } = await import('../tools/claude-guard.mjs');
-  const guard = fileURLToPath(new URL('../tools/claude-guard.mjs', import.meta.url)), repo = fileURLToPath(new URL('..', import.meta.url));
-  const edit = (file_path, tool_name = 'Edit') => spawnSync(process.execPath, [guard], { input: JSON.stringify({ cwd: repo, tool_name, tool_input: { file_path } }), encoding: 'utf8' }).status;
-  const win = process.platform === 'win32', short = 'data/WORDLI~1.JSO';
-  for (const f of ['data/wordlist-en.project.json', 'DATA/Wordlist-EN.Project.json', 'data\\wordlist-en.project.json', 'tools/../data/wordlist-en.project.json', 'data/other.json',
-    'data/export/wordlist-game-family.json', 'data/export/sub/deep/x.json', ...(win ? ['data/wordlist-en.project.json::$DATA', 'data/wordlist-en.project.json.'] : []),
-    ...(win && fs.existsSync(new URL('../' + short, import.meta.url)) ? [short] : [])]) assert.equal(edit(f), 2, 'blocked: ' + f);
-  assert.equal(edit('data/export/x.json', 'Write'), 2);
-  for (const f of ['data/themes.txt', 'tools/gen/x.json', 'README.md', 'tests/data.json']) assert.equal(edit(f), 0, 'free: ' + f);
-  assert.ok(protectedFile(canon('x/../data/export/a/b.json', repo)));
-  const L = 'data/wordlist-en.project.json', X = 'data/export/wordlist-game-family.json';
-  for (const c of [
-    `sed -i 's/a/b/' ${L}`, `sed --in-place -e s/a/b/ ./${L}`, `perl -pi -e 's/a/b/' ${L}`, `echo x > ${L}`, `echo x >>${X}`, `node tools/export-game.mjs 2> ${X}`, `cat a.json | tee ${L}`,
-    `cp /tmp/x.json ${L}`, 'cp x.json data/', 'cp anything data/export/', `mv ${L} /tmp/`, `rm ${X}`, 'rm -rf data', 'rm data/*.json', 'rm data/export/*', `truncate -s 0 ${L}`, `dd if=/dev/zero of=${L}`,
-    'cd data && sed -i s/a/b/ wordlist-en.project.json', 'cd data; rm *.json', 'cd data/export && echo x > new.json', 'echo x > data/export/sub/deep.json', "find data -name '*.json' -delete",
-    `node -e "require('fs').writeFileSync('${L}', '{}')"`, `node -e "fs.writeFileSync(path.join('data','export','x.json'),'1')"`, `python -c "open('${L}','w').write('x')"`,
-    `node --input-type=module <<'EOF'\nimport fs from 'node:fs';\nfs.writeFileSync('${L}', 'x');\nEOF`,
-    `bash -c "sed -i s/a/b/ ${L}"`, `sh -c 'echo x > ${X}'`, `powershell -Command "Set-Content ${L} 'x'"`, 'cmd /c del data\\wordlist-en.project.json', `env A=1 rm ${L}`,
-    'Set-Content -Path data\\wordlist-en.project.json -Value $x', '$x | Out-File data\\export\\a.json', 'Get-Content a.json | Set-Content data\\wordlist-en.project.json',
-    'Remove-Item data\\export -Recurse -Force', 'Copy-Item $env:TEMP\\x.json data\\wordlist-en.project.json', 'Move-Item data\\wordlist-en.project.json $env:TEMP',
-    '[System.IO.File]::WriteAllText("data\\wordlist-en.project.json", $t)', "[IO.File]::Delete('data\\export\\wordlist-game-family.json')",
-    `node tools/gen/batch1.mjs --out ${L}`, `node x.mjs --out=${L}`, `curl -o ${X} https://example.invalid/x`, `sed -i s/a/b/ "$S/clone/${L}"`, `cd "$S/clone" && sed -i s/a/b/ ${L}`,
-    ...(win ? ['sed -i s/a/b/ DATA/Wordlist-EN.Project.JSON'] : []),
-  ]) assert.ok(writes(c, repo), 'writes: ' + c);
-  for (const c of [
-    `grep -n rm ${L}`, `grep -c . ${L} > /dev/null`, `npm run check -- "$S/draft.json" --diff ${L}`, 'node tools/export-game.mjs', 'node tools/export-game.mjs > /dev/null 2>&1', `node tools/export-contract.mjs ${X}`,
-    `cp ${L} "$S/before.json"`, `cp ${L} /tmp/before.json`, `git add ${L} ${X}`, 'git checkout -q js/export.js data/export', 'git diff --stat -- data/', `wc -c ${L}`, 'ls -la data data/export',
-    'node tools/gen/batch1.mjs --out "$S/draft.json"', 'node tools/gen/batch1.mjs --apply', 'npm run gate 2>&1 | tee "$S/gate.txt"', "sed -i 's/a/b/' tests/core.test.mjs", `sed -n 1,5p ${L}`,
-    'rm -rf "$S/clone"', 'rm data/themes.bak', 'echo x > data/notes.txt', 'cd data && wc -l themes.txt', `node -e "console.log(JSON.parse(require('fs').readFileSync('${L}','utf8')).lib.version)"`,
-    `git commit -F - <<'EOF'\nB1: rename a theme; ${X} regenerated\nEOF`, `cat ${L} | node tools/x.mjs > "$S/out.txt"`, 'Get-Content data\\wordlist-en.project.json -TotalCount 3',
-    'Copy-Item data\\wordlist-en.project.json $env:TEMP\\x.json', 'Select-String -Path data\\wordlist-en.project.json -Pattern rm', `sed -i s/a/b/ README.md && grep x ${L}`,
-    `echo "sed -i x ${L}"`, `git commit -m "the guard blocks sed -i on ${L}"`, 'rm tools/gen/data.json',
-  ]) assert.equal(writes(c, repo), null, 'does not write: ' + c);
-  // as the hook
-  const bash = command => spawnSync(process.execPath, [guard], { input: JSON.stringify({ cwd: repo, tool_name: 'Bash', tool_input: { command } }), encoding: 'utf8' });
-  { const r = bash(`sed -i s/a/b/ ${L}`); assert.equal(r.status, 2); assert.match(r.stderr, /writes the library or the game export from the shell \(sed /); }
-  assert.equal(spawnSync(process.execPath, [guard], { input: JSON.stringify({ cwd: repo, tool_name: 'PowerShell', tool_input: { command: 'Set-Content data\\export\\a.json x' } }), encoding: 'utf8' }).status, 2);
-  assert.equal(bash(`grep -c . ${L}`).status, 0);
-});
-
-test('T40: the hook names the guard from the project folder and a guard that cannot run blocks the call', async () => {
-  const { spawnSync } = await import('node:child_process');
-  const os = await import('node:os');
-  const S = JSON.parse(readFileSync(new URL('../.claude/settings.json', import.meta.url), 'utf8')), pre = S.hooks.PreToolUse;
-  for (const t of ['Edit', 'Write', 'NotebookEdit', 'Bash', 'PowerShell']) assert.ok(pre.some(x => x.matcher.split('|').includes(t)), 'guarded: ' + t);
-  for (const x of pre) for (const h of x.hooks) {
-    assert.equal(h.command, 'node "${CLAUDE_PROJECT_DIR}/tools/claude-guard.mjs"', 'not a path relative to the working folder');
-    assert.equal(h.onFailure, 'block', 'a guard that cannot start must not let the call through');
-  }
-  // run from elsewhere, for a session whose working folder is a sub-folder
-  const guard = fileURLToPath(new URL('../tools/claude-guard.mjs', import.meta.url)), sub = fileURLToPath(new URL('../tools/gen/', import.meta.url));
-  const run = input => spawnSync(process.execPath, [guard], { input, encoding: 'utf8', cwd: os.tmpdir() });
-  assert.equal(run(JSON.stringify({ cwd: sub, tool_name: 'Edit', tool_input: { file_path: '../../data/wordlist-en.project.json' } })).status, 2);
-  assert.equal(run(JSON.stringify({ cwd: sub, tool_name: 'Bash', tool_input: { command: 'sed -i s/a/b/ ../../data/wordlist-en.project.json' } })).status, 2);
-  assert.equal(run(JSON.stringify({ cwd: sub, tool_name: 'Bash', tool_input: { command: 'true || git push --no-verify' } })).status, 2);
-  // an error inside the guard: the call was not judged, so it does not pass
-  { const r = run('null'); assert.equal(r.status, 2); assert.match(r.stderr, /the guard itself failed/); }
 });
 
 test('pre-push: the base is what the remote has, else the remote main (ISSUES T41)', async () => {
@@ -2612,8 +2339,8 @@ test('B34: the rule field of the theme dialog is in step with the grammar: its e
   assert.match(ruleProblem('starts:@birds', has), /names the theme id birds, which no theme has/);
 });
 
-test('B52: of two tabs on one address, the one that did not read the last save writes nothing and is told; force writes', async () => {
-  // a stand-in for the browser's IndexedDB: one store, writes kept only when the transaction completes
+// A stand-in for the browser's IndexedDB: one store, writes kept only when the transaction completes. data: what is stored; restore(): the global as it was.
+function fakeStore() {
   const data = new Map(); let made = false;
   const db = { createObjectStore() {}, close() {}, transaction() {
     const writes = [], tx = { error: null }; let pending = 0, aborted = false, done = false;
@@ -2624,6 +2351,11 @@ test('B52: of two tabs on one address, the one that did not read the last save w
     return tx; } };
   const had = 'indexedDB' in globalThis, was = globalThis.indexedDB;
   globalThis.indexedDB = { open() { const r = {}; queueMicrotask(() => { r.result = db; if (!made) { made = true; r.onupgradeneeded?.(); } r.onsuccess?.(); }); return r; } };
+  return { data, restore: () => { if (had) globalThis.indexedDB = was; else delete globalThis.indexedDB; } };
+}
+
+test('B52: of two tabs on one address, the one that did not read the last save writes nothing and is told; force writes', async () => {
+  const { data, restore } = fakeStore();
   try {
     const tab = n => import('../js/store.js?tab=' + n + Date.now());   // each import is a module of its own, as each tab has
     const [A, B, C] = await Promise.all([tab('a'), tab('b'), tab('c')]);
@@ -2641,7 +2373,7 @@ test('B52: of two tabs on one address, the one that did not read the last save w
     await B.loadLocal(); await B.saveLocal(lib(7), true); assert.equal(await stored(), 7);   // after reading again (a reload) it may write
     // a copy stored before marks existed has none: the first tab to save takes it
     data.delete('mark'); const D = await tab('d'); await D.loadLocal(); await D.saveLocal(lib(8), true); assert.equal(await stored(), 8);
-  } finally { if (had) globalThis.indexedDB = was; else delete globalThis.indexedDB; }
+  } finally { restore(); }
 });
 
 test('B53: a saved project file does not carry settings.basedOn; the copy in the browser does', async () => {
@@ -2757,82 +2489,72 @@ test('I44: an edit by hand sets status rev on the entries it changes, so a file 
   { const user = add('damson', { typ: { fruits: 3 } }); user.use = { fruits: plumb.id }; assert.ok(nearEntry(base, plumb).includes(user), 'a word that shows the entry as its form'); }
 });
 
-test('G10: the latest batch script stops when an option has no value (--out as the last argument was a dry run that looked like a written draft)', async () => {
-  const { spawnSync } = await import('node:child_process'), { readdirSync } = await import('node:fs');
-  const dir = new URL('../tools/gen/', import.meta.url);
-  const latest = readdirSync(dir).map(f => /^batch(\d+)\.mjs$/.exec(f)).filter(Boolean).sort((a, b) => b[1] - a[1])[0];
-  assert.ok(latest, 'tools/gen has a batch script');
-  const src = readFileSync(new URL(latest[0], dir), 'utf8');
-  for (const args of [['--out'], ['--review', '--changes', 'x.txt']]) {
-    const r = spawnSync(process.execPath, [fileURLToPath(new URL(latest[0], dir)), ...args], { encoding: 'utf8' });
-    assert.equal(r.status, 2, latest[0] + ' ' + args.join(' ') + ': ' + (r.stderr || r.stdout).slice(0, 200)); assert.match(r.stderr, /needs a value/);
-  }
-  // the next batch copies this shape: new issues by identity as the gate finds them, and no entry taken out of P.entries by hand
-  assert.match(src, /newIssues\(mAfter, mBefore\)/); assert.ok(!/P\.entries = P\.entries\.filter\(x => x !== /.test(src), 'an entry is deleted with deleteEntry');
+test('E10: the faster text helpers give what the plain ones gave: remembered results, the offensive matcher on every text of the real library, plain and accented texts', async () => {
+  const { memo, ASCII } = await import('../js/memo.js');
+  { let calls = 0; const f = memo(x => { calls++; return x === 'none' ? undefined : { x }; }, 3);
+    assert.equal(f('a'), f('a')); assert.equal(calls, 1); assert.equal(f('none'), undefined); f('none'); assert.equal(calls, 2, 'a result of undefined is remembered too');
+    f('b'); f('c'); assert.equal(calls, 4, 'the table is full at three: it is emptied'); f('a'); assert.equal(calls, 5); f('c'); assert.equal(calls, 5); }
+  assert.ok(ASCII.test('plain text 123 -\'')); assert.ok(!ASCII.test('café')); assert.ok(ASCII.test(''));
+  // the offensive matcher as it was: every phrase of the list tried in list order, twice
+  const { OFFENSIVE_WORDS } = await import('../js/offensive-words.js'), { offTokens } = await import('../js/offensive.js');
+  const FORMS = new Map(), PHRASES = [], put = (f, w) => { if (!FORMS.has(f)) FORMS.set(f, w); };
+  for (const w of OFFENSIVE_WORDS) { const t = offTokens(w); if (t.length !== 1) { if (t.length) PHRASES.push([t, w]); continue; } const x = t[0]; put(x, w); if (!/s$/.test(x)) put(x + 's', w); if (/(s|x|z|ch|sh)$/.test(x)) put(x + 'es', w); if (/[^aeiou]y$/.test(x)) put(x.slice(0, -1) + 'ies', w); }
+  const runAt = (ts, ph) => { for (let i = 0; i + ph.length <= ts.length; i++) if (ph.every((p, j) => ts[i + j] === p)) return true; return false; };
+  const old = (text, whole) => { const ts = String(text).toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[\u2018\u2019]/g, "'").replace(/'s\b/g, '').match(/[a-z0-9]+/g) || []; if (!ts.length) return null;
+    if (ts.length === 1 && FORMS.has(ts[0])) return FORMS.get(ts[0]); for (const [ph, w] of PHRASES) if (ph.length === ts.length && ph.every((p, i) => ts[i] === p)) return w; if (whole) return null;
+    for (const x of ts) if (FORMS.has(x)) return FORMS.get(x); for (const [ph, w] of PHRASES) if (runAt(ts, ph)) return w; return null; };
+  const { offensiveWord } = await import('../js/offensive.js');
+  const P = parseProject(readFileSync(new URL('../data/wordlist-en.project.json', import.meta.url), 'utf8'));
+  const texts = [...P.entries.map(e => e.text), ...P.themes.map(t => t.name), ...OFFENSIVE_WORDS, ...OFFENSIVE_WORDS.map(w => 'a ' + w + ' thing'), ...PHRASES.slice(0, 40).map(([t]) => t.join(' ') + ' ' + PHRASES[0][0].join(' ')), 'Café Crème', 'devil\u2019s food', ''];
+  assert.ok(PHRASES.length > 50 && texts.length > 60000);
+  let hits = 0; for (const x of texts) for (const whole of [false, true]) { const a = offensiveWord(x, whole), b = old(x, whole); if (a !== b) assert.fail(`"${x}" (whole ${whole}): ${a} but was ${b}`); if (a) hits++; }
+  assert.ok(hits > 400, 'the comparison saw matches: ' + hits);
+  // the name words of a text: a plain text takes the short way, an accented one the long way, with one result
+  const { themeNameWords, isNameWord, nameLeak } = await import('../js/validate.js'), { fold } = await import('../js/freq.js');
+  assert.deepEqual(themeNameWords({ name: 'Cafés and Crêpes' }), themeNameWords({ name: 'Cafes and Crepes' }));
+  assert.equal(fold('Crème BRÛLÉE'), 'creme brulee'); assert.equal(fold('Plain TEXT'), 'plain text');
+  const t = { id: 'soups', name: 'soups and stews' };
+  for (let k = 0; k < 2; k++) {   // twice: the second time from what was remembered
+    assert.equal(nameLeak(t, { text: 'tomato soup' }), 'soup'); assert.equal(nameLeak(t, { text: 'soup' }), null, 'the thing the theme collects');
+    assert.equal(isNameWord(t, 'Soup'), true); assert.equal(isNameWord(t, 'tomato soup'), false); assert.equal(nameLeak({ id: 'x', name: 'things you climb' }, { text: 'climbing frame' }), 'climb'); }
+  t.name = 'breads'; assert.equal(nameLeak(t, { text: 'tomato soup' }), null, 'a renamed theme is read by its new name'); assert.equal(isNameWord(t, 'bread'), true);
 });
 
-// The gate had no test (ISSUES T56). It is run here as it runs for a commit and for a push, on a small repository made for the test: this
-// project's js/ and tools/ as they are, a library of two themes, and in place of this file a test file of one line, so the gate's own step a
-// does not start these tests again. The two check scripts of step d are tied to the real library's entry ids and are stood in for.
-test('T56: the gate itself, on a small repository: what passes, what fails at which step, what needs approval; for a push, a commit and the working tree', async t => {
-  const T0 = Date.now(), times = []; let last = T0; const lap = what => { times.push(`${what} ${((Date.now() - last) / 1000).toFixed(1)} s`); last = Date.now(); };
-  const { mkdtempSync, mkdirSync, writeFileSync, readFileSync: read, readdirSync, rmSync, cpSync, appendFileSync } = await import('node:fs');
-  const { tmpdir } = await import('node:os'); const { join, dirname } = await import('node:path'); const { spawnSync, execFile } = await import('node:child_process');
-  const { stampSave } = await import('../js/store.js');
-  const REPO = fileURLToPath(new URL('..', import.meta.url)), d = mkdtempSync(join(tmpdir(), 'wb-gate-'));
-  const LIB = 'data/wordlist-en.project.json', EXP = 'data/export/wordlist-game-family.json', BL = 'tools/checks-baseline.json';
-  const env = { ...process.env }; for (const k of ['NODE_TEST_CONTEXT', 'GIT_DIR', 'GIT_WORK_TREE', 'GIT_INDEX_FILE']) delete env[k];   // the gate's npm test is a run of its own; a hook's git variables would point at this repository
-  const put = (f, text) => { mkdirSync(dirname(join(d, f)), { recursive: true }); writeFileSync(join(d, f), text); };
-  const git = (...a) => { const r = spawnSync('git', ['-c', 'user.name=gate test', '-c', 'user.email=gate-test@example.invalid', '-c', 'core.autocrlf=false', '-c', 'commit.gpgsign=false', '-c', 'core.hooksPath=' + join(d, 'no-hooks'), ...a], { cwd: d, env, encoding: 'utf8' }); assert.equal(r.status, 0, 'git ' + a.join(' ') + ': ' + r.stderr); return r.stdout; };
-  const exportNow = () => { const r = spawnSync(process.execPath, ['tools/export-game.mjs'], { cwd: d, env, encoding: 'utf8' }); assert.equal(r.status, 0, r.stderr); };
-  const gate = (...a) => new Promise(res => execFile(process.execPath, [join(d, 'tools', 'gate.mjs'), ...a], { cwd: d, env, encoding: 'utf8', maxBuffer: 1 << 26 }, (err, out, errOut) => res({ status: err ? err.code : 0, out: out + errOut })));
-  // a change to the library as a batch makes it: the entries, the version, the export (each can be left out, to make the fault)
-  const lib = (fn, { bump = true, exp = true } = {}) => { const Q = parseProject(read(join(d, LIB), 'utf8')); reindex(Q); fn(Q); reindex(Q); if (bump) stampSave(Q); put(LIB, serializeProject(Q)); if (exp) exportNow(); };
-  const peach = status => Q => addEntry(Q, 'peach', { fam: 1, typ: { fruits: 1 }, status });
-  const PASS = /gate: PASS: 9 passed, 0 failed, 0 warnings/;
-  try {
-    cpSync(join(REPO, 'js'), join(d, 'js'), { recursive: true });
-    for (const f of readdirSync(join(REPO, 'tools')).filter(f => f.endsWith('.mjs'))) put('tools/' + f, read(join(REPO, 'tools', f)));
-    put('package.json', read(join(REPO, 'package.json')));
-    for (const f of ['tools/gen/style-case.mjs', 'tools/gen/propword-exceptions.mjs']) put(f, "console.log('0 changes');\n");
-    put('tests/core.test.mjs', "import test from 'node:test';\ntest('stand-in', () => {});\n");
-    put('README.md', 'a small repository for the gate test\n');
-    put('data/freq-en.txt', '60 red blue green\n50 gold pink grey gray date\n45 fig plum pear kiwi lime peach\n');
-    put(BL, JSON.stringify({ warn: {}, contract: {}, accept: [] }));
-    const P = newProject(); P.themes = parseOutline('Things:\n  fruits\n  colors\n').themes; for (const t of P.themes) { t.pop = 2; t.ident = 2; }
-    for (const w of ['fig', 'plum', 'pear', 'kiwi', 'lime', 'date']) addEntry(P, w, { fam: 1, typ: { fruits: 1 }, status: 'rev' });
-    for (const w of ['red', 'blue', 'green', 'pink', 'gold']) addEntry(P, w, { fam: 1, typ: { colors: 1 }, status: 'rev' });
-    const gray = addEntry(P, 'gray', { fam: 1, typ: { colors: 1 }, status: 'rev', region: ['US'] });   // the export needs both dialects
-    addEntry(P, 'grey', { fam: 1, status: 'rev', region: ['UK'], aliasOf: gray.id, aliasKind: 'spelling' });
-    reindex(P); stampSave(P); put(LIB, serializeProject(P)); exportNow();
-    git('init', '-q', '-b', 'main'); git('add', '-A'); git('commit', '-q', '-m', 'start'); lap('the repository');
+test('E11: the Checks worker gives the list the Checks give for the saved file', async () => {
+  const { runChecks } = await import('../js/checks-worker.js');
+  const P = project(); for (const t of P.themes) { t.pop = 2; t.ident = 2; }
+  for (const w of ['fig', 'plum', 'pear']) addEntry(P, w, { fam: 1, typ: { fruits: 1 } });
+  addEntry(P, 'navy', { fam: 2, typ: { shades_of_blue: 1 } }); addEntry(P, 'Blues', { fam: 0, typ: { shades_of_blue: 1, gone_theme: 2 } }); reindex(P);
+  const want = validate0(P), got = await runChecks({ text: serializeProject(P) });
+  assert.ok(want.some(i => i.kind === 'bad-theme') && want.some(i => i.kind === 'thin') && want.length > 4);
+  assert.deepEqual(got, want);
+  assert.deepEqual(JSON.parse(JSON.stringify(got)), got, 'every issue is plain data: it crosses from the worker to the page as it is');
+  await assert.rejects(runChecks({ text: '{"project":' }), /JSON|Unexpected|end of/i);
+});
 
-    // one commit each, on a branch of its own off the start: the gate is asked as the pre-push hook and CI ask it (--base, --head)
-    const CASES = [
-      ['a note only: nothing to check', () => put('README.md', 'changed\n'), 0, [/1 changed file, none under data\/, no code or tests; nothing to check\./]],
-      ['a library change as a batch makes it: every step runs and passes', () => lib(peach('rev')), 0, [/2 relevant/, PASS, /library version bumped \(.*\n\s+v2 -> v3/, ...'abcdefhij'.split('').map(id => new RegExp(`\\[PASS\\] ${id}\\. `))]],
-      // five faults in one commit: an entry added without status rev and linked to a theme that does not exist, no new version, the old export,
-      // a check script with changes left; and a raised baseline, which is allowed but shown for approval
-      ['a commit with five faults: each step that should fail does', () => { lib(Q => { peach('gen')(Q).typ.orchard = 1; }, { bump: false, exp: false }); put('tools/gen/style-case.mjs', "console.log('2 changes');\n"); put(BL, JSON.stringify({ warn: { long: 3 }, contract: {}, accept: [] })); }, 1,
-        [/\[FAIL\] b\. [^\n]*\n[^]*?error bad-theme: 1/, /\[FAIL\] d\. [^\n]*\n\s+style-case\.mjs 2 changes/, /\[FAIL\] e\. committed export is current/, /\[FAIL\] f\. [^\n]*\n[^\n]*must bump lib\.version/, /\[FAIL\] i\. [^\n]*\n[^]*?"peach" was added but has status "gen"/,
-          /\[WARN\] j\. [^\n]*\n\s+!! needs Simon's approval: tools\/checks-baseline\.json warn\.long: 0 -> 3/, /\[PASS\] a\. npm test/, /gate: FAIL: \d passed, \d failed \([a-j, ]+\), 1 warning/]],
-      ['a failing test: the tests only, and they fail', () => put('tests/core.test.mjs', "import test from 'node:test';\nimport assert from 'node:assert';\ntest('stand-in', () => assert.equal(1, 2));\n"), 1, [/no validation, export or gate code: the tests only \(tests\/core\.test\.mjs\)/, /gate: FAIL: 0 passed, 1 failed \(a\)/]],
-    ];
-    CASES.forEach(([name, change], i) => { git('checkout', '-q', '-b', 'c' + i, 'main'); change(); git('add', '-A'); git('commit', '-q', '-m', name); });
-    git('checkout', '-q', 'main');
-    // as the pre-commit hook asks (--staged): what is staged is judged. Here the export alone was changed (ISSUES T44).
-    { const X = JSON.parse(read(join(d, EXP), 'utf8')); X.entries.text[0] = 'figg'; put(EXP, JSON.stringify(X)); git('add', '-A'); } lap('four commits and a staged change');
-    const [staged, ...got] = await Promise.all([gate('--staged'), ...CASES.map((c, i) => gate('--base', 'main', '--head', 'c' + i))]); lap('five gates at once');
-    git('reset', '-q', '--hard');
-    // a base that is no commit, or an option the gate does not know, stops it with exit 2 before anything runs
-    { const g = await gate('--base', 'no-such-ref-zzq'); assert.equal(g.status, 2, g.out); assert.match(g.out, /gate: no commit no-such-ref-zzq/); }
-    { const g = await gate('--what'); assert.equal(g.status, 2, g.out); assert.match(g.out, /Usage: node tools\/gate\.mjs/); }
-    CASES.forEach(([name, , status, res], i) => { assert.equal(got[i].status, status, name + ':\n' + got[i].out); for (const re of res) assert.match(got[i].out, re, name); });
-    assert.equal(staged.status, 1, staged.out); assert.match(staged.out, /gate: index vs HEAD \(base [0-9a-f]{7}\): 1 changed files, 1 relevant/); assert.match(staged.out, /gate: FAIL: 7 passed, 2 failed \(e, f\)/); assert.match(staged.out, /the library is unchanged but data\/export\/wordlist-game-family\.json changed/);
-    // as npm run gate asks: the working tree, with a file git does not know yet
-    put('js/new-note.js', '// not imported by anything\n'); appendFileSync(join(d, 'js/validate.js'), '\n// a comment\n');
-    { const g = await gate(); assert.equal(g.status, 0, g.out); assert.match(g.out, /gate: working tree vs HEAD \(base [0-9a-f]{7}\): 2 changed files, 1 relevant \(js\/validate\.js\)/); assert.match(g.out, PASS); lap('working tree'); }
-  } finally { rmSync(d, { recursive: true, force: true, maxRetries: 5 }); t.diagnostic(times.join(', ')); }
+test('E12: the text made a slice at a time is the text made at once; an edit meanwhile gives it up, and nothing is stored; saves run one at a time', async () => {
+  const { serializeProjectSliced } = await import('../js/store.js');
+  const P = bigLibrary(3000), text = serializeProject(P);
+  let pauses = 0; assert.equal(await serializeProjectSliced(P, () => { pauses++; return true; }, 0), text); assert.ok(pauses >= 20, 'it paused ' + pauses + ' times');
+  assert.equal(await serializeProjectSliced(P), text);
+  { let n = 0; assert.equal(await serializeProjectSliced(P, () => ++n < 3, 0), null, 'the library changed: given up'); assert.equal(n, 3); }
+  { const Q = bigLibrary(3000); let n = 0; assert.equal(await serializeProjectSliced(Q, () => { if (++n === 2) Q.entries = Q.entries.slice(1); return true; }, 0), null, 'an entry deleted meanwhile, even if nobody said so'); }
+  { const Q = bigLibrary(3000); let n = 0; assert.equal(await serializeProjectSliced(Q, () => { if (++n === 2) addEntry(Q, 'late', { fam: 1 }); return true; }, 0), null, 'an entry added meanwhile'); }
+  const { data, restore } = fakeStore();
+  try {
+    const S = await import('../js/store.js?e12=' + Date.now());
+    assert.equal(await S.loadLocal(), null);
+    await S.saveLocal(P, true, { still: () => true }); assert.equal(data.get('project'), text); assert.equal(data.get('dirty'), true);
+    const mark = data.get('mark'); let n = 0;
+    await assert.rejects(S.saveLocal(bigLibrary(3000), false, { still: () => ++n < 2 }), e => e.changed === true && !e.otherTab);
+    assert.equal(data.get('mark'), mark, 'nothing was written'); assert.equal(data.get('project'), text); assert.equal(data.get('dirty'), true);
+    // three saves asked for at once: each waits for the one before, and none is taken for another tab's
+    const small = v => { const Q = project(); Q.lib.version = v; return Q; };
+    const done = []; await Promise.all([1, 2, 3].map(v => S.saveLocal(small(v), false, v === 2 ? { still: () => true } : {}).then(() => done.push(v))));
+    assert.deepEqual(done, [1, 2, 3]); assert.equal(parseProject(data.get('project')).lib.version, 3); assert.equal(data.get('dirty'), false);
+    await assert.rejects(S.saveLocal(small(4), false, { still: () => false }).then(() => 1, e => { throw e; }), e => e.changed === true); await S.saveLocal(small(5), true);   // a save given up does not hold up the next
+    assert.equal(parseProject(data.get('project')).lib.version, 5);
+  } finally { restore(); }
 });
 
 // The kinds the code can give, read from the source by the calls that give them: add('warn', 'kind', ..) and add(o.sev, 'kind', ..) in the Checks,

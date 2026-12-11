@@ -63,7 +63,9 @@ if (args[0] === '--checks-json') {
   }
   let fresh = null, diff = null, baseErr = null;
   if (baseLib) {
-    let base = null; try { base = await loadAndCheck(baseLib, R); } catch (e) { baseErr = e.message; }
+    // The same library file under the same code gives the same issues: a change that leaves the library alone is checked once (ISSUES E13).
+    let base = null, same = false; try { same = fs.readFileSync(baseLib).equals(fs.readFileSync(path.join(R, LIB))); } catch {}
+    try { base = same ? cur : await loadAndCheck(baseLib, R); } catch (e) { baseErr = e.message; }
     if (base) { fresh = newIssues(cur.issues, base.issues, false, readAccept(R)).map(i => ({ key: issueKey(i), line: `${i.sev} ${i.kind}: ${i.msg}${where(i) ? ' (' + where(i) + ')' : ''}` })); diff = diffRuleLines(diffRules(base.P, cur.P, plainText, { issues: cur.issues })); }
   }
   process.stdout.write(JSON.stringify({ version: cur.version, counts, msgs, fresh, diff, baseErr }));

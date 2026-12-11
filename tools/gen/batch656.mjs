@@ -4,6 +4,7 @@
 // Run: node tools/gen/batch656.mjs [--apply | --out <path>] [--lib <path>] [--changes <path>] [--review <path>]
 // Template faults fixed here on 2026-12-11 (ISSUES G10; the next batch copies this shape): new issues are found by identity as the gate finds them
 // (newIssues, tools/checks-core.mjs), an option given without its value stops the run, and an alias is deleted with deleteEntry.
+// A run that leaves the library as it was loaded takes the checks and the export of before as those of after (ISSUES E13: the rerun took twice as long as it needed).
 import fs from 'node:fs';
 import { parseProject, serializeProject, stampSave } from '../../js/store.js';
 import { reindex, unlinkEntry, linkIds, themeDifficulty, difficultyBand, deleteTheme, deleteEntry, addEntry, setKin, moveKin, placeTheme, themeProfile, themeLocked, eff } from '../../js/model.js';
@@ -41,6 +42,7 @@ const profile = tid => {
 };
 const THEMES0 = groupThemes(), prof0 = Object.fromEntries(THEMES0.map(t => [t, profile(t)]));
 const [before, mBefore] = count(), x0 = exp(), k0 = contract();
+const TEXT0 = serializeProject(P);   // the library as loaded: a run that leaves it as it is (the rerun to 0 changes) need not check and export it again (ISSUES E13)
 const snap = new Map(P.entries.map(e => [e.id, JSON.stringify({ ...e, status: undefined })]));
 let n = 0;
 const A = [], alone = new Set(), deleted = [], added = [], touchedT = new Set(), counts = { merged: 0, deletedThemes: 0, renamed: 0, moved: 0 };
@@ -395,7 +397,8 @@ for (const e of P.entries) { const s = snap.get(e.id); if (s === JSON.stringify(
 const themeless = [...alone].filter(id => ix.entry.get(id) && !E(id).aliasOf && !linkIds(P, E(id)).length).map(id => lab(E(id)));
 
 // ---------- after ----------
-const [after, mAfter] = count(), x1 = exp(), k1 = contract();
+const SAME = serializeProject(P) === TEXT0;   // judged by the file the run would write, not by the script's own count of changes
+const [after, mAfter] = SAME ? [before, mBefore] : count(), x1 = SAME ? x0 : exp(), k1 = SAME ? k0 : contract();
 const ks = [...new Set([...Object.keys(before), ...Object.keys(after)])].sort();
 const diff = ks.filter(k => before[k] !== after[k]).map(k => `${k} ${before[k] || 0} -> ${after[k] || 0}`);
 const issueLine = i => `${i.sev} ${i.kind}: ${i.msg}`;

@@ -392,12 +392,12 @@ const dropIds = ids => g => g.some(id => ids.has(id)) ? g.filter(id => !ids.has(
 export function linkTarget(P, e) { return (e.aliasOf && P.ix.entry.get(e.aliasOf)) || e; }
 export function unlinkEntry(P, e, tid) {
   delete e.typ[tid]; if (e.show) delete e.show[tid];
-  const r = e.aliasOf && P.entries.find(x => x.id === e.aliasOf);
+  const r = e.aliasOf && (P.ix?.entry.get(e.aliasOf) || P.entries.find(x => x.id === e.aliasOf));   // from the index when there is one: the two passes over every entry and theme were per unlinked theme (ISSUES E15)
   if (r && tid in r.typ) {   // an alias still in the theme through its root keeps its name allowance (its text may be the one shown there)
     // An alias is no member of a synonym group and uses no form (group-member, alias-links): its root takes its place in the groups, as in a batch merge.
     // This is the entry editor's case of a word made an alias of a root of the same theme (ISSUES B29).
     if (e.use) delete e.use[tid];
-    const t = P.themes.find(x => x.id === tid);
+    const t = P.ix?.theme?.get(tid) || P.themes.find(x => x.id === tid);
     if (t?.groups?.some(g => g.includes(e.id))) {
       const gs = t.groups.map(g => g.includes(e.id) ? [...new Set(g.map(id => id === e.id ? r.id : id))] : g), hit = gs.filter(g => g.includes(r.id));   // a word is in one group per theme: the root's groups become one
       t.groups = [...gs.filter(g => !hit.includes(g)), [...new Set(hit.flat())]].filter(g => g.length > 1);
