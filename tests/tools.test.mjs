@@ -289,3 +289,13 @@ test('G10: the latest batch script stops when an option has no value (--out as t
   // a run that changes nothing leaves the tracked review, the record of the run that made the change (ISSUES G9); no file that is gone is read (U9)
   assert.match(src, /if \(REVIEW \|\| n\) fs\.writeFileSync\(REVIEW \|\| new URL\('\.\/batch\d+-review\.txt'/); assert.ok(!/breaks-en\.txt/.test(src)); assert.ok(!/P\.entries = P\.entries\.filter\(x => x !== /.test(src), 'an entry is deleted with deleteEntry');
 });
+
+test('T63: a tool that prints and then leaves waits until its output is written (on Linux a pipe is written in the background, and process.exit() at once cut the JSON of the gate\'s Checks child short)', () => {
+  for (const f of ['gate.mjs', 'check-lib.mjs', 'export-contract.mjs']) {
+    const src = readFileSync(new URL('../tools/' + f, import.meta.url), 'utf8');
+    // the only exits left are the one that waits and those after one short line on stderr (a wrong option, no such commit)
+    const bare = src.split('\n').filter(l => /process\.exit\(/.test(l) && !/^\s*\/\//.test(l) && !/console\.error\(/.test(l) && !/process\.stdout\.write\('', go\)/.test(l));
+    assert.deepEqual(bare, [], f);
+    assert.match(src, /if \(!--n\) process\.exit\([^)]+\); \}; process\.stdout\.write\('', go\); process\.stderr\.write\('', go\)/, f);
+  }
+});

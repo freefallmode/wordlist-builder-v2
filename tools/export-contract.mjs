@@ -328,5 +328,6 @@ if (isMain()) {
     if (note) console.log('  ' + note);
     console.log(ok ? 'export contract: OK' : `export contract: FAIL (${[sum.errors.length && sum.errors.length + ' errors', sum.over.length && 'over baseline: ' + sum.over.map(w => w.kind).join(', '), fresh && fresh.length && fresh.length + ' new by identity (fix them, or with Simon\'s OK add each key to "accept" in the baseline file)'].filter(Boolean).join('; ')})`);
   }
-  process.exit(ok ? 0 : 1);
+  // leave only when the output has been written: on Linux process.exit() at once cuts a long output to a pipe short (ISSUES T63)
+  await new Promise(() => { let n = 2; const go = () => { if (!--n) process.exit(ok ? 0 : 1); }; process.stdout.write('', go); process.stderr.write('', go); });
 }

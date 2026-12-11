@@ -23,6 +23,9 @@ import { checkContract, contractSummary, contractReport, readContractBaseline, n
 import { plainText } from '../js/model.js';
 
 const argv = process.argv.slice(2);
+// Leave only when the output has been written. On Linux a pipe is written in the background and process.exit() at once cuts a long output short
+// (on Windows the write waits): `--json` on a library with many issues is such an output (ISSUES T63).
+const exitWhenWritten = code => new Promise(() => { let n = 2; const go = () => { if (!--n) process.exit(code); }; process.stdout.write('', go); process.stderr.write('', go); });
 const usage = m => { console.error((m ? m + '\n' : '') + 'Usage: npm run check -- [file] [--kind <k>] [--diff <otherFile>] [--export] [--json]'); process.exit(2); };
 let file = null, kind = null, diff = null, doExport = false, json = false;
 for (let i = 0; i < argv.length; i++) {
@@ -80,7 +83,7 @@ if (json) {
     unusedKeys: { count: cur.unused.length, dead: dead.map(unusedLine) },
     export: exp || undefined,
   }, null, 1));
-  process.exit(ok ? 0 : 1);
+  await exitWhenWritten(ok ? 0 : 1);
 }
 
 const line = i => `[${i.sev}] ${i.kind}: ${i.msg}${where(i) ? '  (' + where(i) + ')' : ''}`;
@@ -112,4 +115,4 @@ if (!kind || dead.length) console.log(deadText());
 if (exp) console.log(`strict export: ${exp.ok ? 'PASS' : 'FAIL'}\n${exp.out.split(/\r?\n/).slice(exp.ok ? 0 : -15, exp.ok ? 1 : undefined).map(l => '  ' + l.slice(0, 220)).join('\n')}`);
 if (exp?.contract) console.log(`export contract (GAME-CONTRACT.md): ${exp.contract.ok ? 'PASS' : 'FAIL'}\n${exp.contract.lines.map(l => '  ' + l.slice(0, 220)).join('\n')}`);
 console.log(ok ? 'check: OK' : `check: FAIL (${[sum.errors.length && sum.errors.length + ' errors', sum.over.length && 'over baseline: ' + sum.over.map(w => w.kind).join(', '), fresh?.length && fresh.length + ' new issues', dlines.length && dlines.length + ' diff-rule problems', dead.length && dead.length + ' dead allow-list keys', exp && !exp.ok && 'export', exp?.contract && !exp.contract.ok && 'export contract'].filter(Boolean).join('; ')})`);
-process.exit(ok ? 0 : 1);
+await exitWhenWritten(ok ? 0 : 1);

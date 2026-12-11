@@ -55,6 +55,9 @@ const STEP_TIMEOUT = 600000;
 const ON_CI = process.env.GITHUB_ACTIONS === 'true';
 const annotate = (title, text) => { const t = text.length > 3600 ? text.slice(0, 700) + '\n..\n' + text.slice(-2800) : text;
   console.log(`::error title=${title}::${t.replace(/%/g, '%25').replace(/\r/g, '%0D').replace(/\n/g, '%0A')}`); };
+// Leave only when the output has been written. On Linux a pipe is written in the background and process.exit() at once cuts a long output short
+// (on Windows the write waits): the JSON of the Checks child came in cut at 146,176 characters on CI and the gate could not read it (ISSUES T63).
+const exitWhenWritten = code => new Promise(() => { let n = 2; const go = () => { if (!--n) process.exit(code); }; process.stdout.write('', go); process.stderr.write('', go); });
 const args = process.argv.slice(2);
 
 // ---------- internal: the Checks counts of a checked-out tree, as JSON (run as a child so it runs beside the other steps) ----------
@@ -78,7 +81,7 @@ if (args[0] === '--checks-json') {
   // the allow-list and accept keys that match nothing, in the library now and in the base's (ISSUES I45): the gate works out which are new
   const unused = (cur.unused || []).map(u => ({ id: unusedId(u), name: u.name, line: unusedLine(u) }));
   process.stdout.write(JSON.stringify({ version: cur.version, counts, msgs, fresh, diff, baseErr, unused, unusedBase }));
-  process.exit(0);
+  await exitWhenWritten(0);
 }
 
 // ---------- arguments and git ----------
@@ -133,7 +136,7 @@ const FULL = relevant.length > 0, testFiles = FULL ? [] : changed.filter(TEST_FI
 const label = { worktree: 'working tree vs HEAD', staged: 'index vs HEAD', base: `${short(headArg || 'HEAD')} vs ${short(baseArg || '')}` }[mode] + (base === EMPTY_TREE ? (mode === 'base' ? ' (no base: everything counts as new)' : ' (no commits yet)') : ` (base ${base.slice(0, 7)})`);
 if (!FULL && !testFiles.length) {
   console.log(`gate: ${label}: ${changed.length} changed file${changed.length === 1 ? '' : 's'}, none under data/, no code or tests; nothing to check.`);
-  process.exit(0);
+  await exitWhenWritten(0);
 }
 if (FULL) console.log(`gate: ${label}: ${changed.length} changed files, ${relevant.length} relevant (${relevant.slice(0, 6).join(', ')}${relevant.length > 6 ? ', ..' : ''})`);
 else console.log(`gate: ${label}: ${changed.length} changed file${changed.length === 1 ? '' : 's'}, none under data/, no validation, export or gate code: the tests only (${testFiles.slice(0, 6).join(', ')}${testFiles.length > 6 ? ', ..' : ''})`);
@@ -354,4 +357,4 @@ try {
   console.error('gate: error: ' + (e.stack || e.message)); exitCode = 2;
   if (ON_CI) annotate('library gate', 'the gate stopped: ' + (e.stack || e.message));
 } finally { cleanup(); }
-process.exit(exitCode);
+await exitWhenWritten(exitCode);
