@@ -4,11 +4,13 @@
 //   warn:  play is skewed. Gated per kind against the "contract" section of tools/checks-baseline.json (a kind not listed counts as 0).
 //   info:  how the game reads something, often right by design (contract-root-region). Counted and reported, not gated.
 //
-// Run: node tools/export-contract.mjs [export.json] [--baseline <file>] [--kind <k>] [--json]
+// Run: node tools/export-contract.mjs [export.json] [--baseline <file>] [--diff <other export.json>] [--kind <k>] [--json]
 //   export.json  default data/export/wordlist-game-family.json
-//   --baseline   default tools/checks-baseline.json of this repository
+//   --baseline   default tools/checks-baseline.json of this repository (its "contract" counts and its "accept" list)
+//   --diff f     also list the warnings new by identity compared with another export (contractKey: kind and what it is about, not the row number),
+//                so one warning fixed and another added do not cancel in the count; a key in the baseline's accept list is left out (ISSUES T46)
 //   --kind k     list every issue of one kind
-// Exit 0: no errors and no warning kind over its baseline; 1 otherwise; 2 usage.
+// Exit 0: no errors, no warning kind over its baseline, and with --diff no new warning; 1 otherwise; 2 usage.
 // Used by tools/gate.mjs (step h, on the freshly made export) and by npm run check -- <file> --export.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -16,13 +18,13 @@ import { fileURLToPath } from 'node:url';
 
 export const KIND_NAMES = ['category', 'place', 'property', 'wordplay', 'compound', 'people', 'name'];   // Top level: kindNames, exactly these (people and name from library v523, game g30)
 export const TOP_KEYS = ['lib', 'regions', 'regionBits', 'kindNames', 'themeFields', 'themes', 'entries', 'linkFields', 'shown', 'shownUK', 'nameWordLinks', 'nameThemeLinks'];
-export const THEME_COLUMNS = ['id', 'name', 'parent', 'flags', 'popularity', 'kind', 'rule', 'difficulty', 'breaks'];   // Themes table: the fields the game reads (a missing one throws)
-export const ENTRY_COLUMNS = ['text', 'pos', 'type', 'flags', 'familiarity', 'regions', 'regionsHi', 'root', 'clash', 'linkCount', 'links', 'breaks'];   // Entries table (zipf is optional: not written since library v520, generator g29 does not read it; checked when present)
+export const THEME_COLUMNS = ['id', 'name', 'parent', 'flags', 'popularity', 'kind', 'rule', 'difficulty', 'breaks', 'firstLevel', 'mustLevels'];   // Themes table: the fields the game reads (a missing one throws); firstLevel since generator g28, mustLevels since g29
+export const ENTRY_COLUMNS = ['text', 'pos', 'type', 'flags', 'familiarity', 'regions', 'regionsHi', 'root', 'clash', 'linkCount', 'links', 'breaks', 'firstLevel'];   // Entries table (zipf is optional: not written since library v520, generator g29 does not read it; checked when present)
 export const LINK_FIELDS = ['theme', 'difficulty', 'typicality', 'shown'];   // Links table: the full-JSON reader assumes stride 4 in this order
 export const MAX_DEPTH = 40, NAME_MAX = 30, MIN_WORDS = 4;
 const T_ADULT = 1, T_GROUP = 32;                                     // theme flags the game hard-codes (Themes: flags)
 const T_ALL = 511;   // every theme bit GAME-CONTRACT.md names: 1 adult ... 128 foreign, 256 offensive (the range stopped at 255, so an export with an offensive theme was 'not a bit mask': ISSUES T59)
-const E_DROP = 1 | 8, E_SPELLING = 16, E_REGIONAL = 64;              // entry flags: adult and offensive (8, called vulgar until 2026-11-22) are dropped (game g25 holds sensitive, 2, back to the plan's sensitive start level instead); spelling / regional pick the dialect text
+const E_DROP = 1 | 8, E_SPELLING = 16, E_REGIONAL = 64, E_SYNONYM = 512;              // entry flags: adult and offensive (8, called vulgar until 2026-11-22) are dropped (game g25 holds sensitive, 2, back to the plan's sensitive start level instead); spelling / regional pick the dialect text
 
 // Themes: rule. The game's wordplay grammar lives in js/model.js (parseRule), shared with js/validate.js; see wordplayRuleIssues below.
 import { parseRule } from '../js/model.js';
@@ -44,7 +46,8 @@ export function wordplayRuleIssues(X, { add, err, tName, cKind, cRule, ownerOf, 
     else if (r[cRule] === 'reversible') rev.add(i);
   }
   if (!rev.size) return;
-  const words = new Set(ent.text.map(t => String(t).toLowerCase()));
+  // known (slimAliases): the texts of the alias rows left out are still words of the library, so a reverse found there counts (ISSUES T46)
+  const words = new Set([...ent.text, ...(Array.isArray(X.known) ? X.known : [])].map(t => String(t).toLowerCase()));
   for (let l = 0; l < ownerOf.length; l++) {
     const t = links[4 * l], i = ownerOf[l]; if (!rev.has(t) || !shownRoot[i]) continue;
     const sh = links[4 * l + 3], text = String(sh ? shown[sh - 1]?.[0] : ent.text[i]).toLowerCase(), back = [...text].reverse().join('');
@@ -54,6 +57,10 @@ export function wordplayRuleIssues(X, { add, err, tName, cKind, cRule, ownerOf, 
 
 const isInt = (v, lo, hi) => Number.isInteger(v) && v >= lo && v <= hi;
 const isNum = (v, lo, hi) => typeof v === 'number' && Number.isFinite(v) && v >= lo && v <= hi;
+// firstLevel (Themes, Entries): null, or 3 values [easy, medium, hard], each null or a whole number of 1 or more
+const firstLevelOk = v => v === null || (Array.isArray(v) && v.length === 3 && v.every(x => x === null || isInt(x, 1, 1e6)));
+// mustLevels (Themes): null, or 3 sorted lists of whole numbers of 1 or more
+const mustLevelsOk = v => v === null || (Array.isArray(v) && v.length === 3 && v.every(l => Array.isArray(l) && l.every((x, k) => isInt(x, 1, 1e6) && (!k || l[k - 1] <= x))));
 
 // Checks an export object. Returns issues { sev, kind, msg, at }; at is a short location ("theme 12 fruits", "entry 345 apple", "link 99").
 export function checkContract(X) {
@@ -74,7 +81,7 @@ export function checkContract(X) {
   if (out.length) return out;   // the rest needs the structure
 
   const themes = Array.isArray(X.themes) ? X.themes : [], nT = themes.length, col = c => tf.indexOf(c);
-  const [cId, cName, cParent, cFlags, cPop, cKind, cRule, cDiff, cBreaks] = THEME_COLUMNS.map(col);
+  const [cId, cName, cParent, cFlags, cPop, cKind, cRule, cDiff, cBreaks, cFirst, cMust] = THEME_COLUMNS.map(col);
   const n = ent.text.length, links = ent.links, nL = Math.floor(links.length / 4), shown = Array.isArray(X.shown) ? X.shown : [];
   for (const c of ENTRY_COLUMNS) if (c !== 'links' && ent[c].length !== n) err('contract-columns', `entries.${c} has ${ent[c].length} values for ${n} entries`);
   if (out.length) return out;
@@ -105,6 +112,15 @@ export function checkContract(X) {
       if (!isInt(r[cPop], 1, 5)) err('contract-popularity', `popularity ${JSON.stringify(r[cPop])} on a playable theme; 1-5 (0: the theme never plays)`, tName(i));
       if (!isNum(r[cDiff], 1, 5)) err('contract-difficulty', `difficulty ${JSON.stringify(r[cDiff])} on a playable theme; 1.0-5.0`, tName(i));
     }
+    // Themes: firstLevel (null on group rows) and mustLevels (only on playable themes: not a group, not adult, popularity at least 1; none below that mode's firstLevel)
+    const fl = r[cFirst], ml = r[cMust];
+    if (!firstLevelOk(fl)) err('contract-first-level', `firstLevel ${JSON.stringify(fl)} is not null or 3 values [easy, medium, hard], each null or a whole number of 1 or more`, tName(i));
+    else if (fl !== null && (r[cFlags] & T_GROUP)) err('contract-first-level', `firstLevel ${JSON.stringify(fl)} on a group row; a group has none (null)`, tName(i));
+    if (!mustLevelsOk(ml)) err('contract-must-levels', `mustLevels ${JSON.stringify(ml)} is not null or 3 sorted lists [easy, medium, hard] of whole numbers of 1 or more`, tName(i));
+    else if (ml !== null) {
+      if ((r[cFlags] & (T_ADULT | T_GROUP)) || !isInt(r[cPop], 1, 5)) err('contract-must-levels', `mustLevels ${JSON.stringify(ml)} on a theme that cannot play (a group, adult, or popularity below 1): the game cannot place it`, tName(i));
+      else if (firstLevelOk(fl) && fl !== null) ml.forEach((l, m) => { const low = l.filter(x => fl[m] !== null && x < fl[m]); if (low.length) err('contract-must-levels', `must level ${low.join(', ')} in ${['easy', 'medium', 'hard'][m]} is below the theme's first level there, ${fl[m]}`, tName(i)); });
+    }
     // wordplay, compound: exact, and need a rule in the game's grammar (wordplayRuleIssues, after the links)
     breaksOk(r[cBreaks], r[cName], `theme name breaks`, tName(i));
   }
@@ -129,8 +145,14 @@ export function checkContract(X) {
     const text = ent.text[i];
     if (typeof text !== 'string' || !text.trim()) err('contract-text', 'the text is empty (a blank balloon)', `entry ${i}`);
     if (!isInt(ent.pos[i], 0, 4)) err('contract-pos', `pos ${JSON.stringify(ent.pos[i])}; 0-4`, eName(i));
-    // slimColumns (Simon, 2026-11-29): an alias row's familiarity is never read by the game and is written as 0
-    if (!isInt(ent.familiarity[i], X.options?.slimColumns && ent.root[i] !== 0 ? 0 : 1, 5)) err('contract-familiarity', `familiarity ${JSON.stringify(ent.familiarity[i])}; 1-5 on every root${X.options?.slimColumns ? ' (0 on an alias: slimColumns)' : ' and alias'}`, eName(i));
+    // slimColumns (Simon, 2026-11-29): familiarity is 0 on an alias row the game cannot show. One it can show (spelling, regional or synonym, not adult
+    // or offensive) keeps 1-5: the game takes it into the word's band, and 0 there would read as 1 (GAME-CONTRACT.md Size cuts; ISSUES T46)
+    const showable = (ent.flags[i] & (E_SPELLING | E_REGIONAL | E_SYNONYM)) && !(ent.flags[i] & E_DROP), zeroOk = X.options?.slimColumns && ent.root[i] !== 0 && !showable;
+    if (!isInt(ent.familiarity[i], zeroOk ? 0 : 1, 5)) err('contract-familiarity', `familiarity ${JSON.stringify(ent.familiarity[i])}; 1-5 on every root${X.options?.slimColumns ? ' and on an alias the game can show (0 only on an alias it cannot: slimColumns)' : ' and alias'}`, eName(i));
+    // Entries: type, an index into typeNames (0 means common)
+    if (!isInt(ent.type[i], 0, Array.isArray(X.typeNames) && X.typeNames.length ? X.typeNames.length - 1 : 1e6)) err('contract-type', `type ${JSON.stringify(ent.type[i])} is not a type number${Array.isArray(X.typeNames) ? ' (0 to ' + (X.typeNames.length - 1) + ')' : ''}; only 0 counts as a common word`, eName(i));
+    // Entries: firstLevel, the shape here; an alias carries its root's (below, after every root is known)
+    if (!firstLevelOk(ent.firstLevel[i])) err('contract-first-level', `firstLevel ${JSON.stringify(ent.firstLevel[i])} is not null or 3 values [easy, medium, hard], each null or a whole number of 1 or more`, eName(i));
     const ro = ent.root[i];
     if (ro === 0) isRoot[i] = 1;
     else if (!isInt(ro, 1, n) || ro - 1 === i) err('contract-root', `root ${JSON.stringify(ro)} is not 0 or another entry's 1-based row (the alias is silently dropped)`, eName(i));
@@ -139,6 +161,9 @@ export function checkContract(X) {
     if (ent.zipf && !isInt(ent.zipf[i], 0, 74)) err('contract-zipf', `zipf ${JSON.stringify(ent.zipf[i])}; 0-74 (zipf x10)`, eName(i));
     breaksOk(ent.breaks[i], text, 'breaks', eName(i));
   }
+  // Entries: firstLevel, an alias carries its root's (the game compares the two; a difference holds the alias text back to other levels than its word)
+  for (let i = 0; i < n; i++) { const ro = ent.root[i]; if (isInt(ro, 1, n) && ent.root[ro - 1] === 0 && JSON.stringify(ent.firstLevel[i]) !== JSON.stringify(ent.firstLevel[ro - 1]))
+    add('warn', 'contract-alias-first-level', `firstLevel ${JSON.stringify(ent.firstLevel[i])} differs from its root's (${ent.text[ro - 1]}: ${JSON.stringify(ent.firstLevel[ro - 1])}); an alias carries its root's`, eName(i)); }
   // ----- Links -----
   for (let l = 0; l < nL; l++) {
     const [t, d, ty, sh] = links.slice(4 * l, 4 * l + 4), at = `link ${l} (${eName(ownerOf[l])})`;
@@ -150,7 +175,10 @@ export function checkContract(X) {
     if (isRoot[i] && playable && !(ent.flags[i] & E_DROP)) shownRoot[i] = 1;   // Cross-field rules: shown words
   }
   // ----- Top level: shown, shownUK, nameWordLinks, nameThemeLinks -----
-  shown.forEach((s, k) => { if (!Array.isArray(s) || typeof s[0] !== 'string' || !s[0].trim()) err('contract-shown', `shown[${k}] has no text (a blank balloon)`, `shown ${k}`); else if (!isInt(s[1], 0, 4)) err('contract-shown', `shown[${k}] "${s[0]}" has pos ${JSON.stringify(s[1])}; 0-4`, `shown ${k}`); });
+  shown.forEach((s, k) => { if (!Array.isArray(s) || typeof s[0] !== 'string' || !s[0].trim()) err('contract-shown', `shown[${k}] has no text (a blank balloon)`, `shown ${k}`); else { if (!isInt(s[1], 0, 4)) err('contract-shown', `shown[${k}] "${s[0]}" has pos ${JSON.stringify(s[1])}; 0-4`, `shown ${k}`); breaksOk(s[2], s[0], 'shown text breaks', `shown text ${k + 1} "${s[0]}"`); } });
+  // Top level: known (slimAliases), the texts of the alias rows left out; the game's theme-name and clash lookups read them
+  if (X.known !== undefined && (!Array.isArray(X.known) || X.known.some(t => typeof t !== 'string' || !t.trim()))) err('contract-known', 'known must be a list of non-empty texts');
+  else if (X.options?.slimAliases && X.known === undefined) err('contract-known', 'the export leaves alias rows out (options.slimAliases) but has no known list: the theme-name and clash lookups lose their texts');
   (X.shownUK || []).forEach((p, k) => { if (!Array.isArray(p) || !isInt(p[0], 0, nL - 1) || !isInt(p[1], 1, shown.length)) err('contract-shown', `shownUK[${k}] ${JSON.stringify(p)} needs a link number and an index+1 into shown`, `shownUK ${k}`); });
   (X.nameWordLinks || []).forEach((l, k) => { if (!isInt(l, 0, nL - 1)) err('contract-shown', `nameWordLinks[${k}] ${JSON.stringify(l)} is not a link number`, `nameWordLinks ${k}`); });
   (X.nameThemeLinks || []).forEach((p, k) => { if (!Array.isArray(p) || !isInt(p[0], 0, nL - 1) || !isInt(p[1], 0, nT - 1)) err('contract-shown', `nameThemeLinks[${k}] ${JSON.stringify(p)} needs a link number and a theme index`, `nameThemeLinks ${k}`); });
@@ -217,6 +245,20 @@ export function checkContract(X) {
   return out;
 }
 
+// What an issue is about, without the row numbers, which shift when a row is added before it: "entry 345 apple" is "entry apple", "link 99 (entry 345
+// apple) in theme 12 fruits" is "link (entry apple) in theme fruits". With the severity and kind this is the issue's identity (ISSUES T46).
+export const contractKey = i => `${i.sev}|${i.kind}|${String(i.at || '').replace(/\b(theme|entry|link|shown text|shownUK|shown|nameWordLinks|nameThemeLinks) \d+/g, '$1')}`;
+// Warnings of `next` that `base` does not have, matched by identity as a multiset (two roots may share a text); keys in `accept` are left out.
+// As newIssues in tools/checks-core.mjs does for the Checks.
+export function newContractIssues(next, base, accept = null) {
+  const have = new Map(); for (const i of base) if (i.sev === 'warn') { const k = contractKey(i); have.set(k, (have.get(k) || 0) + 1); }
+  const out = [];
+  for (const i of next) { if (i.sev !== 'warn') continue; const k = contractKey(i), c = have.get(k) || 0; if (c) have.set(k, c - 1); else if (!accept?.has(k)) out.push(i); }
+  return out;
+}
+// Can the two be compared? Not when the other export is too old for this checker to read (it stops at the structure): every warning would look new.
+export const contractReadable = issues => !issues.some(i => i.kind === 'contract-top' || i.kind === 'contract-columns' || i.kind === 'contract-links');
+
 // Counts per kind against the baseline section: { errors, warn: [{ kind, n, max, status }], info: { kind: n }, over, below, byKind: Map(kind -> issues) }.
 // Info is counted, never gated (as the Checks' info in tools/checks-core.mjs summarize).
 export function contractSummary(issues, baseline = {}) {
@@ -253,12 +295,13 @@ export const readContractBaseline = file => {
 const isMain = () => { try { return fs.realpathSync(path.resolve(process.argv[1])) === fs.realpathSync(fileURLToPath(import.meta.url)); } catch { return false; } };
 if (isMain()) {
   const HERE = fileURLToPath(new URL('..', import.meta.url)), argv = process.argv.slice(2);
-  const usage = m => { console.error((m ? m + '\n' : '') + 'Usage: node tools/export-contract.mjs [export.json] [--baseline <file>] [--kind <k>] [--json]'); process.exit(2); };
-  let file = null, base = path.join(HERE, 'tools/checks-baseline.json'), kind = null, json = false;
+  const usage = m => { console.error((m ? m + '\n' : '') + 'Usage: node tools/export-contract.mjs [export.json] [--baseline <file>] [--diff <other export.json>] [--kind <k>] [--json]'); process.exit(2); };
+  let file = null, base = path.join(HERE, 'tools/checks-baseline.json'), kind = null, json = false, diff = null;
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === '--baseline') { base = argv[++i]; if (!base) usage('--baseline needs a file'); }
     else if (a === '--kind') { kind = argv[++i]; if (!kind) usage('--kind needs a kind'); }
+    else if (a === '--diff') { diff = argv[++i]; if (!diff) usage('--diff needs a file'); }
     else if (a === '--json') json = true;
     else if (a.startsWith('--')) usage('Unknown option ' + a);
     else if (file === null) file = a; else usage('One file only');
@@ -266,13 +309,24 @@ if (isMain()) {
   file = path.resolve(file || path.join(HERE, 'data/export/wordlist-game-family.json'));
   let X; try { X = JSON.parse(fs.readFileSync(file, 'utf8')); } catch (e) { usage(`Cannot read ${file}: ${e.message}`); }
   let bl; try { bl = readContractBaseline(base); } catch (e) { usage('Baseline: ' + e.message); }
-  const issues = checkContract(X), sum = contractSummary(issues, bl), ok = !sum.errors.length && !sum.over.length;
-  if (json) console.log(JSON.stringify({ file, version: X?.lib?.version, ok, errors: sum.errors.length, warnings: sum.warn, info: sum.info, issues: kind ? issues.filter(i => i.kind === kind) : issues.slice(0, 200) }, null, 1));
+  const issues = checkContract(X), sum = contractSummary(issues, bl);
+  // --diff: the warnings new by identity against another export (the gate gives the base's committed export)
+  let fresh = null, note = '';
+  if (diff) {
+    let Y; try { Y = JSON.parse(fs.readFileSync(path.resolve(diff), 'utf8')); } catch (e) { usage(`Cannot read ${diff}: ${e.message}`); }
+    let accept = new Set(); try { accept = new Set(JSON.parse(fs.readFileSync(base, 'utf8')).accept || []); } catch {}
+    const other = checkContract(Y);
+    if (contractReadable(other)) fresh = newContractIssues(issues, other, accept); else note = `not compared by identity: this checker cannot read the other export (lib v${Y?.lib?.version}; ${other[0].msg})`;
+  }
+  const ok = !sum.errors.length && !sum.over.length && !(fresh && fresh.length);
+  if (json) console.log(JSON.stringify({ file, version: X?.lib?.version, ok, errors: sum.errors.length, warnings: sum.warn, info: sum.info, new: fresh || undefined, note: note || undefined, issues: kind ? issues.filter(i => i.kind === kind) : issues.slice(0, 200) }, null, 1));
   else {
     console.log(`export contract (GAME-CONTRACT.md): ${file}, lib v${X?.lib?.version}`);
     if (kind) for (const i of issues.filter(i => i.kind === kind)) console.log(`  [${i.sev}] ${i.at ? i.at + ': ' : ''}${i.msg}`);
     else for (const l of contractReport(sum)) console.log('  ' + l);
-    console.log(ok ? 'export contract: OK' : `export contract: FAIL (${[sum.errors.length && sum.errors.length + ' errors', sum.over.length && 'over baseline: ' + sum.over.map(w => w.kind).join(', ')].filter(Boolean).join('; ')})`);
+    if (fresh) { console.log(`  new by identity against the other export: ${fresh.length}`); for (const i of fresh.slice(0, 40)) console.log(`  [new warn] ${i.kind}: ${i.at ? i.at + ': ' : ''}${i.msg}  (key: ${contractKey(i)})`); }
+    if (note) console.log('  ' + note);
+    console.log(ok ? 'export contract: OK' : `export contract: FAIL (${[sum.errors.length && sum.errors.length + ' errors', sum.over.length && 'over baseline: ' + sum.over.map(w => w.kind).join(', '), fresh && fresh.length && fresh.length + ' new by identity (fix them, or with Simon\'s OK add each key to "accept" in the baseline file)'].filter(Boolean).join('; ')})`);
   }
   process.exit(ok ? 0 : 1);
 }

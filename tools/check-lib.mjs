@@ -5,7 +5,8 @@
 //   --diff f   show only issues new in file compared with f (matched by kind + theme/entry id, as the gate does), and the rules of record on
 //              the diff (gate step i): every entry added or changed has status rev; an accented root keeps its plain alias (rule 8)
 //   --export   also run the strict export on the file (tools/export-game.mjs --strict --lib, to a temporary file) and the export contract on it
-//              (tools/export-contract.mjs, GAME-CONTRACT.md; gate step h)
+//              (tools/export-contract.mjs, GAME-CONTRACT.md; gate step h); with --diff the other file is exported too and a contract warning new
+//              by identity fails, as in the gate
 //   --json     machine-readable output
 // Exit 0: no errors, no warning kind over tools/checks-baseline.json, and with --diff no new error or warning and no diff-rule problem (and,
 // with --export, the strict export and the export contract pass); 1 otherwise; 2 usage.
@@ -14,7 +15,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { HERE, LIB, BASELINE, loadAndCheck, readBaseline, readAccept, summarize, newIssues, where, diffRules, diffRuleLines } from './checks-core.mjs';
-import { checkContract, contractSummary, contractReport, readContractBaseline } from './export-contract.mjs';
+import { checkContract, contractSummary, contractReport, readContractBaseline, newContractIssues, contractReadable, contractKey } from './export-contract.mjs';
 import { plainText } from '../js/model.js';
 
 const argv = process.argv.slice(2);
@@ -45,7 +46,19 @@ if (doExport) {
   const tmp = path.join(os.tmpdir(), `wlb-check-${process.pid}.json`);
   const r = spawnSync(process.execPath, [path.join(HERE, 'tools/export-game.mjs'), 'game', tmp, '--strict', '--lib', file], { encoding: 'utf8', maxBuffer: 256 << 20 });
   let con = null;
-  if (fs.existsSync(tmp)) { const sm = contractSummary(checkContract(JSON.parse(fs.readFileSync(tmp, 'utf8'))), readContractBaseline(path.join(HERE, BASELINE))); con = { ok: !sm.errors.length && !sm.over.length, lines: contractReport(sm) }; }
+  if (fs.existsSync(tmp)) {
+    const issues = checkContract(JSON.parse(fs.readFileSync(tmp, 'utf8'))), sm = contractSummary(issues, readContractBaseline(path.join(HERE, BASELINE))), lines = contractReport(sm);
+    let fresh = [];
+    if (diff) {   // the other library's export, made the same way (not strict: it is only compared with)
+      const tmp2 = path.join(os.tmpdir(), `wlb-check-${process.pid}-other.json`);
+      spawnSync(process.execPath, [path.join(HERE, 'tools/export-game.mjs'), 'game', tmp2, '--lib', diff], { encoding: 'utf8', maxBuffer: 256 << 20 });
+      const base = fs.existsSync(tmp2) ? checkContract(JSON.parse(fs.readFileSync(tmp2, 'utf8'))) : null;
+      try { fs.rmSync(tmp2, { force: true }); } catch {}
+      if (base && contractReadable(base)) { fresh = newContractIssues(issues, base, readAccept()); lines.push(`new by identity against the other file's export: ${fresh.length}`, ...fresh.slice(0, 40).map(i => `  [new warn] ${i.kind}: ${i.at ? i.at + ': ' : ''}${i.msg}  (key: ${contractKey(i)})`)); }
+      else lines.push('not compared by identity: the other file gave no export this checker can read');
+    }
+    con = { ok: !sm.errors.length && !sm.over.length && !fresh.length, lines };
+  }
   try { fs.rmSync(tmp, { force: true }); } catch {}
   exp = { ok: r.status === 0, out: ((r.stdout || '') + (r.stderr || '')).trim(), contract: con };
 }

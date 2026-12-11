@@ -684,6 +684,105 @@ test('export-game --strict exits 1 before writing; without it (or with a clean l
   } finally { rmSync(d, { recursive: true, force: true }); }
 });
 
+test('T46: the contract checker checks first levels, must levels, type, shown breaks, known and the familiarity of an alias the game shows', async () => {
+  const { contractKey, newContractIssues, contractReadable, THEME_COLUMNS, ENTRY_COLUMNS } = await import('../tools/export-contract.mjs');
+  const P = project(), fruits = P.themes.find(t => t.id === 'fruits');
+  for (const w of ['fig', 'plum', 'pear', 'drab']) addEntry(P, w, { fam: 1, typ: { fruits: 1 } });
+  const aub = addEntry(P, 'aubergine', { fam: 2, typ: { fruits: 2 }, firstLevel: [5, null, null] });
+  addEntry(P, 'eggplant', { fam: 2, aliasOf: aub.id, aliasKind: 'regional', region: ['US'] });   // an alias the game can show
+  addEntry(P, 'aubergines', { fam: 2, aliasOf: aub.id, aliasKind: 'form' });                     // one it cannot
+  addEntry(P, 'berenjena', { fam: 4, aliasOf: aub.id, aliasKind: 'translation' });               // left out by slimAliases: its text goes to known
+  fruits.pop = 2; fruits.ident = 2; fruits.firstLevel = [3, null, null]; fruits.mustLevels = [[4, 9], [], []]; fruits.tkind = 'wordplay'; fruits.rule = 'reversible';
+  P.entries.find(e => e.text === 'fig').show = { fruits: 'figleaves' };
+  P.breaks = { figleaves: 'fig-leaves' };
+  withDialects(P, 'fruits');
+  const make = () => JSON.parse(JSON.stringify(buildExport(P, { slimBreaks: true, slimAliases: true, slimColumns: true }).file));
+  const X = make(), tf = X.themeFields, T = X.themes.find(r => r[0] === 'fruits'), G = X.themes.find(r => r[tf.indexOf('flags')] & 32), E = X.entries, row = t => E.text.indexOf(t);
+  const kinds = (file, sev = 'error') => [...new Set(checkContract(file).filter(i => i.sev === sev).map(i => i.kind))].sort();
+  ranContract(X);
+  for (const c of ['firstLevel', 'mustLevels']) assert.ok(THEME_COLUMNS.includes(c)); assert.ok(ENTRY_COLUMNS.includes('firstLevel'));
+  assert.deepEqual(kinds(X), [], 'the export as written passes');
+  assert.deepEqual([T[tf.indexOf('firstLevel')], T[tf.indexOf('mustLevels')], E.firstLevel[row('eggplant')], X.known, E.familiarity[row('eggplant')], E.familiarity[row('aubergines')]], [[3, null, null], [[4, 9], [], []], [5, null, null], ['berenjena'], 2, 0]);
+  // each rule, by a fault put into a copy
+  const bad = (fn, kind, sev = 'error') => { const Y = make(); fn(Y, Y.themes.find(r => r[0] === 'fruits'), Y.themes.find(r => r[tf.indexOf('flags')] & 32)); ranContract(Y); assert.ok(kinds(Y, sev).includes(kind), `${kind}: ${fn}`); };
+  const cF = tf.indexOf('firstLevel'), cM = tf.indexOf('mustLevels');
+  bad((Y, t) => { t[cF] = [3, 0, null]; }, 'contract-first-level');
+  bad((Y, t) => { t[cF] = [3, null]; }, 'contract-first-level');
+  bad((Y, t) => { t[cF] = '3'; }, 'contract-first-level');
+  bad((Y, t, g) => { g[cF] = [3, null, null]; }, 'contract-first-level');                            // a group has none
+  bad((Y, t) => { t[cM] = [[9, 4], [], []]; }, 'contract-must-levels');                              // not sorted
+  bad((Y, t) => { t[cM] = [[4]]; }, 'contract-must-levels');
+  bad((Y, t) => { t[cM] = [[2, 4], [], []]; }, 'contract-must-levels');                              // below the first level 3
+  bad((Y, t, g) => { g[cM] = [[1], [], []]; }, 'contract-must-levels');                              // a theme that cannot play
+  bad(Y => { Y.entries.firstLevel[row('plum')] = [1, 2]; }, 'contract-first-level');
+  bad(Y => { Y.entries.firstLevel[row('eggplant')] = null; }, 'contract-alias-first-level', 'warn'); // an alias carries its root's
+  bad(Y => { Y.entries.type[row('plum')] = 99; }, 'contract-type');
+  bad(Y => { Y.entries.type[row('plum')] = -1; }, 'contract-type');
+  bad(Y => { Y.shown[0][2] = [40]; }, 'contract-breaks');
+  bad(Y => { Y.known = ['berenjena', '']; }, 'contract-known');
+  bad(Y => { delete Y.known; }, 'contract-known');                                                   // slimAliases with no list
+  bad(Y => { Y.entries.familiarity[row('eggplant')] = 0; }, 'contract-familiarity');                 // the game shows it: 0 would read as 1
+  { const Y = make(); Y.entries.familiarity[row('aubergines')] = 0; assert.ok(!kinds(Y).includes('contract-familiarity'), '0 stays right on an alias the game cannot show'); }
+  { const Y = make(); delete Y.entries.firstLevel; assert.deepEqual(kinds(Y), ['contract-columns']); }
+  { const Y = make(); Y.themeFields = tf.filter(c => c !== 'mustLevels'); assert.deepEqual(kinds(Y), ['contract-columns']); }
+  // reversible: "drab" backwards is "bard", a word only when the list of known texts is read
+  const rev = Y => checkContract(Y).filter(i => i.kind === 'contract-reversible-missing').map(i => i.msg.split(' ')[0]).sort();
+  assert.ok(rev(X).includes('"drab"')); { const Y = make(); Y.known.push('Bard'); assert.ok(!rev(Y).includes('"drab"'), 'a reverse found in known counts'); }
+  // identity: the row number is not part of it, so a row added before leaves every warning the same one
+  const w = (kind, at) => ({ sev: 'warn', kind, msg: 'm', at });
+  assert.equal(contractKey(w('contract-dup-root', 'entry 207 mercury')), 'warn|contract-dup-root|entry mercury');
+  assert.equal(contractKey(w('contract-reversible-missing', 'link 99 (entry 345 Apollo 11) in theme 12 fruits')), 'warn|contract-reversible-missing|link (entry Apollo 11) in theme fruits');
+  const base = [w('contract-dup-root', 'entry 207 mercury'), w('contract-dup-root', 'entry 212 jaguar'), w('contract-thin', 'theme 4 gems')];
+  assert.deepEqual(newContractIssues([w('contract-dup-root', 'entry 208 mercury'), w('contract-dup-root', 'entry 213 jaguar'), w('contract-thin', 'theme 5 gems')], base), [], 'only the rows moved');
+  const next = [w('contract-dup-root', 'entry 207 mercury'), w('contract-dup-root', 'entry 300 lotus'), w('contract-thin', 'theme 4 gems')];
+  assert.deepEqual(newContractIssues(next, base).map(i => i.at), ['entry 300 lotus'], 'jaguar fixed and lotus new: the count per kind is the same, the warning is not');
+  assert.deepEqual(newContractIssues(next, base, new Set(['warn|contract-dup-root|entry lotus'])), [], 'a key on the accept list');
+  assert.deepEqual(newContractIssues([...base, w('contract-dup-root', 'entry 9 mercury')], base).length, 1, 'a second one of the same text is new');
+  assert.ok(contractReadable(checkContract(X))); assert.ok(!contractReadable(checkContract({ ...X, themeFields: tf.slice(0, 5) })), 'an export too old to read is not compared');
+});
+
+test('T46: export-contract --diff fails on a warning new by identity, with the count per kind inside the baseline', async () => {
+  const { mkdtempSync, writeFileSync, rmSync } = await import('node:fs');
+  const { tmpdir } = await import('node:os'); const { join } = await import('node:path'); const { spawnSync } = await import('node:child_process');
+  const lib = (first, second) => { const P = project(); for (const t of P.themes) { t.pop = 2; t.ident = 2; } for (const w of ['fig', 'plum', 'pear', 'kiwi', 'lime', second]) addEntry(P, w, { fam: 1, typ: { fruits: 1 } });
+    addEntry(P, first, { fam: 3, type: 'org', typ: { citrus: 2 } }); for (const w of ['lemon', 'orange', 'pomelo', 'citron']) addEntry(P, w, { fam: 1, typ: { citrus: 1 } });
+    P.entries.sort((a, b) => (b.type === 'org') - (a.type === 'org')); return buildExport(withDialects(P, 'fruits')).file; };
+  const d = mkdtempSync(join(tmpdir(), 'wb-con-'));
+  try {
+    const tool = fileURLToPath(new URL('../tools/export-contract.mjs', import.meta.url)), f = n => join(d, n);
+    writeFileSync(f('base.json'), JSON.stringify(lib('Jaguar', 'jaguar'))); writeFileSync(f('next.json'), JSON.stringify(lib('Lotus', 'lotus')));
+    const bl = extra => { writeFileSync(f('bl.json'), JSON.stringify({ warn: {}, contract: { 'contract-dup-root': 1 }, ...extra })); return f('bl.json'); };
+    const run = (...a) => spawnSync(process.execPath, [tool, ...a], { encoding: 'utf8' });
+    let r = run(f('next.json'), '--baseline', bl({})); assert.equal(r.status, 0, r.stdout); assert.match(r.stdout, /contract-dup-root 1\/1/);   // by the count alone it passes
+    r = run(f('next.json'), '--baseline', bl({}), '--diff', f('base.json')); assert.equal(r.status, 1, r.stdout);
+    assert.match(r.stdout, /new by identity against the other export: 1/); assert.match(r.stdout, /key: warn\|contract-dup-root\|entry lotus/);
+    r = run(f('next.json'), '--baseline', bl({ accept: ['warn|contract-dup-root|entry lotus'] }), '--diff', f('base.json')); assert.equal(r.status, 0, r.stdout);
+    r = run(f('next.json'), '--baseline', bl({}), '--diff', f('next.json')); assert.equal(r.status, 0, r.stdout); assert.match(r.stdout, /new by identity against the other export: 0/);
+  } finally { rmSync(d, { recursive: true, force: true }); }
+});
+
+test('T50: the CI base is the last commit the gate passed on, else what the branch had, fetched when missing; HEAD~1 only with a warning', async () => {
+  const { ciBase, EMPTY_TREE } = await import('../tools/ci-base.mjs');
+  const A = 'a'.repeat(40), B = 'b'.repeat(40), C = 'c'.repeat(40), Z = '0'.repeat(40);
+  const env = (o = {}) => { const here = new Set(o.here || []), fetched = []; return { fetched, f: { has: s => here.has(s), fetch: s => { fetched.push(s); if ((o.remote || []).includes(s)) here.add(s); }, ahead: s => (o.ahead || []).includes(s), parent: () => 'parent' in o ? o.parent : 'p'.repeat(40) } }; };
+  const run = (inp, o) => { const e = env(o), r = ciBase(inp, e.f); return [r.base, !!r.warn, e.fetched.length]; };
+  assert.deepEqual(run({ event: 'push', lastPassed: A, pushBefore: A }, { here: [A] }), [A, false, 0]);
+  assert.deepEqual(run({ event: 'push', lastPassed: A, pushBefore: B }, { here: [A, B] }), [A, false, 0], 'a skipped or failed push between: the range starts at the last pass');
+  assert.deepEqual(run({ event: 'push', lastPassed: '', pushBefore: B }, { here: [B] }), [B, false, 0]);
+  assert.deepEqual(run({ event: 'push', lastPassed: A, pushBefore: A }, { remote: [A] }), [A, false, 1], 'after a force push the old commit is fetched by its id');
+  assert.deepEqual(run({ event: 'push', lastPassed: C, pushBefore: B }, { here: [B, C], ahead: [C] }), [B, false, 0], 'a run started again later: the last pass is ahead of HEAD');
+  assert.deepEqual(run({ event: 'workflow_dispatch', lastPassed: A }, { here: [A] }), [A, false, 0]);
+  { const e = env({}), r = ciBase({ event: 'push', lastPassed: A, pushBefore: B }, e.f); assert.equal(r.base, 'p'.repeat(40)); assert.match(r.warn, /cannot be fetched.*cover the last commit only/); assert.equal(e.fetched.length, 2); }
+  assert.deepEqual(run({ event: 'push', lastPassed: '', pushBefore: Z }, {}), ['p'.repeat(40), true, 0], 'a new branch: no "before"');
+  assert.deepEqual(run({ event: 'push', pushBefore: Z }, { parent: null }), [EMPTY_TREE, false, 0], 'a first commit: the empty tree, not HEAD~1');
+  assert.deepEqual(run({ event: 'pull_request', prBase: B, lastPassed: A, pushBefore: A }, { here: [A, B] }), [B, false, 0]);
+  assert.deepEqual(run({ event: 'pull_request', prBase: B }, { here: [B], ahead: [B] }), [B, false, 0], 'a pull request keeps its base');
+  // the workflow asks for the last pass and gives the script's answer to the gate
+  const yml = readFileSync(new URL('../.github/workflows/library-gate.yml', import.meta.url), 'utf8');
+  for (const s of ['gh run list', '--status success', 'actions: read', 'node tools/ci-base.mjs', 'node tools/gate.mjs --base "$BASE"', 'fetch-depth: 0']) assert.ok(yml.includes(s), s);
+  assert.ok(!yml.includes('HEAD~1"'), 'no fallback written in the workflow itself');
+});
+
 test('T52, T53: the export tool writes the game file for the game preset alone; the legacy tools refuse the files kept by hand', async () => {
   const { mkdtempSync, mkdirSync, cpSync, writeFileSync, existsSync, rmSync, readdirSync } = await import('node:fs');
   const { tmpdir } = await import('node:os'); const { join } = await import('node:path'); const { spawnSync } = await import('node:child_process');

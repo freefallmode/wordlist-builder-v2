@@ -4,6 +4,10 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
 jobs:
   gate:
     runs-on: ubuntu-latest
@@ -19,8 +23,16 @@ jobs:
           EVENT: ${{ github.event_name }}
           PR_BASE: ${{ github.event.pull_request.base.sha }}
           PUSH_BEFORE: ${{ github.event.before }}
+          BRANCH: ${{ github.ref_name }}
+          GH_TOKEN: ${{ github.token }}
+        # The base is chosen by tools/ci-base.mjs: for a push, the head of the last run of this workflow that passed on the branch, so a push whose
+        # run was skipped ([skip ci]) or failed is still inside the next run's range; else what the branch had before the push (fetched by its id
+        # after a force push); else HEAD~1 with a warning.
         run: |
-          if [ "$EVENT" = "pull_request" ]; then BASE="$PR_BASE"; else BASE="$PUSH_BEFORE"; fi
-          if [ -z "$BASE" ] || [ "$BASE" = "0000000000000000000000000000000000000000" ] || ! git cat-file -e "$BASE^{commit}" 2>/dev/null; then BASE="HEAD~1"; fi
-          echo "base: $BASE"
+          LAST_PASSED=""
+          if [ "$EVENT" != "pull_request" ]; then
+            LAST_PASSED="$(gh run list --repo "$GITHUB_REPOSITORY" --workflow library-gate.yml --branch "$BRANCH" --status success --limit 1 --json headSha --jq '.[0].headSha // empty' 2>/dev/null || true)"
+          fi
+          export LAST_PASSED
+          BASE="$(node tools/ci-base.mjs)"
           node tools/gate.mjs --base "$BASE"

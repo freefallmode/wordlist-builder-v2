@@ -91,10 +91,11 @@ const hasHead = tryGit(['rev-parse', '--verify', '-q', 'HEAD^{commit}']) !== nul
 let base;   // the commit (or empty tree) the target is compared with
 let TARGET = 'HEAD';   // base mode: the commit checked (--head, the pre-push hook's commit; default HEAD)
 if (mode === 'base') {
-  const ref = tryGit(['rev-parse', '--verify', '-q', baseArg + '^{commit}']);
-  if (!ref) { console.error(`gate: no commit ${baseArg}`); process.exit(2); }
+  // the empty tree as the base: nothing to compare with, everything counts as new (tools/ci-base.mjs gives it for a first commit; ISSUES T50)
+  const ref = baseArg === EMPTY_TREE ? null : tryGit(['rev-parse', '--verify', '-q', baseArg + '^{commit}']);
+  if (!ref && baseArg !== EMPTY_TREE) { console.error(`gate: no commit ${baseArg}`); process.exit(2); }
   if (headArg) { const h = tryGit(['rev-parse', '--verify', '-q', headArg + '^{commit}']); if (!h) { console.error(`gate: no commit ${headArg}`); process.exit(2); } TARGET = h.trim(); }
-  base = (tryGit(['merge-base', ref.trim(), TARGET]) || ref).trim();
+  base = ref ? (tryGit(['merge-base', ref.trim(), TARGET]) || ref).trim() : EMPTY_TREE;
 } else base = hasHead ? git(['rev-parse', 'HEAD']).trim() : EMPTY_TREE;
 const lines = s => (s || '').split('\0').filter(Boolean);
 
@@ -118,7 +119,7 @@ const relevant = changed.filter(f => f.startsWith('data/') || GATE_FILES.include
 // A change to files only npm test depends on (TEST_FILE in tools/checks-core.mjs) runs step a alone (ISSUES T42).
 const short = r => /^[0-9a-f]{40}$/.test(r) ? r.slice(0, 7) : r;
 const FULL = relevant.length > 0, testFiles = FULL ? [] : changed.filter(TEST_FILE);
-const label = { worktree: 'working tree vs HEAD', staged: 'index vs HEAD', base: `${short(headArg || 'HEAD')} vs ${short(baseArg || '')}` }[mode] + (base === EMPTY_TREE ? ' (no commits yet)' : ` (base ${base.slice(0, 7)})`);
+const label = { worktree: 'working tree vs HEAD', staged: 'index vs HEAD', base: `${short(headArg || 'HEAD')} vs ${short(baseArg || '')}` }[mode] + (base === EMPTY_TREE ? (mode === 'base' ? ' (no base: everything counts as new)' : ' (no commits yet)') : ` (base ${base.slice(0, 7)})`);
 if (!FULL && !testFiles.length) {
   console.log(`gate: ${label}: ${changed.length} changed file${changed.length === 1 ? '' : 's'}, none under data/, no code or tests; nothing to check.`);
   process.exit(0);
@@ -216,10 +217,13 @@ try {
   const stepCE = FULL && node('tools/export-game.mjs', 'game', fresh, '--strict').then(async r => {
     result('c', 'strict export', r.code === 0 ? 'PASS' : 'FAIL', r.ms, r.code === 0 ? r.out.trim().split(/\r?\n/)[0].replace(fresh, 'tmp') : tail(r.out));
     let ms = 0;
-    const H = 'export contract (GAME-CONTRACT.md: 0 errors, warnings within the "contract" baseline)';
+    const H = 'export contract (GAME-CONTRACT.md: 0 errors, warnings within the "contract" baseline, none new)';
     if (r.code !== 0) { const r2 = await node('tools/export-game.mjs', 'game', fresh); ms = r2.ms; if (r2.code !== 0) { result('h', H, 'FAIL', 0, 'no export to check (see c)'); return result('e', 'committed export is current', 'FAIL', ms, 'the export failed:\n' + tail(r2.out)); } }
     // h. the export contract on the fresh export (tools/export-contract.mjs)
-    const rh = await node('tools/export-contract.mjs', fresh, '--baseline', BASELINE);
+    // with the base's committed export, so a warning new by identity fails even when the count per kind is the same (ISSUES T46)
+    const baseExp = base === EMPTY_TREE ? null : tryGit(['rev-parse', '-q', '--verify', `${base}:${EXPORT}`])?.trim(), baseExpFile = path.join(OUTS, 'base-export.json');
+    if (baseExp) fs.writeFileSync(baseExpFile, execFileSync('git', ['cat-file', 'blob', baseExp], { cwd: REPO, maxBuffer: 1 << 30 }));
+    const rh = await node('tools/export-contract.mjs', fresh, '--baseline', BASELINE, ...(baseExp ? ['--diff', baseExpFile] : []));
     result('h', H, rh.code === 0 ? 'PASS' : 'FAIL', rh.ms, rh.out.trim().split(/\r?\n/).slice(1, rh.code === 0 ? 4 : 40).map(l => l.slice(0, 220)).join('\n      ').replace(fresh, 'tmp'));
     const s = Date.now();
     let a, b; try { a = JSON.parse(fs.readFileSync(path.join(T, EXPORT), 'utf8')); } catch (e) { return result('e', 'committed export is current', 'FAIL', ms, `${EXPORT} missing or not JSON: ${e.message}`); }
