@@ -1,4 +1,6 @@
-// Checks over the whole project. Returns issues { sev: 'error' | 'warn' | 'info', kind, msg, themeId?, entryId? }.
+// Checks over the whole project. Returns issues { sev: 'error' | 'warn' | 'info', kind, msg, themeId?, entryId?, sub? }.
+// sub: what the issue is about when the theme or entry alone does not say (the missing item of a complete set, the member of a group, words or
+// letters of `long`, the other root of region-root-equiv). The gate's identity of an issue includes it (tools/checks-core.mjs issueKey; ISSUES T48).
 // Errors break the model (a duplicate, a broken alias); warnings are probably mistakes; info is work still to do.
 import { cleanText, oddChars, shownAlias, rootAliases, eff, linkIds, themeStats, sameText, themeLocked, shownFor, ukText, ruleTheme, parseRule, displayKey, isAncestor, plainText, themeDifficulty, themeProfile, difficultyBand, ALIAS_KINDS, POS, TYPES, MODES, levelProblems, hasMustLevels, hasFirstLevel } from './model.js';
 import { zipf, freqLoaded, fold } from './freq.js';
@@ -12,7 +14,7 @@ import { OFFENSIVE_OK } from './offensive-allow.js';
 import { THEME_KINDS } from './export.js';   // the theme kind as the export writes it (fullShows); a cycle, read only at call time
 
 // A word of the theme's name inside an entry's text ("soup" in "tomato soup" under "soups") gives the theme away. Themes marked nameOk (wordplay, where the shared word is the point) are skipped.
-const NAME_STOP = new Set(('a an and or the of in on at to for from with by as is are that this these those your my our their its words word names name types type kinds kind famous common things thing parts part ' +
+export const NAME_STOP = new Set(('a an and or the of in on at to for from with by as is are that this these those your my our their its words word names name types type kinds kind famous common things thing parts part ' +
   'varieties variety styles style ways way terms term items item sorts sort different all some other about into over under more most not no blank').split(/\s+/));
 const nameStem = w => w.length > 4 && /ies$/.test(w) ? w.slice(0, -3) + 'y' : w.length > 4 && /(ches|shes|sses|xes)$/.test(w) ? w.slice(0, -2) : w.length > 3 && /[^s]s$/.test(w) ? w.slice(0, -1) : w;
 const nameToks = s => (s.toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '').match(/[a-z]+/g) || []);
@@ -290,8 +292,8 @@ export function validate(P) {
         else if (g.length > ids.length) { const id = g.find((x, i) => g.indexOf(x) !== i); add('warn', 'group-twice', `${name(id)} is listed twice in one synonym group of "${t.name}": keep it once.`, { themeId: t.id, entryId: id }); }
         for (const id of ids) {
           const e = ix.entry.get(id);
-          if (!e) add('error', 'group-missing', `Synonym group member ${id} in "${t.name}" does not exist.`, { themeId: t.id });
-          else if (e.aliasOf || e.typ[t.id] === undefined) add('warn', 'group-member', `Synonym group member ${id} in "${t.name}" is not a word of that theme.`, { themeId: t.id });
+          if (!e) add('error', 'group-missing', `Synonym group member ${id} in "${t.name}" does not exist.`, { themeId: t.id, sub: String(id) });
+          else if (e.aliasOf || e.typ[t.id] === undefined) add('warn', 'group-member', `Synonym group member ${id} in "${t.name}" is not a word of that theme.`, { themeId: t.id, sub: String(id) });
           if (groupOf.has(id)) add('warn', 'group-twice', `${name(id)} is in two synonym groups of "${t.name}": a word is in one group per theme (merge the groups, or take it out of one).`, { themeId: t.id, entryId: id });
           else groupOf.set(id, n);
         }
@@ -365,9 +367,9 @@ export function validate(P) {
       for (const o of same) if (o.id > e.id && o.pos === e.pos && !e.aliasOf && !o.aliasOf && shares(P, e, o))
         add('warn', 'maybe-duplicate', `"${label(e)}" and "${label(o)}" have the same part of speech and share a theme: one entry or two meanings?`, loc);
     }
-    if (words(text) > (S.maxWords || 4)) add('warn', 'long', `"${text}" has more than ${S.maxWords || 4} words.`, loc);
+    if (words(text) > (S.maxWords || 4)) add('warn', 'long', `"${text}" has more than ${S.maxWords || 4} words.`, { ...loc, sub: 'words' });
     if (e.type === 'phrase' && /^[A-ZÀ-Ý]/.test(text)) add('warn', 'type', `"${text}" is typed phrase but looks like a name; use person, place, org, title or proper (phrase is for ordinary expressions).`, loc);
-    if (letters(text) > (S.maxLen || 20)) add('warn', 'long', `"${text}" is longer than ${S.maxLen || 20} letters.`, loc);
+    if (letters(text) > (S.maxLen || 20)) add('warn', 'long', `"${text}" is longer than ${S.maxLen || 20} letters.`, { ...loc, sub: 'letters' });
 
     if (e.type === 'acronym' && text !== text.toUpperCase() && !initialism(text)) add('warn', 'case', `"${text}" is typed as an acronym but is not in capitals.`, loc);
     if (['person', 'place', 'org', 'title', 'proper'].includes(e.type) && !/\p{Lu}|^\d/u.test(text)) add('warn', 'case', `"${text}" is a ${e.type} name but has no capital letter.`, loc);
@@ -484,7 +486,7 @@ function completeCheck(P, t, direct, aliasTexts, add) {
     let hit = false; for (const x of texts) { const it = known.get(noteKey(x)); if (it) { hit = true; covered.add(it); } }
     if (!hit) add('warn', 'complete-extra', `"${shown(e)}" is in the complete theme "${t.name}" but is not in its note; the note lists the exact members, so remove it or fix the note.`, { themeId: t.id, entryId: e.id });
   }
-  for (const it of items) if (!covered.has(it)) add('warn', 'complete-missing', `"${it.raw}" is in the note of the complete theme "${t.name}" but no word covers it.`, loc);
+  for (const it of items) if (!covered.has(it)) add('warn', 'complete-missing', `"${it.raw}" is in the note of the complete theme "${t.name}" but no word covers it.`, { ...loc, sub: it.keys[0] || it.raw });
 }
 
 // ----- word families (DESIGN-entries.md 3.7) -----
@@ -552,7 +554,7 @@ function spellingSuspect(e, r) {
 // sense-twin: two enabled roots with the same text, part of speech and type that look like one sense entered twice (their meanings share a word:
 // port [ship side] / port [ship left]), or a root linked in a theme whose name its twin's meaning names and its own does not (Maltese [language]
 // in dog breeds while Maltese [dog] exists: the link is probably on the wrong sense). Allow list: js/sense-allow.js.
-const GLOSS_STOP = new Set('also with from that this type kind sort used word name thing something someone other more very made like into small large'.split(' '));
+export const GLOSS_STOP = new Set('also with from that this type kind sort used word name thing something someone other more very made like into small large'.split(' '));
 const glossToks = s => (fold(s || '').match(/[\p{L}\p{N}]+/gu) || []).map(nameStem);
 function senseTwins(P, add) {
   const ix = P.ix, byText = new Map();
@@ -607,7 +609,7 @@ function regionRootEquiv(P, add) {
     if (shared) hit(a, b, `have the same text and meanings sharing "${shared}"`);
   }
   for (const { a, b, why } of hits.values())
-    add('warn', 'region-root-equiv', `"${label(a)}" [${a.region.join(', ')}] is a root with regions, and it and the untagged root "${label(b)}" ${why}: the same sense? Then make it a regional alias of "${b.text}" (the game raises a regional root's band; LIBRARY-RULES.md, Aliases), or ungroup them if they differ.`, { entryId: a.id });
+    add('warn', 'region-root-equiv', `"${label(a)}" [${a.region.join(', ')}] is a root with regions, and it and the untagged root "${label(b)}" ${why}: the same sense? Then make it a regional alias of "${b.text}" (the game raises a regional root's band; LIBRARY-RULES.md, Aliases), or ungroup them if they differ.`, { entryId: a.id, sub: String(b.id) });
 }
 
 // theme-twin: two playable themes, neither inside the other, where at least 80% of the smaller one's words (8 or more) are in the larger one:
@@ -668,7 +670,7 @@ function xwordsTwins(P, add) {
 // Not reported: wordplay and compound themes (the sense is not the point), a sibling linked in the theme too (maybe-duplicate), two glosses
 // sharing a word (sense-twin), entries with no gloss (needs-gloss). Many hits are one sense entered twice under unrelated glosses (calf
 // [cattle] / calf [animal]): a merge. Allow list: js/sense-allow.js (idA|idB or idA|idB|themeId).
-const SENSE_STOP = new Set(('a an and or the of in on at to for from with by as is are that this these those your my our their its words word names name types type kinds kind famous common things thing parts part ' +
+export const SENSE_STOP = new Set(('a an and or the of in on at to for from with by as is are that this these those your my our their its words word names name types type kinds kind famous common things thing parts part ' +
   'varieties variety styles style ways way terms term items item sorts sort different all some other about into over under more most not no ' +
   'also used something someone very made like small large person people general one two act').split(/\s+/));
 const senseToks = s => [...new Set((fold(s || '').match(/[\p{L}\p{N}]+/gu) || []).map(nameStem).filter(w => w.length >= 3 && !SENSE_STOP.has(w)))];

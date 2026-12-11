@@ -1279,7 +1279,7 @@ test('diff rules: an added or changed entry needs status rev; an accented root t
   for (const e of base.entries) e.status = 'rev'; old.status = 'gen';
   reindex(base);
   const next = parseProject(serializeProject(base)); reindex(next);
-  assert.deepEqual(diffRules(base, next, plainText), { notRev: [], lostPlain: [], kinOpen: [], noBreak: [] });
+  assert.deepEqual(diffRules(base, next, plainText), { notRev: [], lostPlain: [], kinOpen: [], noBreak: [], lostBreaks: 0 });
   next.entries.find(e => e.text === 'apple').fam = 2;                                  // changed, still rev: fine
   next.entries.find(e => e.text === 'pear').fam = 3; next.entries.find(e => e.text === 'pear').status = 'gen';
   addEntry(next, 'mango', { fam: 1, typ: { fruits: 2 }, status: 'gen' });
@@ -2139,4 +2139,64 @@ test('B48: a project file with values of the wrong kind is refused with a messag
   const Q = parseProject(file({ future: { list: [1, 2] } }, { madeBy: 'a newer version' })), out = serializeProject(Q), j = JSON.parse(out);
   assert.deepEqual([j.future, j.project.madeBy, j.project.nextId], [{ list: [1, 2] }, 'a newer version', 5]);
   assert.equal(serializeProject(parseProject(out)), out);
+});
+
+test('T48: the identity of an issue includes what it is about (sub), so one fixed and another added at one place is a change', async () => {
+  const { issueKey, newIssues } = await import('../tools/checks-core.mjs');
+  const miss = sub => ({ sev: 'warn', kind: 'complete-missing', msg: `"${sub}" is in the note`, themeId: 't', sub });
+  assert.deepEqual(newIssues([miss('mars')], [miss('venus')]), [miss('mars')], 'venus fixed, mars new: the count is the same, the issue is not');
+  assert.deepEqual(newIssues([{ ...miss('mars'), msg: 'reworded' }], [miss('mars')]), []);
+  assert.equal(issueKey({ sev: 'warn', kind: 'head-word-mix', msg: 'x', themeId: 'andean_crops', entryId: 403 }), 'warn|head-word-mix|andean_crops|403', 'a key without sub reads as before (the accept list)');
+  // the checks set it
+  const P = newProject();
+  P.themes.push(plainTheme('set', { complete: true, note: 'mars, venus, pluto, ceres, vesta' }));
+  reindex(P);
+  const [mars, venus] = ['mars', 'venus', 'one two three four five supercalifragilisticexpialidocious'].map(w => addEntry(P, w, { fam: 1, typ: { set: 1 } }));
+  P.themes[0].groups = [[mars.id, venus.id, 999], [mars.id, 998]];
+  reindex(P);
+  const subs = kind => validate(P).filter(i => i.kind === kind).map(i => i.sub).sort();
+  assert.deepEqual(subs('complete-missing'), ['ceres', 'pluto', 'vesta']);
+  assert.deepEqual(subs('long'), ['letters', 'words']);
+  assert.deepEqual(subs('group-missing'), ['998', '999']);
+  assert.equal(new Set(validate(P).filter(i => i.kind === 'long').map(issueKey)).size, 2, 'too many words and too many letters are two issues of one entry');
+});
+
+test('T47: the diff rules cover a first link, new aliases and shown texts, and a library that lost its split points', async () => {
+  const { diffRules, diffRuleLines } = await import('../tools/checks-core.mjs');
+  const { plainText } = await import('../js/model.js');
+  const base = newProject(); base.themes.push(plainTheme('t')); reindex(base);
+  for (const w of ['apple', 'pear', 'plum', 'fig']) addEntry(base, w, { fam: 1, typ: { t: 1 }, status: 'rev' });
+  const orphan = addEntry(base, 'pomegranate', { fam: 2, status: 'rev' });                      // no link yet: never checked
+  base.breaks = { pomegranates: 'pome-gran-ates' }; reindex(base);
+  const next = parseProject(serializeProject(base)); reindex(next);
+  const words = d => d.noBreak.map(x => `${x.what}: ${x.word}`).sort();
+  assert.deepEqual(words(diffRules(base, next, plainText)), []);
+  const o2 = next.entries.find(e => e.id === orphan.id); o2.typ = { t: 2 };                     // its first link
+  addEntry(next, 'pomegranates', { fam: 2, aliasOf: o2.id, aliasKind: 'form', status: 'rev' }); // has a line
+  addEntry(next, 'grenadines', { fam: 3, aliasOf: o2.id, aliasKind: 'synonym', status: 'rev' });
+  next.entries.find(e => e.text === 'fig').show = { t: 'Smyrna figgeries' };
+  reindex(next);
+  const issues = [{ sev: 'info', kind: 'family-kin', msg: 'x', entryId: o2.id, otherId: next.entries[0].id }];
+  const d = diffRules(base, next, plainText, { issues });
+  assert.deepEqual(words(d), ['new alias: grenadines', 'new root: pomegranate', 'new shown text of root: figgeries']);
+  assert.deepEqual(d.kinOpen.map(x => x.id), [o2.id], 'a root with its first link is judged for kin too');
+  assert.match(diffRuleLines(d).join('\n'), /new alias \d+ "grenadines": the word "grenadines"/);
+  // a library that lost every split point says so, once
+  next.breaks = {};
+  const lost = diffRules(base, next, plainText, { issues: [] });
+  assert.deepEqual([lost.lostBreaks, lost.noBreak.length], [1, 0]);
+  assert.match(diffRuleLines(lost).join('\n'), /the library has no split points at all \(the base has 1\)/);
+  // another language has no break table
+  next.lang = 'de';
+  assert.deepEqual([diffRules(base, next, plainText).lostBreaks, diffRules(base, next, plainText).noBreak.length], [0, 0]);
+});
+
+test('T45: a word removed from a list a check looks for, or added to one it passes over, is reported', async () => {
+  const { listRemoves, allowAdds, WORD_LISTS, STOP_LISTS } = await import('../tools/checks-core.mjs');
+  assert.deepEqual(listRemoves('f.js', 'X', ['a', 'b', 'c'], ['a']), ['f.js X: 2 words removed, so its check finds less (b, c)']);
+  assert.deepEqual(listRemoves('f.js', 'X', new Set(['a']), new Set(['a', 'z'])), []);
+  assert.deepEqual(listRemoves('f.js', 'X', undefined, ['a']), [], 'a new list has nothing to compare with');
+  assert.deepEqual(allowAdds('f.js', 'S', new Set(['the']), new Set(['the', 'soup'])), ['f.js S: 1 key added (soup)']);
+  // every list named there is really exported by its file
+  for (const [f, names] of [...Object.entries(WORD_LISTS), ...Object.entries(STOP_LISTS)]) { const m = await import('../' + f); for (const n of names) assert.ok(m[n] && m[n][Symbol.iterator], `${f} exports ${n}`); }
 });

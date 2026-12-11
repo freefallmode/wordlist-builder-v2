@@ -28,9 +28,12 @@ export const readBaseline = (root = HERE) => { const m = JSON.parse(fs.readFileS
 // Issue keys (issueKey) Simon approved to appear new against the base: the gate does not fail on them. Adding one shows as "needs Simon's approval".
 export const readAccept = (root = HERE) => new Set(JSON.parse(fs.readFileSync(path.join(root, BASELINE), 'utf8')).accept || []);
 
-// Identity of an issue: severity + kind + location (theme / entry id). The message is part of it only for an issue with no location, so a
-// warning whose wording changes (an entry renamed, a clash group grown) stays the same issue, while one fixed and another added is a change.
-export const issueKey = i => `${i.sev}|${i.kind}|${i.themeId ?? ''}|${i.entryId ?? ''}` + (i.themeId == null && i.entryId == null ? '|' + i.msg : '');
+// Identity of an issue: severity + kind + location (theme / entry id) + `sub` where the check sets one (what the issue is about when the location
+// alone does not say: the missing item of a complete set, the member of a group, words or letters of `long`, the other root of region-root-equiv;
+// without it one fixed and another added at the same place cancelled out: ISSUES T48). The message is part of it only for an issue with no
+// location, so a warning whose wording changes (an entry renamed, a clash group grown) stays the same issue. A key without sub reads as before,
+// so the keys in the baseline's accept list stand. Still by position only: clash-big, located on the first member of its group.
+export const issueKey = i => `${i.sev}|${i.kind}|${i.themeId ?? ''}|${i.entryId ?? ''}` + (i.sub != null && i.sub !== '' ? '|' + i.sub : '') + (i.themeId == null && i.entryId == null ? '|' + i.msg : '');
 
 // Issues of `next` that `base` does not have, matched by identity as a multiset (info excluded unless withInfo; keys in `accept` left out).
 export function newIssues(next, base, withInfo = false, accept = null) {
@@ -65,20 +68,31 @@ export const where = i => [i.themeId != null ? 'theme ' + i.themeId : '', i.entr
 //        on js/family-allow.js (LIBRARY-RULES section 3, step 13). Needs next's issues (opt.issues).
 // break: (Simon, 2026-11-29) every word of 8 or more letters in a root the change adds or retexts has a split line in the library (P.breaks)
 //        (LIBRARY-RULES section 3, step 15); a word kept whole has a line with no hyphen (deadline=deadline). Needs the table (opt.breaks).
-// Returns { notRev: [{ id, text, status, how }], lostPlain: [{ id, text, plain }], kinOpen: [{ id, text, other }], noBreak: [{ id, text, word }] }.
+//        Since ISSUES T47 also on the aliases and shown texts the change adds or retexts (the game hyphenates those too; not on theme names: the
+//        game's file has no break points for them), and a root that gets its first link counts as new for kin and break (it was never checked:
+//        a root is checked only once it has links). An English library with no split points at all is reported, not skipped.
+// Returns { notRev: [{ id, text, status, how }], lostPlain: [{ id, text, plain }], kinOpen: [{ id, text, other }], noBreak: [{ id, text, word, what }], lostBreaks }.
 const canon = v => Array.isArray(v) ? '[' + v.map(canon).join(',') + ']' : v && typeof v === 'object' ? '{' + Object.keys(v).sort().map(k => JSON.stringify(k) + ':' + canon(v[k])).join(',') + '}' : JSON.stringify(v);
 const WORD = /\p{L}[\p{L}']*\p{L}|\p{L}/gu;   // as js/breaks.js
 export function diffRules(base, next, plainText, opt = {}) {
   const old = new Map(base.entries.map(e => [e.id, e])), notRev = [], lostPlain = [], kinOpen = [], noBreak = [];
-  const fresh = new Set(next.entries.filter(e => !e.aliasOf && Object.keys(e.typ || {}).length && (!old.get(e.id) || old.get(e.id).text !== e.text || old.get(e.id).aliasOf)).map(e => e.id));
+  const linked = e => Object.keys(e.typ || {}).length > 0;
+  const fresh = new Set(next.entries.filter(e => { const o = old.get(e.id); return !e.aliasOf && linked(e) && (!o || o.text !== e.text || o.aliasOf || !linked(o)); }).map(e => e.id));
   const byId = new Map(next.entries.map(e => [e.id, e]));
   for (const i of opt.issues || []) if (i.kind === 'family-kin' && (fresh.has(i.entryId) || fresh.has(i.otherId))) {
     const [a, b] = fresh.has(i.entryId) ? [i.entryId, i.otherId] : [i.otherId, i.entryId];
     kinOpen.push({ id: a, text: byId.get(a)?.text, other: `${byId.get(b)?.text} ${b}` });
   }
-  const brk = opt.breaks || (next.breaks && Object.keys(next.breaks).length ? new Set(Object.keys(next.breaks)) : null);
-  if (brk) for (const id of fresh) { const e = byId.get(id);
-    for (const m of e.text.matchAll(WORD)) { const w = m[0].toLowerCase(); if (w.replace(/'/g, '').length >= 8 && !brk.has(w)) noBreak.push({ id, text: e.text, word: w }); } }
+  const english = (next.lang || 'en') === 'en';   // the break table is English only
+  const brk = opt.breaks || (english ? new Set(Object.keys(next.breaks || {})) : null);
+  const lostBreaks = !opt.breaks && english && !Object.keys(next.breaks || {}).length ? Object.keys(base.breaks || {}).length : 0;   // the base had split points, the change has none
+  const needBreak = (id, text, what) => { for (const m of String(text).matchAll(WORD)) { const w = m[0].toLowerCase(); if (w.replace(/'/g, '').length >= 8 && !brk.has(w)) noBreak.push({ id, text, word: w, what }); } };
+  if (brk && !lostBreaks) for (const e of next.entries) {
+    const o = old.get(e.id);
+    if (fresh.has(e.id)) needBreak(e.id, e.text, 'new root');
+    else if (e.aliasOf && e.enabled !== false && (!o || o.text !== e.text || !o.aliasOf)) needBreak(e.id, e.text, 'new alias');
+    if (!e.aliasOf) for (const [tid, s] of Object.entries(e.show || {})) if (typeof s === 'string' && o?.show?.[tid] !== s) needBreak(e.id, s, `new shown text of root`);
+  }
   const aliasTexts = P => { const m = new Map(); for (const e of P.entries) if (e.aliasOf) { if (!m.has(e.aliasOf)) m.set(e.aliasOf, new Set()); m.get(e.aliasOf).add(e.text.toLowerCase()); } return m; };
   const hasPlain = (m, e) => m.get(e.id)?.has(plainText(e.text).toLowerCase());
   const am = aliasTexts(next), ao = aliasTexts(base);
@@ -88,13 +102,14 @@ export function diffRules(base, next, plainText, opt = {}) {
     if (e.aliasOf || plainText(e.text) === e.text || hasPlain(am, e)) continue;
     if (!o || o.text !== e.text || o.aliasOf || hasPlain(ao, o)) lostPlain.push({ id: e.id, text: e.text, plain: plainText(e.text) });
   }
-  return { notRev, lostPlain, kinOpen, noBreak };
+  return { notRev, lostPlain, kinOpen, noBreak, lostBreaks };
 }
 export const diffRuleLines = d => [
   ...d.notRev.map(x => `entry ${x.id} "${x.text}" was ${x.how} but has status "${x.status}": every entry a batch adds or changes gets "rev"`),
   ...d.lostPlain.map(x => `root ${x.id} "${x.text}" has diacritics but no plain spelling alias "${x.plain}" (rule 8)`),
   ...(d.kinOpen || []).map(x => `new root ${x.id} "${x.text}" and ${x.other} look like one word family (family-kin): set kin, or add the pair to js/family-allow.js (LIBRARY-RULES 3, step 13)`),
-  ...(d.noBreak || []).map(x => `new root ${x.id} "${x.text}": the word "${x.word}" (8+ letters) has no split points in the library (LIBRARY-RULES 3, step 15; set the word itself to keep it whole)`)];
+  ...(d.noBreak || []).map(x => `${x.what || 'new root'} ${x.id} "${x.text}": the word "${x.word}" (8+ letters) has no split points in the library (LIBRARY-RULES 3, step 15; set the word itself to keep it whole)`),
+  ...(d.lostBreaks ? [`the library has no split points at all (the base has ${d.lostBreaks}): the export would write no break points`] : [])];
 
 // ----- approvals: a baseline count raised or an allow-list key added needs Simon's approval (gate step j) -----
 // Baselines: every section of tools/checks-baseline.json that maps kinds to counts (warn, contract). Allow lists: the Sets below.
@@ -108,6 +123,16 @@ export function baselineRaises(oldB, newB) {
     for (const [k, n] of Object.entries(m)) { const was = oldB?.[sec]?.[k] ?? 0; if (typeof n === 'number' && n > was) out.push(`${BASELINE} ${sec}.${k}: ${was} -> ${n}`); }
   }
   return out;
+}
+// Lists that feed a check from the other side (ISSUES T45). WORD_LISTS: the words a check looks for, so a word REMOVED makes the check weaker.
+// STOP_LISTS: the words a check passes over, so a word ADDED makes it weaker (reported with allowAdds). A list that is new in a file, or a file that is
+// new, is not reported: there is nothing to compare with.
+export const WORD_LISTS = { 'js/offensive-words.js': ['OFFENSIVE_WORDS'], 'js/caselint-words.js': ['PROPER_WORDS', 'STYLE_WORDS'] };
+export const STOP_LISTS = { 'js/family.js': ['FAMILY_STOP'], 'js/validate.js': ['NAME_STOP', 'SENSE_STOP', 'GLOSS_STOP'] };
+export function listRemoves(file, name, oldSet, newSet) {
+  if (!oldSet || !newSet) return [];
+  const now = new Set(newSet), gone = [...oldSet].filter(k => !now.has(k));
+  return gone.length ? [`${file} ${name}: ${gone.length} word${gone.length === 1 ? '' : 's'} removed, so its check finds less (${gone.slice(0, 5).join(', ')}${gone.length > 5 ? ', ..' : ''})`] : [];
 }
 export function allowAdds(file, name, oldSet, newSet) {
   const was = new Set(oldSet || []), added = [...(newSet || [])].filter(k => !was.has(k));   // a Set or an array (OFFENSIVE_WORDS)

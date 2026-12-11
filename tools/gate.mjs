@@ -21,7 +21,8 @@
 //   c. A strict full export (tools/export-game.mjs --strict) to a temporary file exits 0.
 //   d. tools/gen/style-case.mjs and tools/gen/propword-exceptions.mjs, without --apply, report 0 changes.
 //   e. The committed data/export/wordlist-game-family.json equals a fresh export (parsed JSON, `generated` ignored).
-//   f. When the library content changed, its version is higher than in the base.
+//   f. When the library content changed, its version is higher than in the base. The same when the committed export changed and the library did
+//      not (a change to the export code): two different exports must not carry one lib.version (GAME-CONTRACT.md; ISSUES T44).
 //   g. Each batch script (tools/gen/batchNNN.mjs) new or changed in the diff makes 0 changes when rerun as a dry run (at most 3 at once). WARN only, not FAIL:
 //      some replays legitimately flip-flop (batch409).
 //   h. The export contract (tools/export-contract.mjs, GAME-CONTRACT.md) on the fresh export of step c: 0 errors; each warning kind at most its
@@ -31,7 +32,9 @@
 //      and a break line for each word of 8+ letters (Simon, 2026-11-29) (checks-core.mjs diffRules).
 //   j. Approvals, WARN only: a count raised in tools/checks-baseline.json, an "accept" key added, or a key added to an allow list
 //      (js/family-allow.js, js/caselint-allow.js, LOWER_OK in js/caselint-words.js, js/sense-allow.js, js/theme-twin-allow.js, js/offensive-allow.js, OFFENSIVE_WORDS in js/offensive-words.js) against the base
-//      is printed as "!! needs Simon's approval".
+//      is printed as "!! needs Simon's approval". So is a word removed from a list a check looks for (OFFENSIVE_WORDS, PROPER_WORDS, STYLE_WORDS) and a
+//      word added to a list a check passes over (FAMILY_STOP in js/family.js; NAME_STOP, SENSE_STOP, GLOSS_STOP in js/validate.js): both make a
+//      check weaker (WORD_LISTS and STOP_LISTS in tools/checks-core.mjs; ISSUES T45).
 // Exit 1 on any FAIL, 2 on a usage or git error.
 import fs from 'node:fs';
 import os from 'node:os';
@@ -145,11 +148,16 @@ try {
 
   const CHILD_ENV = { ...process.env }; delete CHILD_ENV.GIT_INDEX_FILE; delete CHILD_ENV.GIT_DIR; delete CHILD_ENV.GIT_WORK_TREE;
   const run = (cmd, a, opt = {}) => new Promise(res => {
-    const s = Date.now(); let out = '', done = false;
+    // out: stdout and stderr together, for showing. stdout: alone, for a step that parses it (a warning on stderr broke the JSON of step b).
+    // Decoded as UTF-8 streams, so a character split across two chunks stays whole (ISSUES T49).
+    const s = Date.now(); let out = '', stdout = '', done = false;
     const c = spawn(cmd, a, { cwd: T, shell: !!opt.shell, env: CHILD_ENV, windowsHide: true });
-    const fin = code => { if (done) return; done = true; clearTimeout(to); res({ code, out, ms: Date.now() - s }); };
-    const to = setTimeout(() => { out += `\n[timed out after ${secs(STEP_TIMEOUT)}]`; c.kill(); fin(124); }, STEP_TIMEOUT);
-    c.stdout.on('data', d => out += d); c.stderr.on('data', d => out += d);
+    c.stdout.setEncoding('utf8'); c.stderr.setEncoding('utf8');
+    const fin = code => { if (done) return; done = true; clearTimeout(to); res({ code, out, stdout, ms: Date.now() - s }); };
+    // On Windows kill() ends only the shell of a shell: true step and leaves what it started (npm, node) running: taskkill /T takes the tree.
+    const kill = () => { if (process.platform === 'win32' && c.pid) { try { execFileSync('taskkill', ['/pid', String(c.pid), '/T', '/F'], { stdio: 'ignore' }); return; } catch {} } c.kill(); };
+    const to = setTimeout(() => { out += `\n[timed out after ${secs(STEP_TIMEOUT)}]`; kill(); fin(124); }, STEP_TIMEOUT);
+    c.stdout.on('data', d => { out += d; stdout += d; }); c.stderr.on('data', d => out += d);
     c.on('error', e => { out += '\n' + e.message; fin(127); }); c.on('close', code => fin(code ?? 1));
   });
   const tail = (s, n = 15) => s.trim().split(/\r?\n/).slice(-n).map(l => '      ' + l.slice(0, 220)).join('\n');
@@ -177,7 +185,8 @@ try {
   const stepB = FULL && node(fileURLToPath(import.meta.url), '--checks-json', T, ...(baseLibFile ? [baseLibFile] : [])).then(r => {
     const I = 'i', iName = 'changed entries have status rev; accented roots keep their plain alias (rule 8); new roots have kin judged and break lines';
     if (r.code !== 0) { result(I, iName, 'FAIL', r.ms, 'the Checks did not run (see b)'); return result('b', 'Checks', 'FAIL', r.ms, 'the Checks did not run:\n' + tail(r.out)); }
-    const { counts, msgs, fresh, diff, baseErr } = JSON.parse(r.out), bad = [], below = [];
+    let res; try { res = JSON.parse(r.stdout); } catch (e) { result(I, iName, 'FAIL', r.ms, 'the Checks gave no result (see b)'); return result('b', 'Checks', 'FAIL', r.ms, `the Checks gave no result that can be read (${e.message}):\n` + tail(r.out)); }
+    const { counts, msgs, fresh, diff, baseErr } = res, bad = [], below = [];
     // i. rules of record on the diff (tools/checks-core.mjs diffRules)
     if (!baseLibFile) result(I, iName, 'SKIP', r.ms, 'no library in the base');
     else if (!diff) result(I, iName, 'FAIL', r.ms, 'the base library could not be loaded: ' + baseErr);
@@ -236,13 +245,23 @@ try {
     const target = path.join(T, LIB), exists = fs.existsSync(target);
     const tBlob = exists ? git(['hash-object', '--path=' + LIB, target]).trim() : null;   // as git would store it
     if (!exists) return result('f', 'library version bumped', 'FAIL', Date.now() - s, `${LIB} is missing`);
-    if (baseBlob && baseBlob === tBlob) return result('f', 'library version bumped', 'PASS', Date.now() - s, 'library unchanged');
+    if (baseBlob && baseBlob === tBlob) {
+      // The library is the same: the committed export must be too (generated aside), or two different exports carry one lib.version (ISSUES T44).
+      const expBlob = tryGit(['rev-parse', '-q', '--verify', `${base}:${EXPORT}`])?.trim(), expFile = path.join(T, EXPORT);
+      if (expBlob && fs.existsSync(expFile) && git(['hash-object', '--path=' + EXPORT, expFile]).trim() !== expBlob) {
+        let diff = null; try { const a = JSON.parse(git(['cat-file', 'blob', expBlob])), b = JSON.parse(fs.readFileSync(expFile, 'utf8')); delete a.generated; delete b.generated;
+          diff = [...new Set([...Object.keys(a), ...Object.keys(b)])].filter(k => JSON.stringify(a[k]) !== JSON.stringify(b[k])); } catch (e) { diff = ['not JSON: ' + e.message]; }
+        if (diff.length) return result('f', 'library version bumped', 'FAIL', Date.now() - s, `the library is unchanged but ${EXPORT} changed (in: ${diff.join(', ')}): two different exports would carry one lib.version, and GAME-CONTRACT.md says it must change whenever the contents change. Bump the library version in a batch (stampSave, as --apply does) and regenerate the export.`);
+      }
+      return result('f', 'library version bumped', 'PASS', Date.now() - s, 'library unchanged');
+    }
     const ver = t => +(String(t).slice(0, 2000).match(/"lib"\s*:\s*\{\s*"version"\s*:\s*(\d+)/)?.[1] ?? NaN);
     const vNew = ver(fs.readFileSync(target, 'utf8').slice(0, 2000));
     const vOld = baseBlob ? ver(git(['cat-file', 'blob', baseBlob])) : null;
     if (vOld === null) return result('f', 'library version bumped', 'PASS', Date.now() - s, `no library in the base; v${vNew}`);
     const ok = vNew > vOld;
-    result('f', 'library version bumped', ok ? 'PASS' : 'FAIL', Date.now() - s, ok ? `v${vOld} -> v${vNew}` : `the library changed but its version is v${vNew}, base v${vOld}: a change must bump lib.version (stampSave, as the batch --apply does).`);
+    result('f', 'library version bumped', ok ? 'PASS' : 'FAIL', Date.now() - s, ok ? `v${vOld} -> v${vNew}` : `the library changed but its version is v${vNew}, base v${vOld}: a change must bump lib.version (stampSave, as the batch --apply does).`
+      + (mode === 'staged' ? '\n      If this is git commit --amend with a further library edit: the base is the commit being amended, which has this version already. Bump the version again (a skipped number is fine); a hook cannot tell an amend from a new commit (ISSUES T51).' : ''));
   })();
 
   // g. changed batch scripts rerun as a dry run make 0 changes (WARN)
@@ -259,19 +278,27 @@ try {
   // j. approvals: a baseline count raised, an accepted issue or an allow-list key added against the base (WARN, for Simon to approve)
   const stepJ = FULL && (async () => {
     const s = Date.now(), lines = [];
-    const { baselineRaises, allowAdds, ALLOW_LISTS } = await import(pathToFileURL(path.join(T, 'tools/checks-core.mjs')).href);
+    const { baselineRaises, allowAdds, listRemoves, ALLOW_LISTS, WORD_LISTS = {}, STOP_LISTS = {} } = await import(pathToFileURL(path.join(T, 'tools/checks-core.mjs')).href);
     const atBase = f => base === EMPTY_TREE ? null : tryGit(['show', `${base}:${f}`]);
     try { lines.push(...baselineRaises(JSON.parse(atBase(BASELINE) || '{}'), JSON.parse(fs.readFileSync(path.join(T, BASELINE), 'utf8')))); } catch (e) { lines.push(`${BASELINE}: could not compare (${e.message})`); }
-    const BA = path.join(OUTS, 'base-allow'); fs.mkdirSync(BA, { recursive: true });
-    for (const [f, names] of Object.entries(ALLOW_LISTS)) {
+    // The base's js/ folder, checked out beside the target, so a list in a file that imports others (js/validate.js) can be loaded as it was.
+    const BJ = path.join(OUTS, 'base-js'); fs.mkdirSync(BJ, { recursive: true });
+    if (base !== EMPTY_TREE) { const env = { ...process.env, GIT_INDEX_FILE: path.join(TMP, 'index-base') }; git(['read-tree', base], { env });
+      const files = git(['ls-files', '-z', '--', 'js/'], { env });
+      if (files) execFileSync('git', ['checkout-index', '-f', '-z', '--stdin', '--prefix=' + BJ.replace(/\\/g, '/') + '/'], { cwd: REPO, env, input: files, stdio: ['pipe', 'ignore', 'inherit'] }); }
+    const mods = new Map(), load = async (dir, f) => { const k = dir + '|' + f; if (!mods.has(k)) mods.set(k, fs.existsSync(path.join(dir, f)) ? await import(pathToFileURL(path.join(dir, f)).href) : null); return mods.get(k); };
+    // allow lists: a key added. Stop lists: a word added. Word lists: a word removed. A stop or word list the base does not have is not compared.
+    for (const [lists, how] of [[ALLOW_LISTS, 'allow'], [STOP_LISTS, 'stop'], [WORD_LISTS, 'words']]) for (const [f, names] of Object.entries(lists)) {
       try {
-        const now = fs.existsSync(path.join(T, f)) ? await import(pathToFileURL(path.join(T, f)).href) : {};
-        const src = atBase(f); let was = {};
-        if (src) { const tmp = path.join(BA, path.basename(f, '.js') + '.mjs'); fs.writeFileSync(tmp, src); was = await import(pathToFileURL(tmp).href); }
-        for (const n of names) lines.push(...allowAdds(f, n, was[n], now[n]));
+        const now = await load(T, f) || {}, was = await load(BJ, f) || {};
+        for (const n of names) {
+          if (how === 'allow') lines.push(...allowAdds(f, n, was[n], now[n]));
+          else if (how === 'stop') { if (was[n] && now[n]) lines.push(...allowAdds(f, n, was[n], now[n]).map(l => l + ': its check passes over more')); }
+          else lines.push(...listRemoves(f, n, was[n], now[n]));
+        }
       } catch (e) { lines.push(`${f}: could not compare (${e.message})`); }
     }
-    result('j', 'no baseline raised or allow-list key added without approval', lines.length ? 'WARN' : 'PASS', Date.now() - s, lines.length
+    result('j', 'no baseline raised, allow-list key added or check word list weakened without approval', lines.length ? 'WARN' : 'PASS', Date.now() - s, lines.length
       ? lines.map(l => "!! needs Simon's approval: " + l).join('\n      ') + '\n      Commit only with his approval (say so in the commit message).'
       : 'none');
   })();
