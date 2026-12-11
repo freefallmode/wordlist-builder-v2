@@ -1,13 +1,16 @@
 // One-off: builds data/themes.txt (the v2 skeleton) from the old app's theme tree (data/old-themes.txt).
-// Run: node tools/convert-tree.mjs
-// After this run data/themes.txt is the maintained file; this script is kept as a record of what changed.
+// Run: node tools/convert-tree.mjs <out file>
+// Its one run made data/themes.txt, which has been maintained by hand and in the app since; this script is kept as a record of what changed.
+// It needs an output file and refuses data/themes.txt, which a second run would replace with the skeleton (ISSUES T53).
 //
 // What changes from the old tree:
 //   - [separate] is dropped: membership is explicit in v2, so there is nothing to separate.
 //   - [english-only] becomes [lang]; the old [region:X] (part of the world) becomes [geo:X]; [region:US,UK] is now the audience.
 //   - duplicates and contrived region padding are removed, a few themes renamed, [sensitive] stripped where it did not fit.
 //   - new themes, including many more [complete] sets whose notes list the exact members.
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync, realpathSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { parseOutline, formatOutline, newTheme, slug } from '../js/outline.js';
 
 const here = p => new URL(p, import.meta.url);
@@ -221,7 +224,10 @@ for (const t of themes) if (t.parent && !ids.has(t.parent)) log.push(`missing pa
 const dupNames = themes.map(t => t.name).filter((n, i, a) => a.indexOf(n) !== i);
 if (dupNames.length) log.push('duplicate names: ' + dupNames.join(', '));
 
-writeFileSync(here('../data/themes.txt'), formatOutline(themes));
+{ const out = process.argv[2], real = p => { try { return realpathSync.native(p); } catch { return resolve(p); } };
+  if (!out) { console.error('usage: node tools/convert-tree.mjs <out file>\ndata/themes.txt is maintained by hand and in the app; this one-off script no longer writes it.'); process.exit(2); }
+  if (real(out).toLowerCase() === real(fileURLToPath(here('../data/themes.txt'))).toLowerCase()) { console.error('tools/convert-tree.mjs does not write data/themes.txt: that file is maintained by hand and in the app, and this run would replace it with the skeleton of 2026-11. Give another output file.'); process.exit(2); }
+  writeFileSync(out, formatOutline(themes)); }
 const play = themes.filter(t => !t.group);
 console.log(`themes written: ${themes.length} (${themes.length - play.length} groups, ${play.length} playable), ${play.filter(t => t.complete).length} complete, ${themes.filter(t => t.region.length).length} with an audience region`);
 console.log(log.join('\n') || 'no warnings');

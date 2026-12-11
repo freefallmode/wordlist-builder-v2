@@ -12,7 +12,7 @@ import { sig } from '../js/dom.js';
 import { serializeProject, parseProject } from '../js/store.js';
 import { validate, nameLeak, themeNameChars, kindsTheme, dropsThemeWord, fullShows, textTokens, linkDisplay } from '../js/validate.js';
 import { offensiveMatch, offensivePiece } from '../js/offensive.js';
-import { buildExport, capLines, reportLists, ENTRY_BITS } from '../js/export.js';
+import { buildExport, capLines, reportLists, ENTRY_BITS, GAME_PRESET } from '../js/export.js';
 import { checkContract } from '../tools/export-contract.mjs';
 import { parseFreq, setFreq, zipf, loadFreq, freqLoaded } from '../js/freq.js';
 import { setBreaks, breaksLoaded, validBreak } from '../js/breaks.js';
@@ -684,6 +684,69 @@ test('export-game --strict exits 1 before writing; without it (or with a clean l
   } finally { rmSync(d, { recursive: true, force: true }); }
 });
 
+test('T52, T53: the export tool writes the game file for the game preset alone; the legacy tools refuse the files kept by hand', async () => {
+  const { mkdtempSync, mkdirSync, cpSync, writeFileSync, existsSync, rmSync, readdirSync } = await import('node:fs');
+  const { tmpdir } = await import('node:os'); const { join } = await import('node:path'); const { spawnSync } = await import('node:child_process');
+  const d = mkdtempSync(join(tmpdir(), 'wb-tools-'));
+  try {
+    cpSync(new URL('../js', import.meta.url), join(d, 'js'), { recursive: true }); mkdirSync(join(d, 'tools')); mkdirSync(join(d, 'data'));
+    for (const t of ['export-game.mjs', 'apply-words.mjs', 'convert-tree.mjs']) cpSync(new URL('../tools/' + t, import.meta.url), join(d, 'tools', t));
+    cpSync(new URL('../data/old-themes.txt', import.meta.url), join(d, 'data', 'old-themes.txt'));
+    writeFileSync(join(d, 'data', 'freq-en.txt'), '77 the\n'); writeFileSync(join(d, 'data', 'themes.txt'), 'kept by hand\n');
+    const P = project(); for (const w of ['fig', 'plum', 'pear']) addEntry(P, w, { fam: 1, typ: { fruits: 1 } }); reindex(P);
+    const lib = join(d, 'data', 'wordlist-en.project.json'), text = serializeProject(P); writeFileSync(lib, text);
+    const run = (tool, ...a) => spawnSync(process.execPath, [join(d, 'tools', tool), ...a], { encoding: 'utf8', cwd: d });
+    // T52: "game", no argument and the preset's own name all write the game's file; another preset needs an output file
+    for (const a of [['game'], [], [GAME_PRESET]]) {
+      const r = run('export-game.mjs', ...a); assert.equal(r.status, 0, r.stderr);
+      assert.deepEqual(readdirSync(join(d, 'data', 'export')), ['wordlist-game-family.json'], 'preset ' + JSON.stringify(a)); rmSync(join(d, 'data', 'export'), { recursive: true });
+    }
+    { const r = run('export-game.mjs', 'full'); assert.equal(r.status, 2); assert.match(r.stderr, /needs an output file/); assert.ok(!existsSync(join(d, 'data', 'export'))); }
+    assert.equal(run('export-game.mjs', 'full', join(d, 'o', 'full.json')).status, 0); assert.ok(existsSync(join(d, 'o', 'full.json')));
+    // T53: apply-words takes a scratch copy only
+    writeFileSync(join(d, 'm.mjs'), "export const DATA = { fruits: [['quince', 2, 2, {}]] };");
+    { const r = run('apply-words.mjs', join(d, 'm.mjs')); assert.equal(r.status, 2); assert.match(r.stderr, /usage: /); }
+    for (const name of [lib, join(d, 'tools', '..', 'data', 'wordlist-en.project.json'), ...(process.platform === 'win32' ? [join(d, 'DATA', 'Wordlist-EN.project.json')] : [])]) {
+      const r = run('apply-words.mjs', join(d, 'm.mjs'), name); assert.equal(r.status, 2, name); assert.match(r.stderr, /does not write the working library/);
+    }
+    assert.equal(readFileSync(lib, 'utf8'), text, 'the working library is as it was');
+    cpSync(lib, join(d, 'scratch.json'));
+    assert.equal(run('apply-words.mjs', join(d, 'm.mjs'), join(d, 'scratch.json')).status, 0);
+    assert.ok(parseProject(readFileSync(join(d, 'scratch.json'), 'utf8')).entries.some(e => e.text === 'quince'));
+    // T53: convert-tree needs an output file, and not the one kept by hand
+    { const r = run('convert-tree.mjs'); assert.equal(r.status, 2); assert.match(r.stderr, /usage: /); }
+    { const r = run('convert-tree.mjs', join('data', 'themes.txt')); assert.equal(r.status, 2); assert.match(r.stderr, /does not write data\/themes\.txt/); }
+    assert.equal(readFileSync(join(d, 'data', 'themes.txt'), 'utf8'), 'kept by hand\n');
+    assert.equal(run('convert-tree.mjs', join(d, 'tree.txt')).status, 0); assert.ok(readFileSync(join(d, 'tree.txt'), 'utf8').length > 1000);
+  } finally { rmSync(d, { recursive: true, force: true }); }
+});
+
+test('T54: the server gives no dot folder under another name, nothing outside its folder, and answers only to its own name', async () => {
+  const { mkdtempSync, mkdirSync, writeFileSync, rmSync, symlinkSync, realpathSync } = await import('node:fs');
+  const { tmpdir } = await import('node:os'); const { join } = await import('node:path'); const { execFileSync } = await import('node:child_process');
+  const { resolveFile, allowedHost } = await import('../serve.mjs');
+  const d = realpathSync(mkdtempSync(join(tmpdir(), 'wb-serve-'))), root = join(d, 'site'), st = async p => { const r = await resolveFile(root, p); return r.status || 200; };
+  try {
+    mkdirSync(join(root, '.hidden-folder'), { recursive: true }); mkdirSync(join(root, 'js')); mkdirSync(join(d, 'outside'));
+    writeFileSync(join(root, '.hidden-folder', 'secret.txt'), 's'); writeFileSync(join(root, 'index.html'), 'i'); writeFileSync(join(root, 'js', 'app.js'), 'a'); writeFileSync(join(d, 'outside', 'o.txt'), 'o');
+    assert.deepEqual([await st('/'), await st('/index.html'), await st('/js/app.js'), await st('/none.txt')], [200, 200, 200, 404]);
+    assert.deepEqual([await st('/.hidden-folder/secret.txt'), await st('/%2ehidden-folder/secret.txt'), await st('/js/../.hidden-folder/secret.txt'), await st('/..%2foutside/o.txt'), await st('/%zz')], [403, 403, 403, 403, 400]);
+    // a link to the dot folder and one out of the folder: the URL has no dot, the file has
+    let links = true; try { symlinkSync(join(root, '.hidden-folder'), join(root, 'pub'), 'junction'); symlinkSync(join(d, 'outside'), join(root, 'out'), 'junction'); } catch { links = false; }
+    if (links) assert.deepEqual([await st('/pub/secret.txt'), await st('/out/o.txt')], [403, 403]);
+    // the 8.3 short name Windows gives the dot folder (HIDDEN~1), where the volume makes them
+    if (process.platform === 'win32') {
+      const short = (/(\S+~\d\S*)\s+\.hidden-folder/i.exec(execFileSync('cmd', ['/d', '/c', 'dir', '/x', '/a', root], { encoding: 'utf8' })) || [])[1];
+      if (short) assert.equal(await st(`/${short}/secret.txt`), 403, short);
+    }
+  } finally { rmSync(d, { recursive: true, force: true }); }
+  const names = ['192.168.1.20', 'fe80::1', 'deskpc', 'deskpc.local'];
+  for (const h of ['localhost', 'localhost:8100', 'LOCALHOST:8141', '127.0.0.1:8100', '[::1]:8100', 'app.localhost:8100', 'localhost.:8100']) assert.ok(allowedHost(h, false, names), h);
+  for (const h of [undefined, '', 'evil.example', 'evil.example:8100', '192.168.1.20:8100', 'deskpc:8100', 'localhost.evil.example', '127.0.0.1.evil.example:8100', 'a b']) assert.ok(!allowedHost(h, false, names), 'refused: ' + h);
+  for (const h of ['192.168.1.20:8100', 'deskpc:8100', 'DeskPC.local:8100', '[fe80::1]:8100', 'localhost:8100']) assert.ok(allowedHost(h, true, names), 'with --lan: ' + h);
+  for (const h of ['evil.example:8100', '192.168.1.21:8100']) assert.ok(!allowedHost(h, true, names), 'refused with --lan: ' + h);
+});
+
 test('E7: sortByKey (each key worked out once) gives the order of the old sort that compared key() at every step, both directions, on the real library', () => {
   const P = parseProject(readFileSync(new URL('../data/wordlist-en.project.json', import.meta.url), 'utf8'));
   const old = (list, key, dir) => { const kv = new Map(list.map(e => [e, key(e)])), kf = e => kv.get(e); return [...list].sort((a, b) => dir * (kf(a) < kf(b) ? -1 : kf(a) > kf(b) ? 1 : 0)); };
@@ -734,7 +797,14 @@ test('dev server listens on 127.0.0.1 only unless --lan', async () => {
   const reach = (host, port) => new Promise(ok => { const s = connect(port, host); s.once('connect', () => { s.destroy(); ok(true); }); s.once('error', () => ok(false)); });
   const lanIp = Object.values(networkInterfaces()).flat().find(i => i.family === 'IPv4' && !i.internal)?.address;
   let c = await up([], 18141);
-  try { assert.equal(await reach('127.0.0.1', 18141), true); if (lanIp) assert.equal(await reach(lanIp, 18141), false); } finally { c.kill(); }
+  // over HTTP: its own name gets the page, another Host (a page that pointed its domain here) gets nothing, a dot folder is refused (ISSUES T54)
+  const { request } = await import('node:http');
+  const get = (port, path, host) => new Promise((ok, no) => { const r = request({ host: '127.0.0.1', port, path, headers: host ? { host } : {} }, res => { res.resume(); res.on('end', () => ok(res.statusCode)); }); r.on('error', no); r.end(); });
+  try {
+    assert.equal(await reach('127.0.0.1', 18141), true); if (lanIp) assert.equal(await reach(lanIp, 18141), false);
+    assert.deepEqual([await get(18141, '/'), await get(18141, '/js/model.js', 'localhost:18141'), await get(18141, '/', 'evil.example:18141'), await get(18141, '/.githooks/pre-commit'), await get(18141, '/no-such-file')], [200, 200, 403, 403, 404]);
+    if (lanIp) assert.equal(await get(18141, '/', lanIp + ':18141'), 403, 'the LAN address is not a name of a server that listens on 127.0.0.1 only');
+  } finally { c.kill(); }
   c = await up(['--lan'], 18142);
   try { assert.equal(await reach('127.0.0.1', 18142), true); if (lanIp) assert.equal(await reach(lanIp, 18142), true); } finally { c.kill(); }
 });

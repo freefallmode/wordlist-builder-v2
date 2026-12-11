@@ -1,5 +1,7 @@
-// Adds generated words and theme ratings to the working library, data/wordlist-en.project.json.
-// Run: node tools/apply-words.mjs tools/gen/food-drink.mjs [library file]
+// Legacy (ISSUES T53): adds generated words and theme ratings to a library file, at once and with status "gen". It built the library up to 2026-11;
+// today every change of the working library goes through a tools/gen/batchNNN.mjs script (CLAUDE.md), so this tool refuses that file and takes
+// a scratch copy only. Kept because the old data modules in tools/gen are written for it and a test runs its merge.
+// Run: node tools/apply-words.mjs tools/gen/food-drink.mjs <a scratch copy of the library>
 //
 // A data module exports:
 //   DATA   { themeId: [row, ...] }  row = [text, familiarity, typicality, opts]
@@ -15,7 +17,7 @@
 //   THEMES { themeId: { pop: 1-5 (theme popularity, 1 most popular), ident: 1-5 (identifiability, 1 obvious ... 5 obscure), ...flag overrides (complete, adult, sensitive (read as firstLevel 31), firstLevel, mustLevels, tm, lang, foreign (the words are mostly not English), region, note) } }
 // An entry that already exists (same text and gloss) is only linked to the theme (its own ratings and flags stay); a link already there is left alone.
 // Aliases inherit part of speech, type, adult and trademark from the root unless the alias row says otherwise. A row's `sens: true` (old name) or `firstLevel` sets the root's firstLevel (31 in every mode for sens); an alias has none (it follows its root).
-import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, realpathSync } from 'node:fs';
 import { pathToFileURL, fileURLToPath } from 'node:url';
 import { resolve } from 'node:path';
 import { addEntry, reindex, indexEntry, sameText, linkIds, deleteEntry, setKin, normThemeLevels, hasFirstLevel, SENSITIVE_START } from '../js/model.js';
@@ -26,8 +28,11 @@ import { parseBreaks, MIN_BREAK_LETTERS } from '../js/breaks.js';
 
 const here = p => new URL(p, import.meta.url);
 const file = process.argv[2];
-const LIB = process.argv[3] ? pathToFileURL(resolve(process.argv[3])) : here('../data/wordlist-en.project.json');   // optional: another library file (a scratch copy for trying a batch)
-if (!file) throw Error('usage: node tools/apply-words.mjs <data module> [library file]');
+const USAGE = 'usage: node tools/apply-words.mjs <data module> <a scratch copy of the library>';
+if (!file || !process.argv[3]) { console.error(USAGE + '\nThe working library is not written by this tool: its changes go through a tools/gen/batchNNN.mjs script (CLAUDE.md "Changing the library").'); process.exit(2); }
+const LIB = pathToFileURL(resolve(process.argv[3]));
+{ const real = p => { try { return realpathSync.native(p); } catch { return resolve(p); } }, same = (a, b) => real(a).toLowerCase() === real(b).toLowerCase();   // as the file system has it: a link or a short name is the same file
+  if (same(fileURLToPath(LIB), fileURLToPath(here('../data/wordlist-en.project.json')))) { console.error('tools/apply-words.mjs does not write the working library (it adds entries at once, with status "gen", which the gate refuses). Use a tools/gen/batchNNN.mjs script (CLAUDE.md "Changing the library"), or give a scratch copy.'); process.exit(2); } }
 if (!existsSync(LIB)) throw Error('library file not found: ' + fileURLToPath(LIB));
 const { DATA = {}, THEMES, ALIASES, FIXES, SETTINGS, GROUPS } = await import(pathToFileURL(resolve(file)).href);
 
