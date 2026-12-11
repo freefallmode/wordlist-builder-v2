@@ -2598,6 +2598,126 @@ test('T56: stampSave, loadAndCheck, readBaseline, readAccept, summarize and cont
   } finally { rmSync(d, { recursive: true, force: true }); }
 });
 
+test('B34: the rule field of the theme dialog is in step with the grammar: its examples are rules the game has, and Save says what is wrong with a rule', async () => {
+  const { RULE_PLACEHOLDER, RULE_HELP, ruleProblem, parseRule } = await import('../js/model.js');
+  for (const r of RULE_PLACEHOLDER.split(', ')) assert.equal(parseRule(r).state, 'ok', r);
+  for (const r of ['starts:@colors', 'ends:@colors', 'hidden:@birds']) { assert.ok(RULE_HELP.includes(r), r); assert.equal(parseRule(r).state, 'ok', r); }
+  for (const n of ['palindrome', 'double-letters', 'onomatopoeia', 'anagram', 'no-vowels', 'roman', 'reversible', 'curated', 'homophone', 'rhyme:', 'contains:', 'starts:', 'ends:', 'hidden:@', 'compound-end:', 'compound-start:']) assert.ok(RULE_HELP.includes(n), 'the help names ' + n);
+  assert.ok(!/or other|hidden:</.test(RULE_HELP));
+  const has = id => id.toLowerCase() === 'colors';
+  for (const r of ['palindrome', 'curated', 'no-vowels', 'homophone', 'homophone:silent-k', 'rhyme:ake', 'contains:q', 'compound-end:bag', 'starts:un', 'starts:@colors', 'ends:@Colors', 'hidden:@colors']) assert.equal(ruleProblem(r, has), '', r);
+  assert.match(ruleProblem('', has), /needs a rule; use curated/);
+  assert.match(ruleProblem('other', has), /"other" is not a rule the game has/);
+  for (const r of ['hidden:tree', 'rhyme:A', 'starts:x', 'compound-end:']) assert.match(ruleProblem(r, has), /has a bad argument/, r);
+  assert.match(ruleProblem('starts:@birds', has), /names the theme id birds, which no theme has/);
+});
+
+test('B52: of two tabs on one address, the one that did not read the last save writes nothing and is told; force writes', async () => {
+  // a stand-in for the browser's IndexedDB: one store, writes kept only when the transaction completes
+  const data = new Map(); let made = false;
+  const db = { createObjectStore() {}, close() {}, transaction() {
+    const writes = [], tx = { error: null }; let pending = 0, aborted = false, done = false;
+    const settle = () => queueMicrotask(() => { if (done || pending) return; done = true; if (aborted) tx.onabort?.(); else { for (const [k, v] of writes) data.set(k, v); tx.oncomplete?.(); } });
+    const request = fn => { const r = {}; pending++; queueMicrotask(() => { pending--; if (!aborted) { r.result = fn(); r.onsuccess?.(); } settle(); }); return r; };
+    tx.objectStore = () => ({ transaction: tx, get: k => request(() => data.get(k)), put: (v, k) => request(() => { writes.push([k, v]); }) });
+    tx.abort = () => { aborted = true; settle(); };
+    return tx; } };
+  const had = 'indexedDB' in globalThis, was = globalThis.indexedDB;
+  globalThis.indexedDB = { open() { const r = {}; queueMicrotask(() => { r.result = db; if (!made) { made = true; r.onupgradeneeded?.(); } r.onsuccess?.(); }); return r; } };
+  try {
+    const tab = n => import('../js/store.js?tab=' + n + Date.now());   // each import is a module of its own, as each tab has
+    const [A, B, C] = await Promise.all([tab('a'), tab('b'), tab('c')]);
+    const lib = v => { const P = project(); P.lib.version = v; return P; }, stored = async () => (await C.loadLocal())?.P.lib.version;
+    assert.equal(await A.loadLocal(), null);
+    await A.saveLocal(lib(1), false); assert.equal(await stored(), 1);
+    await A.saveLocal(lib(2), true); assert.equal(await stored(), 2);                 // its own save is the one it knows
+    assert.equal((await B.loadLocal()).P.lib.version, 2);
+    await B.saveLocal(lib(3), true); assert.equal(await stored(), 3);                 // B read the last save: it may write
+    await assert.rejects(A.saveLocal(lib(4), true), e => e.otherTab === true && /Another tab saved/.test(e.message));
+    assert.equal(await stored(), 3, 'nothing of tab A was written'); assert.equal(data.get('dirty'), true);
+    await assert.rejects(A.saveLocal(lib(4), true), e => e.otherTab === true, 'and it stays so');
+    await A.saveLocal(lib(5), false, { force: true }); assert.equal(await stored(), 5); assert.equal(data.get('dirty'), false);   // the user chose tab A's library
+    await assert.rejects(B.saveLocal(lib(6), true), e => e.otherTab === true);        // now B is the one behind
+    await B.loadLocal(); await B.saveLocal(lib(7), true); assert.equal(await stored(), 7);   // after reading again (a reload) it may write
+    // a copy stored before marks existed has none: the first tab to save takes it
+    data.delete('mark'); const D = await tab('d'); await D.loadLocal(); await D.saveLocal(lib(8), true); assert.equal(await stored(), 8);
+  } finally { if (had) globalThis.indexedDB = was; else delete globalThis.indexedDB; }
+});
+
+test('B53: a saved project file does not carry settings.basedOn; the copy in the browser does', async () => {
+  const { projectFileText } = await import('../js/store.js');
+  const P = project(); P.settings.basedOn = 650; P.settings.minWords = 5; addEntry(P, 'fig', { fam: 1, typ: { fruits: 1 } });
+  const text = projectFileText(P);
+  assert.ok(!text.includes('basedOn')); assert.equal(P.settings.basedOn, 650, 'the library on screen keeps it');
+  assert.match(serializeProject(P), /"basedOn":650/);
+  const Q = parseProject(text), R = parseProject(serializeProject(P));
+  assert.deepEqual(Q.settings, (({ basedOn, ...rest }) => rest)(R.settings), 'every other setting is written');
+  assert.equal(Q.settings.minWords, 5); assert.deepEqual(Q.themes, R.themes); assert.deepEqual(Q.entries, R.entries); assert.deepEqual(Q.lib, R.lib);
+});
+
+test('B54: the export lists a region only when a row it writes has it, and says when it wrote a stand-in for a kind, part of speech or type it does not know', () => {
+  const P = project(); for (const t of P.themes) { t.pop = 2; t.ident = 2; }
+  for (const w of ['fig', 'plum', 'pear', 'kiwi']) addEntry(P, w, { fam: 1, typ: { fruits: 1 } });
+  addEntry(P, 'figge', { fam: 1, aliasOf: P.entries[0].id, aliasKind: 'spelling', region: ['AU'] });   // a spelling of neither dialect: the slim export leaves the row out
+  reindex(P);
+  assert.deepEqual(buildExport(P).file.regions, ['AU']);
+  const slim = buildExport(P, { slimAliases: true });
+  assert.ok(!slim.file.entries.text.includes('figge')); assert.deepEqual(slim.file.known, ['figge']);
+  assert.deepEqual(slim.file.regions, [], 'no row has AU any more');
+  assert.equal(kinds(P, 'kind-unknown').length, 0); assert.ok(!/does not have|not in the lists/.test(slim.report.notes.join('\n')));
+  P.themes.find(t => t.id === 'fruits').tkind = 'sport'; P.entries[1].pos = 'nounn'; P.entries[2].type = 'thing'; reindex(P);
+  const k = kinds(P, 'kind-unknown'); assert.deepEqual(k.map(i => [i.sev, i.themeId]), [['error', 'fruits']]); assert.match(k[0].msg, /has the kind "sport", which is not one of: category, place/);
+  const r = buildExport(P), row = r.file.themes.find(x => x[0] === 'fruits');
+  assert.equal(row[r.file.themeFields.indexOf('kind')], 0);
+  assert.match(r.report.notes.join('\n'), /1 theme with a kind the game does not have written as category \(fruits \(sport\)\); Checks lists them as kind-unknown\./);
+  assert.match(r.report.notes.join('\n'), /2 words with a part of speech or type that is not in the lists written as -1 \(plum, pear\); Checks lists them as bad-pos and bad-type\./);
+});
+
+test('B55: a rule names a theme whatever the case of the id; the British form of a shown text is worked out word by word and keeps the case', async () => {
+  const { ukText } = await import('../js/model.js');
+  const P = project(), wild = P.themes.find(t => t.id === 'wild'); wild.tkind = 'wordplay'; wild.rule = 'starts:@Fruits'; reindex(P);
+  assert.throws(() => deleteTheme(P, 'fruits'), /the rule of "wild" names it/); assert.ok(P.themes.some(t => t.id === 'fruits'));
+  wild.rule = 'starts:@citrus'; deleteTheme(P, 'fruits'); assert.ok(!P.themes.some(t => t.id === 'fruits'));
+  const uk = (root, alias, text) => ukText({ text: root }, { text: alias }, text);
+  for (const [text, want] of [['gray whale', 'grey whale'], ['Gray whale', 'Grey whale'], ['gray-blue', 'grey-blue'], ['Gray-Blue', 'Grey-Blue'], ['gray, then blue', 'grey, then blue'], ['(gray)', '(grey)'], ['GRAY', 'GREY'], ['GRAY AREA', 'GREY AREA'],
+    ['grayling', null], ['green', null], ['', null]]) assert.equal(uk('gray', 'grey', text), want, JSON.stringify(text));
+  assert.equal(uk('color wheel', 'colour wheel', 'Color wheels'), 'Colour wheels');
+  assert.equal(uk('e-mail', 'email', 'E-mail address'), 'Email address');   // the hyphenated chunk as a whole
+  assert.equal(uk('gray-blue', 'grey-blue', 'a gray-blue sea'), 'a grey-blue sea');
+  assert.equal(uk('ice cream', 'ice-cream', 'ice cream'), null, 'another number of chunks: left alone, as before');
+});
+
+test('B56: malformed level fields stay for the check; a disabled root does not set its alias\'s band; counts under a missing parent; a move to a theme that is not there; a tree deeper than 60', async () => {
+  const { normThemeLevels, levelProblems, themeProfile, isAncestor } = await import('../js/model.js');
+  for (const [field, empty, bad] of [['firstLevel', [null, [null, null, null]], [[], [null, null], [null, null, null, null], 'x']], ['mustLevels', [null, [[], [], []]], [[], [[], []], [[], [], [], []], [null, null, null]]]]) {
+    for (const v of empty) assert.ok(!(field in normThemeLevels({ [field]: v })), field + ' ' + JSON.stringify(v) + ' is the empty value');
+    for (const v of bad) { const t = normThemeLevels({ [field]: v }); assert.deepEqual(t[field], v, field + ' ' + JSON.stringify(v) + ' stays'); assert.ok(levelProblems(t).length > 0); }
+  }
+  { const P = project(); P.themes.find(t => t.id === 'fruits').firstLevel = []; reindex(P);   // and through the file: written, read and reported
+    const Q = parseProject(serializeProject(P)); reindex(Q); assert.deepEqual(Q.themes.find(t => t.id === 'fruits').firstLevel, []); assert.deepEqual(kinds(Q, 'level-bad').map(i => i.themeId), ['fruits']); }
+  { const P = project(), root = addEntry(P, 'aubergine', { fam: 5, typ: { fruits: 1 }, enabled: false }); addEntry(P, 'eggplant', { fam: 1, aliasOf: root.id, aliasKind: 'regional' }); reindex(P);
+    assert.equal(themeProfile(P, 'fruits').median, 1, 'the enabled alias stands for the word, with its own familiarity');
+    root.enabled = true; reindex(P); assert.equal(themeProfile(P, 'fruits').median, 5, 'an enabled root gives the band, as before'); }
+  { const P = project(); for (const w of ['lime', 'lemon', 'yuzu', 'pomelo']) addEntry(P, w, { fam: 1, typ: { citrus: 1 } });
+    P.themes.find(t => t.id === 'citrus').parent = 'gone'; P.themes.find(t => t.id === 'wild').parent = 'shades_of_blue'; P.themes.find(t => t.id === 'shades_of_blue').parent = 'wild'; reindex(P);
+    const c = themeCounts(P); assert.equal(c.tot.get('citrus'), 4); assert.equal(c.ready.get('citrus'), 1);
+    for (const t of P.themes) for (const m of ['tot', 'ready', 'play']) assert.equal(typeof c[m].get(t.id), 'number', m + ' of ' + t.id); }
+  { const P = project(); reindex(P); const before = P.themes.map(t => t.id);
+    assert.throws(() => moveTheme(P, 'citrus', 'nowhere'), /There is no theme nowhere to move "citrus" into/); assert.throws(() => moveTheme(P, 'nothing', 'fruits'), /There is no theme nothing to move/);
+    assert.deepEqual(P.themes.map(t => t.id), before); assert.equal(P.ix.theme.get('citrus').parent, 'fruits'); }
+  { const P = project(), like = P.themes.find(t => t.id === 'fruits');
+    P.themes = Array.from({ length: 70 }, (_, i) => ({ ...structuredClone(like), id: 'd' + i, name: 'deep ' + i, parent: i ? 'd' + (i - 1) : null })); reindex(P);
+    assert.equal(isAncestor(P, 'd0', 'd69'), true); assert.equal(isAncestor(P, 'd69', 'd0'), false);
+    assert.throws(() => moveTheme(P, 'd0', 'd69'), /cannot move into itself/); }
+});
+
+test('B57: an export uses the split points of its own library, whichever library was indexed last', () => {
+  const make = brk => { const P = project(); for (const t of P.themes) { t.pop = 2; t.ident = 2; } for (const w of ['strawberries', 'plum', 'pear', 'kiwi']) addEntry(P, w, { fam: 1, typ: { fruits: 1 } }); P.breaks = { strawberries: brk }; reindex(P); return P; };
+  const A = make('straw-ber-ries'), B = make('strawb-erries');
+  const brk = P => { const X = buildExport(P).file; return X.entries.breaks[X.entries.text.indexOf('strawberries')]; };
+  assert.deepEqual(brk(A), [5, 8], 'B was indexed last'); assert.deepEqual(brk(B), [6]); assert.deepEqual(brk(A), [5, 8]);
+});
+
 // The gate had no test (ISSUES T56). It is run here as it runs for a commit and for a push, on a small repository made for the test: this
 // project's js/ and tools/ as they are, a library of two themes, and in place of this file a test file of one line, so the gate's own step a
 // does not start these tests again. The two check scripts of step d are tied to the real library's entry ids and are stood in for.

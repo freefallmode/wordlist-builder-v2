@@ -79,7 +79,7 @@ export function addEntry(P, text, over = {}) {
 export function reindex(P) {
   const ix = { theme: null, kids: null, entry: new Map(), aliases: new Map(), byTheme: new Map(), byText: new Map(), eff: null, at: new Map(), n: P.entries.length };
   P.ix = ix; reindexThemes(P);
-  setBreaks(P.lang === 'en' ? (P.breaks || null) : null);   // the break table in use is this library's (English only)
+  useBreaks(P);   // the break table in use is this library's
   const rs = P.entries.map((e, o) => { const r = { e, o, k: '', a: 0, t: null }; if (ix.at.has(e.id)) ix.dup = true; ix.entry.set(e.id, e); ix.at.set(e.id, r); fileText(ix, e, r, true); return r; });
   for (const r of rs) fileThemes(P, r.e, r, true);
   if (ix.dup) ix.at = null;   // two entries share an id (validate reports it): no record can be trusted, so every update rebuilds everything
@@ -158,6 +158,11 @@ export const blendRatings = (a, b) => {
 // 0 when identifiability is unrated; identifiability alone when popularity is.
 export const themeDifficulty = t => !t.ident ? 0 : !t.pop ? t.ident : round1(Math.min(5, Math.max(1, t.ident + 0.5 * (t.pop - 3))));
 
+// js/breaks.js holds one table of split points for the whole process. This makes it the given library's (English only; another language has
+// none). reindex calls it, and so does the export at its start: with two libraries loaded at once (a comparison of two files) the export of one
+// used the split points of whichever was indexed last (ISSUES B57).
+export const useBreaks = P => setBreaks(P.lang === 'en' ? (P.breaks || null) : null);
+
 // ---------- level fields (Simon, 2026-11-27) ----------
 // The game has three difficulty modes (easy, medium, hard), each with its own run of levels. A theme's firstLevel and mustLevels hold one value per mode.
 export const MODES = ['easy', 'medium', 'hard'], MODE_LETTERS = ['e', 'm', 'h'];
@@ -183,11 +188,14 @@ export function levelProblems(t) {
   return out;
 }
 // In place: a legacy theme `sensitive` flag becomes firstLevel [31, 31, 31] (when the theme has no firstLevel) and is removed; empty level fields are removed.
+// Empty means null or the well-formed empty value (three nulls; three empty lists). A malformed value stays, for the level-bad check: [] or a list
+// of two nulls used to be removed without a word, which hid a fault of whatever wrote it (ISSUES B56).
 // parseProject runs it on every theme, and the file writer on a copy of each, so the model and the file never carry a theme's sensitive or an empty level field.
 export function normThemeLevels(t) {
   if ('sensitive' in t) { if (t.sensitive === true && !hasFirstLevel(t)) t.firstLevel = [SENSITIVE_START, SENSITIVE_START, SENSITIVE_START]; delete t.sensitive; }
-  if (!hasFirstLevel(t) && (t.firstLevel === null || Array.isArray(t.firstLevel))) delete t.firstLevel;   // a malformed value stays, for the level-bad check
-  if (!hasMustLevels(t) && (t.mustLevels === null || (Array.isArray(t.mustLevels) && t.mustLevels.every(l => Array.isArray(l) && !l.length)))) delete t.mustLevels;
+  const three = (v, empty) => Array.isArray(v) && v.length === 3 && v.every(empty);
+  if (t.firstLevel === null || three(t.firstLevel, x => x == null)) delete t.firstLevel;
+  if (t.mustLevels === null || three(t.mustLevels, l => Array.isArray(l) && !l.length)) delete t.mustLevels;
   return t;
 }
 // Entries (second step, Simon, 2026-11-27): the word's `sensitive` flag is replaced by the same firstLevel, kept on roots only (an alias follows its root; null = none).
@@ -289,14 +297,18 @@ export function themeCounts(P, prev = null, dirty = null) {
   const own = prev ? prev.own : new Map(), tot = new Map(), ready = new Map(), play = new Map(), min = P.settings.minWords || 4;
   if (prev) for (const id of dirty) { const t = P.ix.theme.get(id); if (t && !t.group) own.set(id, themeRoots(P, id)); }
   else for (const t of P.themes) if (!t.group) own.set(t.id, themeRoots(P, t.id));
+  const seen = new Set();
   const sum = id => {
-    const t = P.ix.theme.get(id);
+    const t = P.ix.theme.get(id); seen.add(id);
     let n = t.group ? 0 : own.get(id), r = !t.group && own.get(id) >= min ? 1 : 0, p = t.group ? 0 : 1;
-    for (const k of P.ix.kids.get(id) || []) { const c = sum(k.id); n += c[0]; r += c[1]; p += c[2]; }
+    for (const k of P.ix.kids.get(id) || []) { if (seen.has(k.id)) continue; const c = sum(k.id); n += c[0]; r += c[1]; p += c[2]; }
     tot.set(id, n); ready.set(id, r); play.set(id, p);
     return [n, r, p];
   };
   for (const t of P.ix.kids.get('') || []) sum(t.id);
+  // A theme under a parent that does not exist, or in a parent loop (Checks: theme-parent), is reached from no top-level theme: it is counted
+  // from itself, so the tree shows its numbers too (they were undefined; ISSUES B56).
+  for (const t of P.themes) if (!seen.has(t.id)) sum(t.id);
   return { own, tot, ready, play };
 }
 
@@ -308,7 +320,7 @@ export function themeProfile(P, tid) {
     const b = difficultyBand(P, e, tid) || 5, r = e.aliasOf || e.id;
     if (!seen.has(r + ':' + b)) { seen.add(r + ':' + b); counts[b]++; }
     const rr = P.ix.entry.get(r);
-    if (!e.aliasOf || !roots.has(r)) roots.set(r, difficultyBand(P, e.aliasOf && rr ? rr : e, tid) || 5);
+    if (!e.aliasOf || !roots.has(r)) roots.set(r, difficultyBand(P, e.aliasOf && rr && usable(rr) ? rr : e, tid) || 5);   // a disabled root is not played: its enabled alias stands for it with its own band (ISSUES B56)
   }
   const sorted = [...roots.values()].sort((a, b) => a - b), n = sorted.length, median = n ? sorted[n >> 1] : 0;
   return { counts, reach: n, median, lo: n >= 4 ? sorted[3] : 0, hi: n >= 4 ? sorted[n - 4] : 0 };
@@ -333,10 +345,18 @@ export function shownFor(P, e, tid) {
 }
 // The British form of a short text (the export's shownUK, the Checks' linkDisplay): swap the words that differ between the root and its UK
 // spelling alias (gray -> grey), keeping a capital first letter; null when nothing changes or the two differ in word count.
+// A chunk is a run of letters, digits, apostrophes and inner hyphens (gray-blue, e-mail), a word a run without the hyphens. Where a chunk of the
+// root and of the alias have the same number of words, the words that differ are swapped one by one, so gray -> grey also turns gray-blue and
+// "gray," British; otherwise the whole chunk is swapped (e-mail -> email). The case of the text is kept: Gray -> Grey, GRAY -> GREY (ISSUES B55:
+// the text was cut at spaces only, so gray-blue and "gray," stayed American, and GRAY came out as Grey).
+const UK_CHUNK = /[\p{L}\p{M}\d']+(?:-[\p{L}\p{M}\d']+)*/gu, UK_WORD = /[\p{L}\p{M}\d']+/gu;
 export function ukText(root, uk, text) {
-  const a = root.text.split(/\s+/), b = uk.text.split(/\s+/); if (a.length !== b.length) return null;
-  const map = new Map(); a.forEach((w, i) => { if (w !== b[i]) map.set(w.toLowerCase(), b[i]); });
-  let changed = false; const out = text.split(/(\s+)/).map(w => { const r = map.get(w.toLowerCase()); if (r === undefined) return w; changed = true; return w[0] === w[0].toUpperCase() && w[0] !== w[0].toLowerCase() ? r[0].toUpperCase() + r.slice(1) : r; }).join('');
+  const a = root.text.match(UK_CHUNK) || [], b = uk.text.match(UK_CHUNK) || []; if (a.length !== b.length) return null;
+  const chunks = new Map(), words = new Map();
+  a.forEach((c, i) => { if (c === b[i]) return; const wa = c.match(UK_WORD), wb = b[i].match(UK_WORD); if (wa.length === wb.length) wa.forEach((w, j) => { if (w !== wb[j]) words.set(w.toLowerCase(), wb[j]); }); else chunks.set(c.toLowerCase(), b[i]); });
+  let changed = false;
+  const cased = (w, r) => { changed = true; return w.length > 1 && w === w.toUpperCase() && w !== w.toLowerCase() ? r.toUpperCase() : w[0] !== w[0].toLowerCase() ? r[0].toUpperCase() + r.slice(1) : r; };
+  const out = text.replace(UK_CHUNK, c => chunks.has(c.toLowerCase()) ? cased(c, chunks.get(c.toLowerCase())) : c.replace(UK_WORD, w => words.has(w.toLowerCase()) ? cased(w, words.get(w.toLowerCase())) : w));
   return changed ? out : null;
 }
 // The key two links compare on when they would read the same in one theme (the export keeps one): the shown text, trimmed and lower-cased.
@@ -495,11 +515,25 @@ export function parseRule(rule) {
   for (const [re, g] of RULE_FORMS) { const m = re.exec(r); if (m) return { state: 'ok', ref: g ? m[g] || null : null }; }
   return { state: RULE_NAMES.test(r) ? 'bad' : 'unknown', ref: null };
 }
+// The rule field of the theme dialog, in step with the game's grammar (parseRule above; ISSUES B34: the placeholder hidden:tree and the
+// hint "or other" were both rules the game does not have, and Save never asked).
+export const RULE_PLACEHOLDER = 'hidden:@trees, rhyme:ake, palindrome, curated, compound-end:bag, compound-start:snow';
+export const RULE_HELP = 'Wordplay and compound themes only: how the game tests a word. No argument: palindrome, double-letters, onomatopoeia, anagram, no-vowels, roman, reversible, homophone (or homophone:<tag>), and curated for a hand-picked list the game cannot test. With letters (lowercase, 2 or more): rhyme:<ending>, starts:<letters>, ends:<letters>; contains:<letters>. Naming a theme by its id: starts:@colors, ends:@colors, hidden:@birds. Compound: compound-end:<word> for ___ word, compound-start:<word> for word ___. Any other rule keeps the theme out of the game.';
+// What is wrong with a rule, or '' (hasTheme: is there a theme with this id, whatever its case).
+export function ruleProblem(rule, hasTheme) {
+  if (!rule) return 'A wordplay theme needs a rule; use curated for a hand-picked list the game cannot test.';
+  const pr = parseRule(rule);
+  if (pr.state === 'unknown') return `"${rule}" is not a rule the game has, so the theme would never be played. Use curated for a hand-picked list. The rules are listed under the field.`;
+  if (pr.state === 'bad') return `The rule "${rule}" has a bad argument: lowercase letters only (2 or more, except contains), or @ and a theme id where the rule takes one.`;
+  if (pr.ref && !hasTheme(pr.ref)) return `The rule "${rule}" names the theme id ${pr.ref}, which no theme has.`;
+  return '';
+}
+
 // Deleting a theme also drops what entries held for it (shown text, form used, name allowance). It is refused while another theme's rule names it. Returns what updateIndex needs.
 export function deleteTheme(P, tid) {
   const t = P.ix.theme.get(tid);
   if (!t) return { themes: true };
-  const by = P.themes.filter(x => x !== t && ruleTheme(x) === tid);
+  const by = P.themes.filter(x => x !== t && ruleTheme(x).toLowerCase() === tid.toLowerCase());   // the game matches @id without regard to case (GAME-CONTRACT.md), so starts:@Colors names colors too (ISSUES B55)
   if (by.length) throw Error(`"${t.name}" cannot be deleted: the rule of ${by.map(x => `"${x.name}"`).join(', ')} names it. Change that rule first.`);
   for (const k of P.themes) if (k.parent === tid) k.parent = t.parent;
   const es = [];
@@ -510,15 +544,16 @@ export function deleteTheme(P, tid) {
 
 // Is `a` an ancestor of `b`? (A theme can't move under its own descendant.)
 export function isAncestor(P, a, b) {
-  let t = P.ix.theme.get(b), n = 0;
-  while (t && n++ < 60) { if (t.id === a) return true; t = t.parent && P.ix.theme.get(t.parent); }
+  for (let t = P.ix.theme.get(b), seen = new Set(); t && !seen.has(t); t = t.parent && P.ix.theme.get(t.parent)) { if (t.id === a) return true; seen.add(t); }   // seen: a parent loop ends the walk; no depth limit (it stopped at 60 levels and then let a theme move into its own sub-tree, ISSUES B56)
   return false;
 }
 
 // Moves a theme (and its sub-tree) to be the last child of `parent` (null = top level), keeping outline order depth-first.
 export function moveTheme(P, tid, parent) {
-  if (parent && isAncestor(P, tid, parent)) throw Error('A theme cannot move into itself.');
   const t = P.ix.theme.get(tid);
+  if (!t) throw Error(`There is no theme ${tid} to move.`);
+  if (parent && !P.ix.theme.get(parent)) throw Error(`There is no theme ${parent} to move "${t.name}" into.`);   // it was put at the very top of the list (ISSUES B56)
+  if (parent && isAncestor(P, tid, parent)) throw Error('A theme cannot move into itself.');
   const block = [t, ...descendants(P, tid)];
   P.themes = P.themes.filter(x => !block.includes(x));
   t.parent = parent || null;

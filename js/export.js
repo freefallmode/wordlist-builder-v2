@@ -6,7 +6,7 @@
 // Offensive words and themes are left out unless the options include them (DESIGN-entries.md 3.8: the toggle is off by default).
 // Each filter is 'include' (ignore the flag) or 'exclude' (drop flagged links); 'only' still works in the code but the screen no longer offers it.
 // Entries longer than `maxEntryWords` words are dropped (0 = no limit). Entries left with no link are dropped; themes left with fewer than `minWords` distinct words are dropped; the report says how many.
-import { eff, parentOf, ancestors, difficultyBand, typicality, blendRatings, themeDifficulty, themeProfile, dialectOf, themeLocked, linkIds, shownFor, ukText, hasFirstLevel, hasMustLevels, lateLevels, entryFirstLevel, POS, TYPES, REGIONS } from './model.js';
+import { eff, parentOf, ancestors, difficultyBand, typicality, blendRatings, themeDifficulty, themeProfile, dialectOf, themeLocked, linkIds, shownFor, ukText, useBreaks, hasFirstLevel, hasMustLevels, lateLevels, entryFirstLevel, POS, TYPES, REGIONS } from './model.js';
 import { zipf } from './freq.js';
 import { isNameWord } from './validate.js';
 import { breakPoints } from './breaks.js';
@@ -68,6 +68,7 @@ export function buildExport(P, opt0 = {}) {
   if (opt0.offensive === undefined && opt0.vulgar !== undefined) o.offensive = opt0.vulgar;   // presets saved before the flag was renamed (2026-11-22)
   o.region = fixRegion(o.region);
   const report = { themesIn: 0, themesOut: 0, entriesIn: 0, entriesOut: 0, droppedThin: [], notes: [] };
+  useBreaks(P);   // this library's split points, whichever library was indexed last (ISSUES B57)
   const ix = P.ix;
   // The entry an alias follows: its root, or the alias itself when the root does not exist (Checks: alias-missing). Such an alias is read as a
   // word of its own, as model.js reads it (linkIds, typicality, entryFirstLevel); reading its missing root threw here (ISSUES B38).
@@ -166,15 +167,16 @@ export function buildExport(P, opt0 = {}) {
   report.themesIn = P.themes.filter(t => !t.group && eff(P, t.id).enabled).length;
   report.themesOut = themes.filter(t => used.has(t.id)).length;
 
-  const rc = c => o.slimColumns && c !== 'UK' && c !== 'US' ? 'other' : c;   // slimColumns: the game only asks UK, US or any other region
-  const regions = [...new Set([...themes.flatMap(t => t.region), ...[...keep.keys()].flatMap(id => ix.entry.get(id).region)].map(rc))].sort((a, b) => (a === 'UK' ? 0 : a === 'US' ? 1 : 2) - (b === 'UK' ? 0 : b === 'US' ? 1 : 2) || (a < b ? -1 : a > b ? 1 : 0));   // UK and US first
-  const REGION_BITS = 30;                            // regions[i] is bit i of the low mask, or bit i-30 of the high mask (JS shifts wrap at 32, so one mask cannot hold more than 31)
-  const rMask = list => { let lo = 0, hi = 0; for (const c of list) { const i = regions.indexOf(rc(c)); if (i < REGION_BITS) lo |= 1 << i; else hi |= 1 << (i - REGION_BITS); } return [lo, hi]; };
-
   // 3b. slimAliases: alias rows the game never shows leave the entry list; their texts stay readable in `known`. An alias that stands in for a
   // root left out (promoted below) is a root row and stays.
   const known = [];
   if (o.slimAliases) for (const id of [...keep.keys()]) { const e = ix.entry.get(id); if (slimDropsAlias(e) && keep.has(e.aliasOf)) { keep.delete(id); known.push(e.text); } }
+  // The regions the file names: those of the themes and of the rows written. Worked out after the alias rows above have left, so a region that
+  // only such a row carried is not listed with no row to use it (ISSUES B54).
+  const rc = c => o.slimColumns && c !== 'UK' && c !== 'US' ? 'other' : c;   // slimColumns: the game only asks UK, US or any other region
+  const regions = [...new Set([...themes.flatMap(t => t.region), ...[...keep.keys()].flatMap(id => ix.entry.get(id).region)].map(rc))].sort((a, b) => (a === 'UK' ? 0 : a === 'US' ? 1 : 2) - (b === 'UK' ? 0 : b === 'US' ? 1 : 2) || (a < b ? -1 : a > b ? 1 : 0));   // UK and US first
+  const REGION_BITS = 30;                            // regions[i] is bit i of the low mask, or bit i-30 of the high mask (JS shifts wrap at 32, so one mask cannot hold more than 31)
+  const rMask = list => { let lo = 0, hi = 0; for (const c of list) { const i = regions.indexOf(rc(c)); if (i < REGION_BITS) lo |= 1 << i; else hi |= 1 << (i - REGION_BITS); } return [lo, hi]; };
   // 4. Entries. Aliases point at their root; if the root was filtered out, the first alias that survives becomes the root.
   const ids = [...keep.keys()];
   const pos = new Map(ids.map((id, i) => [id, i]));
@@ -190,6 +192,7 @@ export function buildExport(P, opt0 = {}) {
     if (pos.has(r)) return pos.get(r) + 1;
     return promoted.get(r) === id ? 0 : pos.get(promoted.get(r)) + 1;
   };
+  const badWord = [];                                // entries whose part of speech or type is not in the lists: written as -1 (Checks: bad-pos, bad-type)
   const cols = { text: [], pos: [], type: [], flags: [], familiarity: [], regions: [], regionsHi: [], root: [], clash: [], linkCount: [], links: [] };
   const nameWordLinks = [];                          // numbers of links (position in the concatenated link list, links[4n..4n+3]) whose shown text is just a word of the theme name
   const nameKey = x => x.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim().replace(/s$/, '');   // a text and a theme name compare equal ignoring case, punctuation and a final s
@@ -223,6 +226,7 @@ export function buildExport(P, opt0 = {}) {
     if (o.slimColumns) flags &= ~(ENTRY_BITS.trademark | ENTRY_BITS.form | ENTRY_BITS.abbreviation | ENTRY_BITS.translation);
     cols.text.push(e.text);
     cols.breaks.push(bp(e.text));
+    if (!slimAlias && (!POS.includes(e.pos) || !TYPES.includes(e.type))) badWord.push(e.text);
     cols.pos.push(slimAlias ? 0 : POS.indexOf(e.pos));
     cols.type.push(slimAlias ? 0 : TYPES.indexOf(e.type));
     cols.flags.push(flags);
@@ -256,6 +260,7 @@ export function buildExport(P, opt0 = {}) {
   report.notes.push(`${shown.length} texts are shown in place of an entry's own text in some themes; ${clash.clashId.size} groups of words stand for one another.`);
 
   const badParent = [];
+  const badKind = [];   // themes whose kind is not one of THEME_KINDS: written as category
   const themeRows = themes.map(t => {
     const f = eff(P, t.id);
     // Theme bit 2 (sensitive) is no longer written (library v519): the game reads firstLevel since generator g28.
@@ -269,6 +274,7 @@ export function buildExport(P, opt0 = {}) {
     // it was written as null, which the game reads as theme 0 (ISSUES B39).
     const par = parentOf(P, t);
     if (t.parent && !par) badParent.push(t.name);
+    if (t.tkind && !THEME_KINDS.includes(t.tkind)) badKind.push(`${t.name} (${t.tkind})`);
     const row = [t.id, t.name, par ? tIndex.get(par.id) : -1, bits, rlo, t.pop || 0, pr ? pr.counts.slice(1) : [0, 0, 0, 0, 0], pr ? [pr.lo, pr.hi] : [0, 0], rhi, Math.max(0, THEME_KINDS.indexOf(t.tkind || 'category')), t.rule || '', t.ident || 0, themeDifficulty(t), o.slimBreaks ? [] : bp(t.name)];   // slimBreaks: the game never breaks a theme name
     // Level fields (2026-11-27; the game reads the theme fields: firstLevel since g28, mustLevels since g29): firstLevel [easy, medium, hard] (null = anywhere) and mustLevels [[easy], [medium], [hard]], each null when the theme has none; null on group rows.
     const play = !t.group && used.has(t.id);
@@ -277,6 +283,9 @@ export function buildExport(P, opt0 = {}) {
     return row;
   });
 
+  // What the file cannot say is said here, so an export made without --strict does not hide it (ISSUES B54).
+  if (badKind.length) report.notes.push(`${badKind.length} theme${badKind.length === 1 ? '' : 's'} with a kind the game does not have written as category (${capLines(badKind, 5).join(', ')}); Checks lists them as kind-unknown.`);
+  if (badWord.length) report.notes.push(`${badWord.length} word${badWord.length === 1 ? '' : 's'} with a part of speech or type that is not in the lists written as -1 (${capLines(badWord, 5).join(', ')}); Checks lists them as bad-pos and bad-type.`);
   if (badParent.length) report.notes.push(`${badParent.length} theme${badParent.length === 1 ? '' : 's'} with a missing or looping parent written at the top level (${capLines(badParent, 5).join(', ')}); Checks lists them as theme-parent.`);
 
   const file = {

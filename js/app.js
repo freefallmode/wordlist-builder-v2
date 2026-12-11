@@ -3,7 +3,7 @@ import { h, sig, $, select, dialog, toast, debounce, plural } from './dom.js';
 import { A } from './state.js';
 import { parseOutline, formatOutline, mergeOutline } from './outline.js';
 import { flagKey, linkIds, placeTheme, deleteTheme, newProject, reindex, updateIndex, eff, themeStats, themeCounts, touchedThemes, themeProfile, dialectMember, themeLocked, difficultyBand, typicality, pathOf, descendants, sortDepthFirst, sortByKey, FAMILIARITY_HELP, themeDifficulty, hasFirstLevel, hasMustLevels, firstLevelText, mustLevelsText } from './model.js';
-import { loadLocal, saveLocal, serializeProject, parseProject, download, pickFile, stampSave } from './store.js';
+import { loadLocal, saveLocal, projectFileText, parseProject, download, pickFile, stampSave } from './store.js';
 import { themeNameChars } from './validate.js';
 import { loadFreq } from './freq.js';
 import { editTheme, addTheme, editEntry, bulkAdd, generate, showValidation, showExport, showSettings, openPath } from './dialogs.js';
@@ -16,11 +16,18 @@ const VERSION = '2';
 // ---------- change handling ----------
 
 let savedAt = '', held = null;   // held: the error when the library stored in the browser could not be read; autosave writes nothing until the user chooses (unreadable())
+// other: another tab of this address saved the stored copy after this tab read it; autosave writes nothing until the user chooses (otherTab()).
+// force: the next save writes whatever is stored (the user chose this tab's library, or the stored copy could not be read). ISSUES B52.
+let other = false, force = false;
+const tabs = typeof BroadcastChannel === 'function' ? new BroadcastChannel('wlb2-saved') : null;   // tells the other tabs at once, so a tab learns before its next edit, not after
 const autosave = debounce(async () => {
-  if (held) return renderStatus();
-  try { await saveLocal(A.P, A.dirty); savedAt = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }); } catch { savedAt = 'failed'; }
+  if (held || other) return renderStatus();
+  try { await saveLocal(A.P, A.dirty, { force }); force = false; savedAt = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }); tabs?.postMessage('saved'); }
+  catch (e) { if (e.otherTab) stale(); else savedAt = 'failed'; }
   renderStatus();
 }, 700);
+function stale() { if (other) return; other = true; renderStatus(); toast('Another tab saved this library. Autosave is off in this tab: click the status line at the top for the choices.', true); }
+if (tabs) tabs.onmessage = () => stale();
 addEventListener('pagehide', () => autosave.flush());
 
 // touch names what the edit changed so only that is re-indexed (model.js updateIndex); without it every index is rebuilt.
@@ -32,6 +39,7 @@ A.render = keep => render(keep);
 
 function renderStatus() {
   $('#save').textContent = held ? (A.dirty ? 'Unsaved to file · ' : '') + 'Autosave off: browser copy unreadable (click for choices)'   // never "File saved" while the browser copy is held: nothing is being kept
+    : other ? (A.dirty ? 'Unsaved to file · ' : '') + 'Autosave off: another tab saved this library (click for choices)'
     : (A.dirty ? 'Unsaved to file · ' : 'File saved · ') + (savedAt === 'failed' ? 'autosave failed' : savedAt ? 'autosaved ' + savedAt : '');
   const P = A.P; let themes = 0, on = 0;   // counted in loops: filter() copied the 60,000 entries on every render
   for (const t of P.themes) if (!t.group) themes++;
@@ -322,7 +330,8 @@ function entryTable(t) {
   // What a word holds for one theme (its synonym group, the form it uses) is edited only where the word is linked to the theme on screen: with
   // "sub-themes" on, a word of a theme below has none of that here, and writing it put groups and forms on the wrong theme (ISSUES B28).
   const inT = e => !sub || e.typ[t.id] !== undefined;
-  const own = e => e.typ[t.id] !== undefined;   // an alias linked in this theme on its own is a word of the theme like any other (public house in ___ house); otherwise it only sits under its root
+  const own = e => e.typ[t.id] !== undefined;   // linked to this theme itself. For an alias that is the error alias-links (an alias holds no link): its row stays in the list, marked, so it can be found and unlinked (ISSUES B59); otherwise an alias only sits under its root
+  const selfLinked = (H, a) => a.aliasOf && own(a) && H('span.bad', { title: 'An alias holds no link of its own (Checks: alias-links). Open it, unlink it from this theme, and link its root; give that link a shown text to show this word.' }, ' ⚠ linked itself');
   const locked = themeLocked(P, t);   // a locked theme never swaps in an alias it does not link itself, so such aliases are not listed under their root
   const dm = e => locked ? e : dialectMember(P, e);   // a locked theme shows exactly the linked word, whatever the library's dialect
   const label0 = e => ((!e.aliasOf || own(e)) && e.show?.[t.id]) ||(shown(e) !== e ? shown(e) : dm(e)).text;   // what the player sees for this word in this theme
@@ -353,7 +362,7 @@ function entryTable(t) {
     H('input.synadd', { placeholder: '+', autocomplete: 'off', title: 'Type to find a word of this theme', ...lookup(() => livePool.filter(x => !x.aliasOf && x.typ[t.id] !== undefined && x.id !== e.id && !mateIds(t, e).includes(x.id) && (x.enabled || A.showOff)).map(x => [x.id, label0(x)]), id => joinSynonyms(t, e.id, id)) })];
   // another name of a word (an alias, or the root when the row shows a dialect variant) sits under its row with its own part of speech, type, familiarity, flags and status
   const subRow = (H, F, a, note) => H('tr.alias', { class: a.enabled ? '' : 'off' }, H('td.on', {}, H('div.onwrap', {}, H('span.expander.none'), H('input', { type: 'checkbox', checked: a.enabled, title: 'enabled', onchange: ev => { a.enabled = ev.target.checked; A.changed({ entries: [a] }); } }))),
-    H('td.word', { onclick: () => editEntry(a) }, a.show?.[t.id] || a.text, a.show?.[t.id] && H('span.root', {}, ' ← ', H('span.rootname', {}, a.text)), a.gloss && H('span.gloss', ` (${a.gloss})`), note && H('span.hint', ' ' + note)), H('td'), H('td.dim', a.pos), H('td.dim', a.type), H('td', {}, F(a.fam, ev => { a.fam = +ev.target.value; A.changed({ entries: [a] }); })), H('td'), H('td'),
+    H('td.word', { onclick: () => editEntry(a) }, a.show?.[t.id] || a.text, a.show?.[t.id] && H('span.root', {}, ' ← ', H('span.rootname', {}, a.text)), a.gloss && H('span.gloss', ` (${a.gloss})`), note && H('span.hint', ' ' + note), selfLinked(H, a)), H('td'), H('td.dim', a.pos), H('td.dim', a.type), H('td', {}, F(a.fam, ev => { a.fam = +ev.target.value; A.changed({ entries: [a] }); })), H('td'), H('td'),
     H('td', flagsOf(H, a)), H('td', H('span.dot.' + a.status, { title: a.status }, a.status === 'rev' ? '✓' : a.status === 'gen' ? 'g' : '·')));
   // v: the entry the row's columns describe (the form or dialect variant it shows, else the entry itself)
   const mainRow = (H, F, e, s, v, forms) => H('tr', { class: [e.aliasOf && !own(e) ? 'alias' : '', e.enabled ? '' : 'off'].join(' ') },
@@ -361,7 +370,7 @@ function entryTable(t) {
         H('td.word', { onclick: () => editEntry(s !== e ? e : v) },
           s !== e ? H('span.shownform', { title: 'Open this form', onclick: ev => { ev.stopPropagation(); editEntry(s); } }, label(e)) : label(e),
           label(e) !== e.text && H('span.root', { title: 'Open the entry behind it' }, ' ← ', H('span.rootname', {}, e.text)), e.gloss && needLabel(e) && H('span.gloss', ` (${e.gloss})`),
-          forms.length > 0 && inT(e) && H('a.useform', { href: '#', title: 'Choose the form this theme shows', onclick: ev => { ev.preventDefault(); ev.stopPropagation(); formMenu(ev.currentTarget, [[0, e.text], ...forms.map(a => [a.id, a.text])], s === e ? 0 : s.id, v => { if (v) e.use = { ...e.use, [t.id]: v }; else { delete e.use[t.id]; if (!Object.keys(e.use).length) e.use = {}; } A.changed({ entries: [e] }); }); } }, '▾'), e.aliasKind && H('span.hint', ` (${e.aliasKind} alias${e.aliasOf && !inList.has(e.aliasOf) ? ' of ' + (P.ix.entry.get(e.aliasOf)?.text || '?') : ''})`)),
+          forms.length > 0 && inT(e) && H('a.useform', { href: '#', title: 'Choose the form this theme shows', onclick: ev => { ev.preventDefault(); ev.stopPropagation(); formMenu(ev.currentTarget, [[0, e.text], ...forms.map(a => [a.id, a.text])], s === e ? 0 : s.id, v => { if (v) e.use = { ...e.use, [t.id]: v }; else { delete e.use[t.id]; if (!Object.keys(e.use).length) e.use = {}; } A.changed({ entries: [e] }); }); } }, '▾'), e.aliasKind && H('span.hint', ` (${e.aliasKind} alias${e.aliasOf && !inList.has(e.aliasOf) ? ' of ' + (P.ix.entry.get(e.aliasOf)?.text || '?') : ''})`), selfLinked(H, e)),
         H('td.dim.syn', { title: 'Words of this theme that mean the same: only one of them appears in a level' }, e.aliasOf || !inT(e) ? '' : synCell(H, t, e)),
         H('td.dim', v.pos), H('td.dim', v.type), H('td', {}, F(v.fam, ev => { v.fam = +ev.target.value; A.changed({ entries: [v] }); })),
         sub ? H('td.dim', where(e))
@@ -474,7 +483,7 @@ function leaveGroup(t, id) {
 
 function render(keepFocus = false) {
   const main = $('#main'), top = main.scrollTop;
-  const focus = keepFocus && document.activeElement && document.activeElement.classList.contains('filter');
+  const focus = !!document.activeElement?.classList.contains('filter');   // whatever caused the render: the one after the frequency list loaded took the focus out of the box while the user typed (ISSUES B58)
   const pos = focus ? document.activeElement.selectionStart : 0;
   if (!keepFocus) renderTree();   // render(true) is a filter keystroke or a column width: the tree is unchanged
   const t = A.sel && A.P.ix.theme.get(A.sel);
@@ -486,7 +495,7 @@ function render(keepFocus = false) {
     patchTable(old, neu);
   } else { if (neu?._rows) neu.querySelector(':scope > table').append(...neu._rows); main.replaceChildren(...next); }
   main.scrollTop = top;
-  if (focus) { const f = $('.filter'); f.focus(); f.setSelectionRange(pos, pos); }
+  if (focus) { const f = $('.filter'); if (f) { f.focus(); f.setSelectionRange(pos, pos); } }
   renderStatus();
 }
 
@@ -501,7 +510,7 @@ async function loadSkeleton() {
 
 function saveFile() {   // also used by the Export dialog's "Save the project file first?"
   stampSave(A.P);
-  download(`wordlist-${A.P.lang}.project.json`, serializeProject(A.P));
+  download(`wordlist-${A.P.lang}.project.json`, projectFileText(A.P));
   A.dirty = false; autosave(); render();
 }
 A.saveFile = saveFile;
@@ -566,6 +575,8 @@ async function okToReplace(what) {
 async function openProject(f) {
   const P = parseProject(f.text);
   if (!await okToReplace(`Opening ${f.name}`)) return false;
+  delete P.settings.basedOn;   // a file written before B53 may carry it; a library opened from a file did not come from the starter
+  if (held) force = true;   // the stored copy could not be read, and the user chose this file in its place
   A.P = P; reindex(P); A.sel = null; A.dirty = false; held = null; autosave(); render(); toast('Opened ' + f.name);
   return true;
 }
@@ -583,9 +594,25 @@ function unreadable() {
     { label: 'Open project file…', action: async () => { const f = await pickFile('.json'); if (!f) return false; if (!await openProject(f)) return false; } },
     { label: 'Use the starter library', action: () => {
       if (!confirm('Replace the library stored in this browser with the one on screen? The stored copy is lost; this cannot be undone.')) return false;
-      held = null; autosave(); render(); toast('Autosave is on again.');
+      held = null; force = true; autosave(); render(); toast('Autosave is on again.');
     } },
   ].filter(Boolean));
+}
+
+// Another tab saved the stored copy after this tab read it (ISSUES B52). Nothing is written from here until the user chooses which library to keep.
+function otherTab() {
+  return dialog('Saved by another tab', h('div', {},
+    h('p', 'Another tab or window of this address saved the library stored in this browser after this tab read it. Autosave is off in this tab, so that copy has not been overwritten.'),
+    h('p', A.edits ? 'This tab has edits of its own. They are only on this screen: save them as a project file if they matter.' : 'This tab has made no edits since it loaded.'),
+    h('p.hint', 'Work in one tab at a time: the browser keeps one copy of the library per address.')), [
+    { label: 'Keep autosave off', primary: true },
+    { label: 'Save this tab as a project file', action: () => { saveFile(); return false; } },
+    { label: 'Load the stored copy here', action: () => { if (A.edits && !confirm('Load the library the other tab saved? The edits made in this tab are lost unless you saved them as a project file.')) return false; location.reload(); } },
+    { label: 'Keep this tab, overwrite the stored copy', action: () => {
+      if (!confirm('Write the library on this screen over the one the other tab saved? That copy is lost; this cannot be undone.')) return false;
+      other = false; force = true; autosave(); render(); toast('Autosave is on again in this tab.');
+    } },
+  ]);
 }
 
 async function boot() {
@@ -596,7 +623,7 @@ async function boot() {
   if (fresh) { const S = await fetchStarter(); P = S || await loadSkeleton(); if (S) P.settings.basedOn = S.lib.version; dirty = false; }
   A.P = P; A.dirty = dirty; reindex(P);
   if (fresh) autosave();   // writes nothing while held
-  $('#save').onclick = () => { if (held) unreadable(); };
+  $('#save').onclick = () => { if (held) unreadable(); else if (other) otherTab(); };
   loadFreq().then(() => A.render()).catch(e => toast('Frequency list did not load: ' + (e instanceof TypeError ? 'could not fetch it (serve the folder over http)' : e.message) + '.', true));
   $('#search').addEventListener('input', debounce(ev => { A.search = ev.target.value; branch = null; renderTree(); }, 120));   // a new search leaves the tree view
   $('#btn-checks').onclick = showValidation;
@@ -629,7 +656,7 @@ async function boot() {
   $('#filemenu .mpop').append(
     // With no changes the same file is downloaded again, version unchanged: a save whose download was cancelled or lost had no way back, because
     // the save had already cleared the unsaved flag (ISSUES B49; the page cannot see whether a download was kept).
-    menuItem('Save project file', () => { if (A.dirty) return saveFile(); download(`wordlist-${A.P.lang}.project.json`, serializeProject(A.P)); toast(`No changes since the last save: the same file (v${A.P.lib.version}) downloaded again.`); }),
+    menuItem('Save project file', () => { if (A.dirty) return saveFile(); download(`wordlist-${A.P.lang}.project.json`, projectFileText(A.P)); toast(`No changes since the last save: the same file (v${A.P.lib.version}) downloaded again.`); }),
     menuItem('Open project file…', async () => {
       const f = await pickFile('.json'); if (!f) return;
       try { await openProject(f); } catch (e) { toast(e.message, true); }

@@ -29,12 +29,36 @@ async function kv(mode, fn) {
 // loadLocal: null when nothing is stored; { P, dirty } when it reads; throws when something is stored but cannot be read,
 // with err.raw = the stored text when it was read but would not parse. A record from before the flag existed counts as dirty.
 export async function loadLocal() {
-  const [s, d] = await kv('readonly', st => [st.get('project'), st.get('dirty')]);
+  const [s, d, m] = await kv('readonly', st => [st.get('project'), st.get('dirty'), st.get('mark')]);
+  seenMark = m;
   if (s === undefined || s === null) return null;
   try { return { P: parseProject(s), dirty: d === undefined ? true : !!d }; }
   catch (e) { throw Object.assign(Error('The library stored in this browser could not be read: ' + e.message), { raw: typeof s === 'string' ? s : undefined }); }
 }
-export const saveLocal = (P, dirty) => { const s = serializeProject(P); return kv('readwrite', st => [st.put(s, 'project'), st.put(!!dirty, 'dirty')]); };
+// Two tabs on one address share the one stored copy, and each used to write its own library over the other's with every edit, so the work of
+// one tab was lost without a word (ISSUES B52). Every save now leaves a mark, and a tab writes only while the stored mark is the one it last
+// read or wrote: when another tab has saved since, nothing is written and the error has otherTab = true (the app turns autosave off and asks).
+// force: write whatever the mark (the user chose this tab's library, or the stored copy could not be read).
+const TAB = Math.random().toString(36).slice(2, 10);
+let seenMark, saves = 0;
+export async function saveLocal(P, dirty, { force = false } = {}) {
+  const s = serializeProject(P), mark = `${TAB}.${++saves}.${Date.now()}`, db = await idb();
+  await new Promise((res, rej) => {
+    let other = false, tx;
+    const fail = e => { db.close(); rej(other ? Object.assign(Error('Another tab saved the library stored in this browser after this tab read it.'), { otherTab: true }) : e || Error('Browser storage transaction failed.')); };
+    try {
+      tx = db.transaction('kv', 'readwrite'); const st = tx.objectStore('kv'), g = st.get('mark');
+      g.onsuccess = () => { if (!force && g.result !== seenMark) { other = true; return tx.abort(); } st.put(s, 'project'); st.put(!!dirty, 'dirty'); st.put(mark, 'mark'); };
+    } catch (e) { try { tx && tx.abort(); } catch {} return fail(e); }
+    tx.oncomplete = () => { db.close(); res(); };
+    tx.onerror = () => fail(tx.error);
+    tx.onabort = () => fail(tx.error || Error('Browser storage write was aborted.'));
+  });
+  seenMark = mark;
+}
+// The text of a project file. It leaves out settings.basedOn, which says what starter version the copy in this browser came from: a fact about
+// that copy, not about the library, and it went into every saved file (ISSUES B53). The browser copy (saveLocal) keeps it.
+export function projectFileText(P) { const { basedOn, ...settings } = P.settings || {}; return serializeProject({ ...P, settings }); }
 
 // ---------- file format ----------
 

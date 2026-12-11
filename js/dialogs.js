@@ -3,7 +3,7 @@ import { h, select, check, field, dialog, toast, plural, fmtBytes } from './dom.
 import { A } from './state.js';
 import { newTheme, slug } from './outline.js';
 import { POS, TYPES, TYPE_HELP, REGIONS, mergeRegions, FAMILIARITY_HELP, TYPICALITY_HELP, IDENT_HELP, ALIAS_KINDS, STATUS, STATUS_HELP, addEntry, entryDefaults, reindex, reindexThemes, indexEntry,
-  cleanText, FLAG_HELP, MODES, SENSITIVE_START, hasFirstLevel, hasMustLevels, pathOf, setKin, moveKin, deleteEntry, deleteTheme, unlinkEntry, linkTarget, moveTheme, isAncestor, ancestors, uniqueThemeId, sameText, themeStats, dialectOf, rebaseList, parseWordLines } from './model.js';
+  cleanText, FLAG_HELP, MODES, SENSITIVE_START, hasFirstLevel, hasMustLevels, pathOf, setKin, moveKin, deleteEntry, deleteTheme, RULE_PLACEHOLDER, RULE_HELP, ruleProblem, unlinkEntry, linkTarget, moveTheme, isAncestor, ancestors, uniqueThemeId, sameText, themeStats, dialectOf, rebaseList, parseWordLines } from './model.js';
 import { zipf, freqLoaded, loadFreq } from './freq.js';
 import { breakPoints, breaksLoaded, breakOf, validBreak, longWords, setBreaks } from './breaks.js';
 import { validate, SEV_ORDER, themeNameChars } from './validate.js';
@@ -101,7 +101,7 @@ export async function editTheme(t, isNew = false) {
     name: h('input', { value: w.name }),
     note: h('textarea', { rows: 3 }, w.note),
     tkind: select(THEME_KINDS.map(k => [k, k]), w.tkind || 'category'),
-    rule: h('input', { value: w.rule || '', placeholder: 'hidden:tree, rhyme:ake, palindrome, compound-end:bag, compound-start:snow' }),
+    rule: h('input', { value: w.rule || '', placeholder: RULE_PLACEHOLDER }),
     pop: select(POPULARITY_OPTS, w.pop || 0),
     ident: select(IDENT_HELP.map((l, v) => [v, l]), w.ident || 0),
     locked: select([['auto', 'Follow the kind (locked for wordplay, compound and language-specific)'], ['locked', 'Locked: show exactly the linked word'], ['free', 'Allowed: regional and family words may stand in']], w.locked === undefined ? 'auto' : w.locked ? 'locked' : 'free'),
@@ -126,7 +126,7 @@ export async function editTheme(t, isNew = false) {
     field('First level', flBoxes.node, `The first level of each game mode the theme may appear at; blank = anywhere. A sensitive topic (religion, politics, death) starts at ${SENSITIVE_START}. Otherwise set only when Simon asks.`),
     field('Must appear in levels', levelRow(mlBox), 'Levels of each game mode in which the game must show the theme, comma-separated (5, 12); blank = none. Set only when Simon asks.'),
     field('Kind', f.tkind, 'category = kinds of one thing; place; property = members share an attribute; wordplay = chosen by spelling or sound; compound = members combine with a shared word; people = real people by name; name = given names or surnames as words.'),
-    field('Rule', f.rule, 'Wordplay and compound themes only: how the game tests a word. hidden:<what>, rhyme:<ending>, palindrome, anagram, homophone, onomatopoeia, double-letters, starts:<what>, ends:<ending> (for a category, name the theme by id: starts:@colors, hidden:@birds), contains:<letters>, compound-end:<word> for ___ word, compound-start:<word> for word ___, or other.'),
+    field('Rule', f.rule, RULE_HELP),
     field('Word substitution', f.locked, 'Whether the game may show a regional, spelling or alias word in place of the one linked (US word for a UK player). Locked themes always show the linked word.'),
     field('Theme popularity', f.pop, 'How familiar and appealing the theme is for a general player (1 most popular ... 5 least). How hard a theme is to work out is its identifiability.'),
     field('Identifiability', f.ident, 'How easily a player works out the theme from its members (1 obvious ... 5 obscure). Wordplay themes and broad themes ("things made of metal") rate high even when their words are easy.'),
@@ -145,11 +145,11 @@ export async function editTheme(t, isNew = false) {
       const writeSplits = splits.check();   // split points of the name's long words (P.breaks): checked here, so a bad form stops the save; written below, once nothing can refuse it
       const pname = parentPick.input.value.trim(), parent = pname ? parentPick.get() : null;
       if (pname && !parent) throw Error('Parent theme not found.');
-      if (parent && (parent === t.id || (!isNew && isAncestor(P, t.id, parent)))) throw Error('A theme cannot be inside itself.');
+      if (parent && !isNew && (parent === t.id || isAncestor(P, t.id, parent))) throw Error('A theme cannot be inside itself.');   // a new theme has no id yet: its placeholder id ("theme") refused the parent whose id is theme (ISSUES B58)
       Object.assign(w, { name, note: f.note.value.trim(), pop: +f.pop.value, ident: +f.ident.value });
       const tk = f.tkind.value, rule = f.rule.value.trim();
       if (tk === 'compound' && !/^compound-(end|start):./.test(rule)) throw Error('A compound theme needs a rule: compound-end:<word> or compound-start:<word>.');
-      if (tk === 'wordplay' && !rule) throw Error('A wordplay theme needs a rule (or other).');
+      if (tk === 'wordplay' || tk === 'compound') { const why = ruleProblem(rule, id => P.ix.theme.has(id)); if (why) throw Error(why); }   // the id as it is written, as the Checks ask (rule-theme); the game itself does not mind the case
       if (tk === 'category') delete w.tkind; else w.tkind = tk;
       if ((tk === 'wordplay' || tk === 'compound') && rule) w.rule = rule; else delete w.rule;
       for (const k of flags) w[k] = boxes[k].querySelector('input').checked;
@@ -295,7 +295,7 @@ export async function editEntry(e, { isNew = false, themeId = null } = {}) {
     if (!r) return toast('Pick the root entry first.', true);
     const saved = await editEntry(r); syncKin(); if (saved) A.changed();
   } }, rootLabel());
-  const picker = field('Pick the root entry', aliasInput, 'An alias takes its themes from its root unless it is linked to a theme itself (regional, synonym, abbreviation and translation aliases may be; one member of the family per theme); it has its own flags and familiarity. Spelling = same word spelled differently (color/colour); regional = the same thing under another regional word (sidewalk/pavement); synonym = a strict substitute that is always the same answer (besan/gram flour). A near match in meaning (sofa/couch) is an entry of its own, with a synonym group in the theme.');
+  const picker = field('Pick the root entry', aliasInput, 'An alias takes its themes from its root and holds no link of its own (Checks: alias-links). To show the alias\'s word in a theme, link the root and give that link a shown text. An alias has its own flags and familiarity. Spelling = same word spelled differently (color/colour); regional = the same thing under another regional word (sidewalk/pavement); synonym = a strict substitute that is always the same answer (besan/gram flour). A near match in meaning (sofa/couch) is an entry of its own, with a synonym group in the theme.');
   const linkRow = h('div.row', {}, rootLink, h('button.link', { type: 'button', onclick: () => { picker.hidden = !picker.hidden; } }, 'change'));
   picker.hidden = !!w.aliasOf;
   linkRow.hidden = !w.aliasOf;

@@ -223,6 +223,7 @@ export function validate(P) {
   for (const t of P.themes) {
     { const rt = ruleTheme(t); if (rt && !ix.theme.get(rt)) add('error', 'rule-theme', `"${t.name}" has the rule ${t.rule}, but there is no theme with the id ${rt}.`, { themeId: t.id }); }
     if (t.tkind === 'wordplay' || t.tkind === 'compound') { const pr = parseRule(t.rule); if (pr.state !== 'ok') add('error', 'rule-unknown', `"${t.name}" is a ${t.tkind} theme with ${t.rule ? `the rule "${t.rule}", which ${pr.state === 'bad' ? 'has a bad argument' : "is not in the game's grammar"}` : 'no rule'} (GAME-CONTRACT.md: palindrome, double-letters, homophone, onomatopoeia, anagram, no-vowels, roman, reversible, curated, rhyme:X, contains:X, compound-start:X, compound-end:X, starts:X, ends:X, hidden:@id): the game never plays it.`, { themeId: t.id }); }
+    if (t.tkind && !THEME_KINDS.includes(t.tkind)) add('error', 'kind-unknown', `"${t.name}" has the kind "${t.tkind}", which is not one of: ${THEME_KINDS.join(', ')} (the export writes category).`, { themeId: t.id });
     if (!t.name.trim()) add('error', 'theme-no-name', `The theme ${t.id} has no name.`, { themeId: t.id });
     for (const o of oddChars(t.name)) add(o.sev, 'text-chars', `The theme name "${t.name}" has ${o.what}: ${ONE_FORM}`, { themeId: t.id });
     { const bad = themeNameChars(t.name); if (bad) add('error', 'theme-name-chars', `The theme name "${t.name}" has ${bad}: it would not survive an outline export and import.`, { themeId: t.id }); }
