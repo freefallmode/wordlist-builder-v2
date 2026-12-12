@@ -279,7 +279,10 @@ test('G10: the latest batch script stops when an option has no value (--out as t
   const dir = new URL('../tools/gen/', import.meta.url);
   const latest = readdirSync(dir).map(f => /^batch(\d+)\.mjs$/.exec(f)).filter(Boolean).sort((a, b) => b[1] - a[1])[0];
   assert.ok(latest, 'tools/gen has a batch script');
-  const src = readFileSync(new URL(latest[0], dir), 'utf8');
+  // from v657 on a batch script is its own changes on top of tools/gen/batch-lib.mjs, which holds what every script used to copy (ISSUES G11)
+  const own = readFileSync(new URL(latest[0], dir), 'utf8'), src = readFileSync(new URL('batch-lib.mjs', dir), 'utf8');
+  assert.match(own, /^import \{ openBatch \} from '\.\/batch-lib\.mjs';$/m, latest[0] + ' reads the shared code'); assert.match(own, new RegExp(`openBatch\\(\\{ version: ${+latest[1]}, title: '`)); assert.match(own, /\nB\.finish\(\);\n$/);
+  assert.ok(own.split('\n').length < 150 && !/serializeProject|buildExport|validate\(/.test(own), latest[0] + ' holds no copy of the shared code');
   for (const args of [['--out'], ['--review', '--changes', 'x.txt']]) {
     const r = spawnSync(process.execPath, [fileURLToPath(new URL(latest[0], dir)), ...args], { encoding: 'utf8' });
     assert.equal(r.status, 2, latest[0] + ' ' + args.join(' ') + ': ' + (r.stderr || r.stdout).slice(0, 200)); assert.match(r.stderr, /needs a value/);
@@ -287,7 +290,7 @@ test('G10: the latest batch script stops when an option has no value (--out as t
   // the next batch copies this shape: new issues by identity as the gate finds them, and no entry taken out of P.entries by hand
   assert.match(src, /newIssues\(mAfter, mBefore\)/);
   // a run that changes nothing leaves the tracked review, the record of the run that made the change (ISSUES G9); no file that is gone is read (U9)
-  assert.match(src, /if \(REVIEW \|\| n\) fs\.writeFileSync\(REVIEW \|\| new URL\('\.\/batch\d+-review\.txt'/); assert.ok(!/breaks-en\.txt/.test(src)); assert.ok(!/P\.entries = P\.entries\.filter\(x => x !== /.test(src), 'an entry is deleted with deleteEntry');
+  assert.match(src, /if \(REVIEW \|\| n\) fs\.writeFileSync\(REVIEW \|\| FILE\('-review\.txt'\), reviewText\);/); assert.ok(!/breaks-en\.txt/.test(src)); assert.ok(!/P\.entries = P\.entries\.filter\(x => x !== /.test(src), 'an entry is deleted with deleteEntry');
 });
 
 test('T63: a tool that prints and then leaves waits until its output is written (on Linux a pipe is written in the background, and process.exit() at once cut the JSON of the gate\'s Checks child short)', () => {

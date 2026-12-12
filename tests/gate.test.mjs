@@ -34,6 +34,9 @@ test('T56: the gate itself, on a small repository: what passes, what fails at wh
     put('package.json', read(join(REPO, 'package.json')));
     for (const f of ['tools/gen/style-case.mjs', 'tools/gen/propword-exceptions.mjs']) put(f, "console.log('0 changes');\n");
     put('tests/core.test.mjs', "import test from 'node:test';\ntest('stand-in', () => {});\n");
+    // stand-ins for the batch scripts: an old one with its own copy of the code, and two that read the shared code (ISSUES G11)
+    put('tools/gen/batch-lib.mjs', 'export const changes = 0;\n'); put('tools/gen/batch1.mjs', "console.log('7 changes');\n");
+    for (const n of [2, 3]) put(`tools/gen/batch${n}.mjs`, "import { changes } from './batch-lib.mjs';\nconsole.log(changes + ' changes');\n");
     put('README.md', 'a small repository for the gate test\n');
     put('data/freq-en.txt', '60 red blue green\n50 gold pink grey gray date\n45 fig plum pear kiwi lime peach\n');
     put(BL, JSON.stringify({ warn: {}, contract: {}, accept: [] }));
@@ -59,6 +62,9 @@ test('T56: the gate itself, on a small repository: what passes, what fails at wh
       // the word leaves the library and its key stays; and a key is added that matches nothing (ISSUES I45)
       ['an allow-list key left behind, and one added that matches nothing: step b fails on both', () => { lib(Q => deleteEntry(Q, Q.entries.find(e => e.text === 'venetian blind'))); put('js/family-allow.js', read(join(d, 'js/family-allow.js'), 'utf8').replace('export const FAMILY_OK = new Set([', "export const FAMILY_OK = new Set([\n  '900001|900002', // no such entries")); }, 1,
         [new RegExp(`\\[FAIL\\] b\\. [^\\n]*\\n[^]*?2 allow-list keys match nothing[^]*?js/family-allow\\.js FAMILY_OK: '900001\\|900002'\\n\\s+- js/caselint-words\\.js LOWER_OK: \\d+\\n`), /\[WARN\] j\. [^\n]*\n\s+!! needs Simon's approval: js\/family-allow\.js FAMILY_OK: 1 key added/, /gate: FAIL: \d passed, 1 failed \(b\), 1 warning/]],
+      // the shared code of the batches changes and no batch script does: the latest script that reads it is rerun, the others are not (ISSUES G11)
+      ['the shared batch code changes: the latest batch script that reads it is rerun', () => put('tools/gen/batch-lib.mjs', 'export const changes = 4;\n'), 0,
+        [/1 relevant \(tools\/gen\/batch-lib\.mjs\)/, /\[WARN\] g\. [^\n]*\n\s+batch3\.mjs: 4 changes\n/, /gate: PASS: \d passed, 0 failed, 1 warning/]],
       ['a failing test: the tests only, and they fail', () => put('tests/core.test.mjs', "import test from 'node:test';\nimport assert from 'node:assert';\ntest('stand-in', () => assert.equal(1, 2));\n"), 1, [/no validation, export or gate code: the tests only \(tests\/core\.test\.mjs\)/, /gate: FAIL: 0 passed, 1 failed \(a\)/]],
     ];
     CASES.forEach(([name, change], i) => { git('checkout', '-q', '-b', 'c' + i, 'main'); change(); git('add', '-A'); git('commit', '-q', '-m', name); });

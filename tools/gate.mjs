@@ -24,7 +24,8 @@
 //   e. The committed data/export/wordlist-game-family.json equals a fresh export (parsed JSON, `generated` ignored).
 //   f. When the library content changed, its version is higher than in the base. The same when the committed export changed and the library did
 //      not (a change to the export code): two different exports must not carry one lib.version (GAME-CONTRACT.md; ISSUES T44).
-//   g. Each batch script (tools/gen/batchNNN.mjs) new or changed in the diff makes 0 changes when rerun as a dry run (at most 3 at once). WARN only, not FAIL:
+//   g. Each batch script (tools/gen/batchNNN.mjs) new or changed in the diff makes 0 changes when rerun as a dry run (at most 3 at once). A change to their
+//      shared code (tools/gen/batch-lib.mjs) reruns the latest script that reads it. WARN only, not FAIL:
 //      some replays legitimately flip-flop (batch409).
 //   h. The export contract (tools/export-contract.mjs, GAME-CONTRACT.md) on the fresh export of step c: 0 errors; each warning kind at most its
 //      count in the "contract" section of tools/checks-baseline.json. Contract info (contract-root-region) is reported, not gated.
@@ -48,6 +49,7 @@ const LIB = 'data/wordlist-en.project.json', EXPORT = 'data/export/wordlist-game
 const CHECK_SCRIPTS = ['tools/gen/style-case.mjs', 'tools/gen/propword-exceptions.mjs'];
 const GATE_FILES = ['tools/gate.mjs', 'tools/checks-core.mjs', 'tools/export-contract.mjs', BASELINE, 'tools/export-game.mjs', ...CHECK_SCRIPTS];
 const BATCH = /^tools\/gen\/batch\d+\.mjs$/;
+const BATCH_LIB = 'tools/gen/batch-lib.mjs';   // the shared code of the batch scripts from v657 on (ISSUES G11)
 const STEP_TIMEOUT = 600000;
 // On GitHub Actions each failed step is also written as an annotation of the run (`::error`): the run's page shows annotations to a reader who is
 // not signed in, and the log it does not, so a red run said only "exit code 1" (ISSUES T62). One line each, the newlines escaped as Actions asks;
@@ -129,7 +131,7 @@ function closure(starts) {
   return seen;
 }
 const JS = closure(['js/validate.js', 'js/export.js', 'js/store.js', 'tools/export-game.mjs', ...CHECK_SCRIPTS]);
-const relevant = changed.filter(f => f.startsWith('data/') || GATE_FILES.includes(f) || BATCH.test(f) || (f.startsWith('js/') && JS.has(f)));
+const relevant = changed.filter(f => f.startsWith('data/') || GATE_FILES.includes(f) || BATCH.test(f) || f === BATCH_LIB || (f.startsWith('js/') && JS.has(f)));
 // A change to files only npm test depends on (TEST_FILE in tools/checks-core.mjs) runs step a alone (ISSUES T42).
 const short = r => /^[0-9a-f]{40}$/.test(r) ? r.slice(0, 7) : r;
 const FULL = relevant.length > 0, testFiles = FULL ? [] : changed.filter(TEST_FILE);
@@ -314,9 +316,16 @@ try {
 
   // g. changed batch scripts rerun as a dry run make 0 changes (WARN)
   const batches = relevant.filter(f => BATCH.test(f) && fs.existsSync(path.join(T, f)));
+  // The shared code of the batches changed: the latest script that reads it is rerun too, so a change there that makes an applied batch do
+  // something else is seen (ISSUES G11). The scripts before v657 hold their own copies and are not touched by it.
+  if (relevant.includes(BATCH_LIB) && fs.existsSync(path.join(T, BATCH_LIB))) {
+    const latest = fs.readdirSync(path.join(T, 'tools/gen')).map(f => /^batch(\d+)\.mjs$/.exec(f)).filter(Boolean).sort((a, b) => b[1] - a[1]).map(m => 'tools/gen/' + m[0])
+      .find(f => /from '\.\/batch-lib\.mjs'/.test(fs.readFileSync(path.join(T, f), 'utf8')));
+    if (latest && !batches.includes(latest)) batches.push(latest);
+  }
   const sG = Date.now();
   const stepG = FULL && mapLimit(batches, BATCH_JOBS, f => node(f)).then(rs => {
-    if (!batches.length) return result('g', 'changed batch scripts rerun to 0 changes', 'SKIP', 0, 'no batch script new or changed');
+    if (!batches.length) return result('g', 'changed batch scripts rerun to 0 changes', 'SKIP', 0, 'no batch script new or changed, nor their shared code');
     const parts = rs.map((r, i) => { const m = [...r.out.matchAll(/(\d+) (?:library )?changes\b/g)].pop(); return { f: path.basename(batches[i]), n: m ? +m[1] : null, r }; });
     const ok = parts.every(p => p.r.code === 0 && p.n === 0);
     result('g', 'changed batch scripts rerun to 0 changes', ok ? 'PASS' : 'WARN', Date.now() - sG,

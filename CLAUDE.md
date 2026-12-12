@@ -16,7 +16,7 @@ Library: `data/wordlist-en.project.json` (8 MB, one theme or entry per line). Ga
 ## Changing the library
 
 1. Simon approves every library change before it is applied.
-2. Changes go only through a script `tools/gen/batchNNN.mjs` (the next number; copy the shape of the latest one): dry run first, then `--apply`, then rerun to 0 changes. Check the `--out` draft with `npm run check -- <file> --diff data/wordlist-en.project.json` before `--apply`.
+2. Changes go only through a script `tools/gen/batchNNN.mjs` (the next number; copy the shape of the latest one: the batch's own changes on top of `tools/gen/batch-lib.mjs`, which holds the shared code): dry run first, then `--apply`, then rerun to 0 changes. Check the `--out` draft with `npm run check -- <file> --diff data/wordlist-en.project.json` before `--apply`.
 3. Every entry the batch touches gets status `"rev"`. The version is bumped (`stampSave`, as `--apply` does).
 4. Regenerate the export: `node tools/export-game.mjs`.
 5. `npm run gate` must pass before the commit. The pre-commit hook runs it again (`--staged`), the pre-merge-commit hook does the same for a merge commit, the pre-push hook checks what is pushed (`--base`), and CI runs it on main.

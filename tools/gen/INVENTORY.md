@@ -8,6 +8,7 @@ Rule for what stays: a file stays when a live doc, script, `js/` or `tools/*.mjs
 
 | files | why |
 |---|---|
+| batch-lib.mjs | the shared code of the batch scripts from v657 on (ISSUES G11): the latest batch script reads it, the gate reruns that script when it changes |
 | batch548.mjs to batch552.mjs, with their -changes.txt, -review.txt and -notice.txt; batch549-fixes.json and batch551-data.json (read by their scripts) | the latest batches: CLAUDE.md and LIBRARY-RULES.md say to copy the shape of the latest one, and `tools/gen/batch*-changes.txt` is where to grep for Simon's earlier decisions (older ones: `git grep -i '<word>' de23cae -- 'tools/gen/batch*-changes.txt'`) |
 
 A new batch adds `batchNNN.mjs` and its companion files here. Archive the older ones from time to time, the same way.

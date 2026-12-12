@@ -8,7 +8,7 @@ Wordlist Builder v2: a browser tool that builds a library of themes and words fo
 
 - `js/`: the app. `model.js` data and indexes, `validate.js` Checks, `caselint*.js` capital rules and allow-list, `export.js`, `store.js`, `dialogs.js`/`app.js` UI.
 - `data/wordlist-en.project.json`: the library (8 MB, one record per line, ~62k entries, ~3.2k themes). `data/export/wordlist-game-family.json`: the export the game reads, written by `tools/export-game.mjs`.
-- `tools/gen/`: the library batches (batch548-552.mjs kept as templates, with their changes, review and notice files), the pipeline scripts, current briefs and open reviews; archived 2026-11-17 and 2026-11-30 (113 files left), `INVENTORY.md` classifies it.
+- `tools/gen/`: the library batches (batch548-552.mjs kept as templates, with their changes, review and notice files; from v657 on a batch is a short script on `batch-lib.mjs`, the shared code, ISSUES G11), the pipeline scripts, current briefs and open reviews; archived 2026-11-17 and 2026-11-30 (113 files left), `INVENTORY.md` classifies it.
 - `tests/*.test.mjs`: 155 tests in three files that run side by side (about 16 s on a quiet machine): `core.test.mjs` (the code), `tools.test.mjs` (the tools run as programs), `gate.test.mjs` (the gate on a small repository). The rules are in DESIGN.md ("Tests"): a new check kind needs a test that makes it fire, and the last test of `core.test.mjs` says so when one is missing.
 - Docs: `DESIGN.md` (design record, export format in section 8), `DESIGN-entries.md` (capital and style rules, decisions log), `ISSUES.md`.
 
