@@ -129,7 +129,7 @@ const ENTRY_KIND = (() => { const d = entryDefaults(), m = {};   // field -> the
   return m; })();
 const THEME_TEXT = ['name', 'note', 'parent', 'rule', 'tkind'];
 // A null text, list or object gets the default: the code reads these without a guard (text, typ and region crashed the index, Checks and the export).
-// Any other null stays as the file has it and is written back so (the code reads those with a guard; v656 has "aliasOf": null on 3 entries), so
+// Any other null stays as the file has it and is written back so (the code reads those with a guard; the library had "aliasOf": null on 3 entries until v657), so
 // opening and saving a file does not change it.
 const NULL_IS_DEFAULT = ['text', ...Object.keys(ENTRY_KIND).filter(k => ENTRY_KIND[k] !== 'text')];
 function shapeEntry(e, i, bad) {
