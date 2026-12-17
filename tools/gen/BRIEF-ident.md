@@ -1,5 +1,7 @@
 # Brief: rate theme identifiability
 
+Model: this pass runs on Opus (LIBRARY-RULES section 6, "Links and ratings"); judge every line yourself, no script.
+
 The game shows a player four words and asks them to work out what links them (the theme). Identifiability (`ident`) is how easily a player works out the theme from four of its members. It is a property of the theme, judged separately from how hard the words are: assume the words shown are easy ones. Do not rate how popular or appealing the theme is.
 
 A theme tied to one country or culture (a country's sweets, clubs, cities) is rated for a general US or UK adult, not for a local; see tools/gen/BRIEF-regtag.md.
@@ -23,7 +25,7 @@ A theme tied to one country or culture (a country's sweets, clubs, cities) is ra
 ## The test (apply it to every theme, whatever its kind)
 Take the four most typical examples listed and imagine the player sees only those four words. Ask: **what would they say the theme is, and would that be right?**
 - They name the theme at once, in about the words of its title: **1 or 2**. Use 1 when even a child would, and 2 when a typical adult would after a second look.
-  - 1 is strict (Simon, 2026-12-17: "tighten existing": the two ratings carry the new easiest mode and the first levels, no new fields): picture a child learning to read, or a beginner in English. 1 only for things they can picture or do under an everyday name (colors, fruits, farm animals, body parts, clothes, toys, kitchen). Never 1 for categories of categories (food groups), school subjects, open-ended themes (things to pack), named things you must know, foreign words, or short forms that read right only inside the theme (breads: white, rye). See LIBRARY-RULES.md, ident.
+  - 1 is strict (Simon, 2026-12-17: "tighten existing": the two ratings carry the new easiest mode and the first levels, no new fields): picture a primary-school child of about 8 (Simon: "age 8"), or a beginner after a year of English. 1 only for things they can picture or do under an everyday name (colors, fruits, farm animals, body parts, clothes, toys, kitchen). Never 1 for categories of categories (food groups), school subjects, open-ended themes (things to pack), named things you must know, foreign words, or short forms that read right only inside the theme (breads: white, rye). See LIBRARY-RULES.md, ident.
 - They name a wider or neighbouring theme first (hot dog, hamburger, taco read as "fast food" or "lunch" before "street food"; Arial, Helvetica as "fonts" before "typefaces without serifs") but the title is an obvious refinement: **2**.
 - Several different themes fit all four and the title is only one of them, or the player has to know a niche fact to choose: **3**.
 - The four words are individually clear but nothing visible joins them, or the title needs knowledge most players lack (macaque species named Barbary, Japanese, bonnet, lion-tailed; club names and mascot nicknames mixed): **4**.

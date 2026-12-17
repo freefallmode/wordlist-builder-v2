@@ -1,0 +1,298 @@
+fruits | fruits | category | ident 1 | pop 1 | lemon, orange, apple, banana, pear, grape, strawberry, cherry
+melons | melons | category | ident 2 | pop 2 | watermelon, honeydew, cantaloupe, seedless watermelon, musk, Galia, Charentais, yellow watermelon
+vegetables | vegetables | category | ident 1 | pop 1 | carrot, potato, onion, lettuce, cabbage, broccoli, cauliflower, corn
+mushrooms | mushrooms | category | ident 2 | pop 2 | button, portobello, shiitake, oyster, truffle, chanterelle, porcini, cremini
+cured_meats | cured meats | category | ident 2 | pop 2 | bacon, ham, beef jerky, salami, pepperoni, prosciutto, chorizo, jerky
+dairy_and_eggs | dairy | category | ident 1 | pop 1 | milk, cheese, butter, cream, yogurt, ice cream, sour cream, whipped cream
+breads_and_baking | breads and baking | category | ident 2 | pop 1 | bread, loaf, roll, muffin, cake, cupcake, pie, cookie
+pastry_doughs | pastry doughs | category | ident 2 | pop 4 | puff, choux, shortcrust, phyllo, flaky, croissant, rough puff, hot water crust
+cake_decorations | cake decorations | category | ident 2 | pop 2 | candles, sprinkles, buttercream, rainbow sprinkles, icing, topper, whipped cream, fondant
+jam_flavours | jam flavors | category | ident 2 | pop 1 | orange, strawberry, cherry, blueberry, raspberry, grape, blackberry, lemon
+grains | grains | category | ident 2 | pop 2 | rice, oats, wheat, corn, quinoa, barley, rye, brown rice
+spices | spices | category | ident 1 | pop 1 | cinnamon, ginger, black pepper, pepper, nutmeg, vanilla, cumin, cinnamon stick
+soups | soups | category | ident 1 | pop 1 | chicken, noodle, vegetable, chicken noodle, tomato, broth, clam chowder, chowder
+chip_flavors | chip flavors | category | ident 2 | pop 2 | barbecue, salt and vinegar, sour cream and onion, roast chicken, shrimp cocktail, dill pickle, original, cheese and onion
+sandwich_fillings | sandwich fillings | category | ident 2 | pop 1 | tomato, chicken, lettuce, bacon, ham, tuna, cheese, egg
+british_food | British food | category | ident 2 | pop 2 | fish and chips, Sunday roast, Yorkshire pudding, scone, sausage roll, shepherd's pie, cottage pie, pork pie
+indian_food | Indian food | category | ident 2 | pop 2 | curry, naan, butter chicken, tikka masala, chutney, kebab, samosa, biryani
+japanese_sweets | Japanese sweets | category | ident 2 | pop 3 | mochi, matcha ice cream, dorayaki, taiyaki, dango, red bean paste, Pocky, mochi ice cream
+caribbean_food | Caribbean food | category | ident 2 | pop 3 | jerk chicken, rice and peas, curry goat, ackee and saltfish, fried plantain, Jamaican patty, mofongo, ropa vieja
+juices | juices | category | ident 2 | pop 2 | grape, apple, orange, pineapple, lemon, cranberry, grapefruit, tomato
+spirits | spirits | category | ident 1 | pop 2 | vodka, rum, whisky, gin, tequila, brandy, bourbon, Scotch
+cookware | cookware | category | ident 2 | pop 2 | frying pan, saucepan, pot, wok, casserole dish, baking sheet, roasting pan, pressure cooker
+picnic_basket | picnic basket | category | ident 2 | pop 1 | cheese, sandwich, lemonade, blanket, napkin, paper plate, wine, potato salad
+places_to_eat | places to eat | place | ident 1 | pop 2 | restaurant, cafe, coffee shop, food truck, cafeteria, diner, food court, bistro
+foods_you_peel | foods you peel | property | ident 2 | pop 3 | orange, banana, potato, grapefruit, tangerine, mandarin, clementine, mango
+dinner_foods | dinner foods | category | ident 2 | pop 1 | steak, pasta, spaghetti, lasagna, pizza, curry, roast chicken, sausage
+big_cats | big cats | category | ident 1 | pop 2 | lion, tiger, leopard, cheetah, jaguar, lioness, snow leopard, black panther
+marsupials | marsupials | category | ident 1 | pop 2 | kangaroo, koala, Tasmanian devil, wombat, wallaby, koala bear, red kangaroo, sugar glider
+bats | bats | category | ident 2 | pop 3 | bat, vampire, fruit, flying fox, pipistrelle, brown, horseshoe, long-eared
+eagles | eagles | category | ident 2 | pop 3 | eagle, bald, golden, American, sea, harpy, fish, African fish eagle
+geese_and_swans | geese and swans | category | ident 2 | pop 3 | goose, swan, Canada goose, black, snow goose, mute, greylag goose, wild goose
+bird_body_parts | bird body parts | category | ident 1 | pop 3 | beak, feather, wing, tail, throat, bill, claw, breast
+snakes | snakes | category | ident 1 | pop 2 | snake, python, cobra, rattlesnake, boa constrictor, anaconda, black mamba, serpent
+crocodilians | crocodilians | category | ident 2 | pop 2 | crocodile, alligator, saltwater crocodile, Nile crocodile, caiman, American alligator, American crocodile, gharial
+sea_fish | sea fish | category | ident 2 | pop 2 | tuna, cod, sardine, anchovy, mackerel, herring, salmon, swordfish
+fish_body_parts | fish body parts | category | ident 1 | pop 3 | fin, tail, scale, gill, dorsal fin, pectoral fin, tail fin, swim bladder
+sea_mammals | sea mammals | category | ident 2 | pop 1 | seal, whale, dolphin, orca, blue whale, walrus, sea lion, humpback whale
+beetles | beetles | category | ident 2 | pop 3 | beetle, ladybug, firefly, stag, dung, scarab, rhinoceros, weevil
+garden_bugs | garden bugs | category | ident 2 | pop 2 | ladybug, caterpillar, snail, slug, butterfly, worm, bee, grasshopper
+domestic_animals | domestic animals | category | ident 2 | pop 1 | cow, sheep, horse, dog, cat, rabbit, bunny, hamster
+feline_gear | feline gear | category | ident 2 | pop 3 | cat litter, cat toy, litter box, scratching post, cat bed, cat tree, catnip, feather wand
+cat_breeds | cat breeds | category | ident 2 | pop 2 | Siamese, Persian, Maine coon, ragdoll, Russian blue, Scottish fold, sphynx, Bengal
+horse_breeds | horse breeds | category | ident 2 | pop 3 | thoroughbred, Clydesdale, mustang, Arabian, Appaloosa, quarter, Shire, Lipizzaner
+african_animals | African animals | category | ident 1 | pop 1 | lion, cheetah, giraffe, zebra, hippopotamus, hippo, leopard, gorilla
+south_american_animals | South American animals | category | ident 2 | pop 2 | jaguar, sloth, toucan, llama, anaconda, piranha, alpaca, armadillo
+savanna_animals | savanna animals | category | ident 2 | pop 1 | lion, cheetah, elephant, giraffe, zebra, hippopotamus, hippo, leopard
+striped_animals | striped animals | property | ident 2 | pop 2 | tiger, zebra, clownfish, bumblebee, wasp, badger, hornet, chipmunk
+animals_with_shells | animals with shells | property | ident 2 | pop 2 | crab, turtle, tortoise, snail, lobster, oyster, mussel, clam
+tree_dwelling_animals | tree-dwelling animals | category | ident 2 | pop 2 | monkey, squirrel, koala, sloth, woodpecker, orangutan, owl, toucan
+ice_age_animals | ice age animals | category | ident 2 | pop 3 | mammoth, woolly mammoth, saber-toothed tiger, reindeer, mastodon, dire wolf, giant sloth, woolly rhino
+bird_sounds | bird sounds | category | ident 2 | pop 3 | quack, tweet, hoot, chirp, cock-a-doodle-doo, cluck, honk, coo
+animal_coverings | animal coverings | category | ident 2 | pop 2 | feather, scale, fur, hair, wool, shell, coat, skin
+nut_trees | nut trees | category | ident 2 | pop 2 | hazel, chestnut, walnut, almond, pecan, pistachio, oak, cashew
+on_a_nature_walk | on a nature walk | category | ident 2 | pop 2 | butterfly, nest, tree, flower, leaf, squirrel, ladybug, feather
+flower_parts | flower parts | category | ident 2 | pop 2 | pollen, petal, stem, stamen, bloom, bud, seed, nectar
+purple_flowers | purple flowers | property | ident 2 | pop 2 | violet, lavender, lilac, orchid, pansy, iris, crocus, thistle
+cacti_and_succulents | cacti and succulents | category | ident 2 | pop 2 | cactus, prickly pear, aloe vera, aloe, saguaro, jade plant, Christmas cactus, barrel cactus
+crops | crops | category | ident 2 | pop 2 | potato, rice, wheat, tomato, carrot, pumpkin, oats, cotton
+garden_features | garden features | category | ident 2 | pop 2 | lawn, flower bed, pond, bench, hedge, fence, path, patio
+garden_pests | garden pests | category | ident 2 | pop 3 | snail, slug, caterpillar, squirrel, mouse, deer, mole, crow
+mountain_features | mountain features | category | ident 2 | pop 2 | peak, valley, cliff, glacier, ridge, summit, slope, cave
+bodies_of_water | bodies of water | category | ident 2 | pop 2 | pond, river, lake, sea, ocean, harbor, stream, reservoir
+on_a_desert_island | on a desert island | category | ident 2 | pop 2 | coconut, palm, beach, sand, sea, crab, shark, raft
+wind_words | wind words | category | ident 2 | pop 2 | breeze, gale, hurricane, gust, sea breeze, headwind, tailwind, whirlwind
+weather_instruments | weather instruments | category | ident 2 | pop 4 | thermometer, rain gauge, weather station, wind vane, satellite, barometer, balloon, wind sock
+rocks_and_minerals | rocks and minerals | category | ident 2 | pop 2 | rock, stone, coal, gold, fossil, pebble, boulder, gravel
+natural_disasters | natural disasters | category | ident 1 | pop 1 | hurricane, tornado, flood, earthquake, tsunami, volcanic eruption, wildfire, forest fire
+earth_s_layers | Earth's four layers | category | ident 2 | pop 2 | complete | crust, mantle, outer, inner
+polar_regions | polar regions | category | ident 2 | pop 2 | igloo, penguin, glacier, snow, North Pole, South Pole, polar bear, iceberg
+needle_leaf_trees | needle-leaf trees | category | ident 2 | pop 3 | pine, spruce, evergreen, fir, conifer, larch, tamarack, black spruce
+climate_words | climate change | category | ident 2 | pop 2 | global warming, greenhouse effect, fossil fuel, carbon footprint, carbon dioxide, greenhouse gas, deforestation, ice cap
+countries | countries | place | ident 1 | pop 1 | United States, America, United Kingdom, UK, Britain, Canada, Mexico, Brazil
+south_american_countries | South American countries | place | ident 2 | pop 2 | complete | Brazil, Argentina, Peru, Chile, Colombia, Venezuela, Bolivia, Ecuador
+uk_nations | UK nations | place | ident 1 | pop 1 | complete | England, Scotland, Wales, Northern Ireland
+european_capitals | European capitals | place | ident 2 | pop 2 | London, Paris, Rome, Berlin, Madrid, Moscow, Amsterdam, Vienna
+spanish_cities | Spanish cities | place | ident 2 | pop 4 | Madrid, Barcelona, Seville, Valencia, Granada, Córdoba, Pamplona, Bilbao
+australian_cities | Australian cities | place | ident 2 | pop 3 | Sydney, Melbourne, Canberra, Perth, Adelaide, Alice Springs, Brisbane, Gold Coast
+new_england_states | New England states | place | ident 2 | pop 2 | complete | Massachusetts, Vermont, Maine, Rhode Island, New Hampshire, Connecticut
+famous_deserts | famous deserts | place | ident 2 | pop 3 | Sahara, Gobi, Mojave, Kalahari, Atacama, Namib, Arabian, Sonoran
+famous_cliffs | famous cliffs | place | ident 2 | pop 4 | White Cliffs of Dover, Cliffs of Moher, Beachy Head, El Capitan, Seven Sisters, Half Dome, Preikestolen, Trolltunga
+famous_waterfalls | famous waterfalls | place | ident 2 | pop 3 | Niagara Falls, Victoria Falls, Angel Falls, Iguazu Falls, Horseshoe Falls, Yosemite Falls, Bridal Veil Falls, Rhine Falls
+famous_tunnels | famous tunnels | place | ident 2 | pop 4 | Channel, Lincoln, Holland, Mont Blanc, Gotthard, Seikan, Simplon, Thames
+egyptian_landmarks | Egyptian landmarks | place | ident 2 | pop 3 | Pyramids of Giza, Great Pyramid, Nile, Great Sphinx, Giza, Valley of the Kings, Suez Canal, Luxor Temple
+london_landmarks | London landmarks | place | ident 2 | pop 2 | Big Ben, Buckingham Palace, Houses of Parliament, Tower Bridge, Tower of London, London Eye, Westminster Abbey, Trafalgar Square
+new_york_neighborhoods | New York neighborhoods | place | ident 2 | pop 3 | Manhattan, Brooklyn, Staten Island, Queens, Bronx, Harlem, Little Italy, SoHo
+compass_directions | compass directions | category | ident 1 | pop 1 | complete | north, south, east, west, northeast, southeast, southwest, northwest
+old_country_names | old country names | place | ident 2 | pop 3 | Burma, Persia, Soviet Union, Yugoslavia, East Germany, Siam, Ottoman Empire, Rhodesia
+restaurant | restaurant | category | ident 1 | pop 1 | chef, waiter, waitress, napkin, reservation, tip, bill, appetizer
+cafe | cafe | category | ident 1 | pop 1 | tea, coffee, latte, cappuccino, croissant, muffin, sandwich, teapot
+shopping_mall | shopping mall | category | ident 2 | pop 2 | food court, department store, bookstore, bag, elevator, store, sale, arcade
+police_station | police station | category | ident 2 | pop 2 | handcuffs, badge, car, officer, cop car, detective, evidence, siren
+dentist_s_office | dentist's office | category | ident 2 | pop 2 | toothbrush, toothpaste, tooth, filling, cavity, dental chair, X-ray, wisdom tooth
+people_at_an_airport | people at an airport | category | ident 2 | pop 2 | passenger, pilot, flight attendant, baggage handler, captain, customs officer, traveler, stewardess
+movie_theater | movie theater | category | ident 1 | pop 1 | candy, soda, screen, popcorn, ticket, seat, concession stand, nachos
+buildings_to_live_in | buildings to live in | category | ident 2 | pop 1 | house, apartment, mansion, castle, bungalow, cottage, igloo, cabin
+traffic_words | traffic words | category | ident 2 | pop 2 | rush hour, commute, honk, gridlock, speed limit, cone, detour, tailback
+car_brands | car brands | category | ident 1 | pop 1 | Tesla, Ford, Toyota, Honda, Chevrolet, Volkswagen, BMW, Mercedes
+car_types | car types | category | ident 2 | pop 2 | sports, SUV, sedan, electric, race car, hybrid, hatchback, convertible
+car_wash | car wash | category | ident 2 | pop 3 | hose, soap, sponge, water, vacuum, bucket, rinse, wax
+air_travel | air travel | category | ident 1 | pop 1 | passenger, airplane, plane, jet, pilot, airport, runway, takeoff
+flying_machines | flying machines | category | ident 2 | pop 2 | airplane, plane, jet, helicopter, hot air balloon, fighter jet, balloon, aircraft
+boats_and_ships | boats and ships | category | ident 1 | pop 1 | ship, boat, yacht, sailboat, anchor, sail, captain, ferry
+ship_parts | ship parts | category | ident 2 | pop 2 | anchor, sail, deck, mast, porthole, bow, propeller, lifeboat
+trains | trains | category | ident 1 | pop 1 | passenger, engine, steam engine, railroad, platform, track, conductor, train
+railroad_jobs | railroad jobs | category | ident 2 | pop 4 | conductor, locomotive engineer, ticket collector, ticket inspector, porter, stationmaster, track worker, train attendant
+two_wheelers | two-wheelers | category | ident 2 | pop 2 | scooter, bicycle, motorcycle, moped, mountain bike, Segway, tandem, dirt bike
+skateboard_parts | skateboard parts | category | ident 2 | pop 4 | deck, skateboard wheels, truck, axle, bearing, bolt, tail, nose
+travel_verbs | travel verbs | category | ident 2 | pop 2 | arrive, fly, drive, tour, depart, ride, sail, leave
+hotel | hotel | category | ident 2 | pop 2 | check-in, room key, room service, guest, lobby, swimming pool, check-out, housekeeping
+camping_gear | camping gear | category | ident 2 | pop 2 | tent, sleeping bag, lantern, flashlight, backpack, stove, bug spray, matches
+hiking_gear | hiking gear | category | ident 2 | pop 2 | map, backpack, water bottle, boots, compass, first aid kit, socks, rain jacket
+hiking_snacks | hiking snacks | category | ident 2 | pop 2 | banana, trail mix, granola bar, peanut, beef jerky, energy bar, apple, chocolate
+toiletries | toiletries | category | ident 1 | pop 1 | soap, shampoo, toothbrush, toothpaste, deodorant, razor, conditioner, shaving cream
+ski_trip | ski trip | category | ident 2 | pop 2 | mountain, snow, resort, slope, jacket, gloves, boots, chairlift
+emergency_vehicles | emergency vehicles | category | ident 1 | pop 1 | ambulance, fire truck, police car, lifeboat, tow truck, rescue helicopter, rescue boat, police van
+truck_types | truck types | category | ident 2 | pop 2 | fire, garbage, delivery, pickup, cement mixer, tanker, monster, food
+land_vehicles | land vehicles | category | ident 1 | pop 1 | bus, tractor, car, bicycle, bike, truck, train, motorcycle
+hand_parts | hand parts | category | ident 2 | pop 2 | finger, thumb, palm, fingernail, wrist, knuckle, index finger, middle finger
+joints | joints | category | ident 2 | pop 2 | hip, shoulder, elbow, knee, joint, wrist, ankle, knuckle
+bones | bones | category | ident 2 | pop 2 | skull, rib, spine, jawbone, kneecap, breastbone, shinbone, collarbone
+hormones | hormones | category | ident 2 | pop 3 | adrenaline, insulin, estrogen, testosterone, melatonin, serotonin, dopamine, progesterone
+eye_parts | eye parts | category | ident 2 | pop 2 | eyeball, pupil, eyelash, iris, lens, eyelid, retina, cornea
+digestive_problems | digestive problems | category | ident 2 | pop 2 | food poisoning, stomach bug, tummy ache, vomiting, indigestion, diarrhea, the runs, nausea
+mobility_aids | mobility aids | category | ident 2 | pop 3 | crutches, wheelchair, walking stick, walking frame, guide dog, mobility scooter, stair lift, prosthetic leg
+operating_room | operating room | category | ident 2 | pop 2 | surgeon, table, scalpel, stitches, surgical mask, surgical gloves, surgical gown, heart monitor
+baby_gear | baby gear | category | ident 2 | pop 2 | stroller, crib, high chair, car seat, changing table, diaper bag, bath, rattle
+yoga_poses | yoga poses | category | ident 2 | pop 2 | downward dog, child, cobra, warrior, mountain, tree, plank, lotus
+bedtime_routine | bedtime routine | category | ident 2 | pop 2 | brush teeth, story, read a book, wash face, put on pajamas, lights out, goodnight kiss, glass of water
+skincare_products | skincare products | category | ident 2 | pop 2 | sunscreen, face cream, lotion, moisturizer, cleanser, face mask, lip balm, eye cream
+sun_care | sun care | category | ident 2 | pop 2 | sunscreen, sunglasses, sunburn, SPF, hat, tan, aloe vera, aloe
+dietary_minerals | dietary minerals | category | ident 2 | pop 2 | calcium, iron, zinc, magnesium, potassium, copper, salt, mineral
+supplements | supplements | category | ident 2 | pop 3 | vitamin C, vitamin D, calcium, multivitamin, iron, fish oil, melatonin, protein powder
+ways_of_looking | ways of looking | category | ident 2 | pop 3 | watch, stare, peek, observe, glance, gaze, glimpse, glare
+body_positions | body positions | category | ident 2 | pop 3 | standing, sitting, lying, kneeling, crouching, squatting, cross-legged, upright
+greetings | greetings | category | ident 1 | pop 2 | hello, hi, good morning, good afternoon, hey, hola, bonjour, howdy
+honorifics | honorifics | category | ident 2 | pop 4 | Mr, Mrs, Miss, Ms, Dr, Sir, Professor, madam
+kinds_of_party | kinds of party | category | ident 2 | pop 2 | surprise, birthday, pool, Halloween, tea, dinner, sleepover, costume
+sad_words | sad words | category | ident 2 | pop 2 | unhappy, down, depressed, miserable, heartbroken, tearful, gloomy, teary
+positive_traits | positive traits | category | ident 2 | pop 2 | kind, honest, generous, loyal, brave, friendly, caring, patient
+science_jobs | science jobs | category | ident 2 | pop 2 | scientist, chemist, physicist, biologist, zoologist, geologist, astronomer, botanist
+community_helpers | community helpers | category | ident 2 | pop 1 | doctor, nurse, teacher, firefighter, police officer, dentist, vet, farmer
+royal_titles | royal titles | category | ident 2 | pop 2 | king, princess, emperor, queen, prince, lord, duke, pharaoh
+us_government | US government | category | ident 2 | pop 2 | president, Supreme Court, White House, senate, Bill of Rights, congress, vice president, Oval Office
+police_words | police words | category | ident 2 | pop 1 | detective, arrest, handcuffs, badge, siren, cop, patrol, station
+money_words | money words | category | ident 2 | pop 2 | cash, salary, coin, bill, wealth, savings, price, cost
+coins | coins | category | ident 2 | pop 2 | penny, nickel, dime, quarter, gold, cent, pound, silver dollar
+stock_market_words | stock market words | category | ident 2 | pop 3 | shares, bull, bear, Wall Street, exchange, dividend, bond, trader
+religious_festivals | religious festivals | category | ident 2 | pop 3 | Christmas, Easter, Hanukkah, Diwali, Eid, Ramadan, Passover, Lent
+judaism_words | Judaism words | category | ident 2 | pop 3 | synagogue, rabbi, Hanukkah, Passover, Star of David, Torah, bar mitzvah, menorah
+christian_denominations | Christian denominations | category | ident 2 | pop 3 | Catholic, Protestant, Orthodox, Methodist, Baptist, Lutheran, Mormon, Amish
+military_ranks | military ranks | category | ident 2 | pop 2 | general, captain, private, colonel, lieutenant, corporal, major, sergeant
+stationery | stationery | category | ident 1 | pop 1 | notebook, pencil, eraser, pen, paper clip, pencil sharpener, scissors, ruler
+famous_universities | famous universities | category | ident 2 | pop 3 | Oxford, Cambridge, Harvard, Yale, MIT, Stanford, Princeton, Columbia
+people_at_school | people at school | category | ident 2 | pop 1 | classmate, teacher, librarian, student, pupil, principal, bus driver, coach
+phone_words | phone words | category | ident 2 | pop 2 | call, smartphone, cell, ringtone, video call, ring, dial, text
+peace_words | peace words | category | ident 2 | pop 2 | white flag, dove, olive branch, treaty, calm, Nobel Peace Prize, United Nations, ceasefire
+living_room | living room | category | ident 2 | pop 1 | sofa, couch, armchair, television, coffee table, remote, bookshelf, curtain
+dining_room | dining room | category | ident 2 | pop 1 | chair, table, tablecloth, knife, spoon, plate, fork, napkin
+in_the_fridge | in the fridge | category | ident 1 | pop 1 | milk, cheese, butter, egg, yogurt, ketchup, juice, bacon
+furniture | furniture | category | ident 1 | pop 1 | chair, sofa, couch, armchair, bed, desk, table, bookcase
+kitchen_appliances | kitchen appliances | category | ident 2 | pop 1 | fridge, oven, stove, microwave, dishwasher, toaster, kettle, blender
+tools | tools | category | ident 1 | pop 1 | hammer, screwdriver, saw, wrench, pliers, drill, tape measure, axe
+painting_and_decorating | painting and decorating | category | ident 2 | pop 2 | paintbrush, wallpaper, roller, sandpaper, tray, gloss, varnish, primer
+cleaning_products | cleaning products | category | ident 2 | pop 1 | dish soap, detergent, bleach, window cleaner, white vinegar, toilet cleaner, disinfectant, laundry soap
+building_materials | building materials | category | ident 2 | pop 2 | stone, concrete, steel, brick, wood, sand, glass, lumber
+doors | doors | category | ident 2 | pop 3 | garage, front, sliding, revolving, back, screen, patio, trapdoor
+clothes | clothes | category | ident 1 | pop 1 | shirt, T-shirt, trousers, jeans, shorts, skirt, dress, jacket
+underwear | underwear | category | ident 1 | pop 1 | underpants, boxer shorts, boxers, briefs, bra, undies, undershirt, corset
+dress_codes | dress codes | category | ident 2 | pop 3 | casual, formal, black tie, business casual, smart casual, semi-formal, white tie, cocktail attire
+winter_clothes | winter clothes | category | ident 1 | pop 1 | coat, sweater, hat, scarf, gloves, mittens, snow boots, woolly hats
+bags | bags | category | ident 2 | pop 2 | backpack, handbag, suitcase, shopping, school, paper, plastic, tote
+hair_accessories | hair accessories | category | ident 2 | pop 2 | tie, comb, headband, clip, bow, bobby pin, scrunchie, elastic
+knitting_words | knitting words | category | ident 2 | pop 3 | yarn, needles, wool, purl, cable, cast on, Fair Isle, bind off
+christmas | Christmas | category | ident 1 | pop 1 | candy cane, reindeer, Santa Claus, stocking, elf, sleigh, Rudolph, Christmas Eve
+easter | Easter | category | ident 1 | pop 1 | rabbit, bunny, Easter bunny, egg, chocolate egg, basket, egg hunt, lamb
+birthdays | birthdays | category | ident 1 | pop 1 | birthday song, birthday cake, party, present, card, candles, balloon, cake
+ramadan_and_eid | Ramadan and Eid | category | ident 2 | pop 3 | dates, prayer, feast, fasting, mosque, Quran, charity, crescent
+months | months | category | ident 1 | pop 1 | complete | April, June, September, November, January, February, March, May
+clock_types | clock types | category | ident 2 | pop 2 | alarm, wall, grandfather, cuckoo, digital, wristwatch, smartwatch, analog
+weekdays | weekdays | category | ident 2 | pop 2 | complete | Monday, Tuesday, Wednesday, Thursday, Friday
+old_office_tech | old office tech | category | ident 2 | pop 3 | typewriter, floppy disk, fax machine, answering machine, overhead projector, pager, punch card, dial-up modem
+kitchen_tools | kitchen tools | category | ident 2 | pop 1 | spatula, whisk, ladle, peeler, knife, tongs, cleaver, scoop
+soccer_positions | soccer positions | category | ident 2 | pop 2 | goalkeeper, goalie, striker, forward, defender, midfielder, winger, left back
+nfl_teams | NFL teams | category | ident 2 | pop 3 | Cowboys, Patriots, Eagles, Bears, Packers, Steelers, 49ers, Giants
+racket_sports | racket sports | category | ident 2 | pop 3 | tennis, badminton, table tennis, squash, ping pong, pickleball, padel, racquetball
+golf_course_features | golf course features | category | ident 2 | pop 3 | green, hole, tee, fairway, bunker, rough, pin, hazard
+bowling_terms | bowling terms | category | ident 2 | pop 3 | pin, strike, gutter ball, spare, lane, frame, alley, shoes
+scuba_words | scuba words | category | ident 2 | pop 3 | mask, wetsuit, snorkel, flippers, oxygen tank, fins, diver, regulator
+skiing_words | skiing words | category | ident 2 | pop 3 | pole, slope, lift, boots, resort, powder, chairlift, goggles
+martial_arts | martial arts | category | ident 2 | pop 2 | judo, karate, kung fu, taekwondo, tai chi, kickboxing, Muay Thai, aikido
+field_events | field events | category | ident 2 | pop 3 | long jump, high jump, pole vault, shot put, discus, javelin, triple jump, discus throw
+athletics_words | athletics words | category | ident 2 | pop 3 | sand pit, crossbar, run-up, landing pit, vaulting pole, foul line, Fosbury flop, hang time
+playing_surfaces | playing surfaces | place | ident 2 | pop 2 | tennis court, basketball court, soccer field, baseball diamond, cricket ground, squash court, bowling green, bocce court
+multi_sport_events | multi-sport events | category | ident 2 | pop 3 | Olympics, Winter, Summer Olympics, Paralympics, Commonwealth, X Games, Special, Asian
+trophies_and_prizes | trophies and prizes | category | ident 2 | pop 3 | trophy, gold medal, silver medal, bronze medal, Stanley Cup, championship belt, FA Cup, MVP award
+famous_boxers | famous boxers | people | ident 2 | pop 3 | Muhammad Ali, Mike Tyson, Floyd Mayweather, Manny Pacquiao, Tyson Fury, Anthony Joshua, George Foreman, Joe Frazier
+american_football_legends | NFL legends | people | ident 2 | pop 3 | Tom Brady, Peyton Manning, Patrick Mahomes, Joe Montana, Jerry Rice, Walter Payton, Jim Brown, Dan Marino
+air_sports | air sports | category | ident 2 | pop 3 | skydiving, paragliding, hang gliding, gliding, kite flying, ballooning, aerobatics, drone racing
+card_games | card games | category | ident 1 | pop 1 | Uno, go fish, solitaire, bridge, rummy, old maid, snap, hearts
+word_games | word games | category | ident 2 | pop 2 | Scrabble, hangman, crossword, Wordle, word search, charades, I spy, Boggle
+gaming_hardware | gaming hardware | category | ident 2 | pop 2 | console, controller, PlayStation, Xbox, Nintendo Switch, keyboard, mouse, monitor
+crafts | crafts | category | ident 2 | pop 2 | knitting, sewing, embroidery, crochet, cross-stitch, weaving, candle making, jewelry making
+woodworking_words | woodworking words | category | ident 2 | pop 3 | saw, sanding, chisel, workbench, carving, mallet, clamp, lumber
+party_games | party games | category | ident 2 | pop 2 | Twister, musical chairs, charades, truth or dare, Simon says, scavenger hunt, hot potato, Pictionary
+instruments | instruments | category | ident 1 | pop 2 | guitar, violin, cello, harp, trumpet, trombone, piano, flute
+keyboard_instruments | keyboard instruments | category | ident 2 | pop 2 | piano, organ, grand piano, accordion, harpsichord, synthesizer, upright piano, electric piano
+song_types | song types | category | ident 2 | pop 2 | carol, love, folk, pop, lullaby, hymn, nursery rhyme, theme
+orchestra_sections | orchestra sections | category | ident 2 | pop 3 | complete | string, brass, percussion, woodwinds
+ensemble_sizes | ensemble sizes | category | ident 2 | pop 3 | complete | duo, solo, trio, quartet, quintet, sextet, octet, septet
+conductors | conductors | people | ident 2 | pop 4 | Herbert von Karajan, Arturo Toscanini, Bernstein, André Rieu, Simon Rattle, Georg Solti, Leopold Stokowski, Gustavo Dudamel
+rappers | rappers | people | ident 2 | pop 2 | Drake, Eminem, Jay-Z, Snoop Dogg, Nicki Minaj, Dr. Dre, Kendrick Lamar, MC Hammer
+dance | dance | category | ident 1 | pop 1 | ballet, ballerina, waltz, tango, tap, dance floor, salsa, tutu
+dance_moves | dance moves | category | ident 2 | pop 2 | spin, moonwalk, leap, jump, turn, twirl, floss, dab
+sculpture_words | sculpture words | category | ident 2 | pop 3 | statue, marble, sculptor, bronze, chisel, mallet, bust, clay
+asian_art_forms | Asian art forms | category | ident 2 | pop 3 | manga, origami, calligraphy, bonsai, tea ceremony, porcelain, ikebana, paper cutting
+famous_operas | famous operas | category | ident 2 | pop 3 | Carmen, La Traviata, Tosca, La Bohème, Madama Butterfly, The Magic Flute, Aida, Rigoletto
+movie_genres | movie genres | category | ident 2 | pop 2 | comedy, drama, action, horror, thriller, western, science fiction, fantasy
+award_words | award words | category | ident 2 | pop 3 | Oscar, Tony, trophy, winner, Best Picture, Emmy, Grammy, Golden Globe
+book_genres | book genres | category | ident 2 | pop 2 | horror, thriller, science fiction, fantasy, fiction, romance, western, mystery
+children_s_authors | children's authors | people | ident 2 | pop 2 | Dr. Seuss, Roald Dahl, J. K. Rowling, Beatrix Potter, C. S. Lewis, Eric Carle, Lewis Carroll, A. A. Milne
+poetry_forms | poetry forms | category | ident 2 | pop 4 | haiku, epic, sonnet, limerick, ode, ballad, nursery rhyme, lyric
+parts_of_a_book | parts of a book | category | ident 2 | pop 2 | chapter, cover, page, spine, page number, back cover, front cover, title page
+fictional_detectives | fictional detectives | category | ident 2 | pop 3 | Sherlock Holmes, Hercule Poirot, Miss Marple, Nancy Drew, Columbo, Inspector Clouseau, Sam Spade, Father Brown
+nursery_rhyme_characters | nursery rhyme characters | category | ident 1 | pop 2 | Humpty Dumpty, Jack and Jill, Little Bo-Peep, Little Miss Muffet, Old MacDonald, Three Blind Mice, Old King Cole, Old Mother Hubbard
+fairground_games | fairground games | category | ident 2 | pop 2 | ring toss, shooting gallery, hook-a-duck, coconut shy, dunk tank, Whac-A-Mole, balloon darts, high striker
+ancient_egypt | ancient Egypt | category | ident 2 | pop 3 | pharaoh, pyramid, mummy, hieroglyphs, Cleopatra, Nile, Tutankhamun, Giza
+ancient_rome | ancient Rome | category | ident 2 | pop 2 | Colosseum, gladiator, toga, Julius Caesar, emperor, Latin, legion, senate
+ottoman_empire | Ottoman empire | category | ident 2 | pop 3 | sultan, Istanbul, Constantinople, Suleiman I, fez, vizier, Blue Mosque, janissary
+castles | castles | category | ident 1 | pop 1 | castle, tower, moat, drawbridge, knight, dungeon, catapult, throne
+exploration | exploration | category | ident 2 | pop 2 | explorer, Christopher Columbus, compass, expedition, Ferdinand Magellan, Marco Polo, voyage, Lewis and Clark
+silk_road | Silk Road | category | ident 2 | pop 3 | camel, Marco Polo, caravan, Samarkand, merchant, trade route, Venice, Bactrian camel
+treasure | treasure | category | ident 2 | pop 2 | chest, gold coin, gold bar, loot, jewel, diamond, necklace, crown
+english_monarchs | English monarchs | people | ident 2 | pop 2 | Victoria, Henry VIII, Elizabeth II, Elizabeth I, Alfred the Great, King John, Charles III, Richard the Lionheart
+inventors | inventors | people | ident 2 | pop 2 | Thomas Edison, Alexander Graham Bell, Wright brothers, Leonardo da Vinci, Nikola Tesla, Benjamin Franklin, Johannes Gutenberg, Steve Jobs
+ancient_writing | ancient writing | category | ident 2 | pop 3 | hieroglyphs, cuneiform, Rosetta Stone, scroll, papyrus, scribe, rune, clay tablet
+trojan_war | Trojan War | category | ident 2 | pop 3 | Trojan Horse, Troy, Achilles, Helen of Troy, Odysseus, Hector, Paris, Iliad
+egyptian_gods | Egyptian gods | category | ident 2 | pop 3 | Ra, Anubis, Isis, Osiris, Horus, Thoth, Set, Bastet
+sea_monsters | sea monsters | category | ident 2 | pop 3 | Kraken, Nessie, serpent, Leviathan, siren, Hydra, Moby Dick, Charybdis
+legendary_places | legendary places | place | ident 2 | pop 3 | Atlantis, Camelot, El Dorado, Shangri-La, Mount Olympus, Garden of Eden, Valhalla, Asgard
+arthurian_legend | Arthurian legend | category | ident 2 | pop 3 | King Arthur, Camelot, Merlin, Round Table, Lancelot, Holy Grail, Excalibur, Guinevere
+french_revolution | French Revolution | category | ident 2 | pop 3 | Marie Antoinette, Louis XVI, Bastille, Reign of Terror, Robespierre, tricolor, Napoleon, Versailles
+wild_west_town | Wild West town | category | ident 2 | pop 2 | saloon, hotel, sheriff's office, church, jail, bank, piano, blacksmith
+lab_glassware | lab glassware | category | ident 2 | pop 2 | test tube, beaker, flask, Petri dish, vial, pipette, graduated cylinder, microscope slide
+household_chemicals | household chemicals | category | ident 2 | pop 1 | vinegar, bleach, laundry detergent, window cleaner, chlorine, toilet bowl cleaner, baking soda, drain cleaner
+electricity_words | electricity words | category | ident 2 | pop 2 | current, voltage, circuit, volt, watt, battery, wall socket, conductor
+cell_parts | cell parts | category | ident 2 | pop 3 | nucleus, mitochondria, cell wall, cell membrane, chromosome, cytoplasm, ribosome, organelle
+viruses | viruses | category | ident 2 | pop 2 | flu, coronavirus, Covid, measles, smallpox, polio, rabies, Ebola
+space | space | category | ident 2 | pop 1 | universe, galaxy, star, sun, moon, planet, astronaut, telescope
+space_rocks | space rocks | category | ident 2 | pop 2 | comet, asteroid, shooting star, meteorite, meteor, space rock, Halley's Comet, falling star
+numbers | numbers | category | ident 1 | pop 1 | two, ten, zero, one, three, four, five, six
+big_numbers | big numbers | category | ident 2 | pop 2 | thousand, million, billion, trillion, zillion, googol, hundred thousand, infinity
+math_operations | math operations | category | ident 2 | pop 2 | add, subtract, multiply, divide, plus, minus, addition, subtraction
+weight_units | weight units | category | ident 2 | pop 2 | gram, pound, ounce, kilogram, ton, kilo, tonne, stone
+imperial_units | imperial units | category | ident 2 | pop 2 | pound, mile, inch, foot, yard, ounce, pint, gallon
+chinese_inventions | Chinese inventions | category | ident 2 | pop 2 | compass, silk, paper, fireworks, gunpowder, kite, tofu, porcelain
+computers | computers | category | ident 2 | pop 1 | internet, computer, laptop, keyboard, mouse, PC, software, hardware
+programming_languages | programming languages | category | ident 2 | pop 3 | Python, Java, JavaScript, C, C++, C#, Ruby, Swift
+malicious_programs | malicious programs | category | ident 2 | pop 3 | virus, ransomware, spyware, trojan, worm, keylogger, backdoor, adware
+robots | robots | category | ident 2 | pop 2 | R2-D2, C-3PO, WALL-E, android, robot vacuum, Optimus Prime, BB-8, industrial
+fuels | fuels | category | ident 2 | pop 2 | coal, diesel, gasoline, firewood, charcoal, natural gas, jet, peat
+science_lab | science lab | category | ident 2 | pop 2 | test tube, microscope, beaker, thermometer, scientist, gloves, coat, safety goggles
+romance_languages | Romance languages | category | ident 2 | pop 2 | Spanish, French, Italian, Portuguese, Latin, Romanian, Catalan, Haitian Creole
+ancient_languages | ancient languages | category | ident 2 | pop 3 | Latin, Greek, Egyptian, Old English, Hebrew, Sanskrit, Sumerian, Old Norse
+phonetic_alphabet | phonetic alphabet | category | ident 2 | pop 2 | complete | tango, alpha, bravo, charlie, india, hotel, X-ray, golf
+periodicals | periodicals | category | ident 2 | pop 3 | magazine, newspaper, paper, comic, tabloid, daily, broadsheet, almanac
+prepositions | prepositions | category | ident 2 | pop 2 | in, on, at, under, over, between, behind, by
+figures_of_speech | figures of speech | category | ident 2 | pop 4 | metaphor, simile, hyperbole, pun, idiom, euphemism, sarcasm, irony
+hawaiian_words | Hawaiian words | category | ident 2 | pop 3 | luau, ohana, aloha, ukulele, hula, lei, mahalo, poke
+days_of_the_week_in_french | French days of the week | category | ident 2 | pop 3 | complete | lundi, mardi, mercredi, jeudi, vendredi, samedi, dimanche
+months_in_german | months in German | category | ident 2 | pop 2 | complete | April, August, September, November, Januar, Februar, März, Juni
+baby_talk | baby talk | category | ident 2 | pop 2 | tummy, mama, choo-choo, boo-boo, night-night, doggy, kitty, bunny
+blank_cake | ___cake | compound | ident 2 | pop 2 | cup, cheese, birthday, wedding, pan, carrot, chocolate, fruit
+snow_blank | snow___ | compound | ident 2 | pop 2 | flake, man, ball, board, plow, white, boots, globe
+german_foods_and_drinks | German foods and drinks | category | ident 2 | pop 3 | schnitzel, pretzels, hamburger, bratwurst, strudel, sauerkraut, lager, delicatessen
+biblical_names | Biblical names | name | ident 2 | pop 2 | Noah, Joseph, David, Moses, Adam, Eve, Abraham, Sarah
+russian_names | Russian names | name | ident 2 | pop 4 | Ivan, Olga, Natasha, Vladimir, Dmitri, Svetlana, Boris, Anastasia
+shades_of_green | shades of green | category | ident 2 | pop 2 | forest, emerald, green, moss, olive, mint, fern, lime
+shades_of_pink | shades of pink | category | ident 2 | pop 2 | pink, rose, hot, baby, flamingo, light pink, bubblegum, raspberry
+shades_of_white | shades of white | category | ident 2 | pop 2 | snow, white, cream, off-white, milk, ivory, salt, vanilla
+2d_shapes | 2D shapes | category | ident 1 | pop 1 | circle, square, triangle, rectangle, oval, star, heart, diamond
+leathers | leathers | category | ident 2 | pop 4 | suede, cowhide, patent, sheepskin, rawhide, pigskin, calfskin, buckskin
+sticky_things | sticky things | property | ident 2 | pop 2 | glue, honey, tape, chewing gum, bubble gum, lollipop, marshmallow, jam
+fluffy_things | fluffy things | category | ident 2 | pop 1 | sheep, bunny, cloud, teddy bear, kitten, cotton ball, chick, duckling
+spicy_foods | spicy foods | property | ident 2 | pop 2 | hot sauce, chili, curry, jalapeño, hot wings, black pepper, pepper, salsa
+fizzy_drinks | fizzy drinks | category | ident 2 | pop 2 | cola, soda, Coca-Cola, Pepsi, sparkling water, lemonade, orange soda, Sprite
+words_for_fast | words for fast | category | ident 2 | pop 3 | quick, rapid, speedy, swift, hasty, zippy, express, hurried
+words_for_strange | words for strange | category | ident 2 | pop 2 | weird, unusual, odd, curious, bizarre, peculiar, quirky, wacky
+words_for_noise | words for noise | category | ident 2 | pop 2 | sound, din, racket, uproar, commotion, hubbub, clatter, ruckus
+words_for_wet | words for wet | category | ident 1 | pop 2 | moist, soaked, soggy, dripping, damp, drenched, humid, saturated
+size_labels | size labels | category | ident 2 | pop 2 | big, large, small, medium, mini, extra small, tiny, extra large
+things_that_smell_bad | things that smell bad | property | ident 2 | pop 2 | rotten egg, wet dog, old socks, rotting meat, body odor, sweaty feet, skunk, swamp
+words_for_hot | words for hot | category | ident 2 | pop 3 | boiling, scorching, sweltering, baking, roasting, sizzling, blazing, burning
+orange_things | orange things | property | ident 2 | pop 2 | carrot, pumpkin, traffic cone, tiger, fox, goldfish, clownfish, basketball
+striped_things | striped things | property | ident 2 | pop 2 | tiger, candy cane, zebra, watermelon, clownfish, bee, pajamas, socks
+things_with_wings | things with wings | category | ident 2 | pop 1 | eagle, owl, seagull, bee, butterfly, airplane, plane, angel
+things_in_threes | things in threes | property | ident 2 | pop 2 | tricycle, triplet, trio, trilogy, traffic light, triangle, triceratops, rock paper scissors
+things_in_the_sky | things in the sky | category | ident 2 | pop 1 | cloud, rainbow, airplane, plane, helicopter, kite, star, sun
+things_you_write_with | things you write with | category | ident 2 | pop 2 | chalk, pencil, crayon, pen, marker, keyboard, highlighter, computer

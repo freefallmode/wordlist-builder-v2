@@ -1,0 +1,1431 @@
+2 | orange [color] | common | rec 1 | colors of the rainbow; colors; shades of orange | z4.6
+9 | Tuesday | proper | rec 1 | days of the week; days and weeks; weekdays | z4.6
+14 | Sunday [day of the week] | proper | rec 1 | days of the week; days and weeks; sun___ | z4.9
+19 | Mercury [planet] | place | rec 1 | planets; inner planets; things in space | z4.0
+24 | Saturn [planet] | place | rec 1 | planets; outer planets; things in space | z3.5
+31 | king [monarch] | common | rec 1 | medieval times; feudal ranks; rhymes with ring | z5.2
+37 | pawn [chess piece] | common | rec 1 | chess pieces; game pieces | z3.5
+42 | touch | common | rec 1 | the five senses | z4.9
+47 | England | place | rec 1 | UK nations; flags with crosses; red and white flags | z5.1
+74 | lemon [fruit] | common | rec 1 | citrus fruits; fruits; foods you peel | z4.1
+88 | banana [fruit] | common | rec 1 | fruits; healthy snacks; tropical fruits | z4.0
+93 | peach [fruit] | common | rec 1 | fruits; stone fruits; foods you peel | z3.8
+110 | tomato [fruit] | common | rec 1 | fruits; vegetables; Andean crops | z3.8
+118 | igloo | common | rec 1 | buildings to live in; polar exploration; house styles | z2.6
+136 | florist | common | rec 1 | shops; shopkeepers | z3.0
+151 | sheep [farm animal] | common | rec 1 | farm animals; domestic animals; hoofed mammals | z4.2
+156 | turkey [bird] | common | rec 1 | farm animals; meat and seafood; birds | z4.6
+166 | chest [body part] | common | rec 1 | torso; body parts | z4.5
+173 | belly button | common | rec 1 | torso; body parts; starts with bell | z4.0
+188 | Tesla [car company] | org | rec 1 | Silicon Valley companies; electric vehicles; tech companies | z3.8
+201 | iron [metal] | common | rec 1 | metals; things that sink; things that melt | z4.7
+206 | lead [metal] | common | rec 1 | metals; homographs; heavy things | z5.2
+218 | cheetah [animal] | common | rec 1 | big cats; mammals; African animals | z3.2
+229 | latte | common | rec 1 | hot drinks; coffee drinks; cafe | z3.3
+241 | parmesan | common | rec 1 | cheeses; pizza toppings; words named after places | z3.2
+258 | beagle [dog] | common | rec 1 | dog breeds; hounds | z3.1
+264 | husky [dog] | common | rec 1 | dog breeds; working animals; polar regions | z3.3
+282 | harp [instrument] | common | rec 1 | string instruments; national symbols; instruments | z3.4
+302 | euro | common | rec 1 | currencies; European currencies | z4.1
+318 | saw [tool] | common | rec 1 | hand tools; tools; things with teeth | z5.3
+333 | sofa [furniture] | common | rec 1 | seating; furniture; living room | z3.8
+348 | blueberry [fruit] | common | rec 1 | fruits; berries; colors named after foods | z3.3
+391 | carrot [vegetable] | common | rec 1 | vegetables; root vegetables; foods you peel | z3.6
+396 | broccoli | common | rec 1 | vegetables; superfoods; cabbage family | z3.5
+402 | sweet potato [vegetable] | common | rec 1 | vegetables; superfoods; root vegetables | z4.0
+409 | bell pepper | common | rec 1 | vegetables; fruits called vegetables; salad ingredients | z4.0
+462 | bacon | common | rec 1 | meat and seafood; cured meats; breakfast foods | z4.2
+467 | tuna | common | rec 1 | meat and seafood; fish; sea fish | z3.6
+473 | ground beef | common | rec 1 | meat and seafood; butcher shop; pizza toppings | z4.2
+515 | cheese [dairy food] | common | rec 1 | dairy; burger toppings; picnic basket | z4.6
+524 | milkshake | common | rec 1 | dairy; drinks; fast food | z3.0
+556 | baguette [bread] | common | rec 1 | breads and baking; breads; picnic basket | z2.8
+561 | brownie [dessert] | common | rec 1 | breads and baking; desserts and sweets; starts with a color | z3.2
+566 | cookie [biscuit] | common | rec 1 | breads and baking; desserts and sweets; lunchbox | z4.1
+606 | cheesecake | common | rec 1 | desserts and sweets; cheese dishes; cakes | z3.2
+613 | gummy bear | common | rec 1 | desserts and sweets; sweet foods; candy | z3.0
+653 | rice [grain] | common | rec 1 | pasta, rice and grains; grains; in the pantry | z4.6
+659 | cereal | common | rec 1 | pasta, rice and grains; breakfast foods; in the pantry | z3.7
+715 | mint [herb] | common | rec 1 | herbs, spices and sauces; herbs; pastel colors | z3.9
+720 | mustard | common | rec 1 | herbs, spices and sauces; sauces and condiments; burger toppings | z3.7
+727 | soy sauce | common | rec 1 | in the pantry; fermented foods; salty foods | z3.5
+732 | salsa [sauce] | common | rec 1 | herbs, spices and sauces; sauces and condiments; dips | z3.5
+795 | pizza | common | rec 1 | prepared dishes; fast food; frozen foods | z4.4
+800 | sushi [rice and fish] | common | rec 1 | prepared dishes; seafood dishes; Asian food | z3.7
+807 | nachos | common | rec 1 | prepared dishes; cheese dishes; fast food | z2.9
+812 | hamburger | common | rec 1 | barbecue foods; fast food; North American food | z3.4
+861 | water [liquid] | common | rec 1 | drinks; nutrients; oasis | z5.5
+866 | iced tea | common | rec 1 | drinks; teas; cold things | z3.5
+875 | wine [alcoholic drink] | common | rec 1 | drinks; colors named after foods; drink-named colors | z4.7
+896 | cocktail [drink] | common | rec 1 | drinks; beach vacation; alcoholic drinks | z3.9
+918 | boil | common | rec 1 | cooking; cooking methods | z3.8
+923 | chop [cut] | common | rec 1 | cooking; butcher shop; ways to cut food | z3.8
+980 | giraffe | common | rec 1 | mammals; hoofed mammals; African animals | z3.3
+986 | hippopotamus | common | rec 1 | mammals; hoofed mammals; African animals | z2.6
+993 | bat [animal] | common | rec 1 | mammals; bats; city animals | z4.3
+998 | koala | common | rec 1 | mammals; marsupials; Australian animals | z3.0
+1017 | sloth [animal] | common | rec 1 | mammals; South American animals; rainforest animals | z3.1
+1062 | eagle [bird] | common | rec 1 | birds; birds of prey; gliding animals | z4.1
+1067 | robin [bird] | common | rec 1 | birds; songbirds; woodland animals | z4.3
+1073 | ostrich | common | rec 1 | birds; flightless birds; African animals | z3.0
+1078 | pelican | common | rec 1 | birds; seabirds; waterbirds | z3.1
+1138 | crocodile | common | rec 1 | reptiles and amphibians; crocodilians; game meats | z3.5
+1145 | toad [animal] | common | rec 1 | reptiles and amphibians; frogs and toads; hibernating animals | z3.3
+1285 | dolphin [sea mammal] | common | rec 1 | sea life; sea mammals; fast animals | z3.7
+1306 | blue whale | common | rec 1 | sea life; sea mammals; ocean giants | z4.0
+1345 | mosquito | common | rec 1 | insects and bugs; biting bugs; flies | z3.6
+1354 | grasshopper [insect] | common | rec 1 | insects and bugs; garden bugs; camouflaged animals | z3.0
+1361 | caterpillar | common | rec 1 | insects and bugs; garden bugs; insect life cycle | z3.4
+1368 | slug [animal] | common | rec 1 | insects and bugs; mollusks; garden bugs | z3.3
+1442 | kitty [cat] | common | rec 1 | baby talk; domestic animals; pets | z4.0
+1449 | rooster | common | rec 1 | domestic animals; farm animals; male animals | z3.3
+1492 | saddle [horse gear] | common | rec 1 | horses; horse tack; horseback riding | z3.7
+1503 | hoof | common | rec 1 | horses; parts of a horse; animal body parts | z3.1
+1551 | dinosaur | common | rec 1 | prehistoric life; dinosaurs; extinct animals | z3.8
+1562 | mammoth [animal] | common | rec 1 | prehistoric life; animals with tusks; ice age animals | z3.4
+1630 | maple [tree] | common | rec 1 | trees; deciduous trees; types of wood | z3.9
+1694 | tulip [flower] | common | rec 1 | flowers; hidden body parts; words from Persian | z3.2
+1699 | daffodil | common | rec 1 | flowers; national symbols; Easter | z2.6
+1768 | cactus | common | rec 1 | plants; houseplants; cacti and succulents | z3.4
+1775 | weed [plant] | common | rec 1 | plants; things that grow; garden | z4.3
+1832 | fence | common | rec 1 | garden; outside the house; garden features | z4.2
+1841 | pond [garden water] | common | rec 1 | garden; garden features; bodies of water | z4.0
+1846 | sprinkler | common | rec 1 | garden; outside the house; garden tools | z3.0
+1856 | bird feeder | common | rec 1 | garden; birdwatching words; garden features | z3.5
+1900 | valley [landform] | common | rec 1 | landscapes; mountain features; mountains | z4.7
+1909 | lake | common | rec 1 | landscapes; rhymes with cake; bodies of water | z4.8
+1914 | waterfall | common | rec 1 | landscapes; river features; tourist attractions | z3.5
+1937 | oasis [desert] | common | rec 1 | landscapes; desert features; desert | z3.6
+1971 | storm [bad weather] | common | rec 1 | weather; storms; things with eyes | z4.7
+1979 | breeze | common | rec 1 | weather; words from Spanish; wind words | z3.9
+1985 | snowflake [ice crystal] | common | rec 1 | weather; snow and ice; lightweight things | z3.2
+2003 | forecast | common | rec 1 | weather | z4.1
+2051 | pebble [stone] | common | rec 1 | rocks and minerals; smooth things; things that sink | z3.3
+2062 | chalk [rock] | common | rec 1 | rocks and minerals; rock types; sedimentary rocks | z3.7
+2124 | United Kingdom | place | rec 1 | countries; island nations; flags with crosses | z4.5
+2130 | Brazil [country] | place | rec 1 | countries; South American countries; flags with stars | z4.6
+2136 | Spain | place | rec 1 | countries; European countries; Spanish-speaking nations | z4.6
+2143 | Switzerland | place | rec 1 | countries; European countries; landlocked countries | z4.2
+2150 | China [country] | place | rec 1 | countries; Asian countries; flags with stars | z5.1
+2156 | New Zealand | place | rec 1 | countries; Oceanian countries; island nations | z4.5
+2222 | Rome [city] | place | rec 1 | cities; pilgrimage sites; capital cities | z4.4
+2228 | Los Angeles | place | rec 1 | cities; American cities; Olympic host cities | z4.4
+2236 | Cairo [city] | place | rec 1 | cities; capital cities; African cities | z3.8
+2241 | San Francisco | place | rec 1 | cities; American cities | z4.4
+2317 | Pyramids of Giza | place | rec 1 | landmarks; wonders of the world; Egyptian landmarks | z2.7
+2325 | Golden Gate Bridge | place | rec 1 | landmarks; US landmarks; famous bridges | z4.2
+2332 | Grand Canyon | place | rec 1 | landmarks; canyons and gorges; US landmarks | z3.9
+2399 | equator | common | rec 1 | maps and globes; lines on a map; long things | z3.3
+2415 | GPS | acronym | rec 1 | maps and globes; gadgets; navigation tools | z4.0
+2466 | hospital [medical building] | common | rec 1 | buildings; medical words; road signs | z5.1
+2471 | library [building] | common | rec 1 | buildings; places in a school; quiet things | z4.9
+2477 | movie theater | common | rec 1 | buildings; film and TV; things with screens | z4.3
+2528 | bald eagle | common | rec 1 | national symbols; birds of prey; North American animals | z3.6
+2566 | driver [vehicle] | common | rec 1 | cars; taxi ride | z4.8
+2573 | bumper [car] | common | rec 1 | cars; car parts; car exterior parts | z3.7
+2581 | license plate | common | rec 1 | cars; taxi ride; rectangular things | z4.2
+2607 | SUV | acronym | rec 1 | cars; car types | z3.6
+2656 | bus stop | common | rec 1 | public transport words; street furniture; on a bus | z4.7
+2707 | airplane | common | rec 1 | air travel; things with wheels; things with tails | z3.9
+2715 | airport | common | rec 1 | air travel; public buildings; air___ | z4.8
+2723 | flight attendant | common | rec 1 | air travel; service jobs; transport jobs | z3.6
+2745 | window seat | common | rec 1 | air travel; cozy things; in-flight words | z4.5
+2782 | kayak | common | rec 1 | boats and ships; palindromes; Native American words | z3.2
+2796 | anchor [boat] | common | rec 1 | boats and ships; things that rust; heavy things | z4.0
+2806 | dock [harbor] | common | rec 1 | boats and ships; cruise words; words from Dutch | z4.0
+2856 | railroad | common | rec 1 | trains; Industrial Revolution; model making | z4.3
+2875 | whistle [train] | common | rec 1 | trains; parts of a train; on a train | z3.9
+2930 | road trip | common | rec 1 | journeys; summer fun | z4.7
+2949 | drive [trip] | common | rec 1 | journeys | z5.1
+2979 | resort | common | rec 1 | accommodation; beach vacation; ski trip | z4.4
+3028 | flashlight | common | rec 1 | campsite; gadgets; junk drawer | z3.5
+3055 | picnic table | common | rec 1 | campsite; garden furniture; playground | z3.8
+3091 | police car | common | rec 1 | special vehicles; emergency vehicles; police words | z5.0
+3104 | crane [machine] | common | rec 1 | special vehicles; tall things; things with arms | z3.9
+3137 | golf cart | common | rec 1 | special vehicles; farm vehicles; electric vehicles | z3.9
+3170 | shoulder [body part] | common | rec 1 | body parts; parts of a horse; arms and legs | z4.5
+3176 | thumb | common | rec 1 | body parts; hands and feet; fingers | z4.0
+3181 | toe | common | rec 1 | body parts; hands and feet; animal body parts | z4.1
+3186 | ear | common | rec 1 | body parts; paired body parts; things with holes | z4.4
+3191 | thigh | common | rec 1 | body parts; arms and legs; paired body parts | z3.7
+3203 | eyebrow | common | rec 1 | body parts; face parts; paired body parts | z3.4
+3212 | heel [foot] | common | rec 1 | body parts; hands and feet; homophones | z3.8
+3241 | kidney [organ] | common | rec 1 | inside the body; paired body parts; organs | z4.0
+3246 | skull | common | rec 1 | inside the body; bones; in a cave | z4.1
+3311 | blind [unable to see] | common | rec 1 | eyesight | z4.5
+3359 | flu | common | rec 1 | illnesses; common illnesses; infections | z4.0
+3368 | asthma | common | rec 1 | illnesses; common illnesses; ends with ma | z3.7
+3412 | food poisoning | common | rec 1 | illnesses; common illnesses; digestive problems | z3.8
+3448 | doctor | common | rec 1 | medical words; jobs; medical jobs | z4.9
+3453 | vaccine | common | rec 1 | medical words; medications; at the doctor | z4.0
+3463 | needle [hypodermic] | common | rec 1 | medical words; hospital; vet clinic | z4.0
+3471 | injection | common | rec 1 | medical words; forms of medicine; at the doctor | z4.0
+3524 | newborn | common | rec 1 | babies and birth; childbirth words; maternity ward | z3.8
+3552 | diaper | common | rec 1 | babies and birth; newborn care; British English words | z3.5
+3564 | rattle [toy] | common | rec 1 | babies and birth; toys and play; baby gear | z3.4
+3574 | crawling | common | rec 1 | babies and birth; baby milestones | z3.6
+3597 | gym [fitness] | common | rec 1 | fitness; no vowels | z4.4
+3615 | treadmill | common | rec 1 | fitness; gym equipment; running words | z3.4
+3635 | gym membership | common | rec 1 | fitness | z4.1
+3672 | mattress | common | rec 1 | sleep; bedding; bedroom | z3.7
+3679 | nightmare | common | rec 1 | sleep; dream words; rhymes with bear | z4.2
+3686 | sleepy | common | rec 1 | sleep; words for tired | z3.7
+3726 | soap [wash] | common | rec 1 | personal care; toiletries for washing; bath time | z4.2
+3733 | deodorant | common | rec 1 | personal care; toiletries for washing; medicine cabinet | z3.1
+3745 | sunscreen | common | rec 1 | personal care; pharmacy; skincare products | z3.3
+3754 | hairbrush | common | rec 1 | personal care; hair care; in a handbag | z2.3
+3765 | nail clippers | common | rec 1 | personal care; things that cut; toiletries | z3.5
+3771 | face wash | common | rec 1 | personal care; toiletries | z4.4
+3817 | sponge [bath] | common | rec 1 | personal care; toiletries for washing; bath time | z3.6
+3829 | calcium | common | rec 1 | nutrition; dietary minerals; metals | z3.8
+3849 | appetite | common | rec 1 | nutrition; rhymes with light | z3.9
+3897 | parent | common | rec 1 | family and friends; family members | z4.6
+3902 | classmate | common | rec 1 | family and friends; people at school | z3.3
+3918 | partner [life partner] | common | rec 1 | family and friends; relationships | z4.8
+3973 | sadness | common | rec 1 | emotions | z3.9
+3984 | pride [feeling] | common | rec 1 | emotions; seven deadly sins | z4.5
+3995 | boredom | common | rec 1 | emotions | z3.5
+4068 | vet [animal] | common | rec 1 | jobs; animal experts; medical jobs | z3.9
+4081 | farmer [job] | common | rec 1 | jobs; outdoor jobs; food jobs | z4.2
+4091 | electrician | common | rec 1 | jobs; skilled trades | z3.3
+4101 | cashier | common | rec 1 | jobs; service jobs; banking words | z3.6
+4113 | bus driver | common | rec 1 | jobs; service jobs; transport jobs | z4.5
+4135 | photographer | common | rec 1 | jobs; arts jobs; visual creators | z4.3
+4140 | designer | common | rec 1 | jobs | z4.4
+4183 | law | common | rec 1 | law and order; government words; legal rules | z5.5
+4188 | trial [court] | common | rec 1 | law and order; courtroom words | z4.9
+4193 | suspect | common | rec 1 | law and order; detective words | z4.5
+4198 | arrest | common | rec 1 | law and order; police words | z4.6
+4215 | patrol | common | rec 1 | law and order; military; police words | z4.1
+4275 | god | common | rec 1 | religion; mythology; reversible words | z5.6
+4283 | nun [religious sister] | common | rec 1 | religion; palindromes; religious leaders | z3.6
+4295 | angel [spirit] | common | rec 1 | religion; dress-up costumes; angels and spirits | z4.4
+4327 | Islam | proper | rec 1 | religion; world religions | z4.4
+4394 | victory | common | rec 1 | military | z4.7
+4474 | pupil [student] | common | rec 1 | school; people at school | z3.8
+4479 | desk [furniture] | common | rec 1 | school; furniture; home office | z4.4
+4487 | test [exam] | common | rec 1 | school; exam words | z5.2
+4497 | principal [school] | common | rec 1 | school; homophones; school staff | z4.5
+4521 | high school | common | rec 1 | school types; school | z5.4
+4556 | news | common | rec 1 | media and communication; TV genres; things you break | z5.4
+4561 | headline | common | rec 1 | media and communication; starts with a body part; newspaper words | z4.0
+4566 | interview | common | rec 1 | media and communication; journalism words | z4.9
+4579 | email | common | rec 1 | media and communication; computers; things you read | z4.7
+4601 | walkie-talkie | common | rec 1 | media and communication; gadgets; things with buttons | z2.5
+4665 | bookshelf | common | rec 1 | living room; storage furniture; classroom items | z2.9
+4718 | freezer | common | rec 1 | appliances; kitchen appliances; things you plug in | z3.7
+4725 | washing machine | common | rec 1 | appliances; cleaning appliances; laundry words | z4.0
+4732 | coffee maker | common | rec 1 | appliances; kitchen appliances; things you plug in | z4.1
+4766 | sewing machine | common | rec 1 | appliances; attic; things you plug in | z3.7
+4859 | shirt | common | rec 1 | clothes; tops; things with buttons | z4.6
+4868 | skirt | common | rec 1 | clothes; dresses and skirts; closet contents | z4.0
+4878 | hoodie [garment] | common | rec 1 | clothes; tops; things with strings | z3.4
+4943 | belt [clothing] | common | rec 1 | accessories; things with holes; things made of leather | z4.4
+4948 | ring [jewelry] | common | rec 1 | accessories; jewelry; round things | z4.8
+4956 | gloves | common | rec 1 | accessories; winter clothes; scarves and gloves | z4.0
+5021 | thread [sewing] | common | rec 1 | fabrics and sewing; cords and strings; sewing kit | z4.4
+5031 | stitch | common | rec 1 | fabrics and sewing | z3.6
+5101 | Christmas | proper | rec 1 | holidays and celebrations; religious festivals | z4.9
+5107 | Valentine's Day | proper | rec 1 | holidays and celebrations | z3.8
+5127 | Chinese New Year | proper | rec 1 | holidays and celebrations | z4.9
+5194 | volleyball | common | rec 1 | ball sports; team ball sports; sports balls | z3.8
+5220 | beach volleyball | phrase | rec 1 | ball sports; team ball sports; sports with a net | z3.8
+5247 | golf [sport] | common | rec 1 | racket and target sports; phonetic alphabet; words from Dutch | z4.6
+5274 | mini golf | phrase | rec 1 | racket and target sports; on a cruise ship; summer fun | z4.2
+5296 | sailing | common | rec 1 | water sports; Olympic sports; outdoor activities | z4.0
+5347 | ice skating | phrase | rec 1 | winter sports; winter fun | z3.8
+5395 | boxing | common | rec 1 | combat sports; Olympic sports; ancient Olympics | z4.2
+5445 | Usain Bolt | person | rec 1 | famous athletes; fast things; Olympic legends | z3.0
+5450 | Muhammad Ali | person | rec 1 | famous athletes; famous boxers | z3.8
+5455 | Simone Biles | person | rec 1 | famous athletes; gymnastics; Olympic legends | z2.3
+5602 | rock climbing | common | rec 1 | outdoor adventure sports; extreme sports; outdoor activities | z4.0
+5631 | fishing | common | rec 1 | outdoor adventure sports; survival skills; outdoor activities | z4.5
+5714 | checkers | common | rec 1 | table games; board games; two-player games | z3.1
+5743 | Uno [card game] | org | rec 1 | table games; card games; children's card games | z3.3
+5767 | hangman | common | rec 1 | table games; word games; road trip games | z2.7
+5784 | Fortnite | title | rec 1 | video games | z3.3
+5825 | video game | phrase | rec 1 | rainy-day fun | z5.2
+5847 | knitting | common | rec 1 | hobbies and crafts; crafts; yarn and thread crafts | z3.4
+5857 | photography | common | rec 1 | hobbies and crafts; hobbies done outdoors | z4.4
+5923 | building blocks | phrase | rec 1 | toys and play; toys; building toys | z4.3
+5929 | marbles [toy] | common | rec 1 | toys and play; toys; outdoor games | z3.2
+5941 | slide [playground] | common | rec 1 | toys and play; playground; simple machines | z4.3
+5948 | toy car | common | rec 1 | battery-powered things; toys and play; toys | z4.3
+5957 | hide-and-seek | common | rec 1 | toys and play; party games; outdoor games | z4.2
+5976 | monkey bars | common | rec 1 | toys and play; playground; park | z3.9
+6004 | saxophone | common | rec 1 | instruments; woodwind instruments; words named after people | z3.2
+6012 | tambourine | common | rec 1 | instruments; percussion instruments; classroom instruments | z2.6
+6057 | rhythm [musical beat] | common | rec 1 | music words; music terms; no vowels | z4.0
+6062 | lyrics | common | rec 1 | music words; musicals words | z4.4
+6133 | drummer | common | rec 1 | musicians; rock band lineup | z3.7
+6204 | dancer [performer] | common | rec 1 | arts jobs; jobs | z4.0
+6209 | tango | common | rec 1 | dance; world music styles; dances | z3.6
+6230 | partner [dance] | common | rec 1 | dance | z4.8
+6291 | portrait [artwork] | common | rec 1 | art; painting words; photography words | z4.2
+6302 | exhibition | common | rec 1 | art; museum; art gallery | z4.4
+6327 | frame [picture] | common | rec 1 | art; painting words; art gallery | z4.6
+6372 | script [film] | common | rec 1 | film and TV; film words; things you read | z4.4
+6386 | episode | common | rec 1 | film and TV; TV words | z5.0
+6418 | popcorn | common | rec 1 | film and TV; healthy snacks; snacks | z3.7
+6456 | story [tale] | common | rec 1 | literature | z5.4
+6463 | character [story] | common | rec 1 | literature | z5.1
+6489 | rhyme | common | rec 1 | literature; hip hop words; poetry terms | z3.6
+6553 | tower [building] | common | rec 1 | architecture; castles; tall things | z4.5
+6618 | pharaoh [ruler] | common | rec 1 | ancient civilizations; ancient Egypt; royal titles | z3.3
+6660 | mummy [embalmed body] | common | rec 1 | ancient civilizations; archaeology; words from Arabic | z3.6
+6669 | drawbridge | common | rec 1 | medieval times; bridge types; castles | z2.6
+6757 | Mount Everest | place | rec 1 | exploration; famous mountains; huge things | z3.4
+6783 | Jack Sparrow | proper | rec 1 | pirates; famous pirates | z3.5
+6867 | ruins | common | rec 1 | archaeology; tourist attractions | z4.0
+6926 | Medusa [gorgon] | proper | rec 1 | mythology; mythical creatures; Greek myth creatures | z3.1
+6950 | Hercules [hero] | proper | rec 1 | mythology; Greek heroes; legendary heroes | z3.6
+6986 | goblin [creature] | common | rec 1 | fantasy; fairy tale characters; mythical creatures | z3.3
+6992 | spell | common | rec 1 | fantasy; things you break | z4.4
+7012 | crystal ball | common | rec 1 | fantasy; fairy tale objects; magic items | z4.3
+7106 | universe | common | rec 1 | space; astronomy terms; things in space | z4.6
+7111 | planet | common | rec 1 | space; hidden vehicles; huge things | z4.7
+7119 | rocket [spacecraft] | common | rec 1 | space; things that fly; fast things | z4.3
+7124 | spaceship | common | rec 1 | space; flying machines; space vehicles | z3.4
+7153 | countdown [count to zero] | common | rec 1 | space; spaceflight words; launch pad | z3.7
+7194 | length | common | rec 1 | measurement; measurable quantities | z4.8
+7199 | distance | common | rec 1 | measurement; measurable quantities | z4.8
+7251 | laptop [portable computer] | common | rec 1 | computers; home office; home electronics | z4.2
+7257 | printer | common | rec 1 | computers; home office; home electronics | z3.9
+7264 | program [software] | common | rec 1 | computers; ends with an animal; things that run | z5.3
+7269 | cursor | common | rec 1 | computers; software words; on-screen controls | z3.1
+7275 | network [computer] | common | rec 1 | computers; hidden numbers | z5.0
+7284 | crash [computer] | common | rec 1 | computers; ends with a tree; ends with ash | z4.6
+7303 | memory [computer] | common | rec 1 | computers | z4.8
+7329 | smartwatch | common | rec 1 | gadgets; things with screens; wearable tech | z3.0
+7352 | iPhone | org | rec 1 | gadgets | z4.4
+7380 | dam [barrier] | common | rec 1 | engineering; huge things | z4.2
+7389 | pump [machine] | common | rec 1 | engineering; bike gear; water sources | z4.3
+7396 | concrete [building material] | common | rec 1 | engineering; building materials; shades of gray | z4.4
+7456 | result | common | rec 1 | scientific method; scientific method steps; science fair | z5.2
+7492 | method [science] | common | rec 1 | scientific method | z4.8
+7514 | English [language] | proper | rec 1 | languages; Germanic languages; languages of the Americas | z5.2
+7519 | Chinese [language] | proper | rec 1 | languages; Asian languages; languages of China | z5.0
+7524 | Latin [language] | proper | rec 1 | languages; ancient languages; Romance languages | z4.5
+7600 | consonant | common | rec 1 | alphabets and writing | z3.1
+7608 | capital letter | common | rec 1 | alphabets and writing; typography words | z4.7
+7671 | white [color] | common | rec 1 | colors; rhymes with light; shades of white | z5.5
+7687 | peach [color] | common | rec 1 | colors; shades of orange; shades of pink | z3.8
+7744 | navy blue [color] | common | rec 1 | shades of blue; colors | z4.5
+7895 | Tasmanian devil | proper | rec 1 | marsupials; Australian animals; nocturnal animals | z3.2
+7950 | black bear | common | rec 1 | hibernating animals; taiga; black___ | z4.6
+8360 | feather [bird] | common | rec 1 | bird body parts; animal body parts; beachcombing finds | z3.7
+8415 | birdhouse | common | rec 1 | birdwatching words; ___house; things with holes | z2.3
+9057 | queen bee | common | rec 1 | female animals; bees and wasps; beekeeping words | z4.0
+9271 | kid [goat] | common | rec 1 | farm animals; baby animals | z5.0
+9304 | Persian cat | proper | rec 1 | Middle Eastern animals; cat breeds | z3.8
+9527 | gray [horse color] | common | rec 1 | horse colors | z4.4
+10121 | Jurassic Park | title | rec 1 | dinosaur words | z3.5
+10147 | nest [home] | common | rec 1 | animal homes; homes for birds; on a nature walk | z4.1
+10168 | cage [animal] | common | rec 1 | animal homes; pet supplies; vet clinic | z4.1
+10184 | meow | common | rec 1 | animal sounds; onomatopoeia | z3.3
+10191 | hiss | common | rec 1 | animal sounds; ways of speaking; onomatopoeia | z3.0
+10197 | hoot | common | rec 1 | animal sounds; ways of laughing; bird sounds | z3.0
+10203 | chirp | common | rec 1 | animal sounds; bird sounds | z2.8
+10221 | grunt [animal sound] | common | rec 1 | animal sounds | z3.2
+10308 | queen [cat] | common | rec 1 | female animals | z4.9
+10352 | shell [animal] | common | rec 1 | animal body parts; animal coverings | z4.4
+10382 | swing [movement] | common | rec 1 | animal movements | z4.3
+10503 | plant eater | common | rec 1 | animal diets | z3.4
+10627 | keyboard [instrument] | common | rec 1 | classroom instruments | z4.1
+10729 | bell [music] | common | rec 1 | instrument parts | z4.6
+10760 | whistle [instrument] | common | rec 1 | classroom instruments | z3.9
+10768 | country [music] | common | rec 1 | music genres; American roots music | z5.5
+10774 | heavy metal | common | rec 1 | rock styles; music genres; loud things | z4.6
+10782 | opera [stage art] | common | rec 1 | music genres; classical music forms; stage genres | z4.3
+10931 | theme song | common | rec 1 | TV words; song types | z4.5
+10973 | spit [rap] | common | rec 1 | hip hop words | z3.8
+11101 | fast [quick] | common | rec 1 | tempo words; opposites | z5.1
+11183 | stage [concert] | common | rec 1 | concert words | z5.1
+11200 | fan [concert] | common | rec 1 | concert words | z4.9
+11307 | record player | common | rec 1 | music players; home electronics; retro household items | z4.9
+11316 | music box | common | rec 1 | music players; things with lids; things with keys | z4.9
+11380 | Bach [composer] | person | rec 1 | composers; Baroque composers | z3.5
+11439 | U2 | org | rec 1 | famous bands | z-
+11444 | Led Zeppelin | org | rec 1 | famous bands; British bands | z3.3
+11477 | Britney Spears | person | rec 1 | pop stars; Cockney rhyming slang | z3.2
+11482 | Shakira | person | rec 1 | pop stars; South American singers | z3.0
+11512 | Louis Armstrong | person | rec 1 | jazz musicians; instrument players; Roaring Twenties | z3.8
+11722 | Ringo Starr | person | rec 1 | instrument players; the Beatles | z3.0
+11831 | cartwheel [gymnastics move] | common | rec 1 | dance moves; body actions; gymnastics | z2.4
+11908 | oil paint | common | rec 1 | painting words | z4.4
+11931 | Claude Monet | person | rec 1 | painters; French painters; Impressionist painters | z3.0
+12008 | paint [pigment] | common | rec 1 | art materials; things that drip; things you pour | z4.5
+12018 | glue | common | rec 1 | art materials; adhesives; rhymes with blue | z3.8
+12062 | flash [camera] | common | rec 1 | photography words; cameras; fast things | z4.4
+12104 | Starry Night | title | rec 1 | famous paintings | z3.2
+12219 | tracing [drawing] | common | rec 1 | drawing techniques | z3.6
+12245 | musical | common | rec 1 | theater words; stage genres; movie genres | z4.5
+12355 | hand puppet | common | rec 1 | puppets; hand___ | z3.8
+12381 | Pinocchio | proper | rec 1 | fairy tales; fairy tale characters; things made of wood | z2.9
+12529 | ghost [spirit of the dead] | common | rec 1 | dress-up costumes; ghosts and spirits; Halloween | z4.4
+12534 | cowboy [cattle herder] | common | rec 1 | dress-up costumes; Wild West; prairie | z3.8
+12539 | werewolf [monster] | common | rec 1 | dress-up costumes; mythical creatures; fantasy races | z3.3
+12554 | Spider-Man | proper | rec 1 | dress-up costumes; superheroes; ___man | z4.2
+12560 | horror [genre] | common | rec 1 | movie genres; book genres; scary movie genres | z4.4
+12566 | fantasy | common | rec 1 | movie genres; book genres; speculative genres | z4.5
+12603 | cartoon | common | rec 1 | TV genres; hidden vehicles; words from Italian | z4.1
+12720 | Mickey Mouse | proper | rec 1 | cartoon words; cartoon characters | z3.8
+12733 | winner [prize] | common | rec 1 | award words | z4.8
+12802 | aisle [walkway] | common | rec 1 | weddings; shopping words; supermarket | z3.7
+13073 | manga | common | rec 1 | things you read; words from Japanese; Asian art forms | z4.0
+13183 | Mark Twain | person | rec 1 | authors; American novelists | z3.4
+13189 | Roald Dahl | person | rec 1 | authors; British novelists; children's authors | z2.6
+13322 | Snow White [fairy tale] | title | rec 1 | fairy tales; fairy tale characters; fairy tale heroes | z4.6
+13328 | Jack and the Beanstalk | title | rec 1 | fairy tales | z2.5
+13363 | Goldilocks | proper | rec 1 | fairy tale characters; fairy tale heroes | z2.6
+13399 | bookmark [book] | common | rec 1 | parts of a book; library; souvenirs | z3.0
+13424 | paragraph | common | rec 1 | parts of a book | z4.0
+13458 | Frankenstein [novel] | title | rec 1 | classic novels | z3.3
+13538 | bad guy | common | rec 1 | story roles | z5.1
+13571 | Sherlock Holmes | proper | rec 1 | fictional detectives; detective words | z3.6
+13651 | Winnie the Pooh | proper | rec 1 | kids' book characters; yellow things | z3.0
+13684 | ringmaster | common | rec 1 | circus | z2.3
+13690 | lion tamer | common | rec 1 | circus; animal jobs | z2.7
+13748 | joke | common | rec 1 | comedy words | z4.7
+13848 | fireworks | common | rec 1 | theme park words; New Year; loud things | z3.8
+13876 | bouncer [doorman] | common | rec 1 | door___ | z3.1
+14110 | flat roof | common | rec 1 | roof styles | z4.3
+14211 | fingernail | common | rec 1 | hands and feet; hand parts; things that grow | z2.7
+14248 | upper back | common | rec 1 | torso | z4.7
+14279 | curls | common | rec 1 | hair | z3.4
+14296 | bald [hairless] | common | rec 1 | hair | z3.8
+14326 | freckle | common | rec 1 | skin words; sun care; tiny things | z2.4
+14332 | rash | common | rec 1 | skin words; illness symptoms; ends with ash | z3.7
+14376 | index finger | common | rec 1 | fingers; hand parts | z4.2
+14388 | jawbone | common | rec 1 | bones; starts with a body part | z2.7
+14482 | tooth | common | rec 1 | teeth; dentist's office | z4.1
+14496 | braces [dental] | common | rec 1 | teeth; dentist's office | z3.5
+14585 | digestion | common | rec 1 | digestive system | z3.3
+14651 | watch [look] | common | rec 1 | ways of looking; things your eyes do | z5.3
+14664 | spy [see] | common | rec 1 | ways of looking | z4.2
+14698 | quiet [silent] | common | rec 1 | sound qualities; opposites | z4.6
+14740 | stink | common | rec 1 | smell words | z3.5
+14804 | sticky [tacky] | common | rec 1 | hidden insects; texture words | z3.8
+14809 | slippery | common | rec 1 | texture words | z3.6
+14814 | tickle | common | rec 1 | touch words; hand actions; things your hands do | z3.2
+14872 | tear [eye] | common | rec 1 | things that drip; wet things; body fluids | z4.4
+14896 | head lice | common | rec 1 | childhood illnesses; hair problems | z3.2
+14936 | sneezing | common | rec 1 | allergies; illness symptoms | z3.0
+14973 | viral infection | common | rec 1 | infections | z3.9
+14989 | scrape [injury] | common | rec 1 | injuries; skin-breaking injuries | z3.4
+15000 | splinter | common | rec 1 | injuries; words from Dutch; skin-breaking injuries | z3.3
+15101 | cramp | common | rec 1 | sports injuries; illness symptoms | z3.0
+15151 | capsule [medicine] | common | rec 1 | forms of medicine; starts with cap | z3.7
+15158 | cream [medical] | common | rec 1 | forms of medicine | z4.6
+15169 | nasal spray | common | rec 1 | forms of medicine; cold and flu remedies; medicine cabinet | z3.4
+15187 | oxygen mask | common | rec 1 | medical equipment; in-flight words; hospital | z3.9
+15269 | DNA test | proper | rec 1 | medical tests | z4.4
+15312 | clipboard | common | rec 1 | doctor's office; science lab; ___board | z2.9
+15342 | side effects | common | rec 1 | pharmacy | z4.8
+15361 | surgical gloves | common | rec 1 | operating room | z3.7
+15393 | adhesive tape | common | rec 1 | first aid | z3.4
+15520 | honey and lemon | common | rec 1 | cold and flu remedies; hot drinks | z3.9
+15531 | ginger tea | common | rec 1 | cold and flu remedies; teas | z3.8
+15594 | honey [food] | common | rec 1 | Middle Eastern remedies; sweeteners; spreads | z4.4
+15710 | pregnant | common | rec 1 | pregnancy words | z4.6
+15718 | maternity clothes | common | rec 1 | pregnancy words | z3.7
+15780 | changing table | common | rec 1 | baby gear; tables and desks | z4.6
+15805 | rolling over | common | rec 1 | baby milestones | z4.5
+15827 | first birthday | common | rec 1 | baby milestones | z4.8
+15842 | plank [exercise] | common | rec 1 | fitness exercises; yoga poses | z3.5
+15871 | weight bench | common | rec 1 | gym equipment | z4.3
+15965 | cycling | common | rec 1 | workout types; healthy habits; national sports | z4.1
+16076 | daydream | common | rec 1 | dream words | z3.0
+16109 | goodnight kiss | common | rec 1 | bedtime routine | z3.6
+16151 | bar soap | common | rec 1 | soap types; eco swaps | z4.1
+16216 | powder [makeup] | common | rec 1 | makeup | z4.2
+16270 | bath mat | common | rec 1 | bathroom; soft furnishings; rugs and carpets | z3.7
+16278 | faucet | common | rec 1 | bath time; bathroom fixtures; plumbing words | z3.1
+16315 | shaving foam | common | rec 1 | shaving | z3.4
+16353 | beach umbrella | common | rec 1 | sun care | z3.9
+16449 | foot massage | common | rec 1 | massage types | z3.9
+16474 | nail biting | common | rec 1 | bad habits | z3.7
+16511 | eating vegetables | common | rec 1 | healthy habits | z4.1
+16529 | reading [pastime] | common | rec 1 | healthy habits; rainy-day fun; hobbies and crafts | z5.1
+16558 | spa day | common | rec 1 | spa | z4.0
+16667 | vegetables | common | rec 1 | food groups | z4.2
+16683 | beans | common | rec 1 | food groups; on toast | z4.1
+16754 | carrot sticks | common | rec 1 | healthy snacks; lunchbox | z3.5
+16779 | smile | common | rec 1 | facial expressions; mouth actions | z4.6
+16813 | thumbs up | common | rec 1 | gestures | z3.7
+16818 | salute [gesture] | common | rec 1 | gestures; manners and etiquette; polite gestures | z3.7
+16824 | hug | common | rec 1 | gestures | z4.1
+16850 | sit | common | rec 1 | body actions; dog commands; things you do at school | z4.9
+16856 | twist [move] | common | rec 1 | body actions | z4.2
+16862 | lie down | common | rec 1 | body actions; dog commands | z4.8
+16874 | roll [move] | common | rec 1 | body actions; motion verbs | z4.8
+16891 | scratch [itch] | common | rec 1 | hand actions; things your hands do | z4.2
+16947 | shout | common | rec 1 | ways of speaking; voice sounds; mouth actions | z4.1
+16982 | sneeze | common | rec 1 | body noises; voice sounds | z3.2
+16998 | hum [noise] | common | rec 1 | body noises; mouth actions; machine sounds | z3.6
+17064 | sitting | common | rec 1 | body positions | z4.9
+17098 | lick [tongue] | common | rec 1 | mouth actions | z3.8
+17103 | spit [saliva] | common | rec 1 | mouth actions; reversible words | z3.8
+17142 | LOL | acronym | rec 1 | ways of laughing; text speak; internet words | z5.0
+17351 | cashew | common | rec 1 | nuts; foods with shells; words from South America | z2.8
+17384 | sunflower seed | common | rec 1 | foods with shells; edible seeds; seeds and pips | z3.4
+17414 | stone [fruit] | common | rec 1 | parts of a fruit; seeds and pips | z4.8
+17548 | baked beans | common | rec 1 | beans and pulses; barbecue foods; breakfast foods | z3.7
+17691 | pork chop | common | rec 1 | cuts of meat; dinner foods | z3.6
+17769 | pork sausage | common | rec 1 | sausages | z3.6
+17869 | corn on the cob | common | rec 1 | barbecue foods; fairground food; Thanksgiving | z3.0
+17929 | blue cheese [cheese] | common | rec 1 | burger toppings; pungent foods; blue things | z4.5
+17982 | fried egg | common | rec 1 | breakfast foods; burger toppings; egg dishes | z4.0
+18104 | birthday cake | common | rec 1 | cakes; ice cream flavors; birthdays | z4.3
+18137 | chocolate chip | common | rec 1 | baking ingredients; dessert toppings; ice cream flavors | z4.1
+18147 | fortune cookie | common | rec 1 | cookies; Chinese food; Chinese takeaway orders | z3.9
+18280 | mint chocolate chip | common | rec 1 | ice cream flavors | z3.7
+18310 | ice cream sandwich | common | rec 1 | frozen desserts; ice cream parlor | z3.9
+18392 | Twix | org | rec 1 | chocolates; American candy | z2.2
+18446 | fresh berries | common | rec 1 | dessert toppings | z3.6
+18608 | cornflakes | common | rec 1 | breakfast cereals; breakfast foods; crunchy foods | z2.5
+18617 | Lucky Charms | org | rec 1 | breakfast cereals | z3.5
+18785 | tomato sauce | common | rec 1 | sauces and condiments | z3.7
+18828 | marmalade | common | rec 1 | spreads; pickles and preserves; on toast | z2.9
+18855 | dill pickle | common | rec 1 | chip flavors; pickles and preserves | z2.9
+18924 | broth | common | rec 1 | soups; starts with bro | z3.4
+18976 | Greek salad | proper | rec 1 | Greek food; salads | z4.0
+19010 | ham sandwich | common | rec 1 | lunchbox; sandwiches | z3.8
+19051 | chicken nuggets | common | rec 1 | fast food; deep-fried foods; frozen foods | z3.5
+19092 | pretzels | common | rec 1 | snacks; lunchbox; salty foods | z3.0
+19141 | baked potato | common | rec 1 | campfire foods; potato dishes; British English words | z3.7
+19245 | green pepper | common | rec 1 | pizza toppings | z4.1
+19444 | barbecue ribs | common | rec 1 | North American food | z3.4
+19492 | black tea | common | rec 1 | bitter foods; teas | z4.6
+19538 | Sprite [drink] | org | rec 1 | soft drinks; rhymes with light; fizzy drinks | z3.2
+19607 | martini | common | rec 1 | cocktails | z3.3
+19694 | Heineken | org | rec 1 | beers | z3.0
+19767 | barbecue [grilled meat] | common | rec 1 | cooking methods; words from Spanish; Native American words | z3.6
+19840 | whisk [utensil] | common | rec 1 | kitchen utensils; kitchen; things with handles | z3.1
+19845 | can opener | common | rec 1 | kitchen utensils; small appliances; emergency supplies | z3.9
+19885 | salt [preserve] | common | rec 1 | ways to preserve food | z4.6
+19912 | canned tuna | common | rec 1 | in the pantry; canned foods | z3.3
+19938 | plastic cups | common | rec 1 | picnic basket; party supplies | z4.0
+19955 | gram | common | rec 1 | recipe amounts; weight units; metric units | z3.8
+19989 | shake [drink] | common | rec 1 | ways to mix; rhymes with cake | z4.3
+20018 | takeout [food] | common | rec 1 | restaurant | z2.9
+20083 | dessert [sweet course] | common | rec 1 | courses of a meal; restaurant; reversible words | z3.8
+20115 | snack [meal] | common | rec 1 | meals of the day; in a school bag; road trip words | z3.9
+20139 | glass [drinking] | common | rec 1 | table setting; drinking vessels; things you break | z4.8
+20295 | Spam [canned meat] | org | rec 1 | canned foods | z4.0
+20472 | paper [material] | common | rec 1 | ancient China; things made from trees; lightweight things | z5.1
+20685 | helmet [armor] | common | rec 1 | knights; jousting tournament; hidden trees | z4.0
+20745 | shepherd [job] | common | rec 1 | medieval jobs; outdoor jobs; animal jobs | z3.9
+20782 | arrow [weapon] | common | rec 1 | things that fly; archery terms; sharp things | z4.1
+20828 | gown [dress] | common | rec 1 | medieval clothing; dresses and skirts | z3.8
+20992 | hunting | common | rec 1 | medieval pastimes; survival skills; cat behaviors | z4.4
+21035 | radar | common | rec 1 | navigation tools; palindromes; acronyms | z4.2
+21158 | cannon | common | rec 1 | age of sail; pirate weapons; hidden names | z4.0
+21212 | crown [royal] | common | rec 1 | treasure; royal things; shiny things | z4.6
+21312 | pirate hat | common | rec 1 | pirate clothing | z3.9
+21346 | suit of armor | common | rec 1 | knights; jousting tournament; shiny things | z3.9
+21515 | Abraham Lincoln | person | rec 1 | famous leaders; Mount Rushmore faces; US presidents | z3.8
+21567 | Kennedy [president] | person | rec 1 | US presidents | z4.3
+21573 | Nixon | person | rec 1 | US presidents | z3.9
+21632 | Steve Jobs | person | rec 1 | inventors | z4.5
+21671 | Helen Keller | person | rec 1 | famous women in history | z3.5
+21720 | mask [face covering] | common | rec 1 | artifacts; Halloween; things with eyes | z4.3
+21824 | Apollo [god] | proper | rec 1 | Greek gods; twelve Olympians; sun gods | z3.8
+21862 | Mars [god] | proper | rec 1 | Roman gods | z4.3
+21872 | Saturn [god] | proper | rec 1 | Roman gods; harvest gods | z3.5
+22308 | Garden of Eden | place | rec 1 | legendary places | z3.8
+22394 | healing potion | common | rec 1 | magic items | z3.2
+22464 | fire breath | common | rec 1 | dragons | z4.4
+22581 | four-leaf clover | common | rec 1 | Celtic folklore; superstitions; St. Patrick's Day | z3.3
+22803 | broken mirror | common | rec 1 | superstitions | z4.4
+22813 | bad luck | common | rec 1 | superstitions | z4.8
+22951 | printing press | common | rec 1 | Renaissance; inventions; European inventions | z4.2
+23079 | Bill of Rights | proper | rec 1 | historic documents; US government | z4.9
+23136 | mirror [glass] | common | rec 1 | bathroom; home decor; smooth things | z4.5
+23154 | bicycle | common | rec 1 | garage; things with handles; things that roll | z4.0
+23186 | old furniture | common | rec 1 | attic | z4.3
+23241 | garden [plot] | common | rec 1 | outside the house | z4.8
+23249 | garden gate | common | rec 1 | outside the house | z4.3
+23276 | loose change | common | rec 1 | junk drawer; in a glove box | z4.5
+23290 | receipt | common | rec 1 | in a wallet; things you read; shopping words | z3.9
+23317 | mints | common | rec 1 | in a handbag; in a pocket; in a glove box | z3.0
+23349 | shoes | common | rec 1 | closet contents; things in pairs; things that squeak | z4.7
+23397 | leftovers | common | rec 1 | in the fridge; Thanksgiving | z3.4
+23441 | single bed | common | rec 1 | beds | z4.9
+23480 | floor lamp | common | rec 1 | lights and lamps | z3.9
+23501 | carpet [floor covering] | common | rec 1 | soft furnishings; rugs and carpets; things you brush | z4.2
+23573 | radiator [heater] | common | rec 1 | heating and cooling; hot things; things that tick | z3.3
+23652 | light switch | common | rec 1 | electrical fittings; hallway | z4.5
+23704 | nut [fastener] | common | rec 1 | fixings; in a toolbox | z4.0
+23801 | superglue | common | rec 1 | adhesives; sticky things; accidental inventions | z2.2
+23835 | sponge [cleaning] | common | rec 1 | cleaning items; washing up; lightweight things | z3.6
+23856 | wash [cleaning] | common | rec 1 | cleaning verbs; things your hands do; bath activities | z4.5
+23866 | tidy | common | rec 1 | cleaning verbs | z3.5
+23933 | laundry | common | rec 1 | chores; things that fold; things that hang | z4.1
+23938 | dusting | common | rec 1 | chores | z3.1
+23943 | tidying up | phrase | rec 1 | chores | z2.7
+23982 | cardboard | common | rec 1 | bins and recycling; paper goods; things made from trees | z3.7
+24032 | glass [material] | common | rec 1 | building materials; things that melt; shiny things | z4.8
+24066 | door [house] | common | rec 1 | parts of a house; windows and doors; things with handles | z5.1
+24071 | living room | common | rec 1 | parts of a house; ___room | z5.0
+24104 | lock [door] | common | rec 1 | windows and doors; locks and keys; things with keys | z4.5
+24177 | landlord | common | rec 1 | real estate words | z3.9
+24214 | electricity | common | rec 1 | household bills; famous discoveries; physics discoveries | z4.4
+24222 | heating | common | rec 1 | household bills | z4.2
+24249 | unpacking | common | rec 1 | moving house | z2.9
+24281 | burglar alarm | common | rec 1 | home safety | z3.3
+24406 | boxers [underwear] | common | rec 1 | underwear | z3.4
+24468 | bikini | common | rec 1 | swimwear; words named after places; things with strings | z3.7
+24608 | snow boots | common | rec 1 | winter clothes; boots; snow___ | z4.2
+24653 | hiking boots | common | rec 1 | boots; things with tongues | z3.8
+24721 | school bag | common | rec 1 | bags; ___bag | z4.7
+24782 | glasses | common | rec 1 | eyewear; things in pairs; pairs you wear | z4.3
+24887 | knitting needles | common | rec 1 | things in pairs | z3.2
+24952 | pocket [clothing] | common | rec 1 | clothing parts | z4.5
+25014 | snowman | common | rec 1 | Christmas; things with buttons; snow and ice | z3.2
+25032 | trick or treat | common | rec 1 | Halloween | z4.3
+25044 | lamb [animal] | common | rec 1 | Easter; silent b words; signs of spring | z4.0
+25070 | New Year's Day | proper | rec 1 | New Year; holidays and celebrations | z5.6
+25098 | bride | common | rec 1 | weddings; wedding ceremony people | z4.1
+25117 | invitation | common | rec 1 | weddings; wedding preparations; party supplies | z4.1
+25151 | birthday boy | common | rec 1 | birthdays | z4.7
+25162 | chocolates | common | rec 1 | Valentine's Day | z3.4
+25204 | bow [ribbon] | common | rec 1 | gift wrapping; hair accessories | z4.3
+25224 | wrap [gift] | common | rec 1 | silent w words | z4.2
+25256 | bang | common | rec 1 | fireworks; onomatopoeia; impact sounds | z4.3
+25269 | July [month] | proper | rec 1 | months; months with 31 days | z5.2
+25278 | weekday | common | rec 1 | days and weeks | z3.3
+25298 | day off | common | rec 1 | days and weeks | z5.6
+25316 | summertime | common | rec 1 | season words; ___time | z3.2
+25341 | month | common | rec 1 | time units | z5.2
+25364 | half hour | common | rec 1 | time units | z5.0
+25381 | wall calendar | common | rec 1 | clocks and calendars | z4.2
+25393 | timer | common | rec 1 | clocks and calendars; phone features; things that beep | z3.7
+25413 | dawn | common | rec 1 | times of day; quiet things | z4.3
+25438 | nighttime | common | rec 1 | times of day; ___time | z3.3
+25451 | Taurus [zodiac] | proper | rec 1 | zodiac signs | z3.2
+25461 | Libra [zodiac sign] | proper | rec 1 | zodiac signs; ends with bra | z2.9
+25476 | can [container] | common | rec 1 | containers; things with lids; things you open | z6.5
+25483 | tub | common | rec 1 | containers; reversible words | z3.8
+25521 | shoelace | common | rec 1 | cords and strings; long things | z2.3
+25549 | paper towel | common | rec 1 | paper goods; things used for wiping; paper___ | z3.9
+25559 | paper bag | common | rec 1 | brown things; things that pop; ___bag | z4.6
+25599 | scented candle | common | rec 1 | candle words | z3.2
+25675 | wall art | common | rec 1 | home decor | z4.8
+25727 | car key | common | rec 1 | locks and keys | z4.9
+25750 | crackling fire | common | rec 1 | cozy things | z2.9
+25764 | Christmas lights | proper | rec 1 | things you plug in; things that glow; ___light | z4.4
+25780 | vending machine | common | rec 1 | things with buttons; push-button devices; station words | z3.4
+25800 | jam jar | common | rec 1 | things with lids; Cockney rhyming slang; things made of glass | z3.7
+26047 | alpha [Greek letter] | common | rec 1 | Greek letters | z4.2
+26074 | Bravo [phonetic alphabet] | proper | rec 1 | phonetic alphabet | z3.8
+26090 | comma [punctuation] | common | rec 1 | punctuation; ends with ma | z3.3
+26097 | exclamation point | common | rec 1 | punctuation; symbols | z3.1
+26106 | brackets [punctuation] | common | rec 1 | punctuation | z3.6
+26137 | plus sign | common | rec 1 | keyboard symbols; symbols | z4.7
+26176 | signature | common | rec 1 | handwriting words | z4.2
+26204 | italic [typography] | common | rec 1 | typography words | z2.7
+26239 | Comic Sans [font] | proper | rec 1 | fonts | z3.5
+26283 | label [product] | common | rec 1 | things you read; moving house | z4.4
+26293 | verb [part of speech] | common | rec 1 | parts of speech; sentence parts | z3.7
+26313 | phrase [grammar] | common | rec 1 | grammar terms; sentence parts | z4.3
+26347 | present [tense] | common | rec 1 | tenses | z5.2
+26408 | it [pronoun] | common | rec 1 | pronouns | z7.0
+26413 | him [pronoun] | common | rec 1 | pronouns | z6.1
+26422 | myself [pronoun] | common | rec 1 | pronouns | z5.3
+26427 | ourselves [pronoun] | common | rec 1 | pronouns | z4.6
+26434 | these [pronoun] | common | rec 1 | pronouns | z6.0
+26439 | nobody [pronoun] | common | rec 1 | pronouns | z5.0
+26449 | by [preposition] | common | rec 1 | prepositions; no vowels | z6.7
+26454 | of [preposition] | common | rec 1 | prepositions | z7.4
+26459 | beside [preposition] | common | rec 1 | prepositions | z4.2
+26464 | along [preposition] | common | rec 1 | prepositions | z5.4
+26477 | during [preposition] | common | rec 1 | prepositions; ends with ring | z5.7
+26498 | and [conjunction] | common | rec 1 | conjunctions | z7.4
+26505 | because [conjunction] | common | rec 1 | conjunctions | z6.0
+26514 | as [conjunction] | common | rec 1 | conjunctions | z6.8
+26521 | than [conjunction] | common | rec 1 | conjunctions | z6.1
+26542 | hey [interjection] | common | rec 1 | interjections; greetings | z5.1
+26547 | hmm [interjection] | common | rec 1 | interjections; no vowels | z4.1
+26556 | shh [interjection] | common | rec 1 | interjections; no vowels | z3.0
+26584 | caught [past tense] | common | rec 1 | irregular past tenses | z4.9
+26589 | gave [past tense] | common | rec 1 | irregular past tenses; silent-e past tenses | z5.2
+26594 | rode [past tense] | common | rec 1 | irregular past tenses; silent-e past tenses | z3.9
+26599 | froze [past tense] | common | rec 1 | irregular past tenses; silent-e past tenses | z3.4
+26604 | knew [past tense] | common | rec 1 | irregular past tenses; rhymes with blue; silent k words | z5.2
+26609 | thought [past tense] | common | rec 1 | irregular past tenses; ough words | z5.6
+26615 | slept [past tense] | common | rec 1 | irregular past tenses | z4.2
+26646 | men [plural] | common | rec 1 | irregular plurals; numbers, first letter changed | z5.5
+26652 | fish [plural] | common | rec 1 | irregular plurals | z4.9
+26657 | wolves [plural] | common | rec 1 | irregular plurals | z4.0
+26678 | idiom | common | rec 1 | figures of speech | z3.0
+26761 | merci | common | rec 1 | thanks around the world | z2.8
+26832 | cinco | common | rec 1 | numbers in Spanish | z2.8
+27175 | OMG | acronym | rec 1 | text speak; internet words | z4.0
+27204 | ASAP | acronym | rec 1 | text speak; acronyms | z3.8
+27536 | eh | common | rec 1 | Canadian slang; sounds like a letter | z4.3
+27617 | choo-choo [train] | common | rec 1 | baby talk | z3.0
+27626 | yummy | common | rec 1 | baby talk; taste words | z3.5
+27734 | sugar [oath] | common | rec 1 | polite swears | z4.7
+27907 | john [toilet] | common | rec 1 | words for toilet | z5.4
+27963 | light [illumination] | common | rec 1 | fast things; bike gear | z5.3
+27983 | bath [tub] | common | rec 1 | wet things | z4.4
+28023 | gas [state of matter] | common | rec 1 | states of matter; four states of matter | z5.0
+28051 | mud [dirt] | common | rec 1 | monsoon season; sticky things; slippery things | z4.1
+28084 | music [sound] | common | rec 1 | words from mythology | z5.5
+28153 | board [plank] | common | rec 1 | homophones; animals plus a letter | z5.2
+28183 | screen [display] | common | rec 1 | computer parts | z4.8
+28259 | bean [coffee] | common | rec 1 | coffee words | z4.0
+28287 | Jack [name] | person | rec 1 | boys' names | z4.8
+28299 | sweet [taste] | common | rec 1 | taste words; basic tastes; opposites | z4.9
+28396 | wear | common | rec 1 | rhymes with bear; ends with ear | z4.9
+28443 | pay | common | rec 1 | things you do with money | z5.4
+28523 | rink | common | rec 1 | skating words | z3.4
+28606 | due [owed] | common | rec 1 | rhymes with blue | z5.4
+28635 | credit [money] | common | rec 1 | hidden colors; money words | z5.0
+28652 | lonely | common | rec 1 | hidden numbers | z4.2
+28667 | figure [shape] | common | rec 1 | hidden fruits | z5.1
+28685 | pardon | common | rec 1 | hidden names; manners and etiquette; polite phrases | z3.8
+28690 | dreamy | common | rec 1 | hidden names | z3.2
+28703 | busy | common | rec 1 | hidden vehicles; starts with bus; starts with transport | z4.8
+28731 | Hollywood | place | rec 1 | hidden trees; ___wood; starts with a tree | z4.5
+28747 | too | common | rec 1 | sounds like a number; homophones; rhymes with blue | z6.0
+28759 | tale | common | rec 1 | homophones; anagrams of each other; ends with ale | z4.3
+28765 | sell | common | rec 1 | homophones; opposites | z5.0
+28781 | tear [rip] | common | rec 1 | homographs; rhymes with bear | z4.4
+28786 | row [argument] | common | rec 1 | homographs | z4.6
+28800 | project [task] | common | rec 1 | homographs; science fair | z5.2
+28810 | use [purpose] | common | rec 1 | homographs | z5.8
+28826 | tonight | common | rec 1 | rhymes with light | z5.0
+28844 | dare | common | rec 1 | rhymes with bear | z4.3
+28866 | bring | common | rec 1 | rhymes with ring; ends with ring; ends with a shape | z5.3
+28881 | two | common | rec 1 | rhymes with blue; numbers; numbers one to ten | z6.1
+28892 | clue [hint] | common | rec 1 | rhymes with blue | z4.2
+28903 | take [to grab] | common | rec 1 | rhymes with cake | z5.9
+28915 | toothache | common | rec 1 | rhymes with cake | z2.8
+28937 | itsy bitsy | phrase | rec 1 | rhyming pairs | z1.9
+28997 | mom | common | rec 1 | palindromes; words for mother | z5.1
+29027 | Anna | person | rec 1 | palindromes; girls' names | z4.4
+29033 | ten [number] | common | rec 1 | reversible words; numbers; numbers one to ten | z5.0
+29049 | balloon [party] | common | rec 1 | double letters; stretchy things; lightweight things | z3.9
+29073 | my | common | rec 1 | no vowels; pronouns | z6.6
+29128 | tame | common | rec 1 | anagrams of each other | z3.6
+29151 | empty | common | rec 1 | opposites | z4.6
+29173 | ill | common | rec 1 | Roman numeral words | z4.7
+29203 | scuba | common | rec 1 | acronyms | z3.3
+29224 | footprint | common | rec 1 | starts with a body part; detective words; foot___ | z3.5
+29240 | blackout | common | rec 1 | starts with a color; power grid words; electrical problems | z3.6
+29257 | fourth | common | rec 1 | starts with a number; ordinal numbers | z4.8
+29264 | nineteen | common | rec 1 | starts with a number; numbers; teen numbers | z3.6
+29304 | ranch [farm] | common | rec 1 | words from Spanish; prairie; cowboy words from Spanish | z4.0
+29352 | snorkel [diving] | common | rec 1 | words from German; scuba words; sports equipment | z2.7
+29374 | iceberg | common | rec 1 | words from Dutch; ice features; snow and ice | z3.4
+29447 | emoji | common | rec 1 | words from Japanese; social media words; things with faces | z3.2
+29618 | Olivia | person | rec 1 | girls' names | z3.8
+29624 | Mia | person | rec 1 | girls' names | z3.9
+29629 | Ella | person | rec 1 | girls' names | z3.6
+29634 | Natalie | person | rec 1 | girls' names | z3.8
+29658 | James | person | rec 1 | boys' names; Biblical names | z5.1
+29665 | Samuel | person | rec 1 | boys' names | z4.2
+29670 | Michael [name] | person | rec 1 | boys' names; Biblical names | z5.1
+29675 | Arthur [name] | person | rec 1 | boys' names | z4.4
+29702 | Sam [name] | person | rec 1 | unisex names; short forms of names | z4.6
+29736 | Abraham | person | rec 1 | Biblical names | z4.0
+29813 | Jim | person | rec 1 | short forms of names | z4.6
+29827 | Fred | person | rec 1 | short forms of names | z4.2
+29835 | Ben [name] | person | rec 1 | short forms of names | z4.7
+29848 | Matt | person | rec 1 | short forms of names | z4.6
+29882 | Brooklyn [name] | person | rec 1 | names that are places | z4.2
+29927 | Scarlett | person | rec 1 | names that are colors | z3.4
+29971 | peach tree | common | rec 1 | fruit trees | z3.8
+29978 | banana tree | common | rec 1 | tropical trees; fruit trees | z3.9
+30036 | twig | common | rec 1 | tree parts; things trees drop; forest floor | z3.0
+30089 | fruit [tree] | common | rec 1 | things trees drop; plant parts; tree parts | z4.6
+30135 | log [wood] | common | rec 1 | forest floor; forestry words; things that roll | z4.4
+30175 | rainforest | common | rec 1 | forest types; rain___; things with layers | z3.4
+30307 | walnut [nut] | common | rec 1 | foraging finds; nuts; foods with shells | z3.6
+30739 | patio table | common | rec 1 | garden furniture; tables and desks | z3.4
+30868 | Ford [car brand] | org | rec 1 | car brands; American car brands | z4.5
+31013 | tropical island | common | rec 1 | island types | z4.1
+31128 | current [water] | common | rec 1 | tides and currents; ocean; river features | z5.3
+31213 | puddle | common | rec 1 | rain words; things that reflect; wet things | z3.3
+31286 | fluffy cloud | common | rec 1 | cloud types | z3.5
+31393 | weather map | common | rec 1 | forecast words; kinds of maps | z4.5
+31461 | hot and dry | common | rec 1 | hot weather talk | z4.6
+31485 | new leaves | common | rec 1 | signs of spring | z4.8
+31524 | school holidays | common | rec 1 | signs of summer | z4.2
+31555 | bare trees | common | rec 1 | signs of winter | z4.1
+31579 | moonlight | common | rec 1 | nature at night; quiet things; ___light | z3.6
+31644 | clear skies | common | rec 1 | dry season | z3.9
+31659 | sapphire [gem] | common | rec 1 | gemstones; treasure; precious materials | z3.4
+31829 | volcanic eruption | common | rec 1 | natural disasters | z3.3
+32031 | coral reef | common | rec 1 | ocean; aquarium; beach vacation | z3.5
+32062 | Antarctica [continent] | place | rec 1 | polar regions; polar exploration; Antarctic coast | z3.5
+32113 | spring [water source] | common | rec 1 | oasis; bodies of water; water sources | z4.9
+32210 | glass jar | common | rec 1 | recyclables | z3.8
+32261 | national park | common | rec 1 | safari words; tourist attractions; protected areas | z5.0
+32357 | public transport | common | rec 1 | eco habits | z4.6
+32385 | sister | common | rec 1 | family members | z5.0
+32393 | grandfather | common | rec 1 | family members; words for grandparents; grand___ | z4.2
+32429 | marriage | common | rec 1 | relationships | z4.9
+32437 | wife | common | rec 1 | relationships | z5.2
+32455 | darling [loved one] | common | rec 1 | terms of endearment | z4.1
+32460 | babe | common | rec 1 | terms of endearment | z4.1
+32480 | good evening | phrase | rec 1 | greetings | z4.9
+32495 | see you later | phrase | rec 1 | ways to say goodbye | z5.4
+32513 | kid [child] | common | rec 1 | stages of life; words for kids | z5.0
+32541 | old age | common | rec 1 | stages of life | z5.2
+32557 | promotion [job] | common | rec 1 | life events; workplace words | z4.4
+32567 | Dr | title | rec 1 | honorifics | z5.2
+32589 | pool party | common | rec 1 | kinds of party; summer fun | z4.6
+32608 | yeah | common | rec 1 | ways to say yes | z5.4
+32613 | of course | phrase | rec 1 | ways to say yes | z5.4
+32641 | not at all | phrase | rec 1 | ways to say no | z6.1
+32664 | glad | common | rec 1 | happy words | z4.9
+32694 | unhappy | common | rec 1 | sad words | z4.1
+32750 | frightened | common | rec 1 | scared words | z3.7
+32820 | fall in love | phrase | rec 1 | love words | z5.0
+32856 | ew | common | rec 1 | disgust words | z3.6
+32884 | curious | common | rec 1 | personality traits; words for strange | z4.4
+32941 | good mood | phrase | rec 1 | moods | z4.4
+33013 | nanny [carer] | common | rec 1 | service jobs | z3.6
+33154 | overtime [work] | common | rec 1 | workplace words; ___time; over___ | z3.9
+33209 | ambulance driver | common | rec 1 | emergency workers | z4.0
+33287 | election | common | rec 1 | government words | z5.1
+33312 | campaign [election] | common | rec 1 | election words; silent g words | z5.0
+33344 | prime minister | common | rec 1 | political titles; British politics; words for leader | z4.6
+33552 | UN [United Nations] | acronym | rec 1 | international organizations | z4.6
+33579 | Supreme Court | org | rec 1 | US government | z4.6
+33688 | police station | common | rec 1 | public buildings | z4.8
+33829 | agent [spy] | common | rec 1 | spy words | z4.8
+33857 | bill [banknote] | common | rec 1 | money words; things made of paper | z5.2
+33921 | savings account | common | rec 1 | banking words; investments | z4.3
+33966 | income tax | common | rec 1 | tax words | z4.7
+34001 | discount | common | rec 1 | shopping words; starts with disc | z4.4
+34102 | company [business] | common | rec 1 | business words | z5.6
+34136 | stall [market] | common | rec 1 | bazaar; street market | z3.8
+34157 | lend | common | rec 1 | things you do with money | z3.9
+34183 | pray | common | rec 1 | religious service parts; religion | z4.4
+34340 | Paul [saint] | person | rec 1 | famous saints | z5.0
+34527 | captain [rank] | common | rec 1 | military ranks | z4.9
+34579 | port [naval] | common | rec 1 | navy words | z4.7
+34722 | English [subject] | proper | rec 1 | school subjects | z5.2
+34727 | music [subject] | common | rec 1 | school subjects | z5.5
+34732 | physics | common | rec 1 | school subjects; science fields | z4.4
+34748 | German [subject] | proper | rec 1 | school subjects | z5.0
+34763 | pencil sharpener | common | rec 1 | stationery; in a pencil case | z2.5
+34801 | school nurse | common | rec 1 | school staff | z4.4
+34834 | final [exam] | common | rec 1 | exam words | z5.3
+34900 | private school | common | rec 1 | school types | z5.1
+34968 | yearbook | common | rec 1 | graduation words; ___book; attic | z3.4
+34988 | bake sale | common | rec 1 | school events; charity words; fundraising events | z3.9
+35016 | art room | common | rec 1 | places in a school | z5.0
+35040 | crossword [puzzle] | common | rec 1 | newspaper words; word games; puzzles | z3.1
+35063 | follow [online] | common | rec 1 | social media words; social media actions | z5.1
+35080 | username | common | rec 1 | social media words; internet words | z3.8
+35096 | YouTube | org | rec 1 | social media platforms | z4.7
+35126 | text [message] | common | rec 1 | phone words | z5.0
+35140 | missed call | common | rec 1 | phone words; phone features; telephone services | z4.7
+35223 | logo [brand] | common | rec 1 | advertising words | z4.3
+35289 | handwritten letter | common | rec 1 | old ways to communicate | z3.3
+35330 | march [protest] | common | rec 1 | protest words | z5.3
+35375 | donation | common | rec 1 | charity words | z4.0
+35407 | excuse me | common | rec 1 | manners and etiquette; polite phrases | z4.6
+35425 | gentleman | common | rec 1 | manners and etiquette; words for a person; ___man | z4.2
+35483 | guy | common | rec 1 | words for a person | z5.4
+35501 | gang | common | rec 1 | groups of people | z4.5
+35527 | chief [leader] | common | rec 1 | words for leader | z5.1
+35569 | genius | common | rec 1 | clever people | z4.3
+35645 | troublemaker | common | rec 1 | troublemakers | z2.7
+35937 | Vancouver | place | rec 1 | Canadian cities; port cities; places named for people | z4.2
+36163 | New York State | place | rec 1 | Thirteen Colonies; US states | z5.2
+36169 | Georgia [US state] | place | rec 1 | US states; Thirteen Colonies; places named for people | z4.5
+36174 | Oregon | place | rec 1 | US states | z4.3
+36845 | Dead Sea | place | rec 1 | famous lakes; oceans and seas | z4.8
+37001 | Caribbean Sea | place | rec 1 | oceans and seas | z4.1
+37063 | London Bridge | place | rec 1 | famous bridges | z4.7
+37810 | Africa | place | rec 1 | continents and supercontinents; continents | z4.9
+37834 | Middle East | place | rec 1 | world regions | z4.9
+37910 | pirate map | common | rec 1 | kinds of maps | z3.9
+37929 | left [direction] | common | rec 1 | relative directions; opposites | z5.6
+37936 | behind [direction] | common | rec 1 | relative directions | z5.3
+37997 | Swiss [nationality] | proper | rec 1 | nationalities | z4.2
+38003 | German [nationality] | proper | rec 1 | nationalities | z5.0
+38008 | English [nationality] | proper | rec 1 | nationalities | z5.2
+38013 | Canadian | proper | rec 1 | nationalities | z4.7
+38019 | Polish [nationality] | proper | rec 1 | nationalities | z4.3
+38048 | New Yorker | proper | rec 1 | city demonyms | z3.5
+38198 | shopping list | common | rec 1 | supermarket | z4.6
+38302 | highway | common | rec 1 | road types; long things; road trip words | z4.5
+38332 | Main Street | proper | rec 1 | Wild West town; street names | z4.9
+38361 | trash can [street] | common | rec 1 | street furniture | z4.4
+38378 | street sign | common | rec 1 | street furniture | z4.9
+38415 | lane [traffic] | common | rec 1 | parts of a road | z4.6
+38450 | downtown | common | rec 1 | parts of a town | z4.4
+38486 | capital [city] | common | rec 1 | kinds of settlements | z5.0
+38617 | pale yellow | common | rec 1 | shades of yellow; pastel colors | z4.0
+38649 | pale orange | common | rec 1 | shades of orange | z4.0
+38665 | bubblegum [color] | common | rec 1 | shades of pink | z2.8
+38721 | ink [color] | common | rec 1 | shades of black | z4.1
+38757 | pastel green | common | rec 1 | pastel colors | z3.2
+38766 | neon yellow | common | rec 1 | neon colors | z3.6
+38792 | mud [color] | common | rec 1 | earth tones; shades of brown | z4.1
+38845 | rectangle | common | rec 1 | 2D shapes; geometry; polygons | z3.2
+38868 | cross [shape] | common | rec 1 | 2D shapes | z5.0
+38919 | wavy line | common | rec 1 | line types | z3.2
+39027 | old car | common | rec 1 | things that rust | z5.3
+39053 | kitten fur | common | rec 1 | soft things | z3.5
+39081 | wet floor | common | rec 1 | slippery things; hazard symbols | z4.4
+39095 | pine needle | common | rec 1 | prickly things; forest floor; in a compost bin | z3.7
+39119 | fluffy | common | rec 1 | texture words | z3.6
+39152 | green apple | common | rec 1 | sour foods; soda flavors | z4.6
+39177 | hot wings | common | rec 1 | spicy foods; bar snacks | z4.3
+39208 | spicy | common | rec 1 | taste words; fragrance families | z3.8
+39213 | sharp [taste] | common | rec 1 | taste words; ends with an instrument | z4.5
+39241 | massive | common | rec 1 | words for big | z4.7
+39289 | small | common | rec 1 | size labels; opposites | z5.5
+39329 | fantastic | common | rec 1 | words for good | z4.7
+39355 | terrible | common | rec 1 | words for bad | z4.7
+39386 | sharp [smart] | common | rec 1 | words for smart | z4.5
+39446 | lovely | common | rec 1 | words for pretty | z4.7
+39455 | good-looking | common | rec 1 | words for pretty | z5.5
+39504 | crumb | common | rec 1 | tiny things; silent b words; things you brush | z3.0
+39538 | medium [size] | common | rec 1 | size labels | z4.6
+39546 | XL | acronym | rec 1 | size labels | z3.7
+39556 | double [bed size] | common | rec 1 | size labels | z5.0
+39575 | paper plane | common | rec 1 | lightweight things; things that fly; things that fold | z4.6
+39582 | zoom [sound] | common | rec 1 | onomatopoeia; vehicle sounds | z3.8
+39590 | vroom | common | rec 1 | onomatopoeia; machine sounds; vehicle sounds | z2.7
+39610 | empty room | common | rec 1 | quiet things | z4.5
+39653 | whistle [sound] | common | rec 1 | voice sounds | z3.9
+39696 | rotten egg | common | rec 1 | things that smell bad | z3.7
+39702 | dirty diaper | common | rec 1 | things that smell bad | z3.5
+39714 | sweaty feet | common | rec 1 | things that smell bad | z3.6
+39781 | shopping cart | common | rec 1 | things that roll; things with wheels; shopping words | z3.9
+39803 | rubber ball | common | rec 1 | things that bounce; ball types | z4.1
+39819 | ice cube [frozen water] | common | rec 1 | things that float; cold things; things that melt | z3.8
+39839 | bounce [jump] | common | rec 1 | ways to jump; motion verbs | z4.0
+39884 | cold shower | common | rec 1 | healthy habits; keeping cool | z4.4
+39902 | torch [flame] | common | rec 1 | fire words; things that burn | z3.7
+39943 | cold [temperature] | common | rec 1 | temperature words; opposites; weather conditions | z5.0
+39988 | glitter | common | rec 1 | shiny things; art materials | z3.6
+40082 | Santa suit | proper | rec 1 | red things | z4.3
+40095 | Big Bird | proper | rec 1 | yellow things; ___bird; big___ | z4.6
+40106 | Grinch | proper | rec 1 | green things | z2.9
+40128 | eight ball | common | rec 1 | black things; cue sports terms | z4.7
+40144 | Peppa Pig | proper | rec 1 | pink things; cartoon characters | z2.6
+40168 | hotel room | common | rec 1 | things with keys | z4.9
+40197 | seashell [shell] | common | rec 1 | things with shells; souvenirs; beach vacation | z2.4
+40227 | golf course | common | rec 1 | things with holes; sports venues | z4.5
+40255 | soda can | common | rec 1 | things that pop; recyclables | z4.0
+40304 | fire alarm | common | rec 1 | things that ring; fire___; fire station | z4.3
+40327 | leak | common | rec 1 | things that drip; plumbing words | z4.1
+40339 | chlorine | common | rec 1 | chemical elements; gases; household chemicals | z3.4
+40427 | reaction [chemical] | common | rec 1 | chemistry words | z4.7
+40515 | caffeine | common | rec 1 | chemical compounds; coffee words | z3.7
+40585 | energy | common | rec 1 | physics words | z5.2
+40611 | speed of light | common | rec 1 | physics words; light words | z4.8
+40697 | ray [light] | common | rec 1 | light words | z4.7
+40727 | magnet [physics] | common | rec 1 | science fair; experiments for kids; starts with ma | z3.7
+40845 | Fahrenheit | proper | rec 1 | heat science; temperature words; units named after people | z3.2
+40957 | bulb [plant] | common | rec 1 | plant biology; plant parts; things underground | z3.7
+41010 | order [taxonomy] | common | rec 1 | classification words; taxonomic ranks | z5.5
+41069 | adult [life stage] | common | rec 1 | life cycle words; insect life cycle; butterfly life stages | z4.8
+41109 | animals | common | rec 1 | kingdoms of life | z4.8
+41328 | launch [rocket] | common | rec 1 | spaceflight words | z4.7
+41374 | full moon | common | rec 1 | Mid-Autumn Festival; ___ moon; sky phenomena | z4.6
+41469 | pi [math] | common | rec 1 | math terms; circle parts | z3.9
+41475 | six [number] | common | rec 1 | numbers; numbers one to ten | z5.3
+41481 | twelve | common | rec 1 | numbers | z4.4
+41486 | fifty | common | rec 1 | numbers; multiples of ten | z4.3
+41554 | angle [geometry shape] | common | rec 1 | geometry | z4.4
+41578 | half [fraction] | common | rec 1 | fractions | z5.4
+41583 | eighth [fraction] | common | rec 1 | fractions | z4.2
+41606 | divide | common | rec 1 | math operations | z4.1
+41611 | subtraction | common | rec 1 | math operations; arithmetic operations | z2.9
+41633 | calculate | common | rec 1 | math operations | z3.9
+41676 | random | common | rec 1 | statistics words | z4.6
+41730 | kilometer | common | rec 1 | length units; metric units | z3.2
+41735 | yard [unit] | common | rec 1 | length units; imperial units | z4.6
+41795 | drop [unit] | common | rec 1 | volume units; recipe amounts | z5.0
+41865 | square foot | common | rec 1 | imperial units | z4.5
+41925 | kph | common | rec 1 | metric units | z2.6
+42101 | geology | common | rec 1 | science fields; earth sciences; ends with ology | z3.8
+42225 | case [computer] | common | rec 1 | computer parts | z5.6
+42369 | crash [software] | common | rec 1 | software words | z4.6
+42387 | progress bar | common | rec 1 | software words; on-screen controls | z4.5
+42411 | search engine | common | rec 1 | internet words | z4.6
+42426 | web page | common | rec 1 | internet words | z4.6
+42487 | JPG | acronym | rec 1 | file types; image file formats | z2.9
+42648 | soccer ball | common | rec 1 | sports balls; things that bounce; things you inflate | z4.4
+42670 | offside | common | rec 1 | soccer terms; ice hockey terms | z3.2
+42676 | red card | common | rec 1 | soccer terms | z4.8
+42718 | three-pointer | common | rec 1 | basketball terms; scoring words | z3.6
+42765 | tackle [football] | common | rec 1 | American football terms; rugby terms | z4.2
+42802 | batter | common | rec 1 | baseball terms; baseball hitting | z3.6
+42989 | set [tennis] | common | rec 1 | tennis terms | z5.6
+43074 | paddle [table tennis] | common | rec 1 | table tennis terms | z3.5
+43203 | strike [bowling] | common | rec 1 | bowling terms; scoring words | z4.7
+43243 | breaststroke | common | rec 1 | swimming strokes; main swimming strokes | z2.7
+43289 | deep end | common | rec 1 | swimming pool | z4.9
+43313 | splash [diving] | common | rec 1 | diving terms | z3.8
+43383 | wave [water] | common | rec 1 | surfing words; ocean; beach | z4.6
+43526 | ski lift | common | rec 1 | skiing words; ski resort | z4.0
+43714 | knockout | common | rec 1 | boxing terms | z3.6
+43787 | wrestling ring | common | rec 1 | wrestling terms | z4.0
+43988 | hoop [rhythmic gymnastics] | common | rec 1 | gymnastics; gymnastics apparatus | z3.4
+44010 | starting line | common | rec 1 | running words; ___line | z5.0
+44137 | baseball bat | common | rec 1 | sports equipment; things made of wood; things you swing | z4.1
+44156 | hockey puck | common | rec 1 | things made of rubber; black things | z3.5
+44164 | basketball court | common | rec 1 | sports venues; playing surfaces; basketball terms | z4.5
+44223 | baseball umpire | common | rec 1 | sports officials | z3.4
+44269 | catch [ball] | common | rec 1 | sports verbs; things your hands do; starts with cat | z4.9
+44288 | skate [to skate] | common | rec 1 | sports verbs; things your feet do | z3.7
+44295 | Tour de France | proper | rec 1 | famous sporting events; famous races; cycling races | z4.5
+44374 | champion [winner] | common | rec 1 | tournament words; jousting tournament | z4.6
+44838 | riding hat | common | rec 1 | horseback riding | z4.2
+45060 | route [climbing] | common | rec 1 | climbing words | z4.7
+45122 | line [fishing] | common | rec 1 | fishing words; fishing tackle | z5.5
+45156 | catch [fishing] | common | rec 1 | fishing words | z4.9
+45435 | check [chess] | common | rec 1 | chess terms | z5.3
+45508 | deal [cards] | common | rec 1 | card game terms | z5.3
+45530 | token [game] | common | rec 1 | game pieces | z3.8
+45553 | word search | common | rec 1 | word games; puzzles | z4.8
+45575 | dragon [mahjong] | common | rec 1 | mahjong words | z4.4
+45608 | puzzle [game genre] | common | rec 1 | video game genres | z4.0
+45641 | boss [game] | common | rec 1 | gaming words | z4.8
+45678 | Xbox | proper | rec 1 | gaming hardware | z4.2
+45697 | pinball | common | rec 1 | arcade words; ___ball | z3.1
+45724 | pause [game] | common | rec 1 | game controls; words for stop | z4.0
+45752 | team [esports] | common | rec 1 | esports words | z5.7
+45781 | coin [game] | common | rec 1 | power-ups and pickups | z4.2
+45796 | ring [game] | common | rec 1 | power-ups and pickups | z4.8
+45829 | Steve [Minecraft] | proper | rec 1 | video game characters | z4.7
+45866 | action figures | common | rec 1 | collecting hobbies | z4.6
+45933 | maze | common | rec 1 | puzzles; logic puzzles; starts with ma | z3.6
+45982 | paper folding | common | rec 1 | paper crafts | z3.7
+45992 | paper fan | common | rec 1 | things made of paper | z4.7
+46058 | toy train | common | rec 1 | train types; toys; collecting hobbies | z4.2
+46091 | pirate ship [playground] | common | rec 1 | playground | z3.9
+46111 | sack race | common | rec 1 | party games; outdoor games; sports day events | z3.9
+46189 | three-legged race | common | rec 1 | sports day events; yard games | z3.5
+46554 | Toyota | org | rec 1 | car brands; Japanese car brands | z4.0
+46562 | Mercedes | org | rec 1 | car brands; German car brands | z4.0
+46571 | Lamborghini | org | rec 1 | car brands; supercar makers | z3.2
+46631 | van [vehicle] | common | rec 1 | car types; modes of transport; moving house | z4.8
+46663 | speeding | common | rec 1 | driving words | z3.7
+46690 | F1 [key] | common | rec 1 | keyboard keys | z-
+46751 | red light [traffic] | common | rec 1 | road signs; ___light | z5.0
+46834 | floor mat | common | rec 1 | car accessories | z3.8
+46880 | tour bus | common | rec 1 | sightseeing words; bus types | z4.6
+46936 | round-trip | common | rec 1 | ticket words | z4.7
+47008 | yellow cab | common | rec 1 | taxis of the world; taxi ride | z3.9
+47114 | window [aircraft] | common | rec 1 | plane parts | z4.8
+47145 | arrivals | common | rec 1 | airport | z3.5
+47197 | Delta [airline] | org | rec 1 | airlines; airlines of the Americas | z4.1
+47250 | balloon [aircraft] | common | rec 1 | flying machines | z3.9
+47330 | business class | common | rec 1 | in-flight words; places to sit on a plane | z5.2
+47424 | motorboat | common | rec 1 | boat types; small boats; pleasure boats | z2.5
+47735 | Thomas the Tank Engine | proper | rec 1 | famous trains; famous locomotives; things with faces | z4.2
+47860 | training wheels | common | rec 1 | bicycle parts | z4.2
+48089 | ramp [skate park] | common | rec 1 | skate park features | z3.8
+48244 | turn right | common | rec 1 | giving directions | z5.2
+48249 | keep going | common | rec 1 | giving directions | z5.5
+48317 | room key | common | rec 1 | hotel | z4.9
+48358 | single room | common | rec 1 | hotel room types | z5.1
+48441 | Holiday Inn | org | rec 1 | hotel chains | z4.0
+48630 | whistle [safety] | common | rec 1 | hiking gear; police station; swimming pool | z3.9
+48728 | guide [safari] | common | rec 1 | safari words | z4.8
+48773 | visa [travel] | common | rec 1 | travel documents | z4.1
+48818 | mug [souvenir] | common | rec 1 | souvenirs | z3.7
+48885 | sled [snow] | common | rec 1 | ski trip; things you ride; polar exploration | z3.2
+49184 | delivery truck | common | rec 1 | truck types | z4.3
+49265 | cut [computer] | common | rec 1 | computer actions | z5.2
+49270 | zoom [screen] | common | rec 1 | computer actions | z3.8
+49276 | sign in | common | rec 1 | computer actions | z5.1
+49288 | Amazon [company] | org | rec 1 | tech companies | z4.6
+49348 | DVD | acronym | rec 1 | computer storage | z4.2
+49372 | screen lock | common | rec 1 | phone features | z4.3
+49390 | C-3PO [robot] | proper | rec 1 | robots; gold things; Star Wars characters | z-
+49442 | Siri | proper | rec 1 | AI words; AI assistants | z3.3
+49491 | instant camera | common | rec 1 | photography words; retro household items; retro tech | z4.2
+49595 | AAA [battery] | acronym | rec 1 | battery types | z3.8
+49620 | phone battery | common | rec 1 | battery types | z4.4
+49640 | time machine | common | rec 1 | science fiction gadgets | z4.9
+49704 | diesel engine | common | rec 1 | European inventions; engines | z3.9
+49767 | microchip | common | rec 1 | electronic parts; vet clinic; semiconductor devices | z2.9
+49818 | meter [electric] | common | rec 1 | power grid words; smart home | z4.1
+49845 | chain [machine] | common | rec 1 | machine parts | z4.6
+49923 | window [space station] | common | rec 1 | space station | z4.8
+49978 | solar system model | common | rec 1 | science fair | z4.4
+50000 | gasoline | common | rec 1 | gas station; fossil fuels; energy sources | z3.8
+50073 | pinch [small amount] | common | rec 1 | recipe amounts | z3.8
+50122 | steering wheel [game controller] | common | rec 1 | gaming hardware | z3.8
+50169 | bookmark [web] | common | rec 1 | internet words | z3.0
+50222 | ginger [hair colour] | common | rec 1 | shades of orange; hair colors; cat coat patterns | z3.9
+50310 | pentagon [shape] | common | rec 1 | 2D shapes; polygons | z3.7
+50336 | yellow [snooker] | common | rec 1 | cue sports terms | z4.7
+50341 | black [snooker] | common | rec 1 | cue sports terms | z5.5
+50354 | wood [golf] | common | rec 1 | golf clubs | z4.8
+50374 | stone [curling] | common | rec 1 | curling words | z4.8
+50413 | Pink [singer] | person | rec 1 | pop stars | z4.5
+50428 | I [pronoun] | proper | rec 1 | pronouns; homophones of body parts | z7.1
+50475 | engineer [ship] | common | rec 1 | ship crew | z4.5
+50837 | food bowl | common | rec 1 | pet supplies | z4.5
+50851 | dog coat | common | rec 1 | pet supplies; canine gear | z4.3
+50859 | cat bed | common | rec 1 | pet supplies; feline gear | z4.6
+50871 | roll over | common | rec 1 | dog commands | z4.8
+50879 | quiet [dog command] | common | rec 1 | dog commands | z4.6
+50892 | back [dog command] | common | rec 1 | dog commands | z6.0
+50903 | meowing | common | rec 1 | cat behaviors | z2.5
+50927 | chirping [cat] | common | rec 1 | cat behaviors | z2.9
+51072 | rescue dog | common | rec 1 | working dogs | z4.4
+51613 | piano bench | common | rec 1 | piano parts | z4.0
+51656 | house [music] | common | rec 1 | electronic music styles; music genres | z5.7
+51993 | The Nutcracker | title | rec 1 | famous ballets | z2.9
+52368 | Carmen [opera] | title | rec 1 | famous operas | z3.6
+52411 | The Lion King | title | rec 1 | famous musicals | z4.2
+52448 | Mary Poppins [musical] | title | rec 1 | famous musicals | z3.0
+52768 | Juliet [Shakespeare] | proper | rec 1 | Shakespeare characters; Shakespeare tragic roles | z3.6
+52847 | flight [superpower] | common | rec 1 | superpowers | z4.9
+52860 | laser eyes | common | rec 1 | superpowers | z4.2
+52967 | Jerry Seinfeld | person | rec 1 | comedians; comics from the USA | z3.3
+52975 | Jim Carrey | person | rec 1 | comedians | z2.8
+53229 | honey mustard dressing | common | rec 1 | salad dressings | z3.5
+53252 | original [flavor] | common | rec 1 | chip flavors | z5.2
+54077 | bravery | common | rec 1 | knightly virtues | z3.6
+55019 | Goliath [biblical giant] | proper | rec 1 | giants of legend | z3.2
+55422 | Hawaiian shirt | proper | rec 1 | Pacific Island clothing; tops | z3.6
+55635 | something new | common | rec 1 | wedding rhyme | z5.7
+55781 | hand [clock] | common | rec 1 | clock parts | z5.4
+55818 | soup bowl | common | rec 1 | crockery; bowl types | z4.1
+55855 | serving plate | common | rec 1 | serving dishes | z4.3
+55935 | six [French number] | common | rec 1 | numbers in French | z5.3
+56031 | crooked | common | rec 1 | hidden birds | z3.6
+56050 | doubt | common | rec 1 | silent b words | z4.9
+56126 | Mohammed | person | rec 1 | Arabic names | z3.8
+56212 | Jose | person | rec 1 | Latin American names | z4.2
+56233 | Patrick [name] | person | rec 1 | Irish names | z4.4
+56294 | Carter [surname] | proper | rec 1 | surnames that are jobs | z4.4
+56299 | Butcher [surname] | proper | rec 1 | surnames that are jobs | z3.8
+56340 | Grant [Scottish clan] | proper | rec 1 | Scottish clan names | z4.7
+56554 | white rose | common | rec 1 | white flowers | z4.7
+56673 | kind [caring] | common | rec 1 | positive traits | z5.4
+56678 | brave | common | rec 1 | positive traits; starts with bra | z4.3
+56701 | rude | common | rec 1 | negative traits | z4.2
+56709 | mean [unkind] | common | rec 1 | negative traits | z5.5
+56715 | impatient | common | rec 1 | negative traits | z3.6
+56821 | lust | common | rec 1 | seven deadly sins | z3.7
+57386 | Houses of Parliament | place | rec 1 | London landmarks | z4.4
+57489 | jogger | common | rec 1 | park | z2.7
+57511 | fire helmet | common | rec 1 | fire station; helmets | z4.0
+57565 | dental chair | common | rec 1 | dentist's office | z4.0
+57627 | water slide | common | rec 1 | water park; water___; on a cruise ship | z4.3
+57666 | courthouse | common | rec 1 | public buildings; ___house | z3.6
+57820 | drinking glass | common | rec 1 | things made of glass | z4.4
+57851 | mashed potato | common | rec 1 | creamy foods | z3.3
+57951 | mmm | common | rec 1 | eating sounds | z3.6
+57962 | slam | common | rec 1 | impact sounds | z4.0
+58070 | sixth [ordinal] | common | rec 1 | ordinal numbers | z4.4
+58088 | sixty | common | rec 1 | multiples of ten | z3.9
+58223 | World Wide Web | proper | rec 1 | European inventions | z4.5
+58263 | shift [key] | common | rec 1 | keyboard keys | z4.6
+58269 | caps lock | common | rec 1 | keyboard keys | z4.0
+58320 | LG | org | rec 1 | Asian tech companies | z3.7
+58464 | Barcelona [soccer club] | org | rec 1 | European soccer clubs | z4.2
+58504 | Lakers [NBA team] | org | rec 1 | NBA teams | z3.9
+58627 | first base | common | rec 1 | baseball bases | z5.0
+59010 | Beetle [car] | proper | rec 1 | famous car models | z3.5
+59405 | Poison Ivy [villain] | proper | rec 1 | supervillains | z3.6
+60653 | double knot | common | rec 1 | knots | z3.7
+60904 | engagement party | common | rec 1 | kinds of party; milestone celebrations | z4.3
+61309 | cap and gown | common | rec 1 | graduation words | z3.7
+62393 | tired | common | rec 1 | hidden colors; ends with red | z4.7
+62629 | pet store | common | rec 1 | shops | z4.3
+62668 | mountain bike | common | rec 1 | bike types; two-wheelers | z4.3
+62912 | Roman Empire | proper | rec 1 | empires | z4.2
+63325 | standard room | common | rec 1 | hotel room types | z4.9
+64301 | needles [craft] | common | rec 1 | knitting words | z3.7
+64688 | egg white | common | rec 1 | eggs | z4.5
+64707 | white bread | common | rec 1 | breads | z4.5
+64739 | wheat flour | common | rec 1 | flours | z3.7
+64751 | white chocolate | common | rec 1 | chocolates | z4.5
+64779 | black coffee [drink] | common | rec 1 | coffee drinks; black___ | z4.8
+66185 | dog biscuit | common | rec 1 | pet snacks and feed | z3.4
+66192 | make the bed | common | rec 1 | morning routine | z5.1
+66209 | back room | common | rec 1 | ___room; back___ | z5.3
+66232 | dining room | common | rec 1 | ___room; parts of a house | z4.1
+66253 | free time | common | rec 1 | ___time | z5.5
+66259 | mealtime | common | rec 1 | ___time | z2.3
+66313 | treehouse [play structure] | common | rec 1 | ___house; things made of wood; things you climb | z2.9
+66357 | sponge cake | common | rec 1 | ___cake; cakes | z3.5
+66410 | storybook | common | rec 1 | ___book | z2.8
+66430 | early bird | phrase | rec 1 | ___bird | z4.5
+66469 | lifeline | common | rec 1 | ___line; life___ | z3.2
+66504 | hardship | common | rec 1 | ___ship; ends with transport | z3.6
+66517 | championship | common | rec 1 | ___ship; ends with transport | z4.5
+66551 | jingle bell | common | rec 1 | ___bell; classroom instruments | z3.2
+66569 | coffee shop | common | rec 1 | ___shop; places to eat | z4.6
+66578 | fish shop | common | rec 1 | ___shop | z4.6
+66589 | flower shop | common | rec 1 | ___shop | z4.3
+66612 | scrap paper | common | rec 1 | ___paper | z3.9
+66643 | sea level | common | rec 1 | sea___ | z4.9
+66743 | hand wash | common | rec 1 | hand___ | z4.4
+66785 | home screen | common | rec 1 | home___ | z4.8
+66798 | home team | common | rec 1 | home___ | z5.4
+66841 | ice bucket | common | rec 1 | ice___; in a hotel room; cold things | z4.0
+66887 | doorway | common | rec 1 | door___ | z3.5
+66934 | lifelong | common | rec 1 | life___ | z3.8
+66960 | overall | common | rec 1 | over___ | z4.9
+66973 | overheat | common | rec 1 | over___ | z2.7
+66987 | horizontal line | common | rec 1 | line types | z3.9
+67023 | solar energy | common | rec 1 | energy types; energy sources | z4.4
+67052 | hybrid car | common | rec 1 | car types; electric vehicles | z4.1
+67100 | support | common | rec 1 | ends with port | z5.5
+67116 | discipline | common | rec 1 | ends with line; starts with disc | z4.2
+67204 | locomotive engineer | common | rec 1 | transport jobs; railroad jobs | z3.5
+67279 | thief | common | rec 1 | things you catch | z3.9
+67289 | board game | common | rec 1 | in a toy box; rainy-day fun | z5.1
+67305 | eat | common | rec 1 | mouth actions | z5.1
+67312 | hurry [rush] | common | rec 1 | motion verbs | z4.1
+67317 | learn | common | rec 1 | things you do at school | z5.2
+67322 | ask | common | rec 1 | things you do at school | z5.3
+67329 | build a sandcastle | phrase | rec 1 | beach activities | z2.3
+67334 | dig [sand] | common | rec 1 | beach activities | z4.2
+67341 | play Frisbee | proper | rec 1 | beach activities | z3.0
+67352 | visitor | common | rec 1 | people at a hospital | z4.0
+67364 | good | common | rec 1 | opposites | z6.1
+67369 | light [not heavy] | common | rec 1 | opposites | z5.3
+67374 | far | common | rec 1 | opposites | z5.5
+67380 | hate | common | rec 1 | opposites; starts with clothing | z5.1
+67385 | outside | common | rec 1 | opposites | z5.2
+67401 | Lily [name] | person | rec 1 | girls' names; names that are flowers | z4.0
+67468 | Leo [name] | person | rec 1 | boys' names | z4.2
+67477 | May [name] | person | rec 1 | names that are months | z6.0
+67498 | London [name] | person | rec 1 | names that are places | z5.3
+67510 | Virginia [name] | person | rec 1 | names that are places | z4.6
+67881 | Willow [name] | person | rec 1 | names that are trees | z3.7
+67912 | Hope [name] | person | rec 1 | names that are virtues | z5.4
+67942 | Diamond [name] | person | rec 1 | names that are gems | z4.4
+67952 | dada [baby talk] | common | rec 1 | baby talk | z3.1
+68044 | milk carton | common | rec 1 | recyclables | z3.2
+68116 | shuffle [cards] | common | rec 1 | card game terms | z3.5
+68151 | sunflower oil | common | rec 1 | oils and vinegars | z3.4
+68229 | scrape [clean] | common | rec 1 | cleaning verbs | z3.4
+68263 | mop [to clean] | common | rec 1 | cleaning verbs | z3.4
+68354 | drag [mouse] | common | rec 1 | computer actions | z4.3
+68362 | Carl | person | rec 1 | boys' names | z4.2
+68367 | Ron [name] | person | rec 1 | short forms of names | z4.2
+68607 | insect | common | rec 1 | animal categories | z3.8
+68625 | ride [bus] | common | rec 1 | travel verbs | z4.8
+68630 | vacation | common | rec 1 | journeys | z4.4
+68657 | breakdown | common | rec 1 | car trouble; travel trouble | z4.1
+68677 | locked out | common | rec 1 | car trouble | z4.4
+68703 | subway station | common | rec 1 | travel hubs | z4.0
+68740 | nightclub | common | rec 1 | on a cruise ship; dark places | z3.6
+68760 | lost luggage | common | rec 1 | travel trouble | z3.8
+68796 | lit up | common | rec 1 | words for bright | z4.2
+68820 | extra small | common | rec 1 | size labels | z4.9
+68842 | perfect [flawless] | common | rec 1 | words for good | z5.2
+68861 | mature [grown-up] | common | rec 1 | words for old | z4.3
+68889 | powerful | common | rec 1 | words for strong | z4.8
+68912 | latest | common | rec 1 | words for new | z4.9
+68936 | flush [toilet] | common | rec 1 | water sounds | z3.8
+68974 | water [pour on plants] | common | rec 1 | gardening verbs | z5.5
+68995 | active [volcano] | common | rec 1 | volcanoes | z4.9
+69025 | Oxford [university] | org | rec 1 | famous universities | z4.4
+69070 | boring | common | rec 1 | ends with ring | z4.4
+69092 | tantrum | common | rec 1 | ends with rum | z3.1
+69106 | choice | common | rec 1 | ends with ice | z5.1
+69145 | Old MacDonald | proper | rec 1 | nursery rhyme characters | z3.7
+69288 | province | common | rec 1 | country subdivisions | z4.5
+69331 | honeycomb [wax cells] | common | rec 1 | beekeeping words | z2.9
+69364 | toxic | common | rec 1 | hazard symbols | z4.2
+69433 | minimum wage | common | rec 1 | economics words | z4.2
+69527 | table salt | common | rec 1 | cooking salts | z4.5
+69749 | Nicki Minaj | person | rec 1 | rappers | z2.9
+69867 | duo | common | rec 1 | ensemble sizes | z4.1
+69914 | frequently | common | rec 1 | adverbs of frequency | z4.6
+69926 | could | common | rec 1 | modal verbs | z6.1
+69932 | would | common | rec 1 | modal verbs | z6.3
+69983 | big deal | phrase | rec 1 | big___ | z5.2
+70018 | university | common | rec 1 | starts with uni | z5.4
+70028 | mix-up | common | rec 1 | words for mistake | z4.7
+70050 | cluttered | common | rec 1 | words for messy | z2.9
+70065 | soaked | common | rec 1 | words for wet | z3.7
+70077 | creepy | common | rec 1 | words for scary | z4.0
+70120 | finish [to end] | common | rec 1 | words for stop | z4.9
+70304 | Snoopy | proper | rec 1 | cartoon characters | z2.8
+70314 | Princess Leia | proper | rec 1 | Star Wars characters | z3.0
+70328 | duck duck goose | common | rec 1 | chasing games | z3.5
+70336 | grandparent | common | rec 1 | grand___ | z2.8
+70342 | Lucy [name] | person | rec 1 | girls' names | z4.1
+70347 | Peter [name] | person | rec 1 | boys' names; Biblical names | z4.9
+70355 | Dorothy | person | rec 1 | old-fashioned names | z3.8
+70378 | short [not tall] | common | rec 1 | opposites | z5.3
+70397 | mailbox [house] | common | rec 1 | outside the house | z3.3
+128 | palace | common | rec 2 | buildings to live in; buildings; architecture | z4.4
+1236 | ray [fish] | common | rec 2 | rays and eels; venomous animals; spiny animals | z4.7
+2406 | legend [map] | common | rec 2 | maps and globes | z4.4
+2492 | station [train] | common | rec 2 | buildings; trains; commuting words | z5.0
+2679 | route [transport] | common | rec 2 | public transport words | z4.7
+2876 | signal [railway] | common | rec 2 | trains; railway words | z4.6
+3214 | temple [head] | common | rec 2 | body parts; face parts | z4.4
+3468 | therapy | common | rec 2 | medical words; mental health words | z4.5
+3623 | core [muscles] | common | rec 2 | fitness | z4.7
+3939 | host [party] | common | rec 2 | family and friends | z4.8
+4017 | terror [fear] | common | rec 2 | emotions; scared words | z4.3
+4222 | sheriff | common | rec 2 | law and order; Wild West; emergency workers | z4.2
+4301 | sacred | common | rec 2 | religion; ends with red | z4.2
+4496 | assembly [school] | common | rec 2 | school; school events | z4.6
+4616 | podcast | common | rec 2 | media and communication; portmanteau words; radio words | z4.2
+4924 | cape [clothing] | common | rec 2 | clothes; coats and jackets; hair salon | z4.3
+5747 | snap [card game] | common | rec 2 | table games; reversible words; card games | z4.2
+6075 | hook [music] | common | rec 2 | music words; hip hop words | z4.4
+6128 | tie [music] | common | rec 2 | music words; notes and rests | z4.5
+6375 | cut [film] | common | rec 2 | film and TV | z5.2
+6426 | host [tv] | common | rec 2 | film and TV | z4.8
+6524 | romance [literature] | common | rec 2 | literature; movie genres; book genres | z4.3
+7203 | mass [physics] | common | rec 2 | measurement; physics words; measurable quantities | z4.9
+7213 | estimate | common | rec 2 | measurement; auction words | z4.3
+7287 | bit [data] | common | rec 2 | computers; data units | z5.4
+7454 | control [experiment] | common | rec 2 | scientific method | z5.4
+7618 | initial [letter] | common | rec 2 | alphabets and writing | z4.7
+8359 | bill [bird] | common | rec 2 | bird body parts; parts of a bird's head; animal body parts | z5.2
+9610 | sole [horse hoof] | common | rec 2 | parts of a horse | z4.3
+10741 | pick [music] | common | rec 2 | instrument parts | z5.1
+10876 | chart [music] | common | rec 2 | jazz words | z4.5
+10995 | natural [music] | common | rec 2 | music terms; marks on sheet music | z5.1
+11172 | stem [music] | common | rec 2 | notes and rests | z4.3
+11365 | do [solfege] | common | rec 2 | solfege notes | z6.4
+11777 | swing [dance] | common | rec 2 | ballroom dances | z4.3
+12068 | exposure [camera] | common | rec 2 | photography words | z4.4
+12165 | tone [color] | common | rec 2 | color theory words | z4.5
+12303 | box [theater] | common | rec 2 | parts of a stage | z5.0
+12624 | anime [Japanese animation] | common | rec 2 | TV genres; anime and manga words; words from Japanese | z4.3
+13489 | panel [comic] | common | rec 2 | comic book words | z4.6
+13931 | colonial [architecture] | common | rec 2 | house styles | z4.2
+14839 | pressure [touch] | common | rec 2 | touch words | z5.0
+15984 | pump [muscles] | common | rec 2 | fitness | z4.3
+16935 | eye [look at] | common | rec 2 | ways of looking | z5.0
+17415 | pit [fruit] | common | rec 2 | parts of a fruit; seeds and pips | z4.3
+19789 | quarter [cutting] | common | rec 2 | ways to cut food | z4.7
+20171 | counter [diner] | common | rec 2 | diner | z4.6
+20761 | count [noble] | common | rec 2 | feudal ranks; royal titles | z4.8
+24136 | patch [to repair] | common | rec 2 | DIY words | z4.2
+24506 | punk [style] | common | rec 2 | fashion styles | z4.2
+24919 | checks | common | rec 2 | fabric prints | z4.3
+25354 | moment [time unit] | common | rec 2 | time units; starts with a relative | z5.2
+25495 | tank [storage tank] | common | rec 2 | containers | z4.6
+26320 | voice [grammar] | common | rec 2 | grammar terms | z5.1
+26469 | upon [preposition] | common | rec 2 | prepositions | z5.1
+26480 | despite [preposition] | common | rec 2 | prepositions | z5.0
+26516 | whenever [conjunction] | common | rec 2 | conjunctions | z4.6
+26666 | bacteria [plural] | common | rec 2 | irregular plurals | z4.2
+27226 | bet [slang] | common | rec 2 | Gen Z slang | z4.8
+27715 | blast | common | rec 2 | polite swears; wind words; British exclamations | z4.3
+27847 | ye [old English] | common | rec 2 | old-fashioned words; pronouns; archaic grammar words | z4.2
+27982 | store | common | rec 2 | shopping words; shopping mall | z5.0
+28070 | mail [post] | common | rec 2 | anagrams of each other | z4.7
+28205 | branch [tree] | common | rec 2 | tree parts; things trees drop; plant parts | z4.6
+28289 | chamber [room] | common | rec 2 | hidden colors | z4.5
+28613 | throw [toss] | common | rec 2 | sports verbs; things your hands do | z4.8
+28726 | confirm | common | rec 2 | hidden trees | z4.4
+28768 | council | common | rec 2 | homophones; government words; institutions of state | z5.1
+28797 | conduct [behavior] | common | rec 2 | homographs | z4.5
+28852 | aware | common | rec 2 | rhymes with bear | z4.8
+28895 | sue [take to court] | common | rec 2 | rhymes with blue | z4.2
+29063 | succeed | common | rec 2 | double letters | z4.3
+29276 | debut | common | rec 2 | words from French | z4.5
+29521 | chaos | common | rec 2 | words from mythology | z4.3
+30732 | border [garden] | common | rec 2 | garden features | z4.7
+30962 | canal | common | rec 2 | bodies of water | z4.2
+31370 | front [weather] | common | rec 2 | forecast words; atmospheric patterns | z5.3
+32028 | tropical [hot climate] | common | rec 2 | rainforest; climate types | z4.2
+32487 | yo | common | rec 2 | greetings | z4.4
+32617 | indeed | common | rec 2 | ways to say yes | z4.8
+32726 | cross [angry] | common | rec 2 | angry words | z5.0
+33291 | minister [government] | common | rec 2 | government words; political titles | z5.0
+33350 | speaker [house] | common | rec 2 | political titles; parts of parliament | z4.5
+33531 | alliance | common | rec 2 | diplomacy words; deals between countries | z4.4
+33861 | savings | common | rec 2 | money words | z4.4
+33872 | profit | common | rec 2 | money words; business words | z4.7
+33968 | duty [tax] | common | rec 2 | tax words | z4.7
+34046 | bank [money slang] | common | rec 2 | money slang | z5.2
+34065 | bond [finance] | common | rec 2 | stock market words; investments | z4.6
+34178 | pocket [money] | common | rec 2 | things you do with money | z4.5
+34205 | minister [church] | common | rec 2 | religious leaders | z5.0
+34868 | minor [university] | common | rec 2 | university words | z4.6
+35075 | block [online] | common | rec 2 | social media words; social media actions | z4.9
+35331 | rally [protest] | common | rec 2 | protest words | z4.3
+35506 | party [group] | common | rec 2 | groups of people | z5.5
+35531 | chair [person] | common | rec 2 | words for leader | z4.7
+35666 | terror [rascal] | common | rec 2 | troublemakers | z4.3
+38328 | drive [road] | common | rec 2 | road types | z5.1
+38671 | smoke [color] | common | rec 2 | shades of gray | z4.7
+38722 | carbon [color] | common | rec 2 | shades of black | z4.6
+38908 | grid [pattern] | common | rec 2 | patterns | z4.2
+39449 | stunning | common | rec 2 | words for pretty | z4.3
+39632 | rush [sound] | common | rec 2 | water sounds | z4.5
+40421 | compound [chemistry] | common | rec 2 | chemistry words | z4.2
+40468 | fluid | common | rec 2 | states of matter | z4.2
+40620 | drag [air resistance] | common | rec 2 | forces | z4.3
+40867 | gene | common | rec 2 | biology words; genetics words | z4.4
+41009 | category [biology] | common | rec 2 | classification words; starts with cat; starts with an animal | z4.6
+41078 | stage [microscope] | common | rec 2 | microscope parts | z5.1
+41448 | mean [math] | common | rec 2 | math terms; anagrams of each other; statistics words | z5.5
+41557 | plane [geometry] | common | rec 2 | geometry | z4.7
+41623 | carry [math] | common | rec 2 | math operations | z4.9
+41671 | range [statistics] | common | rec 2 | statistics words; summary statistics; math terms | z5.1
+42294 | loop [programming] | common | rec 2 | coding words | z4.3
+42308 | comment [programming] | common | rec 2 | coding words | z4.9
+42356 | beta [software] | common | rec 2 | software words | z4.2
+42416 | domain [internet] | common | rec 2 | internet words | z4.3
+42681 | tackle [soccer] | common | rec 2 | soccer terms; sports verbs | z4.2
+42814 | diamond [baseball] | common | rec 2 | baseball terms; ballpark parts | z4.4
+42858 | run [cricket] | common | rec 2 | cricket terms | z5.5
+42962 | sand [volleyball] | common | rec 2 | volleyball terms | z4.4
+43040 | hook [golf] | common | rec 2 | golf terms; golf shots | z4.4
+43104 | break [billiards] | common | rec 2 | cue sports terms | z5.2
+43209 | frame [bowling] | common | rec 2 | bowling terms | z4.6
+43283 | turn [swimming] | common | rec 2 | swimming words | z5.3
+43428 | eight [rowing] | common | rec 2 | rowing words | z5.0
+43711 | hook [punch] | common | rec 2 | boxing terms | z4.4
+43942 | shot [shot put] | common | rec 2 | field events | z5.2
+44271 | bowl [cricket] | common | rec 2 | sports verbs | z4.6
+44351 | draw [tournament] | common | rec 2 | tournament words | z4.8
+45131 | casting [fishing] | common | rec 2 | fishing words | z4.2
+45448 | rank [chess] | common | rec 2 | chess terms | z4.4
+45510 | bid [cards] | common | rec 2 | card game terms | z4.4
+45666 | tank [game role] | common | rec 2 | gaming words | z4.6
+45765 | stream [esports] | common | rec 2 | esports words | z4.6
+46040 | grain [wood] | common | rec 2 | woodworking words | z4.2
+46803 | permit [parking] | common | rec 2 | parking words | z4.2
+46962 | fine [fare] | common | rec 2 | ticket words | z5.2
+47509 | lock [canal] | common | rec 2 | ports and harbors | z4.5
+48123 | tail [skateboard] | common | rec 2 | skateboard parts | z4.3
+48361 | suite [hotel] | common | rec 2 | hotel room types; hotel; starts with clothing | z4.2
+48599 | trailer [camping] | common | rec 2 | RVs and campers | z4.3
+49275 | boot [computer] | common | rec 2 | computer actions | z4.2
+49932 | mount [telescope] | common | rec 2 | observatory; telescope parts | z4.5
+50286 | treasure [endearment] | common | rec 2 | terms of endearment | z4.2
+50364 | cross [soccer] | common | rec 2 | soccer terms; soccer skills | z5.0
+50384 | point [cricket] | common | rec 2 | cricket field positions | z5.5
+50884 | spin [dog command] | common | rec 2 | dog commands | z4.4
+53842 | vintage [wine] | common | rec 2 | wine world | z4.2
+55316 | flight [stairs] | common | rec 2 | staircase parts | z4.9
+55951 | cent [French number] | common | rec 2 | numbers in French | z4.8
+56620 | ma [mother] | common | rec 2 | words for mother | z4.6
+57514 | rescue | common | rec 2 | fire station | z4.5
+58573 | guard [american football] | common | rec 2 | NFL positions | z4.7
+60102 | boom [bittern] | common | rec 2 | animal sounds; bird sounds | z4.3
+60688 | truck [skateboard] | common | rec 2 | skateboard parts | z4.6
+62996 | grounds | common | rec 2 | coffee words | z4.4
+64648 | king [bed] | common | rec 2 | size labels | z5.2
+67104 | maximum | common | rec 2 | ends with mum | z4.6
+67225 | pass [overtake] | common | rec 2 | driving words; traffic words | z5.0
+67386 | wide [broad] | common | rec 2 | opposites | z5.0
+67395 | thin [slim] | common | rec 2 | opposites | z4.5
+68068 | part [hair] | common | rec 2 | hair | z5.8
+69101 | democrat [supporter of democracy] | common | rec 2 | ends with rat | z4.2
+70299 | trash [nonsense] | common | rec 2 | words meaning nonsense | z4.4
