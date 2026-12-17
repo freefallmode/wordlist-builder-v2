@@ -154,9 +154,10 @@ export const blendRatings = (a, b) => {
   const hi = Math.max(a || 0, b || 0), lo = Math.min(a || 0, b || 0);
   return !hi ? 0 : !lo ? hi : round1(DIFF_WEIGHT * hi + (1 - DIFF_WEIGHT) * lo);
 };
-// A theme's difficulty: its identifiability, moved up or down by popularity (1 most popular ... 5 least) by at most 1: ident + 0.5 x (pop - 3), kept between 1 and 5, one decimal.
-// 0 when identifiability is unrated; identifiability alone when popularity is.
-export const themeDifficulty = t => !t.ident ? 0 : !t.pop ? t.ident : round1(Math.min(5, Math.max(1, t.ident + 0.5 * (t.pop - 3))));
+// A theme's difficulty: its identifiability, moved up or down by popularity (1 most popular ... 5 least): ident + 0.5 x (pop - 3), never more than
+// half a step below ident (the floor, Simon 2026-12-17: "Approve with floor": a theme rated 2 never plays as level-1 difficulty however popular it is),
+// kept between 1 and 5, one decimal. 0 when identifiability is unrated; identifiability alone when popularity is.
+export const themeDifficulty = t => !t.ident ? 0 : !t.pop ? t.ident : round1(Math.min(5, Math.max(1, t.ident - 0.5, t.ident + 0.5 * (t.pop - 3))));
 
 // js/breaks.js holds one table of split points for the whole process. This makes it the given library's (English only; another language has
 // none). reindex calls it, and so does the export at its start: with two libraries loaded at once (a comparison of two files) the export of one

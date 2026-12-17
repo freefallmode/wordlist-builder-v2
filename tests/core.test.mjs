@@ -230,7 +230,9 @@ test('difficulty is a one-decimal blend of the ratings', () => {
   assert.equal(blendRatings(3, 0), 3);      // one rating alone is the value
   assert.equal(blendRatings(0, 0), 0);      // unrated
   assert.equal(themeDifficulty({ ident: 3, pop: 3 }), 3);
-  assert.equal(themeDifficulty({ ident: 3, pop: 1 }), 2);     // a popular theme is a step easier
+  assert.equal(themeDifficulty({ ident: 3, pop: 1 }), 2.5);   // a popular theme is easier, but never more than half a step below ident (the floor)
+  assert.equal(themeDifficulty({ ident: 2, pop: 1 }), 1.5);   // ident 2 never plays as level-1 difficulty
+  assert.equal(themeDifficulty({ ident: 3, pop: 2 }), 2.5);
   assert.equal(themeDifficulty({ ident: 4, pop: 5 }), 5);
   assert.equal(themeDifficulty({ ident: 5, pop: 5 }), 5);     // kept within 1 to 5
   assert.equal(themeDifficulty({ ident: 1, pop: 1 }), 1);
