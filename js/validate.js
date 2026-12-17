@@ -201,13 +201,17 @@ function levelChecks(P, add, minWords) {
       if (!e.starter) continue;
       if (e.aliasOf) { add('warn', 'starter', `${nm(e)} is an alias marked starter; mark its root (an alias follows its root).`, { entryId: e.id }); continue; }
       if (e.fam !== 1) add('warn', 'starter', `${nm(e)} is marked starter but has familiarity ${e.fam}; a starter word is rated 1.`, { entryId: e.id });
-      else if (!e.adult && !e.offensive) for (const [tid, typ] of Object.entries(e.typ || {})) if (typ === 1) n.set(tid, (n.get(tid) || 0) + 1);
+      else if (!e.adult && !e.offensive) for (const [tid, typ] of Object.entries(e.typ || {})) if (typ === 1) { if (!n.has(tid)) n.set(tid, new Set()); n.get(tid).add(e.id); }
     }
     for (const t of P.themes) {
       if (!t.starter) continue;
       if (t.group || t.ident !== 1) add('warn', 'starter', `"${t.name}" is marked starter but ${t.group ? 'is a group' : `has identifiability ${t.ident}`}; a starter theme is rated 1.`, { themeId: t.id });
       else if (t.tkind === 'property') add('warn', 'starter', `"${t.name}" is marked starter but is a property theme; its words could belong to many themes, so it is not a first-words theme (Simon, 2026-12-17).`, { themeId: t.id });
-      else if ((n.get(t.id) || 0) < 4) add('warn', 'starter', `"${t.name}" is marked starter but has ${n.get(t.id) || 0} starter words at typicality 1; the easiest mode needs 4.`, { themeId: t.id });
+      else { // a synonym group of the theme counts once: the game never shows two of its words together (Simon, 2026-12-17: firefighter and fireman)
+        const ids = n.get(t.id) || new Set(), seen = new Set(); let k = 0;
+        for (const id of ids) { if (seen.has(id)) continue; k++; for (const g of t.groups || []) if (g.includes(id)) for (const x of g) seen.add(x); }
+        if (k < 4) add('warn', 'starter', `"${t.name}" is marked starter but has ${k} different starter words at typicality 1 (a synonym group counts once); the easiest mode needs 4.`, { themeId: t.id });
+      }
     }
   }
   const per = P.settings?.themesPerLevel;

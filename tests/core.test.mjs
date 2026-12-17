@@ -2258,11 +2258,13 @@ test('T56: the checks no other test made fire, each on the smallest library that
   one('use-theme', 'warn', (P, w) => { const f = addEntry(P, 'figs', { fam: 1, aliasOf: w('fig').id, aliasKind: 'form' }); w('fig').use = { citrus: f.id }; return w('fig'); }, (i, r) => i.entryId === r.id);
   one('use-form', 'warn', (P, w) => { w('fig').use = { fruits: w('plum').id }; return w('fig'); }, (i, r) => i.entryId === r.id);
   // starter (age 5, 2026-12-17): a starter theme needs ident 1 and 4 starter words at typicality 1; a starter word is a root at familiarity 1; the export writes the bits
-  one('starter', 'warn', P => { const t = P.themes.find(t => t.id === 'fruits'); t.ident = 1; t.starter = true; }, i => i.themeId === 'fruits' && /has 0 starter words/.test(i.msg));
+  one('starter', 'warn', P => { const t = P.themes.find(t => t.id === 'fruits'); t.ident = 1; t.starter = true; }, i => i.themeId === 'fruits' && /has 0 different starter words/.test(i.msg));
   one('starter', 'warn', (P, w) => { w('fig').starter = true; w('fig').fam = 2; return w('fig'); }, (i, r) => i.entryId === r.id && /familiarity 2/.test(i.msg));
   { const [P] = lib((P, w) => { const t = P.themes.find(t => t.id === 'fruits'); t.ident = 1; t.starter = true; for (const x of ['fig', 'plum', 'pear', 'kiwi']) w(x).starter = true; });
     assert.equal(validate(P).filter(i => i.kind === 'starter').length, 0, 'a starter theme with 4 starter words is fine');
     P.themes.find(t => t.id === 'fruits').tkind = 'property'; assert.ok(validate(P).some(i => i.kind === 'starter' && /property theme/.test(i.msg)), 'a property theme is not a starter theme'); delete P.themes.find(t => t.id === 'fruits').tkind;
+    { const t = P.themes.find(t => t.id === 'fruits'), id = x => P.entries.find(e => e.text === x && !e.aliasOf).id; t.groups = [...(t.groups || []), [id('fig'), id('plum')]];
+      assert.ok(validate(P).some(i => i.kind === 'starter' && /3 different starter words/.test(i.msg)), 'a synonym group counts once toward the 4 starter words'); t.groups.pop(); }
     const X = buildExport(P).file, ti = X.themes.findIndex(r => r[0] === 'fruits');
     assert.ok(X.themes[ti][3] & THEME_BITS.starter, 'theme bit 512'); assert.ok(X.entries.flags[X.entries.text.indexOf('fig')] & ENTRY_BITS.starter, 'entry bit 1024'); }
   // rating-vs-zipf needs a frequency list: an easy word that is rare in text, and one that is not in the list at all
