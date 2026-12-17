@@ -5,7 +5,7 @@ A word-sorting game picks words by how well known they are (`rec`, 1 to 5). The 
 Listing lines: `<id> | <text> [<meaning label>] | <type> | rec <current> | <up to two themes> | z<Zipf score or ->`. The Zipf score is only a hint (7 is "the", 5 everyday, 3 uncommon, 2 rare); it is often missing or misleading for names.
 
 ## The scale (a typical adult player of an English-language game, US and UK mostly)
-- 1 every child and adult knows it (Mickey Mouse, London, Elvis Presley, Africa, Santa Claus)
+- 1 every child and adult knows it (Mickey Mouse, London, Elvis Presley, Africa, Santa Claus). Strict (Simon, 2026-12-17: "tighten existing": the two ratings carry the new easiest mode and the first levels, no new fields): a child learning to read, or a beginner in English, knows it (mother, chair, cat, red, ball, apple); an everyday word only adults use is 2 (pharmacy, florist, pliers, cappuccino, brie, beagle).
 - 2 nearly every adult (Cleopatra, Leonardo da Vinci, Mount Everest, the Nile, Tokyo, NASA)
 - 3 many adults, not all (Tutankhamun, Frida Kahlo, Timbuktu, the Pyrenees, UNESCO)
 - 4 people with the interest, job or region (Hatshepsut, Lake Titicaca, a county town, a minor league team)
