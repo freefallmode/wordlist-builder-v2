@@ -1,0 +1,61 @@
+Library batch v662 (Simon): 10 category themes that are properties become property themes; property themes lose the starter mark
+kind property: different sorts of thing that share an attribute (two reviewers agreed)
+  theme fluffy_things: tkind undefined -> "property": members of different sorts share an attribute (Simon v662: "Check the theme kinds")
+  theme things_with_wings: tkind undefined -> "property": members of different sorts share an attribute (Simon v662: "Check the theme kinds")
+  theme things_you_climb: tkind "category" -> "property": members of different sorts share an attribute (Simon v662: "Check the theme kinds")
+  theme things_you_inflate: tkind undefined -> "property": members of different sorts share an attribute (Simon v662: "Check the theme kinds")
+  theme things_that_grow_on_trees: tkind "category" -> "property": members of different sorts share an attribute (Simon v662: "Check the theme kinds")
+  theme endangered_animals: tkind undefined -> "property": members of different sorts share an attribute (Simon v662: "Check the theme kinds")
+  theme extinct_animals: tkind undefined -> "property": members of different sorts share an attribute (Simon v662: "Check the theme kinds")
+  theme poisonous_plants: tkind undefined -> "property": members of different sorts share an attribute (Simon v662: "Check the theme kinds")
+  theme luxury_foods: tkind undefined -> "property": members of different sorts share an attribute (Simon v662: "Check the theme kinds")
+  theme brand_names_used_as_words: tkind undefined -> "property": members of different sorts share an attribute (Simon v662: "Check the theme kinds")
+starter off on property themes (Simon v662: "they're not easy. the objects with properties could be part of many themes")
+  theme hopping_animals: starter true -> false: a property theme is not a first-words theme: its words could belong to many themes (Simon v662)
+  theme sweet_foods: starter true -> false: a property theme is not a first-words theme: its words could belong to many themes (Simon v662)
+  theme things_that_fly: starter true -> false: a property theme is not a first-words theme: its words could belong to many themes (Simon v662)
+  theme red_things: starter true -> false: a property theme is not a first-words theme: its words could belong to many themes (Simon v662)
+  theme yellow_things: starter true -> false: a property theme is not a first-words theme: its words could belong to many themes (Simon v662)
+  theme things_with_screens: starter true -> false: a property theme is not a first-words theme: its words could belong to many themes (Simon v662)
+  theme things_with_wings: starter true -> false: a property theme is not a first-words theme: its words could belong to many themes (Simon v662)
+  theme things_you_climb: starter true -> false: a property theme is not a first-words theme: its words could belong to many themes (Simon v662)
+Difficulty spread and gap of the themes touched (usable words; band 1-2 easy, 3 middle, 4-5 hard; gap = 4th-easiest band - theme difficulty), before -> after:
+  brand_names_used_as_words: "brands used as words" pop 2 ident 2: 64 words, easy/middle/hard 27/24/13, theme difficulty 1.5, 4th-easiest band 1, gap -0.5 -> "brands used as words" pop 2 ident 2: 64 words, easy/middle/hard 27/24/13, theme difficulty 1.5, 4th-easiest band 1, gap -0.5
+  endangered_animals: "endangered animals" pop 2 ident 2: 36 words, easy/middle/hard 9/8/19, theme difficulty 1.5, 4th-easiest band 2, gap 0.5 -> "endangered animals" pop 2 ident 2: 36 words, easy/middle/hard 9/8/19, theme difficulty 1.5, 4th-easiest band 2, gap 0.5
+  extinct_animals: "extinct animals" pop 3 ident 2: 54 words, easy/middle/hard 5/10/39, theme difficulty 2, 4th-easiest band 2, gap 0.0 -> "extinct animals" pop 3 ident 2: 54 words, easy/middle/hard 5/10/39, theme difficulty 2, 4th-easiest band 2, gap 0.0
+  fluffy_things: "fluffy things" pop 1 ident 1: 12 words, easy/middle/hard 8/4/0, theme difficulty 1, 4th-easiest band 1, gap 0.0 -> "fluffy things" pop 1 ident 1: 12 words, easy/middle/hard 8/4/0, theme difficulty 1, 4th-easiest band 1, gap 0.0
+  hopping_animals: "hopping animals" pop 3 ident 1: 38 words, easy/middle/hard 14/7/17, theme difficulty 1, 4th-easiest band 1, gap 0.0 -> "hopping animals" pop 3 ident 1: 38 words, easy/middle/hard 14/7/17, theme difficulty 1, 4th-easiest band 1, gap 0.0
+  luxury_foods: "luxury foods" pop 2 ident 2: 19 words, easy/middle/hard 4/9/6, theme difficulty 1.5, 4th-easiest band 2, gap 0.5 -> "luxury foods" pop 2 ident 2: 19 words, easy/middle/hard 4/9/6, theme difficulty 1.5, 4th-easiest band 2, gap 0.5
+  poisonous_plants: "poisonous plants" pop 2 ident 2: 31 words, easy/middle/hard 4/6/21, theme difficulty 1.5, 4th-easiest band 2, gap 0.5 -> "poisonous plants" pop 2 ident 2: 31 words, easy/middle/hard 4/6/21, theme difficulty 1.5, 4th-easiest band 2, gap 0.5
+  red_things: "red things" pop 2 ident 1: 47 words, easy/middle/hard 22/13/12, theme difficulty 1, 4th-easiest band 1, gap 0.0 -> "red things" pop 2 ident 1: 47 words, easy/middle/hard 22/13/12, theme difficulty 1, 4th-easiest band 1, gap 0.0
+  sweet_foods: "sweet foods" pop 1 ident 1: 49 words, easy/middle/hard 19/11/19, theme difficulty 1, 4th-easiest band 1, gap 0.0 -> "sweet foods" pop 1 ident 1: 49 words, easy/middle/hard 19/11/19, theme difficulty 1, 4th-easiest band 1, gap 0.0
+  things_that_fly: "things that fly" pop 2 ident 1: 53 words, easy/middle/hard 26/16/11, theme difficulty 1, 4th-easiest band 1, gap 0.0 -> "things that fly" pop 2 ident 1: 53 words, easy/middle/hard 26/16/11, theme difficulty 1, 4th-easiest band 1, gap 0.0
+  things_that_grow_on_trees: "things that grow on trees" pop 2 ident 2: 39 words, easy/middle/hard 14/14/11, theme difficulty 1.5, 4th-easiest band 1, gap -0.5 -> "things that grow on trees" pop 2 ident 2: 39 words, easy/middle/hard 14/14/11, theme difficulty 1.5, 4th-easiest band 1, gap -0.5
+  things_with_screens: "things with screens" pop 2 ident 1: 47 words, easy/middle/hard 12/15/20, theme difficulty 1, 4th-easiest band 1, gap 0.0 -> "things with screens" pop 2 ident 1: 47 words, easy/middle/hard 12/15/20, theme difficulty 1, 4th-easiest band 1, gap 0.0
+  things_with_wings: "things with wings" pop 1 ident 1: 34 words, easy/middle/hard 25/7/2, theme difficulty 1, 4th-easiest band 1, gap 0.0 -> "things with wings" pop 1 ident 1: 34 words, easy/middle/hard 25/7/2, theme difficulty 1, 4th-easiest band 1, gap 0.0
+  things_you_climb: "things you climb" pop 2 ident 1: 29 words, easy/middle/hard 11/11/7, theme difficulty 1, 4th-easiest band 1, gap 0.0 -> "things you climb" pop 2 ident 1: 29 words, easy/middle/hard 11/11/7, theme difficulty 1, 4th-easiest band 1, gap 0.0
+  things_you_inflate: "things you inflate" pop 2 ident 2: 18 words, easy/middle/hard 8/9/1, theme difficulty 1.5, 4th-easiest band 2, gap 0.5 -> "things you inflate" pop 2 ident 2: 18 words, easy/middle/hard 8/9/1, theme difficulty 1.5, 4th-easiest band 2, gap 0.5
+  yellow_things: "yellow things" pop 2 ident 1: 48 words, easy/middle/hard 23/13/12, theme difficulty 1, 4th-easiest band 1, gap 0.0 -> "yellow things" pop 2 ident 1: 48 words, easy/middle/hard 23/13/12, theme difficulty 1, 4th-easiest band 1, gap 0.0
+First synonym aliases harder than root familiarity + 1: 29 -> 29: valley 1900 f1 / dale 1901 f3, Big Ben 2314 f1 / Elizabeth Tower 2315 f4, Union Jack 2531 f1 / Union Flag 2532 f3, license plate 2581 f1 / tag 2584 f4, railroad crossing 2879 f2 / grade crossing 2878 f4, garbage truck 3113 f1 / dustcart 3115 f4, notebook 4504 f1 / jotter 4506 f4, dress 4869 f1 / frock 4870 f3, handbag 4957 f1 / pocketbook 4959 f4, peanut 17350 f1 / monkey nut 17369 f3, powdered sugar 18198 f2 / confectioners' sugar 18200 f4, sub 63368 f1 / hoagie 19023 f4, joust 20904 f2 / tilting 20914 f4, toilet paper 23138 f1 / loo roll 23144 f3, sunrise 25416 f1 / sunup 25424 f3, bricklayer 32956 f2 / bricky 32969 f4, PhD 34934 f2 / DPhil 34952 f5, speed bump 38427 f1 / sleeping policeman 38429 f4, cell membrane 68617 f2 / plasma membrane 40904 f4, fire engine 62692 f1 / fire tender 49032 f3, horn 46600 f1 / hooter 49208 f3, alley 38309 f1 / ginnel 60595 f5, bad breath 68964 f1 / halitosis 62959 f3, egg white 64688 f1 / albumen 63421 f4, whole wheat flour 62548 f2 / wholemeal 64810 f4, vault 33919 f2 / strongroom 66239 f4, checkerboard 38905 f2 / draughtboard 66326 f4, sandpaper 4802 f1 / glass paper 66609 f3, backdrop 12279 f2 / backcloth 66709 f4
+Entries left in no theme (kept in the library, not exported) 0: none
+Entries added 0: none
+Entries deleted 0: none
+library changes 18; entries changed 0; status set to rev 0; themes deleted 0; entries merged 0
+Checks: changed kinds: warn:starter 6 -> 0
+Checks after (errors and warnings): head-word-mix 42, rating-vs-zipf 166, region-root-equiv 17, starter 0
+Export contract (game export, Word Safari slim): no change; after: contract-dup-root 166, contract-root-region 1430
+Committed family export equals the in-memory export of the library before the changes: yes
+Theme rows 3350 -> 3350; gone none; new none; theme indexes shift: none
+Theme rows whose fields changed (parent compared by id): 16: luxury_foods (index 244 -> 244: kind 0 -> 2); hopping_animals (index 444 -> 444: flags 512 -> 0); extinct_animals (index 462 -> 462: kind 0 -> 2); things_that_grow_on_trees (index 498 -> 498: kind 0 -> 2); poisonous_plants (index 560 -> 560: kind 0 -> 2); endangered_animals (index 719 -> 719: kind 0 -> 2); brand_names_used_as_words (index 3063 -> 3063: kind 0 -> 2); fluffy_things (index 3169 -> 3169: kind 0 -> 2); sweet_foods (index 3172 -> 3172: flags 512 -> 0); things_that_fly (index 3254 -> 3254: flags 512 -> 0); red_things (index 3285 -> 3285: flags 512 -> 0); yellow_things (index 3286 -> 3286: flags 512 -> 0); things_with_screens (index 3315 -> 3315: flags 512 -> 0); things_with_wings (index 3317 -> 3317: flags 512 -> 0, kind 0 -> 2); things_you_climb (index 3341 -> 3341: flags 512 -> 0, kind 0 -> 2); things_you_inflate (index 3347 -> 3347: kind 0 -> 2)
+Entry rows 60740 -> 60740; first row whose entry changed: none; rows that moved: 0; added none; removed none
+root -> alias rows 0: none; alias -> root rows 0: none
+Rows whose flags changed: 0
+Links 102605 -> 102605; rows whose link count changed: 0
+Link-index shifts: none
+Rows whose text changed: none
+New characters in the export (list them in the notice: the game font needs them): none
+Root links by theme + shown text + row: gone 0, new 0, rating changed 0
+  gone (other than the deleted themes): none
+  new: none
+  rating: none
+new issues: none

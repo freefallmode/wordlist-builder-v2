@@ -206,6 +206,7 @@ function levelChecks(P, add, minWords) {
     for (const t of P.themes) {
       if (!t.starter) continue;
       if (t.group || t.ident !== 1) add('warn', 'starter', `"${t.name}" is marked starter but ${t.group ? 'is a group' : `has identifiability ${t.ident}`}; a starter theme is rated 1.`, { themeId: t.id });
+      else if (t.tkind === 'property') add('warn', 'starter', `"${t.name}" is marked starter but is a property theme; its words could belong to many themes, so it is not a first-words theme (Simon, 2026-12-17).`, { themeId: t.id });
       else if ((n.get(t.id) || 0) < 4) add('warn', 'starter', `"${t.name}" is marked starter but has ${n.get(t.id) || 0} starter words at typicality 1; the easiest mode needs 4.`, { themeId: t.id });
     }
   }
