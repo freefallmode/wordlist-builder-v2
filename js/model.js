@@ -1,6 +1,6 @@
 // Data model. Pure functions over a plain project object, so they can be tested in Node.
 //
-// Theme   { id, name, parent, group, enabled, pop, complete, adult, tm, offensive, lang, foreign, region[], note, firstLevel?, mustLevels? }   (offensive: written only when true)
+// Theme   { id, name, parent, group, enabled, pop, complete, adult, tm, offensive, lang, foreign, starter?, region[], note, firstLevel?, mustLevels? }   (offensive, starter: written only when true)
 //         firstLevel: [easy, medium, hard], each the first level the theme may appear at in that game mode, or null (anywhere); mustLevels: [easy[], medium[], hard[]],
 //         levels in which the game must show the theme (sorted, no duplicates). Both are left out of the file when empty (store.js). Themes have no sensitive flag
 //         since 2026-11-27: a theme kept for later levels has firstLevel 31 (SENSITIVE_START); an old file's theme `sensitive: true` loads as firstLevel [31, 31, 31].
@@ -36,7 +36,7 @@ export function newProject() {
 }
 
 export function entryDefaults() {
-  return { id: 0, text: '', gloss: '', pos: 'noun', type: 'common', enabled: true, fam: 0, adult: false, tm: false, offensive: false, firstLevel: null,
+  return { id: 0, text: '', gloss: '', pos: 'noun', type: 'common', enabled: true, fam: 0, adult: false, tm: false, offensive: false, starter: false, firstLevel: null,
     region: [], aliasOf: 0, aliasKind: '', typ: {}, status: 'new', note: '', nameOkIn: [], use: {}, show: {}, kin: [] };   // nameOkIn: themes where the full text is the real name and may contain the theme's words (dried apple in dried fruits); use: { themeId: id of a form alias to show instead of the root in that theme }; show: { themeId: text } the theme shows this shorter text for the entry (rock for rock garden)
 }
 
@@ -222,8 +222,8 @@ export function eff(P, tid) {
   const ix = P.ix;
   if (ix.eff.has(tid)) return ix.eff.get(tid);
   const t = ix.theme.get(tid);
-  if (!t) return { adult: false, tm: false, offensive: false, lang: false, foreign: false, enabled: false, region: [] };
-  const r = { adult: !!t.adult, tm: !!t.tm, offensive: !!t.offensive, lang: !!t.lang, foreign: !!t.foreign,
+  if (!t) return { adult: false, tm: false, offensive: false, lang: false, foreign: false, starter: false, enabled: false, region: [] };
+  const r = { adult: !!t.adult, tm: !!t.tm, offensive: !!t.offensive, lang: !!t.lang, foreign: !!t.foreign, starter: !!t.starter,
     enabled: t.enabled !== false, region: [...new Set(t.region || [])] };
   ix.eff.set(tid, r);
   return r;
@@ -601,6 +601,7 @@ export function placeTheme(P, id, targetId, where) {
 
 // What the content flags mean. Used in the generation prompt and as hints in the editors, so the wording stays the same everywhere.
 export const FLAG_HELP = {
+  starter: 'Starter (age 5): a child of about 5 knows the word, or names the theme at a glance from four of its starter words. Only the easiest mode\'s first levels read it (Simon, 2026-12-17); rating 1 stays the age-8 line. On a theme rated identifiability 1 with 4 or more starter words (familiarity 1, typicality 1); on root words rated familiarity 1.',
   tm: 'Trademarks or copyrighted names: brands, titles, characters, and so on.',
   adult: 'Adult: drugs, sexual content, violence, and so on.',
   late: 'First level 31 (was the sensitive flag until 2026-11-27): religion, politics, death, alcohol, and so on. The game keeps these out of levels before 31.',

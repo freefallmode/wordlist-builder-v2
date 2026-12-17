@@ -12,7 +12,7 @@ import { sig } from '../js/dom.js';
 import { serializeProject, parseProject } from '../js/store.js';
 import { validate as validate0, NAME_STOP, GLOSS_STOP, SENSE_STOP, nameLeak, themeNameChars, kindsTheme, dropsThemeWord, fullShows, textTokens, linkDisplay } from '../js/validate.js';
 import { offensiveMatch, offensivePiece } from '../js/offensive.js';
-import { buildExport, capLines, reportLists, ENTRY_BITS, GAME_PRESET } from '../js/export.js';
+import { buildExport, capLines, reportLists, ENTRY_BITS, THEME_BITS, GAME_PRESET } from '../js/export.js';
 import { checkContract as checkContract0 } from '../tools/export-contract.mjs';
 import { parseFreq, setFreq, zipf, loadFreq, freqLoaded } from '../js/freq.js';
 import { setBreaks, breaksLoaded, validBreak } from '../js/breaks.js';
@@ -2045,7 +2045,7 @@ test('T59: the contract checker takes the offensive theme bit (256)', () => {
   ranContract(file);
   assert.deepEqual(file.themes.map(r => r[fi]), [256 | 32, 0], 'the offensive theme is kept as an ancestor of a playable one');
   assert.deepEqual(checkContract(file).filter(i => i.kind === 'contract-theme'), []);
-  file.themes[0][fi] = 512;
+  file.themes[0][fi] = 1024;   // 512 is starter since 2026-12-17
   assert.equal(checkContract(file).filter(i => i.kind === 'contract-theme').length, 1, 'a bit the contract does not name is still an error');
 });
 
@@ -2257,6 +2257,13 @@ test('T56: the checks no other test made fire, each on the smallest library that
   one('type', 'warn', P => addEntry(P, 'Big Apple', { fam: 2, type: 'phrase', typ: { fruits: 2 } }), (i, r) => i.entryId === r.id);
   one('use-theme', 'warn', (P, w) => { const f = addEntry(P, 'figs', { fam: 1, aliasOf: w('fig').id, aliasKind: 'form' }); w('fig').use = { citrus: f.id }; return w('fig'); }, (i, r) => i.entryId === r.id);
   one('use-form', 'warn', (P, w) => { w('fig').use = { fruits: w('plum').id }; return w('fig'); }, (i, r) => i.entryId === r.id);
+  // starter (age 5, 2026-12-17): a starter theme needs ident 1 and 4 starter words at typicality 1; a starter word is a root at familiarity 1; the export writes the bits
+  one('starter', 'warn', P => { const t = P.themes.find(t => t.id === 'fruits'); t.ident = 1; t.starter = true; }, i => i.themeId === 'fruits' && /has 0 starter words/.test(i.msg));
+  one('starter', 'warn', (P, w) => { w('fig').starter = true; w('fig').fam = 2; return w('fig'); }, (i, r) => i.entryId === r.id && /familiarity 2/.test(i.msg));
+  { const [P] = lib((P, w) => { const t = P.themes.find(t => t.id === 'fruits'); t.ident = 1; t.starter = true; for (const x of ['fig', 'plum', 'pear', 'kiwi']) w(x).starter = true; });
+    assert.equal(validate(P).filter(i => i.kind === 'starter').length, 0, 'a starter theme with 4 starter words is fine');
+    const X = buildExport(P).file, ti = X.themes.findIndex(r => r[0] === 'fruits');
+    assert.ok(X.themes[ti][3] & THEME_BITS.starter, 'theme bit 512'); assert.ok(X.entries.flags[X.entries.text.indexOf('fig')] & ENTRY_BITS.starter, 'entry bit 1024'); }
   // rating-vs-zipf needs a frequency list: an easy word that is rare in text, and one that is not in the list at all
   { const [P] = lib(P => { addEntry(P, 'quince', { fam: 1, typ: { fruits: 1 } }); });
     assert.equal(validate(P).filter(i => i.kind === 'rating-vs-zipf').length, 0, 'no frequency list, no judgement');

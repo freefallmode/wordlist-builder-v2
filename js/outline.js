@@ -72,6 +72,7 @@ export function parseOutline(text) {
       else if (g === 'trademark') t.tm = true;
       else if (g === 'lang') t.lang = true;
       else if (g === 'foreign') t.foreign = true;
+      else if (g === 'starter') t.starter = true;
       else if (g === 'off') t.enabled = false;
       else if (g.startsWith('pop:')) { const v = rating(g.slice(4)); if (v === null) bad(g, 'pop'); else t.pop = v; }
       else if (g.startsWith('ident:')) { const v = rating(g.slice(6)); if (v === null) bad(g, 'ident'); else t.ident = v; }
@@ -116,7 +117,7 @@ export function formatOutline(themes) {
     if (t.region.length) tags.push('region:' + t.region.join(','));
     if (t.pop) tags.push('pop:' + t.pop);
     if (t.ident) tags.push('ident:' + t.ident);
-    for (const [k, v] of [['complete', t.complete], ['adult', t.adult], ['trademark', t.tm], ['lang', t.lang], ['foreign', t.foreign], ['off', !t.enabled]]) if (v) tags.push(k);
+    for (const [k, v] of [['complete', t.complete], ['adult', t.adult], ['trademark', t.tm], ['lang', t.lang], ['foreign', t.foreign], ['starter', t.starter], ['off', !t.enabled]]) if (v) tags.push(k);
     { const f = firstLevelText(t.firstLevel), m = mustLevelsText(t.mustLevels); if (f) tags.push('from:' + f); if (m) tags.push('at:' + m); }
     if (t.id !== slug(t.name)) tags.push('id:' + t.id);
     return '  '.repeat(depth(t)) + t.name + (t.group ? ':' : '') + tags.map(g => ' [' + g + ']').join('') + (t.note ? ' -- ' + escNote(t.note) : '');

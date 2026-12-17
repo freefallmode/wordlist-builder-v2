@@ -1,0 +1,7 @@
+GAME NOTICE (draft: send to `_WS_` / `_JF` only on Simon's word)
+Library v660 (Simon, 2026-12-17: "Apply v660"): level 1 after Simon's tests, and the starter flag (age 5) for the new Easy.
+- Theme rows unchanged (3350; no index shift). Entry rows unchanged (60740; no row added, removed or moved, no text changes). Links unchanged (102605). No new characters.
+- 6 themes from adult life leave rating 1 (identifiability 1 -> 2, difficulty 1 -> 1.5): alcoholic drinks, common illnesses, crimes, illnesses, weddings, wedding ceremony people.
+- 11 words go from familiarity 1 to 2 (with their spelling and regional aliases): groom, bridesmaid, measles, cancer, coronavirus, champagne, murder, burglary, lawyer, ladle, software.
+- New flag bits (the game ignores bits it does not know; read them with the four-mode work): theme bit 512 starter on 84 themes (colors, farm animals, fruits, toys, body parts, bath time, pirates, Christmas, zoo, weather ...), each with 4 or more starter words; entry bit 1024 starter on 437 roots (an alias row carries its root's bit). The new Easy's first levels (starterUntil) use only starter themes and in them only starter words.
+- GAME-CONTRACT.md: the two bits are in the theme and entry flag rows.

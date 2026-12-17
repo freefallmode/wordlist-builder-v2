@@ -194,6 +194,21 @@ function levelChecks(P, add, minWords) {
     if (e.aliasOf && hasFirstLevel(e)) bad.push('an alias has no firstLevel of its own (it follows its root)');
     if (bad.length) add('error', 'level-bad', `"${e.text}${e.gloss ? ' (' + e.gloss + ')' : ''}" has a bad firstLevel: ${bad.join('; ')}.`, { entryId: e.id });
   }
+  // Starter (age 5; Simon, 2026-12-17: "use the starter flag"): the easiest mode's first levels use only starter themes and their starter words, so a starter
+  // word is a root rated familiarity 1, and a starter theme is rated identifiability 1 with at least 4 starter words at typicality 1 (the game's minimum).
+  { const n = new Map(), nm = e => `"${e.text}${e.gloss ? ' (' + e.gloss + ')' : ''}"`;
+    for (const e of P.entries) {
+      if (!e.starter) continue;
+      if (e.aliasOf) { add('warn', 'starter', `${nm(e)} is an alias marked starter; mark its root (an alias follows its root).`, { entryId: e.id }); continue; }
+      if (e.fam !== 1) add('warn', 'starter', `${nm(e)} is marked starter but has familiarity ${e.fam}; a starter word is rated 1.`, { entryId: e.id });
+      else if (!e.adult && !e.offensive) for (const [tid, typ] of Object.entries(e.typ || {})) if (typ === 1) n.set(tid, (n.get(tid) || 0) + 1);
+    }
+    for (const t of P.themes) {
+      if (!t.starter) continue;
+      if (t.group || t.ident !== 1) add('warn', 'starter', `"${t.name}" is marked starter but ${t.group ? 'is a group' : `has identifiability ${t.ident}`}; a starter theme is rated 1.`, { themeId: t.id });
+      else if ((n.get(t.id) || 0) < 4) add('warn', 'starter', `"${t.name}" is marked starter but has ${n.get(t.id) || 0} starter words at typicality 1; the easiest mode needs 4.`, { themeId: t.id });
+    }
+  }
   const per = P.settings?.themesPerLevel;
   if (typeof per === 'number' && per > 0) for (const [k, names] of need) if (names.length > per) {
     const [i, v] = k.split('|');

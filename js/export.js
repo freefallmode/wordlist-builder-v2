@@ -59,8 +59,8 @@ export const fixRegion = r => (r.v === 2 ? r : { ...r, codes: r.codes.length ? r
 // compound (members combine with a shared word), people (real people by name) and name (given names and surnames as words). New kinds go at the end: the export
 // writes the index, and the game matches kindNames by name (g30 reads people and name; an older generator plays them as category).
 export const THEME_KINDS = ['category', 'place', 'property', 'wordplay', 'compound', 'people', 'name'];
-export const THEME_BITS = { adult: 1, sensitive: 2, trademark: 4, lang: 8, complete: 16, group: 32, locked: 64, foreign: 128, offensive: 256 };   // locked: show exactly the linked word, no regional or family substitution
-export const ENTRY_BITS = { adult: 1, sensitive: 2, trademark: 4, offensive: 8, spelling: 16, form: 32, regional: 64, abbreviation: 128, translation: 256, synonym: 512 };
+export const THEME_BITS = { adult: 1, sensitive: 2, trademark: 4, lang: 8, complete: 16, group: 32, locked: 64, foreign: 128, offensive: 256, starter: 512 };   // locked: show exactly the linked word, no regional or family substitution
+export const ENTRY_BITS = { adult: 1, sensitive: 2, trademark: 4, offensive: 8, spelling: 16, form: 32, regional: 64, abbreviation: 128, translation: 256, synonym: 512, starter: 1024 };
 
 export function buildExport(P, opt0 = {}) {
   const o = Object.assign({}, DEFAULT_EXPORT, opt0);
@@ -222,6 +222,7 @@ export function buildExport(P, opt0 = {}) {
     if (e.aliasOf && e.aliasKind === 'abbreviation') flags |= ENTRY_BITS.abbreviation;
     if (e.aliasOf && e.aliasKind === 'translation') flags |= ENTRY_BITS.translation;
     if (e.aliasOf && e.aliasKind === 'synonym') flags |= ENTRY_BITS.synonym;
+    if ((e.aliasOf ? ix.entry.get(e.aliasOf) : e)?.starter) flags |= ENTRY_BITS.starter;   // starter (age 5, 2026-12-17): set on roots; an alias row carries its root's
     const slimAlias = o.slimColumns && rootIndex(id) !== 0;   // slimColumns: an alias row's pos, type, familiarity and clash are never read
     if (o.slimColumns) flags &= ~(ENTRY_BITS.trademark | ENTRY_BITS.form | ENTRY_BITS.abbreviation | ENTRY_BITS.translation);
     cols.text.push(e.text);
@@ -264,7 +265,7 @@ export function buildExport(P, opt0 = {}) {
   const themeRows = themes.map(t => {
     const f = eff(P, t.id);
     // Theme bit 2 (sensitive) is no longer written (library v519): the game reads firstLevel since generator g28.
-    const bits = (f.adult ? THEME_BITS.adult : 0) | (f.tm && !o.slimColumns ? THEME_BITS.trademark : 0) | (f.lang ? THEME_BITS.lang : 0) | (f.foreign ? THEME_BITS.foreign : 0) | (f.offensive ? THEME_BITS.offensive : 0)
+    const bits = (f.adult ? THEME_BITS.adult : 0) | (f.tm && !o.slimColumns ? THEME_BITS.trademark : 0) | (f.lang ? THEME_BITS.lang : 0) | (f.foreign ? THEME_BITS.foreign : 0) | (f.starter ? THEME_BITS.starter : 0) | (f.offensive ? THEME_BITS.offensive : 0)
       | (t.complete ? THEME_BITS.complete : 0)
       | (themeLocked(P, t) ? THEME_BITS.locked : 0)
       | (t.group || !used.has(t.id) ? THEME_BITS.group : 0);      // an ancestor kept only for the tree is written as a group

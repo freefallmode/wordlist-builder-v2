@@ -107,9 +107,9 @@ export async function editTheme(t, isNew = false) {
     ident: select(IDENT_HELP.map((l, v) => [v, l]), w.ident || 0),
     locked: select([['auto', 'Follow the kind (locked for wordplay, compound and language-specific)'], ['locked', 'Locked: show exactly the linked word'], ['free', 'Allowed: regional and family words may stand in']], w.locked === undefined ? 'auto' : w.locked ? 'locked' : 'free'),
   };
-  const flags = ['enabled', 'group', 'complete', 'adult', 'offensive', 'tm', 'lang', 'foreign', 'nameOk'];   // adult, offensive, trademark, language: the order of the Export window (themes have no sensitive flag since 2026-11-27: First level 31)
+  const flags = ['enabled', 'group', 'complete', 'adult', 'offensive', 'tm', 'lang', 'foreign', 'starter', 'nameOk'];   // adult, offensive, trademark, language: the order of the Export window (themes have no sensitive flag since 2026-11-27: First level 31)
   const flagLabel = { enabled: 'Enabled', group: 'Group (a folder, never played)', complete: 'Complete set (finite, fixed: months, planets)', adult: 'Adult content', offensive: 'Offensive topic (its words leave the default export)',
-    tm: 'Trademark / copyright', lang: 'Language-specific (English spelling, sound or slang)', foreign: 'Foreign language (the words are mostly not English)', nameOk: "Words may contain the theme's own words (wordplay themes)" };
+    tm: 'Trademark / copyright', lang: 'Language-specific (English spelling, sound or slang)', foreign: 'Foreign language (the words are mostly not English)', starter: 'Starter (age 5): the easiest mode\'s first levels', nameOk: "Words may contain the theme's own words (wordplay themes)" };
   const boxes = Object.fromEntries(flags.map(k => [k, check(flagLabel[k], w[k])]));
   const famBox = check('Same-family words may be separate answers (tenses, male/female titles, anagrams)', !!w.familyOk, { title: 'familyOk: the family-pair check skips this theme. Only for themes where the form of the word is the point. This theme only (not inherited); generation never sets it.' });
   const regionBoxes = REGIONS.map(c => check(c, w.region.includes(c), { 'data-c': c }));
@@ -154,6 +154,7 @@ export async function editTheme(t, isNew = false) {
       if (tk === 'category') delete w.tkind; else w.tkind = tk;
       if ((tk === 'wordplay' || tk === 'compound') && rule) w.rule = rule; else delete w.rule;
       for (const k of flags) w[k] = boxes[k].querySelector('input').checked;
+      if (!w.starter) delete w.starter;   // written only when true
       { const fl = flBoxes.read();
         const ml = mlBox.map((b, i) => { const ps = b.value.split(/[\s,]+/).filter(Boolean); const bad = ps.find(s => !/^\d+$/.test(s) || +s < 1); if (bad) throw Error(`Must appear in levels, ${MODES[i]}: "${bad}" is not a whole number of 1 or more.`); return [...new Set(ps.map(Number))].sort((a, b) => a - b); });
         ml.forEach((l, i) => { const low = fl[i] == null ? [] : l.filter(v => v < fl[i]); if (low.length) throw Error(`Must appear in levels, ${MODES[i]}: ${low.join(', ')} ${low.length === 1 ? 'is' : 'are'} below the first ${MODES[i]} level ${fl[i]}.`); });
@@ -189,7 +190,7 @@ export async function editEntry(e, { isNew = false } = {}) {
     fam: select(FAMILIARITY_OPTS, w.fam), status: select(STATUS.map(s => [s, `${s} — ${STATUS_HELP[s]}`]), w.status),
     note: h('textarea', { rows: 2 }, w.note), kind: select(ALIAS_KINDS.map(k => [k, k || '(not an alias)']), w.aliasKind),
   };
-  const flags = { enabled: 'Enabled', adult: 'Adult', offensive: 'Offensive', tm: 'Trademark / copyright' };   // the order of the Export window (no sensitive since 2026-11-27: First level 31)
+  const flags = { enabled: 'Enabled', adult: 'Adult', offensive: 'Offensive', tm: 'Trademark / copyright', starter: 'Starter (age 5)' };   // the order of the Export window (no sensitive since 2026-11-27: First level 31)
   const flBoxes = firstLevelBoxes(w.firstLevel);   // roots only: an alias follows its root
   const boxes = Object.fromEntries(Object.keys(flags).map(k => [k, check(flags[k], w[k])]));
   const regionBoxes = REGIONS.map(c => check(c, w.region.includes(c), { 'data-c': c }));

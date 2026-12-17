@@ -23,7 +23,7 @@ export const ENTRY_COLUMNS = ['text', 'pos', 'type', 'flags', 'familiarity', 're
 export const LINK_FIELDS = ['theme', 'difficulty', 'typicality', 'shown'];   // Links table: the full-JSON reader assumes stride 4 in this order
 export const MAX_DEPTH = 40, NAME_MAX = 30, MIN_WORDS = 4;
 const T_ADULT = 1, T_GROUP = 32;                                     // theme flags the game hard-codes (Themes: flags)
-const T_ALL = 511;   // every theme bit GAME-CONTRACT.md names: 1 adult ... 128 foreign, 256 offensive (the range stopped at 255, so an export with an offensive theme was 'not a bit mask': ISSUES T59)
+const T_ALL = 1023;   // every theme bit GAME-CONTRACT.md names: 1 adult ... 128 foreign, 256 offensive, 512 starter (2026-12-17) (the range stopped at 255, so an export with an offensive theme was 'not a bit mask': ISSUES T59)
 const E_DROP = 1 | 8, E_SPELLING = 16, E_REGIONAL = 64, E_SYNONYM = 512;              // entry flags: adult and offensive (8, called vulgar until 2026-11-22) are dropped (game g25 holds sensitive, 2, back to the plan's sensitive start level instead); spelling / regional pick the dialect text
 
 // Themes: rule. The game's wordplay grammar lives in js/model.js (parseRule), shared with js/validate.js; see wordplayRuleIssues below.
