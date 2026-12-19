@@ -31,6 +31,7 @@ The game is a Unity app. Its levels are ScriptableObject assets in Addressables 
 - `comparison-with-library.md`: this game against our library (v493 export): theme counts, words per theme, word shape, structure, metadata and overlap. Numbers from `compare_library.mjs`.
 - `difficulty-curve.md`: how the game gets harder over its 1,800 levels: the five-level cycle of board sizes (10, 10, 12, 14, 16 themes from level 501), word familiarity by stage, and which measures follow level number. Numbers from `difficulty_curve.mjs`.
 - `cross_fits.mjs`: words on a level that could also fit another theme on the same board (the game's own theme membership, our library's, or a word inside another theme's multi-word bubble), with shuffled boards as a baseline. `node cross_fits.mjs ../../data/export/wordlist-game-family.json levels.json [samples]`.
+- `ws_cross_fits.mjs`: the same tests on Word Safari levels from a generator dump (`tools/gen/levels/levels-*.txt`), with the library's links to the exact theme id and its theme tree for parent and sub-theme. `node ws_cross_fits.mjs <repo> <dump.txt> [samples]`.
 - `export_levels.py`: rebuilds both files from the raw dump (see "How it was made").
 
 Totals: 21,605 distinct words, 10,858 distinct theme names, 5 to 26 themes per level (median 12), and split words in 1,530 levels.
