@@ -2,7 +2,7 @@
 
 Usage: python themes_table.py levels.json OUT_BASENAME
 Writes OUT_BASENAME.xlsx (a bold summary row per level, its theme rows grouped under it so they
-collapse and expand), OUT_BASENAME-averages.xlsx (sheets Level averages, Words per theme, Theme word sets, then the same Themes by level; per-level
+collapse and expand), OUT_BASENAME-averages.xlsx (sheets Level averages, Words per theme, Theme reuse, Theme word sets, then the same Themes by level; per-level
 averages: all levels, 1-500, 501-1800 and each block of 100) and OUT_BASENAME.csv (the theme
 rows only, no grouping).
 
@@ -206,5 +206,40 @@ for size, count in sorted(Counter(sizes.values()).items()):
     ws_.append([size, count])
 for col, width in zip('ABCDEF', (30, 10, 10, 10, 10, 10)):
     ws_.column_dimensions[col].width = width
+
+# Theme reuse: how often a theme comes back within the first N levels.
+ru = wb.create_sheet('Theme reuse', 2)
+ru.append(['A theme counts as the same when its name matches ignoring case. "Same 4 words" = a repeat '
+           'whose four words match an earlier appearance of that theme exactly.'])
+ru.append([])
+ru.append(['Levels', 'Themes shown', 'Different themes', 'Repeat appearances', 'Repeats, % of shown',
+           'Repeats with the same 4 words', 'Themes used more than once', 'Most used'])
+for c in ru[3]:
+    c.font = bold
+ordered = sorted(levels, key=lambda l: l['level'])
+last = ordered[-1]['level']
+for n in (10, 20, 50, 100, 500, last):
+    seen, count = {}, Counter()
+    shown = rep = same = 0
+    for lv in ordered:
+        if lv['level'] > n:
+            break
+        for t in lv['themes']:
+            key = ' '.join(t['theme'].lower().split())
+            four = '|'.join(sorted(' '.join(x['word'].lower().split()) for x in t['words']))
+            shown += 1
+            count[key] += 1
+            if key in seen:
+                rep += 1
+                same += four in seen[key]
+                seen[key].add(four)
+            else:
+                seen[key] = {four}
+    top = sorted(count.items(), key=lambda kv: (-kv[1], kv[0]))[:3]
+    ru.append([f'1-{n}' if n != last else f'All (1-{n})', shown, len(count), rep, round(100 * rep / shown, 1),
+               same, sum(1 for v in count.values() if v > 1),
+               safe(', '.join(f'{pools[k]["name"]} {v}' for k, v in top))])
+for col, width in zip('ABCDEFGH', (14, 12, 14, 16, 16, 16, 16, 50)):
+    ru.column_dimensions[col].width = width
 wb.save(base + '-averages.xlsx')
 print(len(levels), 'levels,', n, 'theme rows')
