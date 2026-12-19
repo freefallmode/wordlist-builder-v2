@@ -12,7 +12,8 @@ const byId = new Map(P.entries.map(e => [e.id, e])), kids = new Map();
 for (const e of P.entries) if (e.aliasOf) { if (!kids.has(e.aliasOf)) kids.set(e.aliasOf, []); kids.get(e.aliasOf).push(e); }
 const byText = new Map();
 const addText = (s, e) => { s = s.toLowerCase(); if (!byText.has(s)) byText.set(s, new Set()); byText.get(s).add(e); };
-for (const e of P.entries) { addText(e.text, e); for (const s of Object.values(e.show || {})) addText(s, e); }
+// the family export leaves adult and offensive entries out (dime bag), so they cannot make a trap there
+for (const e of P.entries) { const r = e.aliasOf ? byId.get(e.aliasOf) : e; if (r?.adult || r?.offensive || e.adult || e.offensive) continue; addText(e.text, e); for (const s of Object.values(e.show || {})) addText(s, e); }
 const tname = new Map(P.themes.map(t => [t.id, t.name]));
 // themes a shown text can stand for: links of every entry with that text, through its root and the root's aliases
 // how: "same word" (the shown entry's own sense is linked there), "short text" (another entry shows this text there, e.g. clownfish as "clown"),
